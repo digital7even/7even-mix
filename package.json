@@ -1,0 +1,47 @@
+{
+  "name": "7even-mix",
+  "productName": "7evenMIX",
+  "version": "1.0.0",
+  "description": "Komplette DJ-Mixe planen, beatgenau überblenden und als MP3 oder WAV rendern.",
+  "main": "src/main.js",
+  "author": "digital7even",
+  "private": true,
+  "homepage": "https://github.com/digital7even/7even-mix",
+  "scripts": {
+    "build:ui": "node scripts/build-ui.js",
+    "start": "npm run build:ui && electron .",
+    "test": "node --test test/analysis.test.js",
+    "dist": "npm run build:ui && electron-builder --win nsis portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "lamejs": "1.2.1"
+  },
+  "build": {
+    "appId": "de.d7cloud.mix",
+    "productName": "7evenMIX",
+    "copyright": "© 2026 digital7even",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["src/main.js", "src/preload.js", "src/app/**/*", "package.json"],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "7evenMIX",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "uninstallDisplayName": "7evenMIX",
+      "artifactName": "7evenMIX-Setup-${version}.${ext}",
+      "language": "1031"
+    },
+    "portable": { "artifactName": "7evenMIX-${version}-portable.${ext}" }
+  }
+}

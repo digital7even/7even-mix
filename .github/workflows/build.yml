@@ -1,0 +1,41 @@
+name: 7evenMIX bauen
+
+# Manuell, bei jedem Push auf main und bei Versions-Tags
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      VERSION: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build:ui
+      - name: Windows-Anwendung bauen
+        run: npx electron-builder --win nsis portable --x64 --publish never -c.extraMetadata.version=${{ env.VERSION }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 7evenMIX-${{ env.VERSION }}
+          path: dist/*.exe
+      - name: Release veröffentlichen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" dist/7evenMIX-Setup-$VERSION.exe dist/7evenMIX-$VERSION-portable.exe \
+            --target "$GITHUB_SHA" --title "7evenMIX $VERSION" \
+            --notes "**Installation:** \`7evenMIX-Setup-$VERSION.exe\` herunterladen und starten. Ohne Installation: die portable Version direkt ausführen. Windows 10/11, 64 Bit."
