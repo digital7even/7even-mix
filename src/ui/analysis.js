@@ -69,9 +69,127 @@ function corr(a, b) {
   return s / Math.sqrt(sa * sb + 1e-12);
 }
 
+
+// Feinausrichtung am echten Kick: Der ganze Track wird für viele Tempo-Kandidaten auf einen Schlag
+// „gefaltet“ (0,5 ms Auflösung). Das Tempo, bei dem der Anschlag am schärfsten wird, gewinnt;
+// die Grid-Linie liegt dann auf dem steilsten Anstieg – also dem Klick der Kick, nicht ihrem Körper.
+function foldProfile(env, rate, bpm) {
+  const P = 60 / bpm * rate, nb = Math.max(8, Math.round(P)), f = new Float64Array(nb), c = new Float64Array(nb);
+  for (let j = 0; j < env.length; j++) { const k = Math.floor((j % P) / P * nb); f[k] += env[j]; c[k]++; }
+  let mean = 0; for (let k = 0; k < nb; k++) { f[k] /= c[k] || 1; mean += f[k]; } mean /= nb;
+  const sm = new Float64Array(nb); for (let k = 0; k < nb; k++) sm[k] = (f[(k + nb - 1) % nb] + f[k] + f[(k + 1) % nb]) / 3;
+  let best = -Infinity, at = 0;
+  for (let k = 0; k < nb; k++) { const d = sm[(k + 4) % nb] - sm[k]; if (d > best) { best = d; at = k; } }
+  return { score: best / (mean || 1), at, sm, nb, P };
+}
+function refineGrid(mono, sr, bpm, t0) {
+  const rate = 2000, h = sr / rate, m = Math.floor(mono.length / h), env = new Float32Array(m);
+  // Mittelwert statt Spitze: Hardstyle-Master sind so limitiert, dass Spitzen fast konstant sind
+  for (let j = 0; j < m; j++) { let sum = 0; const s0 = Math.floor(j * h), s1 = Math.floor((j + 1) * h); for (let i = s0; i < s1; i++) sum += mono[i] < 0 ? -mono[i] : mono[i]; env[j] = sum / Math.max(1, s1 - s0); }
+  let best = null;
+  const tryB = b => { const r = foldProfile(env, rate, b); if (!best || r.score > best.score) best = Object.assign(r, { bpm: b }); return r; };
+  for (let b = bpm - 0.15; b <= bpm + 0.15; b += 0.005) tryB(b);
+  const c0 = best.bpm; for (let b = c0 - 0.005; b <= c0 + 0.005; b += 0.0005) tryB(b);
+  if (!(best.score > 0.08)) return { bpm, t0, refined: false, env, rate };
+  // Produzierte Tracks laufen praktisch immer auf ganzen (oder halben) BPM
+  for (const c of [Math.round(best.bpm), Math.round(best.bpm * 2) / 2]) {
+    if (Math.abs(best.bpm - c) < 0.04) { const r = foldProfile(env, rate, c); if (r.score >= best.score * 0.9) { best = Object.assign(r, { bpm: c }); break; } }
+  }
+  // Anschlag = halbe Höhe des steilsten Sprungs
+  const { sm, nb, at } = best, lo = sm[at], hi = sm[(at + 6) % nb];
+  let k = at, steps = 0; while (steps < 8 && sm[k % nb] < lo + 0.5 * (hi - lo)) { k++; steps++; }
+  const phase = (k % nb) / nb * (60 / best.bpm);
+  return { bpm: Math.round(best.bpm * 10000) / 10000, t0: phase, refined: true, score: best.score, env, rate };
+}
+
+// Beat-Tracker: folgt Schlag für Schlag der Kick, indem jede Stelle mit der Kick-Vorlage des
+// Tracks verglichen wird. Liefert beobachtete Schlagzeiten (oder null, wo keine Kick ist).
+function trackBeats(env, rate, bpm, t0, dur) {
+  const prof = foldProfile(env, rate, bpm), { sm, nb, at } = prof;
+  const A = 20, B = 60, L = A + B, tpl = new Float64Array(L); // Vorlage −10 … +30 ms um den Anschlag
+  for (let i = 0; i < L; i++) tpl[i] = sm[((at + 2 - A + i) % nb + nb) % nb];
+  let mu = 0; for (const v of tpl) mu += v; mu /= L; let nt = 0; for (let i = 0; i < L; i++) { tpl[i] -= mu; nt += tpl[i] * tpl[i]; } nt = Math.sqrt(nt) || 1;
+  const corrAt = c => {
+    if (c - A < 0 || c + B >= env.length) return -1;
+    let m = 0; for (let i = 0; i < L; i++) m += env[c - A + i]; m /= L;
+    let s = 0, n = 0; for (let i = 0; i < L; i++) { const v = env[c - A + i] - m; s += v * tpl[i]; n += v * v; }
+    return s / (nt * Math.sqrt(n || 1e-12));
+  };
+  const P0 = 60 / bpm, W = Math.round(0.15 * P0 * rate);
+  const search = c0 => { let best = -1, bd = 0; for (let d = -W; d <= W; d++) { const r = corrAt(c0 + d); if (r > best) { best = r; bd = d; } } return { best, bd }; };
+  // Schwelle aus dem Track selbst: Kicks sind dort, wo die Vorlage deutlich passt
+  const probe = []; for (let t = t0; t < dur - 0.05; t += P0 * 3) probe.push(search(Math.round(t * rate)).best);
+  probe.sort((x, y) => x - y); const thr = Math.max(0.3, 0.5 * (probe[Math.floor(probe.length * 0.9)] || 0.8));
+  const out = [], hist = [];
+  let pred = t0;
+  for (let k = 0; pred < dur - 0.05; k++) {
+    const c0 = Math.round(pred * rate), r = search(c0);
+    if (r.best > thr) { const obs = (c0 + r.bd) / rate; out.push({ k, t: obs, c: r.best }); hist.push({ k, t: obs }); if (hist.length > 8) hist.shift(); }
+    else out.push(null);
+    // nächste Position: lokales Tempo aus den letzten beobachteten Schlägen (lineare Regression)
+    if (hist.length >= 3) {
+      let sk = 0, st = 0, skk = 0, skt = 0; for (const h of hist) { sk += h.k; st += h.t; skk += h.k * h.k; skt += h.k * h.t; }
+      const n = hist.length, den = n * skk - sk * sk, slope = den ? (n * skt - sk * st) / den : P0;
+      const Pl = Math.abs(slope / P0 - 1) < 0.08 ? slope : P0, ic = (st - Pl * sk) / n;
+      pred = ic + Pl * (k + 1);
+    } else pred = (hist.length ? hist[hist.length - 1].t + (k + 1 - hist[hist.length - 1].k) * P0 : t0 + (k + 1) * P0);
+  }
+  return out;
+}
+// Flex-Grid: Der Track wird in Abschnitte von 64 Schlägen geteilt; jeder bekommt per Faltung
+// sein eigenes Tempo. Nur wenn mindestens zwei aufeinanderfolgende, klar messbare Abschnitte
+// übereinstimmend vom Gesamttempo abweichen, entstehen Grid-Marker – sonst bleibt das Raster fest.
+function segFold(env, rate, a, b, bpm) {
+  const sub = env.subarray(Math.max(0, a), Math.min(env.length, b));
+  let best = null;
+  for (let c = bpm * 0.96; c <= bpm * 1.04; c += 0.05) { const r = foldProfile(sub, rate, c); if (!best || r.score > best.score) best = Object.assign(r, { bpm: c }); }
+  const c0 = best.bpm; for (let c = c0 - 0.05; c <= c0 + 0.05; c += 0.005) { const r = foldProfile(sub, rate, c); if (r.score > best.score) best = Object.assign(r, { bpm: c }); }
+  const { sm, nb, at } = best, lo = sm[at], hi = sm[(at + 6) % nb];
+  let k = at, st = 0; while (st < 8 && sm[k % nb] < lo + 0.5 * (hi - lo)) { k++; st++; }
+  return { bpm: best.bpm, score: best.score, phase: (k % nb) / nb * (60 / best.bpm) };
+}
+function flexGrid(env, rate, bpm, t0, dur, gScore) {
+  const P = 60 / bpm, segs = [];
+  for (let st = t0; st + 64 * P < dur; st += 64 * P) {
+    const f = segFold(env, rate, Math.round(st * rate), Math.round((st + 64 * P) * rate), bpm);
+    segs.push(Object.assign(f, { st, ok: f.score >= gScore * 1.1 }));
+  }
+  let flex = false;
+  // Es braucht zwei Gruppen aus je mindestens zwei klar messbaren, untereinander gleichen Abschnitten,
+  // deren Tempi sich um mehr als 0,3 BPM unterscheiden – einzelne Ausreißer (Breakdowns, Leads) zählen nicht.
+  const groups = [];
+  for (let i = 0; i + 1 < segs.length; i++) {
+    const a = segs[i], b = segs[i + 1];
+    if (a.ok && b.ok && Math.abs(a.bpm - b.bpm) < 0.05) groups.push((a.bpm + b.bpm) / 2);
+  }
+  for (let i = 0; i < groups.length; i++) for (let j = i + 1; j < groups.length; j++) if (Math.abs(groups[i] - groups[j]) > 0.3) flex = true;
+  if (!flex) return null;
+  // Wechsel erkannt: Anker feiner setzen (alle 16 Schläge), fortlaufend durchnummeriert
+  const pts = []; let prev = null;
+  for (let st = t0; st + 16 * P < dur; ) {
+    const f = segFold(env, rate, Math.round(st * rate), Math.round((st + 16 * P) * rate), prev ? 60 / prev.P : bpm);
+    const Pl = 60 / f.bpm;
+    if (f.score >= gScore * 0.7) {
+      const tA = st + f.phase;
+      const n = prev ? prev.b + Math.round((tA - prev.t) / ((Pl + prev.P) / 2)) : Math.round((tA - t0) / P);
+      if (!prev || n > prev.b) { pts.push({ b: n, t: tA, P: Pl }); prev = { b: n, t: tA, P: Pl }; }
+    }
+    st += 16 * (prev ? prev.P : P);
+  }
+  if (prev) pts.push({ b: prev.b + 16, t: prev.t + 16 * prev.P, P: prev.P });
+  if (pts.length < 2) return null;
+  const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1;
+  const dp = (i, j) => {
+    let mx = 0, mi = -1;
+    for (let k = i + 1; k < j; k++) { const t = pts[i].t + (pts[k].b - pts[i].b) * (pts[j].t - pts[i].t) / (pts[j].b - pts[i].b); const d = Math.abs(t - pts[k].t); if (d > mx) { mx = d; mi = k; } }
+    if (mx > 0.002 && mi > 0) { keep[mi] = 1; dp(i, mi); dp(mi, j); }
+  };
+  dp(0, pts.length - 1);
+  return pts.filter((p, i) => keep[i]).map(p => ({ b: p.b, t: Math.round(p.t * 100000) / 100000 }));
+}
 function analyze(chs, sr, opt, progress) {
   opt = opt || {}; progress = progress || (() => {});
-  const lo = opt.bpmLo || 80, hi = lo * 2;
+  const lo = opt.bpmLo || 80, hi = opt.bpmHi || lo * 2;
   const n = chs[0].length, dur = n / sr;
   progress(0.05);
   const loud = loudness(chs, sr);
@@ -129,7 +247,8 @@ function analyze(chs, sr, opt, progress) {
   }
   progress(0.75);
   // Grid-Fit: Tempo und Phase so wählen, dass Onsets (v.a. Bass/Kick) maximal auf dem Raster liegen
-  const OP = new Float32Array(nf); for (let i = 0; i < nf; i++) OP[i] = OA[i] + 2 * OL[i];
+  // Phase vor allem am Bass-Einsatz (Kick) ausrichten, damit Offbeat-Hi-Hats nicht einrasten.
+  const OP = new Float32Array(nf); for (let i = 0; i < nf; i++) OP[i] = OL[i] + 0.25 * OA[i];
   const B = 240, hist = new Float64Array(B);
   const phaseFit = bpm => {
     const L = fr * 60 / bpm; hist.fill(0);
@@ -141,7 +260,8 @@ function analyze(chs, sr, opt, progress) {
     return { score: mx, idx: mi };
   };
   let fb = best, fs = -1;
-  for (let b = best - 0.6; b <= best + 0.6; b += 0.01) { const r = phaseFit(b); if (r.score > fs) { fs = r.score; fb = b; } }
+  const span = Math.max(0.6, best * 0.015); // Autokorrelation ist auf Frames gerastert – großzügig nachsuchen
+  for (let b = best - span; b <= best + span; b += 0.01) { const r = phaseFit(b); if (r.score > fs) { fs = r.score; fb = b; } }
   for (let b = fb - 0.012; b <= fb + 0.012; b += 0.001) { const r = phaseFit(b); if (r.score > fs) { fs = r.score; fb = b; } }
   // Ganzzahlige / glatte BPM bevorzugen, wenn sie praktisch gleich gut passen
   const rnd = Math.round(fb * 100) / 100;
@@ -152,9 +272,15 @@ function analyze(chs, sr, opt, progress) {
   let sx = 0, sy = 0;
   for (let d = -8; d <= 8; d++) { const i = (pf.idx + d + B) % B, a = 2 * Math.PI * (pf.idx + d + 0.5) / B; sx += hist[i] * Math.cos(a); sy += hist[i] * Math.sin(a); }
   let ph = Math.atan2(sy, sx) / (2 * Math.PI); if (ph < 0) ph += 1;
-  const P = 60 / fb, Lf = fr * 60 / fb;
-  const C = (N / 2) / sr2 - 0.5 * H / sr2 + 0.0365 + (opt.lat || 0); // Latenz-Kompensation der Onset-Funktion
-  let tb = ph * Lf / fr + C; tb = ((tb % P) + P) % P;
+  let Lf = fr * 60 / fb;
+  const C = (N / 2) / sr2 - 0.5 * H / sr2 + 0.0365 + (opt.lat || 0); // grobe Latenz-Kompensation der Onset-Funktion
+  let tb = ph * Lf / fr + C;
+  // Feinausrichtung am Anschlag der echten Kick (Bass-Energie je Schlag als Gewicht)
+  const rf = refineGrid(mono, sr, fb, tb);
+  fb = rf.bpm; tb = rf.t0;
+  progress(0.78);
+  const P = 60 / fb; Lf = fr * 60 / fb;
+  tb = ((tb % P) + P) % P;
   // Downbeat: Energie-Neuheit pro Schlag, Phase 0..3
   const nb = Math.floor((dur - tb) / P);
   const SH = Math.round(N / 2 / H); // Spektralframes sind um N/2 vorausschauend
@@ -181,6 +307,21 @@ function analyze(chs, sr, opt, progress) {
   let dp = 0; for (let p = 1; p < 4; p++) if (ds[p] > ds[dp]) dp = p;
   let t0 = tb + dp * P; while (t0 - 4 * P >= -0.0005) t0 -= 4 * P;
   const bars = Math.floor((dur - t0) / (4 * P));
+  // Beat-Tracking: Flex-Grid (nur bei echten Tempowechseln) und Abschnitte mit/ohne Kick
+  let gm = null, kickBeat = null;
+  if (rf.env) {
+    const obs = trackBeats(rf.env, rf.rate, fb, t0, dur);
+    if (rf.refined) gm = flexGrid(rf.env, rf.rate, fb, t0, dur, rf.score || 1);
+    kickBeat = obs.map(o => !!o);
+  }
+  const isK = [];
+  for (let k = 0; k < bars; k++) {
+    if (kickBeat) { let c = 0; for (let j = 0; j < 4; j++) if (kickBeat[k * 4 + j]) c++; isK.push(c >= 2); }
+    else isK.push(true);
+  }
+  for (let k = 1; k + 1 < isK.length; k++) if (isK[k - 1] === isK[k + 1] && isK[k] !== isK[k - 1]) isK[k] = isK[k - 1];
+  const sec = [];
+  for (let k = 0; k < isK.length; k++) { if (!sec.length || sec[sec.length - 1].kick !== isK[k]) sec.push({ s: k, e: k + 1, kick: isK[k] }); else sec[sec.length - 1].e = k + 1; }
   progress(0.82);
   // Key: Chroma über große FFT
   const N2 = 8192, H2 = 4096, chroma = new Float64Array(12);
@@ -227,16 +368,137 @@ function analyze(chs, sr, opt, progress) {
   progress(1);
   return {
     dur, bpm: Math.round(fb * 1000) / 1000, t0, key: ki % 12, minor: ki >= 12, keyConf: srt[0] - srt[1],
-    lufs: loud.lufs, peak: loud.peak, energy: Math.round(en * 10) / 10, bars, wave
+    lufs: loud.lufs, peak: loud.peak, energy: Math.round(en * 10) / 10, bars, gm, sec, wave
   };
 }
+
+// Keylock: Tempo ändern, Tonhöhe halten (WSOLA – überlappende Fenster, phasenrichtig ausgerichtet)
+// r = Abspielrate (1.05 = 5 % schneller). Ausgabe ist um den Faktor 1/r länger bzw. kürzer.
+function stretch(chs, r, progress) {
+  progress = progress || (() => {});
+  const W = 2048, Hs = W / 2, Ha = Hs * r, n = chs[0].length;
+  const nOut = Math.floor(n / r), win = hann(W);
+  const out = chs.map(() => new Float32Array(nOut + W));
+  const D = 4, T = 256, TC = T / D, OV = Hs / D; // grobe Suche auf 1/4 Abtastrate
+  const mono = new Float32Array(Math.ceil(n / D) + 2);
+  for (let i = 0; i < mono.length; i++) { let s = 0, c = 0; for (let j = 0; j < D; j++) { const k = i * D + j; if (k < n) for (const ch of chs) { s += ch[k]; c++; } } mono[i] = c ? s / c : 0; }
+  const full = chs.length > 1 ? (k => (chs[0][k] + chs[1][k]) * 0.5) : (k => chs[0][k]);
+  let prev = 0; // tatsächliche Leseposition des vorigen Fensters
+  const frames = Math.ceil(nOut / Hs);
+  for (let f = 0; f < frames; f++) {
+    const nom = Math.round(f * Ha);
+    let pos = nom;
+    if (f > 0) {
+      const tpl = prev + Hs; // natürliche Fortsetzung des vorigen Fensters
+      let best = -Infinity, bd = 0;
+      const tc = Math.round(tpl / D);
+      for (let d = -TC; d <= TC; d++) {
+        const c0 = Math.round(nom / D) + d; if (c0 < 0 || c0 + OV >= mono.length || tc + OV >= mono.length) continue;
+        let s = 0; for (let i = 0; i < OV; i++) s += mono[tc + i] * mono[c0 + i];
+        if (s > best) { best = s; bd = c0 * D - nom; }
+      }
+      let fb = -Infinity, fd = bd;
+      for (let d = bd - D; d <= bd + D; d++) {
+        const c0 = nom + d; if (c0 < 0 || c0 + Hs >= n || tpl + Hs >= n) continue;
+        let s = 0; for (let i = 0; i < Hs; i += 2) s += full(tpl + i) * full(c0 + i);
+        if (s > fb) { fb = s; fd = d; }
+      }
+      pos = Math.max(0, nom + fd);
+    }
+    const o = f * Hs;
+    for (let c = 0; c < chs.length; c++) {
+      const x = chs[c], y = out[c];
+      for (let i = 0; i < W; i++) { const k = pos + i; if (k >= n) break; y[o + i] += x[k] * win[i]; }
+    }
+    prev = pos;
+    if ((f & 511) === 0) progress(f / frames);
+  }
+  progress(1);
+  return out.map(y => y.subarray(0, nOut).slice());
+}
+
+// Zeitverzerrung entlang einer Zuordnung Ausgabezeit → Quellzeit (Tempo-Spur, Flex-Grid, Rampen).
+// keylock: WSOLA (Tonhöhe bleibt); sonst Resampling wie ein Plattenspieler (Tonhöhe folgt dem Tempo).
+// mapT/mapS: monotone Stützstellen in Sekunden; erzeugt wird der Ausgabebereich [o0, o1).
+function warp(chs, sr, mapT, mapS, o0, o1, keylock, progress) {
+  progress = progress || (() => {});
+  const n = chs[0].length, nOut = Math.max(1, Math.round((o1 - o0) * sr)), M = mapT.length;
+  let j = 0;
+  const srcAt = o => {
+    while (j < M - 2 && o > mapT[j + 1]) j++;
+    while (j > 0 && o < mapT[j]) j--;
+    const a = mapT[j], b = mapT[j + 1], f = b > a ? (o - a) / (b - a) : 0;
+    return mapS[j] + f * (mapS[j + 1] - mapS[j]);
+  };
+  const out = chs.map(() => new Float32Array(nOut));
+  if (!keylock) {
+    for (let k = 0; k < nOut; k++) {
+      const s = srcAt(o0 + k / sr) * sr, i = Math.floor(s), f = s - i;
+      for (let c = 0; c < chs.length; c++) {
+        const x = chs[c], xm = x[i - 1] || 0, x0 = x[i] || 0, x1 = x[i + 1] || 0, x2 = x[i + 2] || 0;
+        out[c][k] = x0 + 0.5 * f * (x1 - xm + f * (2 * xm - 5 * x0 + 4 * x1 - x2 + f * (3 * (x0 - x1) + x2 - xm)));
+      }
+      if ((k & 262143) === 0) progress(k / nOut);
+    }
+    progress(1); return out;
+  }
+  const W = 2048, Hs = W / 2, win = hann(W), D = 4, T = 128, TC = T / D, OV = Hs / D;
+  const mono = new Float32Array(Math.ceil(n / D) + 2);
+  for (let i = 0; i < mono.length; i++) { let s = 0, c = 0; for (let q = 0; q < D; q++) { const k = i * D + q; if (k < n) for (const ch of chs) { s += ch[k]; c++; } } mono[i] = c ? s / c : 0; }
+  const full = chs.length > 1 ? (k => (chs[0][k] + chs[1][k]) * 0.5) : (k => chs[0][k]);
+  const buf = chs.map(() => new Float32Array(nOut + 2 * W));
+  let prev = null;
+  const frames = Math.ceil(nOut / Hs) + 1;
+  for (let f = -1; f < frames; f++) {
+    const oc = o0 + (f * Hs) / sr, nom = Math.round(srcAt(oc) * sr);
+    let pos = nom;
+    // Läuft der Track hier im Originaltempo und liegt die vorige Position auf Soll: exakt kopieren
+    if (prev != null && Math.abs(nom - (prev + Hs)) <= 1) pos = prev + Hs;
+    else if (prev != null) {
+      const tpl = prev + Hs, tc = Math.round(tpl / D);
+      let best = -Infinity, bd = 0;
+      for (let d = -TC; d <= TC; d++) {
+        const c0 = Math.round(nom / D) + d; if (c0 < 0 || c0 + OV >= mono.length || tc < 0 || tc + OV >= mono.length) continue;
+        let s = 0; for (let i = 0; i < OV; i++) s += mono[tc + i] * mono[c0 + i];
+        if (s > best) { best = s; bd = c0 * D - nom; }
+      }
+      let fb = -Infinity, fd = bd;
+      for (let d = bd - D; d <= bd + D; d++) {
+        const c0 = nom + d; if (c0 < 0 || c0 + Hs >= n || tpl < 0 || tpl + Hs >= n) continue;
+        let s = 0; for (let i = 0; i < Hs; i += 2) s += full(tpl + i) * full(c0 + i);
+        if (s > fb) { fb = s; fd = d; }
+      }
+      pos = nom + fd;
+    }
+    const ob = (f + 1) * Hs; // im Puffer um ein Fenster versetzt, damit der Anfang voll überlappt ist
+    for (let c = 0; c < chs.length; c++) { const x = chs[c], y = buf[c]; for (let i = 0; i < W; i++) { const k = pos + i; if (k >= 0 && k < n) y[ob + i] += x[k] * win[i]; } }
+    prev = pos;
+    if ((f & 511) === 0) progress(Math.max(0, f) / frames);
+  }
+  for (let c = 0; c < chs.length; c++) out[c].set(buf[c].subarray(Hs * 2 - Hs, Hs * 2 - Hs + nOut));
+  progress(1); return out;
+}
+
 if (typeof self !== 'undefined' && typeof window === 'undefined' && typeof module === 'undefined') {
+  const SRC = new Map(); // dekodierte Quellen für die Zeitverzerrung
   self.onmessage = e => {
-    const { id, chs, sr, opt } = e.data;
+    const { id, chs, sr, opt, type, rate } = e.data;
     try {
+      if (type === 'src') { SRC.set(e.data.key, { chs, sr }); while (SRC.size > 4) SRC.delete(SRC.keys().next().value); self.postMessage({ id, result: true }); return; }
+      if (type === 'warp') {
+        const src = SRC.get(e.data.key); if (!src) { self.postMessage({ id, error: 'nosrc' }); return; }
+        const out = warp(src.chs, src.sr, e.data.mapT, e.data.mapS, e.data.o0, e.data.o1, e.data.kl, p => self.postMessage({ id, progress: p }));
+        self.postMessage({ id, result: out }, out.map(c => c.buffer));
+        return;
+      }
+      if (type === 'stretch') {
+        const out = stretch(chs, rate, p => self.postMessage({ id, progress: p }));
+        self.postMessage({ id, result: out }, out.map(c => c.buffer));
+        return;
+      }
       const r = analyze(chs, sr, opt, p => self.postMessage({ id, progress: p }));
       self.postMessage({ id, result: r });
     } catch (err) { self.postMessage({ id, error: String(err && err.message || err) }); }
   };
 }
-if (typeof module !== 'undefined') module.exports = { analyze };
+if (typeof module !== 'undefined') module.exports = { analyze, stretch, warp };

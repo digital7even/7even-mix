@@ -93,17 +93,21 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 <section class="feats">
   <h2>Was 7evenMIX kann</h2>
   <div class="fgrid">
-    <div><h3>Beat-, Phasen- und Sync-Erkennung</h3><p>Tempo, Beatgrid und Downbeat werden automatisch erkannt; jeder Track läuft synchron zum Master-Tempo und rastet phasengenau am nächsten ein.</p></div>
-    <div><h3>Übergangs-Presets 8–32 Takte</h3><p>Bass-Swap, Smooth Blend, 3-Band-Staffel, Filter-Fade oder Quick Cut – auf einen oder alle Übergänge des Sets.</p></div>
-    <div><h3>Kurven auf der Wellenform</h3><p>Lautstärke, Bass, Tiefen, Mitten, Höhen und Filter pro Deck direkt über den Wellenformen zeichnen, mit Beat-Raster.</p></div>
+    <div><h3>Beat-, Phasen- und Sync-Erkennung</h3><p>Tempo (optimiert für 140–220 BPM, wählbar ab 70), Beatgrid und Downbeat werden automatisch erkannt; jeder Track rastet phasengenau am nächsten ein.</p></div>
+    <div><h3>Tempo-Spur mit Rampen</h3><p>Das Mix-Tempo folgt den Tracks und steigt in Rampen über 4–32 Takte – vor, im oder nach dem Übergang. Dazu ½×/2× pro Track für Half- und Double-Time.</p></div>
+    <div><h3>Flex-Grid</h3><p>Tracks mit Tempowechsel bekommen automatisch ein Grid mit Markern, das dem Tempoverlauf folgt. Marker lassen sich ziehen, setzen und entfernen.</p></div>
+    <div><h3>Echo-Out &amp; Breakdowns</h3><p>Track A mit taktsynchronem Echo ausklingen lassen und Übergänge mit einem Klick an Breakdowns oder Kick-Einsätze legen.</p></div>
+    <div><h3>Übergangs-Presets 8–32 Takte</h3><p>Bass-Swap, Crossfade, Höhen zuerst, Bass zuerst, Filter-Fade, Echo-Out oder Quick Cut – auf einen oder alle Übergänge des Sets.</p></div>
+    <div><h3>Kurven auf der Wellenform</h3><p>Pro Spur ein Modus wie Crossfade, Swap oder Fade – oder eigene, gebogene Kurven für Lautstärke, Bass, Tiefen, Mitten, Höhen und Filter direkt auf der Zeitleiste.</p></div>
     <div><h3>Kopieren, Einfügen, eigene Presets</h3><p>Einen fertigen Übergang kopieren und auf andere legen – auf Wunsch mit Länge und Mixpunkten. Oder als eigenes Preset sichern.</p></div>
     <div><h3>Bibliothek mit Ordnern</h3><p>MP3, WAV, FLAC, AIFF, M4A oder OGG per Drag &amp; Drop; in Ordner sortieren und ordnerweise analysieren.</p></div>
     <div><h3>Analyse wie im DJ-Programm</h3><p>BPM, Beatgrid, Downbeat, Tonart mit Camelot- und Open-Key-Notation, LUFS, Peak, Auto-Gain und Energie 1–10.</p></div>
+    <div><h3>Keylock</h3><p>Tempo angleichen, ohne dass sich die Tonart verschiebt – auch während Tempo-Rampen und bei großen Tempo-Unterschieden.</p></div>
     <div><h3>Manuell nachjustieren</h3><p>BPM halbieren/verdoppeln, Grid in Millisekunden schieben, Downbeat versetzen, Mixpunkte beat- oder taktweise verschieben.</p></div>
     <div><h3>Export als MP3 oder WAV</h3><p>Der ganze Mix wird offline gerendert und direkt gespeichert: MP3 bis 320 kbit/s oder WAV 16 Bit, dazu eine Tracklist mit Zeitmarken.</p></div>
   </div>
   <details class="tech"><summary>Wie die Analyse arbeitet</summary>
-  <p>Aus dem Spektrum jedes Tracks entsteht eine Einsatz-Kurve, die Kicks und Bass besonders stark gewichtet. Ihre Autokorrelation liefert das Tempo im gewählten BPM-Bereich; danach legt 7evenMIX ein festes Beatgrid so, dass möglichst viele Einsätze genau auf dem Raster liegen. Den Downbeat findet ein Vergleich des Klangs vor und nach jeder möglichen Taktgrenze. Die Tonart kommt aus einem Chromagramm, abgeglichen mit Dur- und Moll-Profilen; die Lautheit wird nach ITU-R BS.1770 gemessen. Alles läuft lokal auf deinem Rechner, nichts wird hochgeladen. Tempoangleichung verändert die Tonhöhe (Master Tempo aus); Key-Lock ist in Arbeit.</p></details>
+  <p>Aus dem Spektrum jedes Tracks entsteht eine Einsatz-Kurve, die Kicks und Bass besonders stark gewichtet. Ihre Autokorrelation liefert das Tempo im gewählten BPM-Bereich; danach verfeinert 7evenMIX Tempo und Phase gemeinsam, bis die Kick-Einsätze millisekundengenau auf dem Raster liegen. Ändert sich das Tempo innerhalb eines Tracks, entsteht ein Flex-Grid mit Markern. Den Downbeat findet ein Vergleich des Klangs vor und nach jeder möglichen Taktgrenze. Die Tonart kommt aus einem Chromagramm, abgeglichen mit Dur- und Moll-Profilen; die Lautheit wird nach ITU-R BS.1770 gemessen. Alles läuft lokal auf deinem Rechner, nichts wird hochgeladen. Mit Keylock bleibt die Tonhöhe beim Tempo-Angleichen erhalten; ohne Keylock verhält sich das Tempo wie ein Plattenspieler.</p></details>
   <p class="sm mute" id="ver" style="margin-top:18px"></p>
 </section>
 
@@ -142,7 +146,7 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
 </style>
 <section class="lib" id="bibliothek">
   <div class="libhead"><h2>Bibliothek</h2>
-    <label class="sm mute">BPM-Bereich <select id="bpmRange"><option value="70">70–140</option><option value="80">80–160</option><option value="90">90–180</option></select></label>
+    <label class="sm mute">BPM-Bereich <select id="bpmRange"><option value="140-220">140–220 (schnell)</option><option value="90-180">90–180</option><option value="80-160">80–160</option><option value="70-140">70–140</option></select></label>
     <label class="sm mute">Ziel-Lautheit <select id="tLufs"><option value="-9">−9 LUFS</option><option value="-11">−11 LUFS</option><option value="-12">−12 LUFS</option><option value="-14">−14 LUFS</option></select></label>
   </div>
   <div class="libgrid">
@@ -164,66 +168,103 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
 
 <main id="v-mix" hidden>
 <style>
-.mx{max-width:1500px;margin:0 auto;padding:18px max(3vw,14px) 60px}
-.mbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.mbar h2{font-size:clamp(22px,2.4vw,30px);margin-right:10px}
-.mbar .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:5px 8px}
-.mbar .grp>span{color:var(--mute);font-size:13px}
-#mBpm{width:96px}
-.ovw{height:150px;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer}
-.transport{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 16px}
-.transport .pos{font-size:20px;font-weight:700;min-width:120px}
-.mgrid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px}
-.plist{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:8px;align-self:start}
-.pi{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px;border-radius:8px;background:var(--p2);cursor:grab}
-.pi .nr{color:var(--mute);font-size:13px;text-align:right}
-.pi .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.pi .m{color:var(--mute);font-size:13px}
-.pi.dragging{opacity:.4}
-.pi .x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:18px;min-height:32px;min-width:32px}
-.tj{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 40px;font-size:13px;color:var(--mute);cursor:pointer;border-radius:6px;margin:3px 0}
-.tj:hover{background:var(--p2)}.tj.cur{background:var(--p3);color:var(--ink)}
-.dot{width:9px;height:9px;border-radius:50%;flex:none}
-.ed{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:12px}
-.ed h3{font-weight:500;font-size:17px;margin-bottom:4px}
-.erow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.erow .lbl{color:var(--mute);font-size:13px;min-width:74px}
-.erow .val{min-width:130px;text-align:center;font-weight:600}
-.lanes{display:flex;gap:4px;flex-wrap:wrap}
-.lanes .btn.on{background:var(--ink);color:#0e0e0e;border-color:var(--ink)}
-.cvw{height:380px;background:#0b0b0b;border:1px solid var(--line);border-radius:8px;overflow:hidden;touch-action:none;margin:8px 0}
+.mx{padding:12px max(1.6vw,12px) 40px;max-width:none}
+.mbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.mbar h2{font-size:24px;margin-right:6px}
+.grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:5px 8px}
+.grp>span{color:var(--mute);font-size:13px}
+#mBpm{width:92px}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;user-select:none}
+.sw input{appearance:none;width:38px;height:22px;border-radius:11px;background:var(--p3);position:relative;cursor:pointer;margin:0;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#bbb;transition:left .15s}
+.sw input:checked{background:var(--acc)}.sw input:checked::after{left:19px;background:#fff}
+.mini{height:46px;background:var(--p1);border:1px solid var(--line);border-radius:8px 8px 0 0;cursor:pointer;overflow:hidden}
+.studio{display:grid;grid-template-columns:168px minmax(0,1fr);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;overflow:hidden;background:#0b0b0b}
+.decks{background:var(--p1);border-right:1px solid var(--line);display:grid;grid-template-rows:50px 1fr 6px 1fr}
+.deck{padding:8px 10px;display:flex;flex-direction:column;gap:6px;min-height:0}
+.deck .dn{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px}
+.deck .dn i{width:8px;height:8px;border-radius:50%}
+.deck .tt2{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.knobs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 4px}
+.kn{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;color:var(--mute)}
+.kn .k{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 225deg,var(--kc) calc(var(--v)*270deg),#333 0 270deg,transparent 0);display:grid;place-items:center}
+.kn .k::after{content:"";width:22px;height:22px;border-radius:50%;background:#1d1d1d;box-shadow:inset 0 0 0 1px #3a3a3a}
+.kn b{font-weight:600;color:#ddd;font-size:10.5px}
+.tl{height:clamp(320px,42vh,480px);touch-action:none}
+.tbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.tbar .pos{font-size:20px;font-weight:700;min-width:84px;font-family:var(--head)}
+.tbar .sp{flex:1}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:4px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;color:var(--mute);font-weight:600;cursor:pointer;min-height:40px}
+.tabs button.on{color:#fff;border-bottom-color:var(--acc)}
+.panel{background:var(--p1);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r) var(--r);padding:12px}
+.thead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.thead h3{font-size:16px;font-weight:500}
+.erow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.erow .lbl{color:var(--mute);font-size:13px;margin-left:8px}
+.erow .val{min-width:96px;text-align:center;font-weight:600;font-size:14px}
+.cols{display:grid;grid-template-columns:200px repeat(6,minmax(120px,1fr));gap:8px;margin-top:10px}
+.col{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:2px}
+.col.act{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.col h4{margin:0 0 4px;font:600 13px var(--body);display:flex;align-items:center;gap:6px;cursor:pointer;min-height:26px}
+.col h4 i{width:10px;height:3px;border-radius:2px}
+.col h4 small{margin-left:auto;color:var(--mute);font-weight:500}
+.opt{background:none;border:1px solid transparent;border-radius:7px;color:#cfcfcf;text-align:left;padding:3px 8px;cursor:pointer;font-size:13px;min-height:27px;display:flex;align-items:center;gap:6px}
+.opt:hover{background:var(--p3)}
+.opt.on{border-color:var(--acc);background:rgba(155,44,255,.14);color:#fff}
+.opt .pc{margin-left:auto;font-size:12px;color:var(--mute)}
+.col input[type=range]{width:100%;accent-color:var(--acc);margin:2px 0 4px}
+.pre{display:flex;align-items:center;gap:4px}.pre .opt{flex:1}
+.pre .x{background:none;border:0;color:var(--mute);cursor:pointer;min-height:28px;min-width:24px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+table.pl{width:100%;border-collapse:collapse;font-size:14px}
+.pl th{text-align:left;color:var(--mute);font-weight:600;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.pl td{padding:7px 8px;border-bottom:1px solid #232323;white-space:nowrap}
+.pl tr[draggable]{cursor:grab}.pl tr.dragging{opacity:.4}
+.pl .r{text-align:right}.pl .ttl{max-width:300px;overflow:hidden;text-overflow:ellipsis}
+.pl .tsum{font-size:12px;color:#cfcfcf;cursor:pointer}.pl .tsum:hover{color:#fff;text-decoration:underline}
+.pl .x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:17px;min-height:30px;min-width:30px}
 .warn{color:var(--bad);font-size:13px}
 .hint{color:var(--mute);font-size:13px}
-.render{margin-top:16px;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.render h3{font-weight:500;font-size:17px;margin-right:8px}
+.render{margin-top:14px;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.render h3{font-size:16px;font-weight:500;margin-right:8px}
 .prog{flex:1 1 200px;height:8px;background:var(--p3);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gradBtn)}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
 .dlg>div{background:var(--p1);border:1px solid var(--line);border-radius:12px;width:min(720px,100%);max-height:86vh;display:flex;flex-direction:column;padding:14px}
 .dlg .list{overflow:auto;flex:1;margin:10px 0}
 .dlg label.row{display:flex;gap:10px;align-items:center;padding:7px 6px;border-bottom:1px solid #232323;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--p2);border:1px solid var(--line);color:#fff;padding:10px 16px;border-radius:9px;font-weight:600;z-index:60;max-width:90vw}
-@media(max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr)}.cvw{height:330px}}
+@media(max-width:1250px){.cols{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.studio{grid-template-columns:minmax(0,1fr)}.decks{display:none}}
 </style>
 <div class="mx">
   <div class="mbar">
     <h2>Mix-Editor</h2>
-    <div class="grp"><select id="mSel" aria-label="Mix wählen"></select><input type="text" id="mName" aria-label="Mix-Name" style="width:170px"><button class="btn sm" id="mNew">Neu</button><button class="btn sm" id="mDel">Löschen</button></div>
-    <div class="grp"><span>Master-BPM</span><input type="number" id="mBpm" step="0.01" min="60" max="200"><label class="sm"><input type="checkbox" id="mAuto"> auto</label></div>
-    <div class="grp"><span>Auto-Mix</span><select id="aPre" aria-label="Preset"></select><select id="aBars" aria-label="Takte"><option>8</option><option selected>16</option><option>32</option></select><button class="btn sm pri" id="aGo">Auf alle Übergänge</button></div>
+    <div class="grp"><select id="mSel" aria-label="Mix wählen"></select><input type="text" id="mName" aria-label="Mix-Name" style="width:160px"><button class="btn sm" id="mNew">Neu</button><button class="btn sm" id="mDel">Löschen</button></div>
+    <div class="grp"><span>Tempo</span><select id="mTempo" aria-label="Tempo-Modus"><option value="track">Tempo-Spur (folgt den Tracks)</option><option value="fixed">Festes Tempo</option></select><input type="number" id="mBpm" step="0.01" min="60" max="250" aria-label="Festes Tempo in BPM"></div>
+    <div class="grp"><label class="sw" title="Tonhöhe bleibt beim Tempo-Angleichen erhalten"><input type="checkbox" id="mKey">Keylock</label></div>
     <div class="grp"><button class="btn sm" id="undo" title="Strg+Z">Rückgängig</button><button class="btn sm" id="redo" title="Strg+Y">Wiederholen</button></div>
   </div>
-  <div class="ovw fig" id="ovw"><canvas id="ovCv"></canvas></div>
-  <div class="transport">
-    <button class="btn pri" id="play">Abspielen</button><button class="btn" id="stop">Stopp</button>
-    <span class="pos" id="pos">0:00</span><span class="mute sm" id="mInfo"></span>
+  <div class="mini fig" id="miniW"><canvas id="miniCv"></canvas></div>
+  <div class="studio">
+    <aside class="decks" id="decks"></aside>
+    <div class="tl fig" id="tlW"><canvas id="tlCv"></canvas></div>
   </div>
-  <div class="mgrid">
-    <aside class="plist">
-      <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap"><button class="btn sm pri" id="pAdd">Tracks hinzufügen</button><span class="hint" style="align-self:center">Ziehen zum Umsortieren</span></div>
-      <div id="plist"></div>
-    </aside>
-    <section class="ed" id="ed"></section>
+  <div class="tbar">
+    <button class="btn sm pri" id="pAdd">Tracks hinzufügen</button>
+    <div class="grp"><span>Automix</span><select id="aPre" aria-label="Preset"></select><select id="aBars" aria-label="Takte"><option>4</option><option>8</option><option selected>16</option><option>32</option></select><button class="btn sm" id="aGo">Auf alle</button></div>
+    <span class="sp"></span>
+    <button class="btn sm" id="prevT" title="Vorheriger Übergang">⏮</button>
+    <button class="btn pri" id="play" style="min-width:110px">Abspielen</button><button class="btn" id="stop">Stopp</button>
+    <button class="btn sm" id="nextT" title="Nächster Übergang">⏭</button>
+    <span class="pos" id="pos">0:00</span>
+    <span class="sp"></span>
+    <span class="mute sm" id="mInfo"></span>
+    <div class="grp"><button class="btn sm" id="zOut" title="Herauszoomen">−</button><button class="btn sm" id="zFit">Übergang</button><button class="btn sm" id="zAll">Ganzer Mix</button><button class="btn sm" id="zIn" title="Hineinzoomen">+</button></div>
   </div>
+  <div class="tabs"><button class="on" data-tab="trans">Übergang</button><button data-tab="list">Playlist</button></div>
+  <section class="panel" id="pTrans"></section>
+  <section class="panel" id="pList" hidden></section>
   <div class="render">
     <h3>Mix rendern</h3>
     <select id="rFmt" aria-label="Format"><option value="mp3-320">MP3 320 kbit/s</option><option value="mp3-256">MP3 256 kbit/s</option><option value="mp3-192">MP3 192 kbit/s</option><option value="wav">WAV 16 Bit</option></select>
@@ -272,7 +313,7 @@ const DB = {
 };
 
 /* ---------- Zustand ---------- */
-const S = { folders: [], tracks: [], mixes: [], presets: [], set: { bpmLo: 80, lufs: -11, mix: null, aPre: 'b-swap', aBars: 16 }, folder: 'all', sel: null, picks: new Set(), q: '', sort: { k: 'added', d: -1 }, prog: {}, selT: 0, lane: 'vol', clip: null, zoomT: null };
+const S = { folders: [], tracks: [], mixes: [], presets: [], set: { bpmLo: 140, bpmHi: 220, lufs: -11, mix: null, aPre: 'b-swap', aBars: 16 }, folder: 'all', sel: null, picks: new Set(), q: '', sort: { k: 'added', d: -1 }, prog: {}, selT: 0, lane: 'vol', clip: null, zoomT: null };
 const trk = id => S.tracks.find(t => t.id === id);
 const KN = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 const keyName = t => t.key == null ? '–' : KN[t.key] + (t.minor ? 'm' : '');
@@ -321,8 +362,8 @@ async function runQueue() {
       const buf = await decode(id); bufCache.delete(id);
       const chs = []; for (let c = 0; c < Math.min(2, buf.numberOfChannels); c++) chs.push(buf.getChannelData(c).slice());
       const jid = uid();
-      const r = await new Promise((res, rej) => { wjobs.set(jid, { res, rej, p: p => { S.prog[id] = p; const c = document.querySelector(`[data-st="${id}"]`); if (c) c.textContent = Math.round(p * 100) + ' %'; } }); getWorker().postMessage({ id: jid, chs, sr: buf.sampleRate, opt: { bpmLo: S.set.bpmLo } }, chs.map(c => c.buffer)); });
-      Object.assign(t, { dur: r.dur, bpm: r.bpm, bpmA: r.bpm, t0: r.t0, key: r.key, minor: r.minor, keyConf: r.keyConf, lufs: r.lufs, peak: r.peak, energy: r.energy, wave: r.wave, sr: buf.sampleRate, ch: buf.numberOfChannels, status: 'fertig' });
+      const r = await new Promise((res, rej) => { wjobs.set(jid, { res, rej, p: p => { S.prog[id] = p; const c = document.querySelector(`[data-st="${id}"]`); if (c) c.textContent = Math.round(p * 100) + ' %'; } }); getWorker().postMessage({ id: jid, chs, sr: buf.sampleRate, opt: { bpmLo: S.set.bpmLo, bpmHi: S.set.bpmHi || S.set.bpmLo * 2 } }, chs.map(c => c.buffer)); });
+      Object.assign(t, { dur: r.dur, bpm: r.bpm, bpmA: r.bpm, t0: r.t0, t0A: r.t0, gm: r.gm || null, gmA: r.gm || null, sec: r.sec || null, key: r.key, minor: r.minor, keyConf: r.keyConf, lufs: r.lufs, peak: r.peak, energy: r.energy, wave: r.wave, sr: buf.sampleRate, ch: buf.numberOfChannels, status: 'fertig' });
       await DB.put('tracks', t);
     } catch (e) { console.error(e); t.status = 'Fehler'; t.err = String(e.message || e); await DB.put('tracks', t); }
     queue.shift(); delete S.prog[id]; renderTable(); if (S.sel === id) renderInsp(); if (curView === 'mix') renderMix();
@@ -396,7 +437,7 @@ function wavBytes(buf) {
 }
 async function demos() {
   toast('Erzeuge drei Demo-Tracks …');
-  const fs = [await makeDemo('7evenMIX Demo - Nightbus', 124, 9, true, 72), await makeDemo('7evenMIX Demo - Riverside', 125, 4, true, 72), await makeDemo('7evenMIX Demo - Glasshouse', 126, 0, false, 72)];
+  const fs = [await makeDemo('7evenMIX Demo - Nightbus', 145, 9, true, 80), await makeDemo('7evenMIX Demo - Riverside', 150, 4, true, 80), await makeDemo('7evenMIX Demo - Glasshouse', 156, 0, false, 80)];
   await importFiles(fs);
 }
 
@@ -431,7 +472,7 @@ function renderTable() {
     return `<tr data-t="${t.id}" draggable="true" class="${S.sel === t.id ? 'sel' : ''}">
     <td><input type="checkbox" data-pick="${t.id}" ${S.picks.has(t.id) ? 'checked' : ''} aria-label="wählen"></td>
     <td class="ti">${esc(t.title)}<span class="ar">${esc(t.artist || t.file)}</span></td>
-    <td class="r">${t.bpm ? t.bpm.toFixed(2) : '–'}</td>
+    <td class="r" ${t.gm ? 'title="Flex-Grid: Tempo ändert sich im Track"' : ''}>${t.bpm ? (t.gm ? '~' : '') + t.bpm.toFixed(2) : '–'}</td>
     <td class="r">${t.key != null ? `<span class="key" style="background:${keyCol(t)}" title="${esc(keyName(t))} · Open Key ${openKey(t)}">${camS(t)}</span>` : '–'}</td>
     <td class="r">${t.dur ? fmtT(t.dur) : '–'}</td>
     <td>${t.energy ? `<span class="ebar"><i style="width:${t.energy * 10}%"></i></span>${t.energy.toFixed(1)}` : '–'}</td>
@@ -452,7 +493,7 @@ function renderInsp() {
     <button class="btn sm pri" id="iPlay">Vorhören</button><button class="btn sm" id="iCue">Ab Downbeat</button><span class="sm mute" id="iPos"></span></div>
   ${t.wave ? `<div class="fig" style="height:90px;background:#0b0b0b;border-radius:8px;cursor:pointer" id="iOvW"><canvas id="iOv"></canvas></div>
   <div class="fig" style="height:110px;background:#0b0b0b;border-radius:8px;margin-top:6px" ><canvas id="iZm"></canvas></div>
-  <div class="hint" style="margin-top:4px">Oben klicken, um den Grid-Ausschnitt (unten, 4 Takte) zu wählen. Die Linien sollen auf den Kicks liegen; dicke Linie = Taktanfang.</div>` : `<p class="mute">${t.status === 'Fehler' ? 'Analyse fehlgeschlagen: ' + esc(t.err || '') : 'Noch nicht analysiert.'}</p>`}
+  <div class="hint" style="margin-top:4px">Oben klicken, um den Grid-Ausschnitt (unten, 4 Takte) zu wählen. Die Linien sollen auf den Kicks liegen; dicke Linie = Taktanfang. Eine Linie unten ziehen setzt einen Grid-Marker (Flex-Grid, z. B. bei Tempowechseln), Doppelklick entfernt ihn. Streifen: Kick (pink) / Breakdown (hell).</div>` : `<p class="mute">${t.status === 'Fehler' ? 'Analyse fehlgeschlagen: ' + esc(t.err || '') : 'Noch nicht analysiert.'}</p>`}
   <div class="stats">
     <div><b>${t.bpm ? t.bpm.toFixed(2) : '–'}</b><span>BPM${t.bpmA && Math.abs(t.bpmA - t.bpm) > 0.001 ? ' (Analyse ' + t.bpmA.toFixed(2) + ')' : ''}</span></div>
     <div><b>${camS(t)}</b><span>${esc(keyName(t))} · ${openKey(t)}</span></div>
@@ -463,6 +504,7 @@ function renderInsp() {
     <div><b>${t.t0 != null ? (t.t0 * 1000).toFixed(0) + ' ms' : '–'}</b><span>erster Downbeat</span></div>
     <div><b>${t.keyConf != null ? Math.round(clamp(t.keyConf * 400, 5, 99)) + ' %' : '–'}</b><span>Key-Sicherheit</span></div>
   </div>
+  ${t.gm ? `<div class="ctl"><label>Flex-Grid</label><span class="sm" style="color:#ffb547">${t.gm.length} Marker · ${(() => { const g = gridOf(t, 1), v = t.gm.slice(0, -1).map(mk => g.bpmAt(mk.b + 0.5)); return Math.min(...v).toFixed(2) + ' – ' + Math.max(...v).toFixed(2); })()} BPM</span><button class="btn sm" id="iFlexOff">Festes Grid</button></div>` : ''}
   ${t.bpm ? `<div class="ctl"><label>Tempo</label><input type="number" id="iBpm" step="0.01" value="${t.bpm.toFixed(2)}" aria-label="BPM"><button class="btn sm" data-ib="-0.01">−0,01</button><button class="btn sm" data-ib="0.01">+0,01</button><button class="btn sm" data-ib="half">÷2</button><button class="btn sm" data-ib="dbl">×2</button><button class="btn sm" data-ib="round">runden</button></div>
   <div class="ctl"><label>Beatgrid</label><button class="btn sm" data-ig="-0.01">◀ 10 ms</button><button class="btn sm" data-ig="-0.001">◀ 1 ms</button><button class="btn sm" data-ig="0.001">1 ms ▶</button><button class="btn sm" data-ig="0.01">10 ms ▶</button><span class="hint">verschiebt das ganze Raster</span></div>
   <div class="ctl"><label>Downbeat</label><button class="btn sm" data-id="-1">◀ 1 Beat</button><button class="btn sm" data-id="1">1 Beat ▶</button><span class="hint">wenn „1“ nicht auf dem Taktanfang liegt</span></div>` : ''}
@@ -471,7 +513,7 @@ function renderInsp() {
   <div class="ctl"><label>Ordner</label><select id="iFold"><option value="">Ohne Ordner</option>${S.folders.map(f => `<option value="${f.id}" ${t.folder === f.id ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</select>
     <label>Kommentar</label><input type="text" id="iCom" value="${esc(t.comment || '')}" style="flex:1 1 200px"></div>
   ${t.path ? `<div class="ctl"><label>Datei</label><span class="sm mute" style="overflow-wrap:anywhere">${esc(t.path)}</span></div>` : ''}
-  <div class="ctl"><button class="btn sm" id="iRe">Neu analysieren</button><button class="btn sm" id="iMix" ${t.bpm ? '' : 'disabled'}>Zum Mix hinzufügen</button><button class="btn sm" id="iDel">Track löschen</button></div>
+  <div class="ctl"><button class="btn sm" id="iRe">Neu analysieren</button>${t.t0A != null ? '<button class="btn sm" id="iRestore">Grid aus Analyse</button>' : ''}<button class="btn sm" id="iMix" ${t.bpm ? '' : 'disabled'}>Zum Mix hinzufügen</button><button class="btn sm" id="iDel">Track löschen</button></div>
   </div>`;
   drawInsp();
 }
@@ -491,78 +533,233 @@ function setupCv(cv) { const r = cv.getBoundingClientRect(), d = devicePixelRati
 function drawInsp() {
   const t = trk(S.sel); if (!t || !t.wave) return;
   const ov = $('#iOv'), zm = $('#iZm'); if (!ov) return;
+  const gr = gridOf(t, 1), P = 60 / t.bpm;
   { const { g, W, H } = setupCv(ov); g.clearRect(0, 0, W, H);
     drawWave(g, t, 0, W, H / 2, H / 2 - 4, px => px / W * t.dur);
-    if (S.zoomT != null) { const P4 = 4 * 60 / t.bpm; g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(S.zoomT / t.dur * W, 0, Math.max(2, P4 * 4 / t.dur * W), H); }
+    if (t.sec) for (const sc of t.sec) { const a = gr.bt(sc.s * 4) / t.dur * W, b = gr.bt(sc.e * 4) / t.dur * W; g.fillStyle = sc.kick ? 'rgba(255,46,147,.7)' : 'rgba(255,255,255,.35)'; g.fillRect(a, H - 4, Math.max(1, b - a - 1), 3); }
+    if (t.gm) for (const mk of t.gm) { g.fillStyle = '#ffb547'; const x = mk.t / t.dur * W; g.beginPath(); g.moveTo(x - 4, 0); g.lineTo(x + 4, 0); g.lineTo(x, 7); g.fill(); }
+    if (S.zoomT != null) { g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(S.zoomT / t.dur * W, 0, Math.max(2, 16 * P / t.dur * W), H); }
     const a = $('#aud'); if (a.dataset.t === t.id) { g.fillStyle = '#fff'; g.fillRect(a.currentTime / t.dur * W, 0, 1.5, H); } }
   { const { g, W, H } = setupCv(zm); g.clearRect(0, 0, W, H);
-    const P = 60 / t.bpm, z0 = S.zoomT ?? t.t0, span = 16 * P;
+    const z0 = S.zoomT ?? gr.bt(0), span = 16 * 60 / gr.bpmAt(gr.bAt(z0));
+    ZM = Object.assign(ZM || {}, { z0, span, W, gr });
     drawWave(g, t, 0, W, H / 2, H / 2 - 6, px => z0 + px / W * span);
-    for (let k = Math.ceil((z0 - t.t0) / P); t.t0 + k * P < z0 + span; k++) {
-      const x = (t.t0 + k * P - z0) / span * W, db = ((k % 4) + 4) % 4 === 0;
-      g.fillStyle = db ? '#ff2e93' : 'rgba(255,255,255,.55)'; g.fillRect(x - (db ? 1 : .5), 0, db ? 2 : 1, H);
+    const isMk = k => t.gm && t.gm.some(mk => mk.b === k);
+    for (let k = Math.ceil(gr.bAt(z0)); gr.bt(k) < z0 + span; k++) {
+      const x = (gr.bt(k) - z0) / span * W, db = ((k % 4) + 4) % 4 === 0, mk = isMk(k);
+      g.fillStyle = mk ? '#ffb547' : db ? '#ff2e93' : 'rgba(255,255,255,.55)'; g.fillRect(x - (db || mk ? 1 : .5), 0, db || mk ? 2 : 1, H);
+      if (mk) { g.beginPath(); g.moveTo(x - 6, 0); g.lineTo(x + 6, 0); g.lineTo(x, 9); g.fill(); }
       if (db) { g.fillStyle = '#ff2e93'; g.font = '600 12px Segoe UI, system-ui, sans-serif'; g.fillText(String(Math.floor(k / 4) + 1), x + 4, 13); }
-    } }
+    }
+    if (t.gm) { g.fillStyle = '#ffb547'; g.font = '600 11px Segoe UI, system-ui, sans-serif'; g.fillText(gr.bpmAt(gr.bAt(z0 + span / 2)).toFixed(2) + ' BPM', W - 90, H - 8); }
+    if (ZM.drag) { g.fillStyle = 'rgba(14,14,14,.85)'; g.fillRect(8, H - 24, 170, 18); g.fillStyle = '#fff'; g.font = '600 11px Segoe UI, system-ui, sans-serif'; g.fillText(ZM.drag.lbl || '', 12, H - 11); } }
+}
+// Flex-Grid bearbeiten: Schlaglinie ziehen setzt/verschiebt einen Marker
+let ZM = null;
+function setMarker(t, b, time) {
+  const P = 60 / t.bpm;
+  if (!t.gm || !t.gm.length) {
+    if (b === 0) { t.t0 = time; return; }        // nur Verschieben des ganzen Rasters
+    t.gm = [{ b: 0, t: t.t0 }];
+  }
+  const i = t.gm.findIndex(m => m.b === b);
+  const lo = t.gm.filter(m => m.b < b).pop(), hi = t.gm.find(m => m.b > b);
+  if (lo && time <= lo.t + 0.05) time = lo.t + 0.05; if (hi && time >= hi.t - 0.05) time = hi.t - 0.05;
+  if (i >= 0) t.gm[i].t = time; else { t.gm.push({ b, t: time }); t.gm.sort((x, y) => x.b - y.b); }
+  if (t.gm.length === 1) { t.t0 = t.gm[0].t - t.gm[0].b * P; t.gm = null; }
+}
+function removeMarker(t, b) {
+  if (!t.gm) return; const P = 60 / t.bpm;
+  t.gm = t.gm.filter(m => m.b !== b);
+  if (t.gm.length <= 1) { if (t.gm.length) t.t0 = t.gm[0].t - t.gm[0].b * P; t.gm = null; }
 }
 async function saveTrack(t) { await DB.put('tracks', t); renderTable(); renderInsp(); if (curView === 'mix') renderMix(); }
 
 /* ---------- Mix-Datenmodell ---------- */
-const LANES = [{ k: 'vol', n: 'Lautstärke', d: 1 }, { k: 'bass', n: 'Bass', d: .5 }, { k: 'low', n: 'Tiefen', d: .5 }, { k: 'mid', n: 'Mitten', d: .5 }, { k: 'high', n: 'Höhen', d: .5 }, { k: 'filter', n: 'Filter', d: .5 }];
-const flat = v => [[0, v], [1, v]];
-function mkL(o) { const r = {}; for (const l of LANES) r[l.k] = { A: (o[l.k] && o[l.k].A) || flat(l.d), B: (o[l.k] && o[l.k].B) || flat(l.d) }; return r; }
-const swap = (u, hi, lo) => ({ A: [[0, hi], [u - .005, hi], [u + .005, lo], [1, lo]], B: [[0, lo], [u - .005, lo], [u + .005, hi], [1, hi]] });
-const BUILTIN = [
-  { id: 'b-swap', name: 'Bass-Swap', lanes: mkL({ vol: { A: [[0, 1], [.75, 1], [1, 0]], B: [[0, 0], [.25, 1], [1, 1]] }, bass: swap(.5, .5, 0) }) },
-  { id: 'b-blend', name: 'Smooth Blend', lanes: mkL({ vol: { A: [[0, 1], [.5, 1], [1, 0]], B: [[0, 0], [.5, 1], [1, 1]] }, bass: { A: [[0, .5], [.4, .5], [.6, 0], [1, 0]], B: [[0, 0], [.4, 0], [.6, .5], [1, .5]] }, mid: { A: [[0, .5], [.5, .38], [1, .25]], B: [[0, .3], [.5, .4], [1, .5]] } }) },
-  { id: 'b-3band', name: '3-Band-Staffel', lanes: mkL({ vol: { A: [[0, 1], [.875, 1], [1, 0]], B: [[0, 0], [.125, 1], [1, 1]] }, high: { A: [[0, .5], [.25, .5], [.5, 0], [1, 0]], B: [[0, 0], [.25, .5], [1, .5]] }, mid: swap(.5, .5, 0), bass: swap(.75, .5, 0) }) },
-  { id: 'b-filter', name: 'Filter-Fade', lanes: mkL({ vol: { A: [[0, 1], [.85, 1], [1, 0]], B: [[0, 0], [.15, 1], [1, 1]] }, filter: { A: [[0, .5], [.5, .5], [1, .92]], B: [[0, .1], [.5, .5], [1, .5]] }, bass: swap(.5, .5, 0) }) },
-  { id: 'b-cut', name: 'Quick Cut', lanes: mkL({ vol: { A: [[0, 1], [.99, 1], [1, 0]], B: [[0, 0], [.99, 0], [1, 1]] } }) }
+// Spuren eines Übergangs. c = Farbe der Kurve auf der Zeitleiste.
+const LANES = [
+  { k: 'vol', n: 'Lautstärke', s: 'VOL', d: 1, c: '#ffffff' },
+  { k: 'bass', n: 'Bass', s: 'BASS', d: .5, c: '#ff9f2e' },
+  { k: 'low', n: 'Tiefen', s: 'LOW', d: .5, c: '#ffd84a' },
+  { k: 'mid', n: 'Mitten', s: 'MID', d: .5, c: '#5fd68f' },
+  { k: 'high', n: 'Höhen', s: 'HIGH', d: .5, c: '#4aa8ff' },
+  { k: 'filter', n: 'Filter', s: 'FLT', d: .5, c: '#c77dff' }
 ];
+const laneOf = k => LANES.find(l => l.k === k);
+// Modi wie am Pult: v = Länge (Crossfade, Fades) bzw. Position (Swap) in Prozent des Übergangs
+const MODES = [
+  { m: 'none', n: 'Keine', s: '–' },
+  { m: 'cf', n: 'Crossfade', s: 'CF', v: 1, lbl: 'Länge' },
+  { m: 'fin', n: 'Einblenden', s: 'IN', v: 1, lbl: 'Länge' },
+  { m: 'fout', n: 'Ausblenden', s: 'OUT', v: 1, lbl: 'Länge' },
+  { m: 'swap', n: 'Swap', s: 'SW', v: .5, lbl: 'Position' },
+  { m: 'swapf', n: 'Swap-Fade', s: 'SWF', v: .5, lbl: 'Position' },
+  { m: 'man', n: 'Manuell', s: 'M' }
+];
+const modeOf = m => MODES.find(x => x.m === m) || MODES[6];
+const flat = v => [[0, v], [1, v]];
+// Kurve aus einem Modus erzeugen. Punkte: [u, Wert, Biegung des Segments davor]
+function genLane(k, md) {
+  const L = laneOf(k), d = L.d, v = md.v ?? modeOf(md.m).v ?? 1;
+  const loA = k === 'vol' ? 0 : k === 'filter' ? .95 : 0, loB = k === 'vol' ? 0 : k === 'filter' ? .05 : 0;
+  const bA = k === 'vol' ? .55 : .3, bB = -bA; // Lautstärke: hält länger, steigt schneller (Equal-Power-artig)
+  const fade = (s, e) => ({ A: [[0, d], [s, d], [e, loA, bA], [1, loA]], B: [[0, loB], [s, loB], [e, d, bB], [1, d]] });
+  const fix = p => p.filter((q, i) => i === 0 || q[0] > p[i - 1][0] + 1e-4 || i === p.length - 1).map((q, i, a) => (i === a.length - 1 ? [1, q[1], q[2] || 0] : q));
+  let r;
+  switch (md.m) {
+    case 'cf': { const w = clamp(v, .05, 1); r = fade(.5 - w / 2, .5 + w / 2); break; }
+    case 'fin': { const w = clamp(v, .05, 1); r = { A: flat(d), B: [[0, loB], [w, d, bB], [1, d]] }; break; }
+    case 'fout': { const w = clamp(v, .05, 1); r = { A: [[0, d], [1 - w, d], [1, loA, bA]], B: flat(d) }; break; }
+    case 'swap': { const p = clamp(v, .01, .99); r = fade(p - .003, p + .003); break; }
+    case 'swapf': { const p = clamp(v, .07, .93); r = fade(p - .06, p + .06); break; }
+    default: r = { A: flat(d), B: flat(d) };
+  }
+  return { A: fix(r.A), B: fix(r.B) };
+}
+function lanesFromModes(modes, base) {
+  const r = {};
+  for (const l of LANES) { const md = modes[l.k] || { m: 'none' }; r[l.k] = md.m === 'man' && base && base[l.k] ? clone(base[l.k]) : genLane(l.k, md); }
+  return r;
+}
+const MD = (m, v) => ({ m, v });
+const BUILTIN = [
+  { id: 'b-swap', name: 'Bass-Swap', modes: { vol: MD('cf', .5), bass: MD('swap', .5) } },
+  { id: 'b-blend', name: 'Crossfade', modes: { vol: MD('cf', 1), bass: MD('cf', .5) } },
+  { id: 'b-3band', name: 'Höhen zuerst', modes: { vol: MD('cf', .75), high: MD('swap', .25), mid: MD('swap', .5), low: MD('swap', .75), bass: MD('swap', .75) } },
+  { id: 'b-l2h', name: 'Bass zuerst', modes: { vol: MD('cf', .75), bass: MD('swap', .25), low: MD('swap', .25), mid: MD('swap', .5), high: MD('swap', .75) } },
+  { id: 'b-filter', name: 'Filter-Fade', modes: { vol: MD('cf', .4), filter: MD('cf', 1), bass: MD('swap', .5) } },
+  { id: 'b-echo', name: 'Echo-Out', modes: { vol: MD('swap', .75), bass: MD('swap', .75) }, fx: { echo: { on: true, at: .7, len: .75, fb: .5 } } },
+  { id: 'b-cut', name: 'Quick Cut', modes: { vol: MD('swap', .98) } }
+];
+const FX0 = () => ({ echo: { on: false, at: .75, len: .75, fb: .45 } });
+for (const p of BUILTIN) { for (const l of LANES) p.modes[l.k] = p.modes[l.k] || MD('none'); p.lanes = lanesFromModes(p.modes); }
 const allPresets = () => BUILTIN.concat(S.presets);
 const presetById = id => allPresets().find(p => p.id === id);
 function curMix() { return S.mixes.find(m => m.id === S.set.mix) || S.mixes[0]; }
-function newMix(name) { const m = { id: uid(), name: name || 'Mein Mix', bpm: null, items: [], trans: [] }; S.mixes.push(m); S.set.mix = m.id; return m; }
-function defTrans(p, bars) { p = p || presetById(S.set.aPre) || BUILTIN[0]; return { bars: bars || +S.set.aBars || 16, out: null, in: 0, nudge: 0, lanes: clone(p.lanes), preset: p.id }; }
+function newMix(name) { const m = { id: uid(), name: name || 'Mein Mix', tempo: { mode: 'track', bpm: 155 }, keylock: true, items: [], trans: [] }; S.mixes.push(m); S.set.mix = m.id; return m; }
+function applyPreset(tr, p) {
+  tr.modes = clone(p.modes || Object.fromEntries(LANES.map(l => [l.k, MD('man')])));
+  tr.lanes = lanesFromModes(tr.modes, p.lanes); tr.preset = p.id;
+  tr.fx = clone(p.fx || FX0());
+  if (p.bars) tr.bars = p.bars;
+}
+function defTrans(p, bars) { const t = { bars: bars || +S.set.aBars || 16, out: null, in: 0, nudge: 0, ramp: { pos: 'in', bars: 16 } }; applyPreset(t, p || presetById(S.set.aPre) || BUILTIN[0]); if (bars) t.bars = bars; return t; }
+function fixTrans(t) { // ältere Übergänge ohne Modi gelten als „Manuell“
+  if (!t.modes) t.modes = Object.fromEntries(LANES.map(l => [l.k, MD('man')]));
+  for (const l of LANES) if (!t.lanes[l.k]) t.lanes[l.k] = { A: flat(l.d), B: flat(l.d) };
+  if (!t.ramp) t.ramp = { pos: 'in', bars: 16 };
+  if (!t.fx) t.fx = FX0();
+  return t;
+}
+function fixMix(m) { // ältere Mixe: festes Master-Tempo → Tempo-Einstellung
+  if (!m.tempo) m.tempo = m.bpm ? { mode: 'fixed', bpm: m.bpm } : { mode: 'track', bpm: 155 };
+  delete m.bpm; if (m.keylock == null) m.keylock = true;
+  for (const it of m.items) if (!it.mult) it.mult = 1;
+}
 function syncTrans(m) { // Übergänge an Paare von Einträgen binden
-  const old = new Map(); m.trans.forEach((t, i) => { if (t.key) old.set(t.key, t); });
-  m.trans = m.items.slice(0, -1).map((it, i) => { const key = it.u + '>' + m.items[i + 1].u; return old.get(key) || Object.assign(defTrans(), { key }); });
+  const old = new Map(); m.trans.forEach(t => { if (t.key) old.set(t.key, t); });
+  m.trans = m.items.slice(0, -1).map((it, i) => { const key = it.u + '>' + m.items[i + 1].u; return fixTrans(old.get(key) || Object.assign(defTrans(), { key })); });
+}
+
+/* Beatgrid eines Tracks: fest (bpm, t0) oder Flex-Grid (Marker {b, t}).
+   mult: halbes/doppeltes Tempo im Mix (Schläge werden umgezählt). */
+function gridOf(t, mult) {
+  mult = mult || 1;
+  const gm = t.gm && t.gm.length >= 2 ? t.gm : null, P = 60 / t.bpm;
+  const seg = b => { let i = 0; while (i < gm.length - 2 && b > gm[i + 1].b) i++; return i; };
+  const segT = s => { let i = 0; while (i < gm.length - 2 && s > gm[i + 1].t) i++; return i; };
+  const bt = b => { if (!gm) return t.t0 + b * P; const i = seg(b), a = gm[i], c = gm[i + 1]; return a.t + (b - a.b) * (c.t - a.t) / (c.b - a.b); };
+  const bAt = s => { if (!gm) return (s - t.t0) / P; const i = segT(s), a = gm[i], c = gm[i + 1]; return a.b + (s - a.t) * (c.b - a.b) / (c.t - a.t); };
+  const bpmAt = b => { if (!gm) return t.bpm; const i = seg(b); return 60 * (gm[i + 1].b - gm[i].b) / (gm[i + 1].t - gm[i].t); };
+  return { bt: b => bt(b / mult), bAt: s => bAt(s) * mult, bpmAt: b => bpmAt(b / mult) * mult, bpm: t.bpm * mult, flex: !!gm };
 }
 const median = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[s.length >> 1] : 120; };
-function autoOut(t, minB, len) {
-  const P = 60 / t.bpm, nB = Math.floor((t.dur - t.t0) / P);
+function autoOut(g, dur, minB, len) {
+  const nB = Math.floor(g.bAt(dur));
   let end = Math.floor(nB / 16) * 16; if (end - len < minB) end = Math.floor(nB / 4) * 4;
   return Math.max(minB, end - len);
 }
+/* Mix-Layout in Beats. β = Master-Schlag (Schlag 0 = Downbeat des ersten Tracks).
+   Tempo-Spur: In Solo-Abschnitten läuft jeder Track in seinem eigenen Tempo; im Übergang
+   gleichen sich beide an, je nach Einstellung mit Rampe vor, im oder nach dem Übergang. */
 function layout(m) {
-  const its = m.items.map(it => trk(it.tid)).filter(Boolean);
-  const ok = its.length === m.items.length && its.every(t => t.bpm && t.dur);
-  if (!ok || !its.length) return { ok: false, T: [], X: [], total: 0, Bm: m.bpm || 120 };
-  const Bm = m.bpm || Math.round(median(its.map(t => t.bpm)) * 100) / 100, Pm = 60 / Bm;
-  const T = [], X = []; let Sx = 0, ts = 0;
-  for (let i = 0; i < its.length; i++) {
-    const t = its[i], P = 60 / t.bpm, r = Bm / t.bpm;
-    const e = { i, t, S: Sx, ts, r, P, t0: t.t0, E: Sx + (t.dur - ts) / r }; T.push(e);
-    if (i < its.length - 1) {
-      const tr = m.trans[i], len = tr.bars * 4, prev = i > 0 ? m.trans[i - 1] : null, prevX = i > 0 ? X[i - 1] : null;
-      const minB = prev ? prev.in + prev.bars * 4 : Math.ceil(-t.t0 / P);
-      const out = tr.out == null ? autoOut(t, prev ? minB : 0, len) : tr.out;
+  const its = m.items.map(it => ({ t: trk(it.tid), mult: it.mult || 1 }));
+  const ok = its.length && its.every(x => x.t && x.t.bpm && x.t.dur);
+  if (!ok) return { ok: false, T: [], X: [], total: 0, Bm: m.tempo && m.tempo.bpm || 150, Pm: 0.4 };
+  const n = its.length, G = its.map(x => gridOf(x.t, x.mult)), off = [0], bS = [G[0].bAt(0)], bE = [], X = [];
+  for (let i = 0; i < n; i++) {
+    bE[i] = off[i] + G[i].bAt(its[i].t.dur);
+    if (i < n - 1) {
+      const tr = m.trans[i], len = tr.bars * 4, prev = i > 0 ? m.trans[i - 1] : null;
+      const minB = prev ? prev.in + prev.bars * 4 : Math.ceil(G[i].bAt(0));
+      const out = tr.out == null ? autoOut(G[i], its[i].t.dur, prev ? minB : 0, len) : tr.out;
       let warn = '';
-      if (prev && out < minB) warn = 'Mix-Out liegt im vorherigen Übergang – Übergänge überlappen.';
-      const Ts = Sx + (t.t0 + out * P - ts) / r, Te = Ts + len * Pm;
-      if (Te > e.E + 0.05) warn = warn || 'Track A ist zu Ende, bevor der Übergang fertig ist.';
-      e.E = Math.min(e.E, Te);
-      const nt = its[i + 1], nP = 60 / nt.bpm, nr = Bm / nt.bpm;
-      let nts = nt.t0 + tr.in * nP, nS = Ts + (tr.nudge || 0) / 1000;
-      if (nts < 0) { nS += -nts / nr; nts = 0; }
-      X.push({ Ts, Te, out, len, warn, inB: tr.in });
-      Sx = nS; ts = nts;
+      if (prev && out < minB) warn = 'Position liegt im vorherigen Übergang – Übergänge überlappen.';
+      const bTs = off[i] + out, bTe = bTs + len;
+      if (bTe > bE[i] + 0.1) warn = warn || 'Track A ist zu Ende, bevor der Übergang fertig ist.';
+      bE[i] = Math.min(bE[i], bTe);
+      off[i + 1] = bTs - tr.in + (tr.nudge || 0) / 1000 * G[i + 1].bpm / 60;
+      bS[i + 1] = Math.max(bTs, off[i + 1] + G[i + 1].bAt(0));
+      X.push({ bTs, bTe, out, len, warn, inB: tr.in });
     }
   }
-  return { ok: true, T, X, total: T[T.length - 1].E, Bm, Pm };
+  const nat = (i, b) => G[i].bpmAt(b - off[i]);
+  const fixed = m.tempo && m.tempo.mode === 'fixed', Bf = (m.tempo && m.tempo.bpm) || G[0].bpm;
+  // Tempo-Bereiche: {a, b, f(β)} in Master-Schlägen
+  const regs = [];
+  if (!fixed) {
+    let solo0 = bS[0];
+    for (let i = 0; i < n - 1; i++) {
+      const x = X[i], tr = m.trans[i], R = Math.max(1, (tr.ramp && tr.ramp.bars) || 16) * 4, pos = (tr.ramp && tr.ramp.pos) || 'in';
+      const prevB = i > 0 ? X[i - 1].bTe : bS[0], nextB = i + 1 < n - 1 ? X[i + 1].bTs : bE[i + 1];
+      let r0, r1, l0, l1, lockTrack;
+      if (pos === 'before') { r0 = Math.max(prevB, x.bTs - R); r1 = x.bTs; l0 = x.bTs; l1 = x.bTe; lockTrack = i + 1; }
+      else if (pos === 'after') { l0 = x.bTs; l1 = x.bTe; r0 = x.bTe; r1 = Math.min(nextB, x.bTe + R); lockTrack = i; }
+      else { r0 = x.bTs; r1 = x.bTe; l0 = l1 = null; }
+      const soloEnd = pos === 'before' ? r0 : x.bTs;
+      if (soloEnd > solo0) regs.push({ a: solo0, b: soloEnd, f: (k => b => nat(k, b))(i) });
+      const ta = nat(i, r0), tb = nat(i + 1, r1);
+      if (pos === 'after') { regs.push({ a: l0, b: l1, f: b => nat(i, b) }); }
+      if (r1 > r0) regs.push({ a: r0, b: r1, f: b => ta + (tb - ta) * (b - r0) / (r1 - r0) });
+      if (pos === 'before') regs.push({ a: l0, b: l1, f: b => nat(i + 1, b) });
+      x.r0 = r0; x.r1 = r1; x.tA = ta; x.tB = tb;
+      solo0 = pos === 'after' ? r1 : x.bTe;
+    }
+    regs.push({ a: solo0, b: bE[n - 1] + 1, f: b => nat(n - 1, b) });
+  }
+  const tempoAt = b => {
+    if (fixed) return Bf;
+    for (const r of regs) if (b >= r.a && b < r.b) return r.f(b);
+    return b < bS[0] ? nat(0, b) : nat(n - 1, b);
+  };
+  // Zeitachse: Viertelschläge aufsummieren
+  const b0 = bS[0], bEnd = bE[n - 1], K = Math.ceil((bEnd - b0) * 4) + 2, tc = new Float64Array(K), tq = new Float32Array(K);
+  for (let k = 0; k < K; k++) tq[k] = tempoAt(b0 + k / 4);
+  for (let k = 1; k < K; k++) tc[k] = tc[k - 1] + 0.25 * 60 / ((tq[k - 1] + tq[k]) / 2);
+  const tOfB = b => { const x = (b - b0) * 4, k = clamp(Math.floor(x), 0, K - 2), f = x - k; return tc[k] + f * (tc[k + 1] - tc[k]); };
+  const bOfT = t => { let lo = 0, hi = K - 1; while (hi - lo > 1) { const md = (lo + hi) >> 1; if (tc[md] <= t) lo = md; else hi = md; } const f = tc[hi] > tc[lo] ? (t - tc[lo]) / (tc[hi] - tc[lo]) : 0; return b0 + (lo + f) / 4; };
+  const T = its.map((x, i) => {
+    const e = { i, t: x.t, mult: x.mult, g: G[i], off: off[i], bS: bS[i], bE: bE[i], S: tOfB(bS[i]), E: tOfB(bE[i]) };
+    e.tauAt = T2 => G[i].bt(bOfT(T2) - off[i]);
+    e.rateAt = T2 => { const b = bOfT(T2); return tempoAt(b) / nat(i, b); };
+    // Stützstellen Ausgabezeit → Quellzeit für die Zeitverzerrung (Viertelschläge)
+    e.map = () => {
+      const mt = [], ms = [];
+      for (let b = bS[i]; ; b = Math.min(bE[i], Math.floor(b * 4 + 1e-6) / 4 + 0.25)) { mt.push(tOfB(b) - e.S); ms.push(G[i].bt(b - off[i])); if (b >= bE[i]) break; }
+      if (mt.length < 2) { mt.push(mt[0] + 0.01); ms.push(ms[0] + 0.01); }
+      return { mapT: Float64Array.from(mt), mapS: Float64Array.from(ms) };
+    };
+    const rs = []; for (let b = bS[i]; b <= bE[i]; b += 4) rs.push(tempoAt(b) / nat(i, b)); e.rMin = Math.min(...rs); e.rMax = Math.max(...rs);
+    return e;
+  });
+  for (const x of X) { x.Ts = tOfB(x.bTs); x.Te = tOfB(x.bTe); if (x.r0 != null) { x.Tr0 = tOfB(x.r0); x.Tr1 = tOfB(x.r1); } }
+  const Bm = tempoAt(bS[0]);
+  return { ok: true, T, X, total: tOfB(bEnd), Bm, Pm: 60 / Bm, fixed, tempoAt, tOfB, bOfT, b0 };
 }
+const bend = (t, c) => Math.abs(c) < 1e-3 ? t : (Math.exp(6 * c * t) - 1) / (Math.exp(6 * c) - 1);
 function curveVal(pts, u) {
   if (u <= pts[0][0]) return pts[0][1];
-  for (let i = 1; i < pts.length; i++) if (u <= pts[i][0]) { const [a, va] = pts[i - 1], [b, vb] = pts[i]; return b - a < 1e-9 ? vb : va + (vb - va) * (u - a) / (b - a); }
+  for (let i = 1; i < pts.length; i++) if (u <= pts[i][0]) { const [a, va] = pts[i - 1], [b, vb, c] = pts[i]; return b - a < 1e-9 ? vb : va + (vb - va) * bend((u - a) / (b - a), c || 0); }
   return pts[pts.length - 1][1];
 }
 function laneVal(m, L, i, lane, T) {
@@ -580,6 +777,50 @@ function laneTxt(lane, v) {
   if (v < .02) return 'Kill'; const d = dbOf(v); return (d >= 0 ? '+' : '') + d.toFixed(1) + ' dB';
 }
 
+/* ---------- Zeitverzerrte Puffer (Tempo-Spur, Flex-Grid, Keylock) ---------- */
+let sworker = null; const sjobs = new Map(), wsrc = [], wCache = new Map(), wPending = new Map();
+function getSWorker() {
+  if (sworker) return sworker;
+  sworker = new Worker(URL.createObjectURL(new Blob([$('#wk').textContent], { type: 'text/javascript' })));
+  sworker.onmessage = e => { const j = sjobs.get(e.data.id); if (!j) return; if (e.data.progress != null) { if (j.p) j.p(e.data.progress); return; } sjobs.delete(e.data.id); e.data.error ? j.rej(new Error(e.data.error)) : j.res(e.data.result); };
+  return sworker;
+}
+const wcall = (msg, tr, onp) => new Promise((res, rej) => { const id = uid(); sjobs.set(id, { res, rej, p: onp }); getSWorker().postMessage(Object.assign({ id }, msg), tr || []); });
+const hashArr = a => { let h = 2166136261; for (let i = 0; i < a.length; i += Math.max(1, a.length >> 9)) { h ^= Math.round(a[i] * 1e5) & 0xffffffff; h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + a.length + ':' + Math.round(a[a.length - 1] * 1e5); };
+async function ensureSrc(t) {
+  if (wsrc.includes(t.id)) return;
+  const buf = await decode(t.id), chs = [];
+  for (let c = 0; c < Math.min(2, buf.numberOfChannels); c++) chs.push(buf.getChannelData(c).slice());
+  await wcall({ type: 'src', key: t.id, chs, sr: buf.sampleRate }, chs.map(c => c.buffer));
+  wsrc.push(t.id); while (wsrc.length > 3) wsrc.shift(); // Worker hält bis zu 4
+}
+// Liefert {buf, t0}: Puffer in Master-Zeit für Track e im Bereich [a, b] (Sekunden)
+async function warpBuf(e, kl, a, b, onp) {
+  a = Math.max(a, e.S); b = Math.min(b, e.E);
+  const { mapT, mapS } = e.map(), o0 = a - e.S, o1 = b - e.S;
+  const key = [e.t.id, kl ? 1 : 0, hashArr(mapT), hashArr(mapS), o0.toFixed(3), o1.toFixed(3)].join('|');
+  if (wCache.has(key)) { const v = wCache.get(key); wCache.delete(key); wCache.set(key, v); return { buf: v, t0: a }; }
+  if (wPending.has(key)) return wPending.get(key);
+  const pr = (async () => {
+    try {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        await ensureSrc(e.t);
+        try {
+          const sr = 44100;
+          const out = await wcall({ type: 'warp', key: e.t.id, mapT, mapS, o0, o1, kl }, null, onp);
+          const nb = decodeCtx().createBuffer(out.length, out[0].length, sr); out.forEach((c, i) => nb.copyToChannel(c, i));
+          wCache.set(key, nb); while (wCache.size > 4) wCache.delete(wCache.keys().next().value);
+          return { buf: nb, t0: a };
+        } catch (err) { if (String(err.message) !== 'nosrc') throw err; const k = wsrc.indexOf(e.t.id); if (k >= 0) wsrc.splice(k, 1); }
+      }
+      throw new Error('Track konnte nicht geladen werden');
+    } finally { wPending.delete(key); }
+  })();
+  wPending.set(key, pr); return pr;
+}
+// Wie lange ein Echo-Out nachklingt (Sekunden)
+const echoTail = (L, x, ec) => { const d = ec.len * 60 / L.tempoAt(x.bTe - 0.5); return Math.min(10, d * Math.log(0.001) / Math.log(Math.max(0.05, ec.fb))); };
+
 /* ---------- Audio-Graph je Track (Vorhören und Rendern) ---------- */
 function auto(p, map, f, a, b, segs, toC) {
   p.setValueAtTime(map(f(a)), toC(a));
@@ -596,9 +837,10 @@ function auto(p, map, f, a, b, segs, toC) {
   }
   if (hold != null) p.setValueAtTime(hold, last + 0.002);
 }
-function schedTrack(ctx, m, L, i, buf, a, b, toC, dest) {
-  const e = L.T[i]; a = Math.max(a, e.S); b = Math.min(b, e.E); if (b - a < 0.01) return null;
-  const src = ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = e.r;
+function schedTrack(ctx, m, L, i, wb, a, b, toC, dest) {
+  const e = L.T[i]; a = Math.max(a, e.S, wb.t0); b = Math.min(b, e.E, wb.t0 + wb.buf.duration); if (b - a < 0.01) return null;
+  // Puffer ist bereits zeitverzerrt (Tempo-Spur/Keylock) und läuft mit Rate 1
+  const src = ctx.createBufferSource(); src.buffer = wb.buf;
   const mk = (type, f, q, gv) => { const n = ctx.createBiquadFilter(); n.type = type; n.frequency.value = f; if (q) n.Q.value = q; if (gv != null) n.gain.value = gv; return n; };
   const g = ctx.createGain(); g.gain.value = Math.pow(10, autoGain(e.t) / 20);
   const bass = mk('lowshelf', 110, 0, 0), low = mk('peaking', 330, 1, 0), mid = mk('peaking', 1500, .9, 0), high = mk('highshelf', 5200, 0, 0), hp = mk('highpass', 10, .75), lp = mk('lowpass', 20000, .75), vol = ctx.createGain();
@@ -609,8 +851,17 @@ function schedTrack(ctx, m, L, i, buf, a, b, toC, dest) {
   auto(bass.gain, dbOf, f('bass'), a, b, segs, toC); auto(low.gain, dbOf, f('low'), a, b, segs, toC);
   auto(mid.gain, dbOf, f('mid'), a, b, segs, toC); auto(high.gain, dbOf, f('high'), a, b, segs, toC);
   auto(hp.frequency, hpF, f('filter'), a, b, segs, toC); auto(lp.frequency, lpF, f('filter'), a, b, segs, toC);
-  const off = e.ts + (a - e.S) * e.r;
-  src.start(toC(a), Math.max(0, off)); src.stop(toC(b));
+  // Echo-Out: Signal nach dem Fader in ein Delay mit Rückkopplung – klingt nach, wenn der Track endet
+  const x = L.X[i], ec = x && m.trans[i].fx && m.trans[i].fx.echo;
+  if (ec && ec.on) {
+    const dly = ctx.createDelay(4), fbk = ctx.createGain(), send = ctx.createGain(), wet = ctx.createGain(), tone = mk('highpass', 180, .7);
+    dly.delayTime.value = clamp(ec.len * 60 / L.tempoAt(x.bTe - 0.5), 0.05, 3.9); fbk.gain.value = clamp(ec.fb, 0, 0.85); wet.gain.value = 0.85;
+    vol.connect(send); send.connect(tone); tone.connect(dly); dly.connect(fbk); fbk.connect(dly); dly.connect(wet); wet.connect(dest);
+    const Tst = x.Ts + ec.at * (x.Te - x.Ts);
+    send.gain.setValueAtTime(a >= Tst ? 1 : 0, toC(a));
+    if (Tst > a && Tst < b) { send.gain.setValueAtTime(0, toC(Tst)); send.gain.linearRampToValueAtTime(1, toC(Tst) + 0.03); }
+  }
+  src.start(toC(a), Math.max(0, a - wb.t0)); src.stop(toC(b));
   return src;
 }
 
@@ -622,22 +873,34 @@ async function play(T0, T1) {
   const m = curMix(), L = layout(m); if (!L.ok) { toast('Mix ist leer oder noch nicht analysiert'); return; }
   try { PB.ctx = PB.ctx || new AudioContext(); await PB.ctx.resume(); } catch { toast('Audio wird von diesem Browser blockiert'); return; }
   $('#aud').pause();
-  Object.assign(PB, { on: true, T0: clamp(T0, 0, L.total), T1: Math.min(T1 ?? L.total, L.total), base: PB.ctx.currentTime + 0.25, m: clone(m), L, srcs: [], done: new Set() });
+  T0 = clamp(T0, 0, L.total); const end = Math.min(T1 ?? L.total, L.total);
+  const kl = m.keylock !== false, first = L.T.filter(e => e.S <= T0 + 1 && e.E > T0);
+  // Erste Puffer vorbereiten, damit alles synchron startet
+  $('#play').disabled = true; const info = $('#mInfo'), was = info.textContent;
+  const pre = new Map();
+  try { await Promise.all(first.map(async e => pre.set(e.i, await warpBuf(e, kl, Math.max(T0, e.S), Math.min(e.E, end), p => info.textContent = 'Bereite vor … ' + Math.round(p * 100) + ' %')))); }
+  catch (err) { console.error(err); toast('Track konnte nicht geladen werden'); }
+  info.textContent = was; $('#play').disabled = false;
+  Object.assign(PB, { on: true, T0, T1: end, base: PB.ctx.currentTime + 0.2, m: clone(m), L, srcs: [], done: new Set(), pre });
   PB.master = PB.ctx.createGain(); PB.master.gain.value = Math.pow(10, +$('#rGain').value / 20); PB.master.connect(PB.ctx.destination);
   $('#play').textContent = 'Pause';
   tick(); PB.timer = setInterval(tick, 300);
-  const loop = () => { if (!PB.on) return; $('#pos').textContent = fmtT(pbPos()); drawOverview(); drawEditor(true); PB.raf = requestAnimationFrame(loop); }; loop();
+  const loop = () => { if (!PB.on) return; const p = pbPos(); $('#pos').textContent = fmtT(p); const W = tlW(), xx = (p - VW.x0) * VW.pps; if (!tdrag && (xx > W * .92 || xx < 0)) VW.x0 = p - W * .08 / VW.pps; drawAll(); PB.raf = requestAnimationFrame(loop); }; loop();
 }
+// Jeder Track wird einmal ab Startposition bis zu seinem Ende vorbereitet (keine Nahtstellen)
 async function tick() {
   if (!PB.on) return; const now = pbPos();
   if (now >= PB.T1) { PB.cursor = PB.T1; stop(); return; }
+  const kl = PB.m.keylock !== false;
   for (const e of PB.L.T) {
-    if (PB.done.has(e.i) || e.E <= now || e.S > now + 15 || e.E <= PB.T0) continue;
+    if (PB.done.has(e.i) || e.E <= now || e.S > now + 25 || e.E <= PB.T0) continue;
     PB.done.add(e.i);
     try {
-      const buf = await decode(e.t.id); if (!PB.on) return;
-      const from = Math.max(PB.T0, e.S, pbPos() + 0.05);
-      const s = schedTrack(PB.ctx, PB.m, PB.L, e.i, buf, from, PB.T1, T => PB.base + (T - PB.T0), PB.master); if (s) PB.srcs.push(s);
+      const a = Math.max(PB.T0, e.S), b = Math.min(e.E, PB.T1);
+      const wb = PB.pre && PB.pre.has(e.i) ? PB.pre.get(e.i) : await warpBuf(e, kl, a, b);
+      if (!PB.on) return;
+      const from = Math.max(a, pbPos() + 0.05);
+      const s = schedTrack(PB.ctx, PB.m, PB.L, e.i, wb, from, b, T => PB.base + (T - PB.T0), PB.master); if (s) PB.srcs.push(s);
     } catch (err) { console.error(err); toast('Track konnte nicht geladen werden: ' + e.t.title); }
   }
 }
@@ -646,8 +909,8 @@ function stop() {
   PB.on = false; clearInterval(PB.timer); cancelAnimationFrame(PB.raf);
   for (const s of PB.srcs) try { s.stop(); } catch { }
   if (PB.master) try { PB.master.disconnect(); } catch { }
-  PB.srcs = []; const b = $('#play'); if (b) b.textContent = 'Abspielen';
-  if (curView === 'mix') { drawOverview(); drawEditor(); }
+  PB.srcs = []; PB.pre = null; const b = $('#play'); if (b) b.textContent = 'Abspielen';
+  if (curView === 'mix') drawAll();
 }
 
 /* ---------- Mix-Ansicht ---------- */
@@ -662,165 +925,284 @@ function edit(fn, keep) { snap(); fn(curMix()); saveMixes(); if (!keep) renderMi
 function addToMix(ids) {
   const ok = ids.map(trk).filter(t => t && t.bpm);
   if (!ok.length) { toast('Nur analysierte Tracks können in den Mix'); return; }
-  edit(m => { for (const t of ok) m.items.push({ u: uid(), tid: t.id }); syncTrans(m); });
+  edit(m => { for (const t of ok) m.items.push({ u: uid(), tid: t.id, mult: 1 }); syncTrans(m); });
   toast(ok.length + (ok.length === 1 ? ' Track' : ' Tracks') + ' im Mix „' + curMix().name + '“');
 }
+const transSum = tr => LANES.filter(l => tr.modes[l.k] && tr.modes[l.k].m !== 'none').map(l => { const md = tr.modes[l.k], M = modeOf(md.m); return l.s + ' ' + M.s + (md.m !== 'man' && M.v != null ? Math.round((md.v ?? M.v) * 100) : ''); }).join(' · ') || 'keine Kurven';
+const presetName = tr => (presetById(tr.preset) || { name: 'Eigene' }).name;
+const DECK = ['#ff2e93', '#14c9d6'], DECKRGB = ['255,46,147', '20,201,214'];
+
 function renderMix() {
   const m = curMix(), L = layout(m);
   $('#mSel').innerHTML = S.mixes.map(x => `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
   if (document.activeElement !== $('#mName')) $('#mName').value = m.name;
-  $('#mAuto').checked = !m.bpm; $('#mBpm').disabled = !m.bpm;
-  if (document.activeElement !== $('#mBpm')) $('#mBpm').value = (m.bpm || L.Bm || 120).toFixed(2);
+  $('#mTempo').value = m.tempo.mode; $('#mBpm').hidden = m.tempo.mode !== 'fixed';
+  if (document.activeElement !== $('#mBpm')) $('#mBpm').value = (m.tempo.bpm || L.Bm || 150).toFixed(2);
+  $('#mKey').checked = m.keylock !== false;
   $('#aPre').innerHTML = allPresets().map(p => `<option value="${p.id}" ${p.id === S.set.aPre ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
   $('#aBars').value = String(S.set.aBars);
   $('#undo').disabled = !hist.u.length; $('#redo').disabled = !hist.r.length;
-  $('#mInfo').textContent = L.ok ? `${m.items.length} Tracks · ${fmtT(L.total)} · ${L.Bm.toFixed(2)} BPM` : m.items.length ? 'Einige Tracks sind noch nicht analysiert' : '';
+  $('#mInfo').textContent = L.ok ? `${m.items.length} Tracks · ${fmtT(L.total)}` : m.items.length ? 'Einige Tracks sind noch nicht analysiert' : '';
   S.selT = clamp(S.selT, 0, Math.max(0, m.trans.length - 1));
-  $('#plist').innerHTML = m.items.length ? m.items.map((it, i) => {
-    const t = trk(it.tid) || { title: '(fehlt)' }, e = L.T[i];
-    const pitch = e ? (e.r - 1) * 100 : 0;
-    let h = `<div class="pi" draggable="true" data-pi="${i}"><span class="nr">${i + 1}</span><div><div class="t">${esc(t.title)}</div><div class="m">${t.bpm ? t.bpm.toFixed(2) : '–'} BPM · <span class="key" style="background:${keyCol(t)}">${camS(t)}</span> · <span style="color:${Math.abs(pitch) > 8 ? 'var(--bad)' : 'inherit'}">${pitch >= 0 ? '+' : ''}${pitch.toFixed(1)} %</span></div></div><button class="x" data-rm="${i}" aria-label="Entfernen">×</button></div>`;
-    if (i < m.items.length - 1) { const tr = m.trans[i], c = compat(t, trk(m.items[i + 1].tid)), x = L.X[i]; h += `<div class="tj ${S.selT === i ? 'cur' : ''}" data-tj="${i}"><span class="dot" style="background:${compatCol(c)}" title="${compatTxt(c)}"></span>${tr.bars} Takte · ${esc((presetById(tr.preset) || { name: 'eigene Kurven' }).name)}${x && x.warn ? ' · <span class="warn">!</span>' : ''}</div>`; }
-    return h;
-  }).join('') : '<div class="empty">Noch leer. Füge Tracks aus der Bibliothek hinzu.</div>';
-  renderEditor(m, L);
-  requestAnimationFrame(() => { drawOverview(); drawEditor(); });
+  if (S.viewFor !== m.id && L.ok && curView === 'mix') { S.viewFor = m.id; requestAnimationFrame(() => m.trans.length ? zoomFit() : zoomAll()); }
+  renderDecks(); renderTrans(m, L); renderList(m, L);
+  requestAnimationFrame(drawAll);
 }
-function renderEditor(m, L) {
-  const el = $('#ed'), i = S.selT;
-  if (m.items.length < 2) { el.innerHTML = '<h3>Übergang</h3><p class="mute">Sobald zwei Tracks im Mix sind, bearbeitest du hier den Übergang: Länge, Mixpunkte und Kurven für jedes Deck.</p>'; return; }
-  const tr = m.trans[i], A = trk(m.items[i].tid), B = trk(m.items[i + 1].tid), x = L.X[i] || {};
-  const c = compat(A, B);
-  const pa = L.T[i], pb = L.T[i + 1];
-  el.innerHTML = `
-  <div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><h3>Übergang ${i + 1} von ${m.trans.length}</h3>
-   <span class="sm"><b style="color:var(--a)">A</b> ${esc(A.title)} → <b style="color:var(--b)">B</b> ${esc(B.title)}</span>
-   <span class="sm" style="color:${compatCol(c)}">${camS(A)} → ${camS(B)} · ${compatTxt(c)}</span>
-   <span class="sm mute">${A.bpm.toFixed(2)} → ${B.bpm.toFixed(2)} BPM${pa ? ` · Pitch A ${((pa.r - 1) * 100).toFixed(1)} %, B ${((pb.r - 1) * 100).toFixed(1)} %` : ''}</span>
-   <span style="margin-left:auto;display:flex;gap:4px"><button class="btn sm" data-nav="-1" ${i ? '' : 'disabled'}>◀</button><button class="btn sm" data-nav="1" ${i < m.trans.length - 1 ? '' : 'disabled'}>▶</button></span></div>
-  ${x.warn ? `<div class="warn">${esc(x.warn)}</div>` : ''}
-  <div class="erow"><span class="lbl">Länge</span>${[4, 8, 16, 32, 64].map(b => `<button class="btn sm ${tr.bars === b ? 'on' : ''}" data-bars="${b}">${b} Takte</button>`).join('')}</div>
-  <div class="erow"><span class="lbl">Mix-Out A</span><button class="btn sm" data-out="-4">◀ Takt</button><button class="btn sm" data-out="-1">◀ Beat</button><span class="val">${x.out != null ? `Takt ${Math.floor(x.out / 4) + 1}${x.out % 4 ? '.' + (x.out % 4 + 1) : ''}${tr.out == null ? ' (auto)' : ''}` : '–'}</span><button class="btn sm" data-out="1">Beat ▶</button><button class="btn sm" data-out="4">Takt ▶</button>${tr.out != null ? '<button class="btn sm" data-out="auto">auto</button>' : ''}</div>
-  <div class="erow"><span class="lbl">Mix-In B</span><button class="btn sm" data-in="-4">◀ Takt</button><button class="btn sm" data-in="-1">◀ Beat</button><span class="val">Takt ${Math.floor(tr.in / 4) + 1}${((tr.in % 4) + 4) % 4 ? '.' + (((tr.in % 4) + 4) % 4 + 1) : ''}</span><button class="btn sm" data-in="1">Beat ▶</button><button class="btn sm" data-in="4">Takt ▶</button></div>
-  <div class="erow"><span class="lbl">Phase B</span><button class="btn sm" data-nud="-10">◀ 10 ms</button><button class="btn sm" data-nud="-1">◀ 1 ms</button><span class="val">${(tr.nudge || 0) >= 0 ? '+' : ''}${tr.nudge || 0} ms</span><button class="btn sm" data-nud="1">1 ms ▶</button><button class="btn sm" data-nud="10">10 ms ▶</button><span class="hint">nur dieser Übergang · Grid von B dauerhaft: <button class="btn sm" data-gb="-0.005">◀ 5 ms</button> <button class="btn sm" data-gb="0.005">5 ms ▶</button></span></div>
-  <div class="erow lanes">${LANES.map(l => `<button class="btn sm ${S.lane === l.k ? 'on' : ''}" data-lane="${l.k}">${l.n}</button>`).join('')}</div>
-  <div class="cvw fig" id="cvw"><canvas id="edCv"></canvas></div>
-  <div class="hint" id="edHint">Klicken fügt einen Punkt hinzu (rastet auf Beats, Shift = frei), Ziehen verschiebt, Doppelklick löscht. Obere Spur Deck A, untere Deck B.</div>
-  <div class="erow" style="margin-top:10px">
-    <button class="btn sm pri" id="eAud">Übergang vorhören</button>
-    <select id="ePre" aria-label="Preset">${allPresets().map(p => `<option value="${p.id}" ${p.id === tr.preset ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select><button class="btn sm" id="eApply">Preset anwenden</button>
-    <button class="btn sm" id="eCopy">Kopieren</button><button class="btn sm" id="ePaste" ${S.clip ? '' : 'disabled'}>Einfügen</button><label class="sm"><input type="checkbox" id="ePastePos" ${S.set.pastePos ? 'checked' : ''}> inkl. Länge &amp; Mixpunkte</label>
-  </div>
-  <div class="erow">
-    <button class="btn sm" id="eAll">Auf alle Übergänge</button><button class="btn sm" id="eReset">Spur zurücksetzen</button>
-    <input type="text" id="pName" placeholder="Name für eigenes Preset" style="width:200px;min-height:32px"><button class="btn sm" id="pSave">Als Preset sichern</button>
-    ${S.presets.find(p => p.id === tr.preset) ? '<button class="btn sm" id="pDel">Preset löschen</button>' : ''}
-  </div>`;
-}
-let OV = null;
-function drawOverview() {
-  const cv = $('#ovCv'); if (!cv || curView !== 'mix') return;
-  const { g, W, H } = setupCv(cv); g.clearRect(0, 0, W, H);
-  const m = curMix(), L = PB.on ? PB.L : layout(m); OV = { L, W };
-  if (!L.ok) { g.fillStyle = '#9a9a9a'; g.font = '14px Segoe UI, system-ui, sans-serif'; g.fillText('Füge mindestens einen analysierten Track hinzu.', 14, H / 2); return; }
-  const k = W / L.total, rh = (H - 22) / 2;
-  L.X.forEach((x, i) => { g.fillStyle = i === S.selT ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.06)'; g.fillRect(x.Ts * k, 18, Math.max(2, (x.Te - x.Ts) * k), H - 18); if (x.warn) { g.fillStyle = '#ff6f7f'; g.fillRect(x.Ts * k, H - 3, (x.Te - x.Ts) * k, 3); } });
-  L.T.forEach((e, i) => {
-    const y = 20 + (i % 2) * rh, x0 = e.S * k, x1 = e.E * k;
-    g.fillStyle = i % 2 ? 'rgba(20,201,214,.14)' : 'rgba(255,46,147,.14)'; g.fillRect(x0, y + 2, x1 - x0, rh - 4);
-    if (e.t.wave) { const W2 = e.t.wave; g.fillStyle = i % 2 ? '#14c9d6' : '#ff2e93';
-      for (let px = Math.floor(x0); px < x1; px++) { const tau = e.ts + (px / k - e.S) * e.r, j = Math.floor(tau * W2.fr); if (j < 0 || j >= W2.pk.length) continue; let p = 0; for (let q = j; q < Math.min(W2.pk.length, j + Math.max(1, Math.round(W2.fr * e.r / k))); q++) p = Math.max(p, W2.pk[q]); const hh = p / 255 * (rh / 2 - 4); g.fillRect(px, y + rh / 2 - hh, 1, hh * 2); } }
-    g.fillStyle = '#ffffff'; g.font = '600 12px Segoe UI, system-ui, sans-serif'; g.save(); g.beginPath(); g.rect(x0, y, x1 - x0, rh); g.clip(); g.fillText((i + 1) + '  ' + e.t.title, x0 + 6, y + 15); g.restore();
-  });
-  g.fillStyle = '#9a9a9a'; g.font = '12px Segoe UI, system-ui, sans-serif';
-  const step = [30, 60, 120, 300, 600, 900][[30, 60, 120, 300, 600, 900].findIndex(s => s * k > 70)] || 1800;
-  for (let s = 0; s < L.total; s += step) { g.fillRect(s * k, 0, 1, 6); g.fillText(fmtT(s), s * k + 3, 13); }
-  const p = pbPos(); g.fillStyle = '#fff'; g.fillRect(p * k, 0, 2, H);
-}
+function drawAll() { drawMini(); drawTL(); updateDecks(); }
 
-/* Übergangs-Editor (Canvas) */
-let ED = null, drag = null;
-function drawEditor(fromLoop) {
-  const cv = $('#edCv'); if (!cv || curView !== 'mix') return;
-  const m = PB.on ? PB.m : curMix(), L = PB.on ? PB.L : layout(m), i = S.selT, x = L.X && L.X[i];
-  if (!L.ok || !x) { const { g, W, H } = setupCv(cv); g.clearRect(0, 0, W, H); return; }
-  const { g, W, H } = setupCv(cv), Pm = L.Pm;
-  const v0 = x.Ts - 8 * Pm, v1 = x.Te + 8 * Pm, k = W / (v1 - v0), X = T => (T - v0) * k;
-  const top = 24, rh = (H - top - 4) / 2;
-  ED = { L, m, x, v0, v1, k, top, rh, W, H, i };
-  g.fillStyle = '#0b0b0b'; g.fillRect(0, 0, W, H);
-  g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(X(x.Ts), top, X(x.Te) - X(x.Ts), H - top);
-  // Master-Beatraster, Takte relativ zum Übergang
-  g.font = '600 12px Segoe UI, system-ui, sans-serif';
-  for (let b = -8; b <= x.len + 8; b++) {
-    const T = x.Ts + b * Pm, px = X(T), bar = b % 4 === 0;
-    g.fillStyle = bar ? 'rgba(255,255,255,.28)' : 'rgba(255,255,255,.09)'; g.fillRect(px, top, 1, H - top);
-    if (bar && (x.len <= 32 || b % 8 === 0)) { g.fillStyle = b >= 0 && b <= x.len ? '#ffffff' : '#666'; g.fillText(String(b / 4 + 1), px + 3, 15); }
-  }
-  const deck = (j, y, col, active) => {
-    const e = L.T[j]; if (!e) return;
-    drawWave(g, e.t, 0, W, y + rh / 2, rh / 2 - 6, px => { const T = v0 + px / k; return T < e.S || T > e.E ? null : e.ts + (T - e.S) * e.r; });
-    g.fillStyle = col; g.fillRect(0, y, 3, rh);
-    // eigenes Grid des Decks (zur Kontrolle der Phase)
-    g.fillStyle = col;
-    for (let b = Math.ceil(((e.ts + (v0 - e.S) * e.r) - e.t0) / e.P); ; b++) { const tau = e.t0 + b * e.P, T = e.S + (tau - e.ts) / e.r; if (T > v1) break; if (T < e.S || T > e.E) continue; g.fillRect(X(T) - .5, y + rh - (b % 4 === 0 ? 10 : 5), 1.5, b % 4 === 0 ? 10 : 5); }
-  };
-  deck(i, top, '#ff2e93'); deck(i + 1, top + rh + 4, '#14c9d6');
-  g.fillStyle = '#ff2e93'; g.fillText('A', 8, top + 16); g.fillStyle = '#14c9d6'; g.fillText('B', 8, top + rh + 20);
-  // Kurven
-  const tr = m.trans[i];
-  for (const l of LANES) {
-    for (const [d, y, col] of [['A', top, '255,46,147'], ['B', top + rh + 4, '20,201,214']]) {
-      const pts = tr.lanes[l.k][d], act = l.k === S.lane;
-      g.strokeStyle = act ? `rgba(${col},1)` : 'rgba(255,255,255,.18)'; g.lineWidth = act ? 2.2 : 1;
-      g.beginPath(); pts.forEach(([u, v], n) => { const px = X(x.Ts + u * (x.Te - x.Ts)), py = y + 6 + (1 - v) * (rh - 12); n ? g.lineTo(px, py) : g.moveTo(px, py); }); g.stroke();
-      if (act) { pts.forEach(([u, v], n) => { const px = X(x.Ts + u * (x.Te - x.Ts)), py = y + 6 + (1 - v) * (rh - 12); g.fillStyle = drag && drag.d === d && drag.n === n ? '#fff' : `rgb(${col})`; g.beginPath(); g.arc(px, py, 5, 0, 7); g.fill(); g.strokeStyle = '#0b0b0b'; g.lineWidth = 1.5; g.stroke(); });
-        const nl = LANES.find(q => q.k === S.lane).d; g.setLineDash([3, 4]); g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 1; g.beginPath(); const yy = y + 6 + (1 - nl) * (rh - 12); g.moveTo(0, yy); g.lineTo(W, yy); g.stroke(); g.setLineDash([]); }
+/* Deck-Regler links (zeigen die Kurvenwerte an der Abspielposition) */
+const KNOBS = [['vol', 'Vol'], ['high', 'Höhen'], ['mid', 'Mitten'], ['low', 'Tiefen'], ['bass', 'Bass'], ['filter', 'Filter']];
+function renderDecks() {
+  const m = curMix(), L = layout(m);
+  $('#decks').innerHTML = `<div class="deck" style="justify-content:center"><div class="sm" style="font-weight:700">${L.ok ? L.Bm.toFixed(2) + ' BPM' : '–'}</div><div class="sm mute">${m.keylock !== false ? 'Keylock an' : 'Keylock aus'}</div></div>` +
+    [0, 1].map(d => `<div class="deck"><div class="dn"><i style="background:${DECK[d]}"></i>Deck ${d + 1}</div><div class="tt2" id="dt${d}">–</div>
+      <div class="knobs">${KNOBS.map(([k, n]) => `<div class="kn"><div class="k" id="k${d}${k}" style="--v:.5;--kc:${laneOf(k).c}"></div><b id="kv${d}${k}">–</b>${n}</div>`).join('')}</div></div>`).join('<div></div>');
+}
+function updateDecks() {
+  const m = PB.on ? PB.m : curMix(), L = PB.on ? PB.L : layout(m); if (!L.ok || !$('#dt0')) return;
+  const T = pbPos();
+  for (let d = 0; d < 2; d++) {
+    let i = -1; L.T.forEach((e, j) => { if (j % 2 === d && T >= e.S && T <= e.E) i = j; });
+    const t = $('#dt' + d); t.textContent = i >= 0 ? (i + 1) + ' · ' + L.T[i].t.title : '–';
+    for (const [k] of KNOBS) {
+      const v = i >= 0 ? laneVal(m, L, i, k, T) : laneOf(k).d, el = $('#k' + d + k), tv = $('#kv' + d + k);
+      el.style.setProperty('--v', i >= 0 ? v : 0);
+      tv.textContent = i < 0 ? '–' : k === 'vol' ? Math.round(v * 100) + '%' : k === 'filter' ? (Math.abs(v - .5) < .01 ? '0' : v < .5 ? 'LP' : 'HP') : v < .02 ? 'Kill' : (dbOf(v) >= 0 ? '+' : '') + dbOf(v).toFixed(0);
     }
   }
-  if (drag && drag.lbl) { g.fillStyle = '#ffffff'; g.font = '600 13px Segoe UI, system-ui, sans-serif'; const tw = g.measureText(drag.lbl).width; const lx = clamp(drag.px + 10, 4, W - tw - 12); g.fillStyle = 'rgba(13,14,17,.85)'; g.fillRect(lx - 4, drag.py - 22, tw + 8, 20); g.fillStyle = '#ffffff'; g.fillText(drag.lbl, lx, drag.py - 7); }
-  const p = pbPos(); if (p >= v0 && p <= v1) { g.fillStyle = '#fff'; g.fillRect(X(p), 0, 2, H); }
 }
-function edHit(ev) {
-  if (!ED) return null; const r = $('#edCv').getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top;
-  const { x, k, v0, top, rh } = ED; const d = py < top + rh + 2 ? 'A' : 'B', y = d === 'A' ? top : top + rh + 4;
-  const pts = ED.m.trans[ED.i].lanes[S.lane][d];
-  let n = -1, best = 12;
-  pts.forEach(([u, v], j) => { const qx = (x.Ts + u * (x.Te - x.Ts) - v0) * k, qy = y + 6 + (1 - v) * (rh - 12), dd = Math.hypot(qx - px, qy - py); if (dd < best) { best = dd; n = j; } });
-  const u = ((px / k + v0) - x.Ts) / (x.Te - x.Ts), v = clamp(1 - (py - y - 6) / (rh - 12), 0, 1);
-  return { d, n, u, v, px, py, pts, inside: u >= 0 && u <= 1 && py > top };
+
+/* Übergangs-Panel */
+// Schnellwahl über erkannte Abschnitte (Kick / Breakdown) – setzt Position bzw. Einstieg
+function secRow(t, mult, kind, label, cur) {
+  if (!t.sec || !t.sec.length) return '';
+  mult = mult || 1;
+  const chips = t.sec.map(sc => { const b = sc.s * 4 * mult; return `<button class="btn sm ${cur === b ? 'on' : ''}" data-sec="${kind}:${b}" title="${sc.kick ? 'Mit Kick' : 'Breakdown'}, Takt ${sc.s + 1}–${sc.e}">${sc.kick ? '' : 'Break '}T${Math.floor(b / 4) + 1}</button>`; }).join('');
+  return `<div class="erow"><span class="lbl" style="margin-left:0">${label}</span>${chips}</div>`;
 }
-function snapUV(h, ev, lo, hi) {
-  let u = clamp(h.u, lo, hi), v = h.v;
-  if (!ev.shiftKey) { const L = ED.x.len; u = clamp(Math.round(u * L) / L, lo, hi); const nl = LANES.find(q => q.k === S.lane).d; for (const s of [0, 1, nl]) if (Math.abs(v - s) < .035) v = s; }
-  return [u, v];
+function renderTrans(m, L) {
+  const el = $('#pTrans');
+  if (m.items.length < 2) { el.innerHTML = '<p class="mute" style="margin:6px 0">Sobald zwei Tracks im Mix sind, gestaltest du hier jeden Übergang: Länge, Position, und für jede Spur einen Modus wie Crossfade oder Swap – oder eigene Kurven direkt auf der Wellenform.</p>'; return; }
+  const i = S.selT, tr = m.trans[i], A = trk(m.items[i].tid), B = trk(m.items[i + 1].tid), x = L.X[i] || {}, c = compat(A, B), pa = L.T[i], pb = L.T[i + 1];
+  const beatTxt = b => `Takt ${Math.floor(b / 4) + 1}${((b % 4) + 4) % 4 ? '.' + (((b % 4) + 4) % 4 + 1) : ''}`;
+  el.innerHTML = `
+  <div class="thead"><h3>Übergang ${i + 1} / ${m.trans.length}</h3>
+    <span class="key" style="background:${keyCol(A)}">${camS(A)}</span><b style="color:${DECK[i % 2]}">${esc(A.title)}</b> →
+    <span class="key" style="background:${keyCol(B)}">${camS(B)}</span><b style="color:${DECK[(i + 1) % 2]}">${esc(B.title)}</b>
+    <span class="sm" style="color:${compatCol(c)}">${compatTxt(c)}</span>
+    <span class="sm mute">${(A.bpm * (m.items[i].mult || 1)).toFixed(2)} → ${(B.bpm * (m.items[i + 1].mult || 1)).toFixed(2)} BPM${L.fixed ? ` · fest ${L.Bm.toFixed(2)} BPM` : x.tA ? ` · Tempo ${x.tA.toFixed(1)} → ${x.tB.toFixed(1)} BPM` : ''}${m.keylock === false ? ' · ohne Keylock' : ''}</span>
+    <span style="margin-left:auto;display:flex;gap:6px"><button class="btn sm pri" id="eAud">Übergang vorhören</button><button class="btn sm" data-nav="-1" ${i ? '' : 'disabled'}>◀</button><button class="btn sm" data-nav="1" ${i < m.trans.length - 1 ? '' : 'disabled'}>▶</button></span></div>
+  ${x.warn ? `<div class="warn">${esc(x.warn)}</div>` : ''}
+  <div class="erow">${[1, 2, 4, 8, 16, 32, 64].map(b => `<button class="btn sm ${tr.bars === b ? 'on' : ''}" data-bars="${b}">${b}</button>`).join('')}<span class="sm mute">Takte</span>
+    <span class="lbl">Position</span><button class="btn sm" data-out="-4">◀ Takt</button><button class="btn sm" data-out="-1">◀ Beat</button><span class="val">${x.out != null ? beatTxt(x.out) : '–'}${tr.out == null ? ' (auto)' : ''}</span><button class="btn sm" data-out="1">Beat ▶</button><button class="btn sm" data-out="4">Takt ▶</button>${tr.out != null ? '<button class="btn sm" data-out="auto">auto</button>' : ''}
+  </div>
+  <div class="erow"><span class="lbl" style="margin-left:0">Einstieg B</span><button class="btn sm" data-in="-4">◀ Takt</button><button class="btn sm" data-in="-1">◀ Beat</button><span class="val">${beatTxt(tr.in)}</span><button class="btn sm" data-in="1">Beat ▶</button><button class="btn sm" data-in="4">Takt ▶</button>
+    <span class="lbl">Phase B</span><button class="btn sm" data-nud="-10">−10</button><button class="btn sm" data-nud="-1">−1</button><span class="val" style="min-width:64px">${(tr.nudge || 0) >= 0 ? '+' : ''}${tr.nudge || 0} ms</span><button class="btn sm" data-nud="1">+1</button><button class="btn sm" data-nud="10">+10</button>
+    <span class="lbl">Grid B</span><button class="btn sm" data-gb="-0.005">−5 ms</button><button class="btn sm" data-gb="0.005">+5 ms</button>
+    <span class="lbl"></span><button class="btn sm" id="eCopy">Kopieren</button><button class="btn sm" id="ePaste" ${S.clip ? '' : 'disabled'}>Einfügen</button><label class="sm"><input type="checkbox" id="ePastePos" ${S.set.pastePos ? 'checked' : ''}> mit Länge &amp; Position</label><button class="btn sm" id="eAll">Auf alle Übergänge</button>
+  </div>
+  ${L.fixed ? '' : `<div class="erow"><span class="lbl" style="margin-left:0">Tempo-Übergang</span>${[['before', 'Vor dem Übergang'], ['in', 'Im Übergang'], ['after', 'Nach dem Übergang']].map(([k, n]) => `<button class="btn sm ${tr.ramp.pos === k ? 'on' : ''}" data-rpos="${k}">${n}</button>`).join('')}
+    ${tr.ramp.pos !== 'in' ? `<span class="lbl">Rampe</span>${[4, 8, 16, 32].map(b => `<button class="btn sm ${tr.ramp.bars === b ? 'on' : ''}" data-rbars="${b}">${b}</button>`).join('')}<span class="sm mute">Takte</span>` : '<span class="hint">Beide Tracks gleichen sich während des Übergangs an.</span>'}</div>`}
+  <div class="erow"><span class="lbl" style="margin-left:0">Echo-Out</span><label class="sw"><input type="checkbox" id="eEcho" ${tr.fx.echo.on ? 'checked' : ''}>${tr.fx.echo.on ? 'an' : 'aus'}</label>
+    ${tr.fx.echo.on ? `<span class="lbl">Start</span><input type="range" id="eEchoAt" min="0" max="100" value="${Math.round(tr.fx.echo.at * 100)}" style="width:110px;accent-color:var(--acc)"><span class="sm" id="eEchoAtV">${Math.round(tr.fx.echo.at * 100)} %</span>
+    <span class="lbl">Echo</span>${[[.5, '1/2'], [.75, '3/4'], [1, '1'], [2, '2']].map(([v, n]) => `<button class="btn sm ${tr.fx.echo.len === v ? 'on' : ''}" data-elen="${v}">${n} Beat</button>`).join('')}
+    <span class="lbl">Feedback</span><input type="range" id="eEchoFb" min="10" max="80" value="${Math.round(tr.fx.echo.fb * 100)}" style="width:110px;accent-color:var(--acc)"><span class="sm" id="eEchoFbV">${Math.round(tr.fx.echo.fb * 100)} %</span>` : '<span class="hint">Track A klingt mit Echo aus – praktisch bei großen Tempo-Sprüngen oder harten Wechseln.</span>'}</div>
+  ${secRow(A, m.items[i].mult, 'out', 'Abschnitte A', x.out)}${secRow(B, m.items[i + 1].mult, 'in', 'Abschnitte B', tr.in)}
+  <div class="cols">
+    <div class="col"><h4>Presets<small>${esc(presetName(tr))}</small></h4>
+      ${allPresets().map(p => `<div class="pre"><button class="opt ${tr.preset === p.id ? 'on' : ''}" data-pre="${p.id}">${esc(p.name)}</button>${p.id.startsWith('u-') ? `<button class="x" data-pdel="${p.id}" title="Preset löschen" aria-label="Preset löschen">×</button>` : ''}</div>`).join('')}
+      <div style="display:flex;gap:4px;margin-top:6px"><input type="text" id="pName" placeholder="Name" style="min-height:32px;width:100%;font-size:13px"><button class="btn sm" id="pSave">Sichern</button></div>
+    </div>
+    ${LANES.map(l => { const md = tr.modes[l.k] || { m: 'none' };
+      return `<div class="col ${S.lane === l.k ? 'act' : ''}"><h4 data-lane="${l.k}"><i style="background:${l.c}"></i>${l.n}<small>${S.lane === l.k ? 'bearbeiten' : ''}</small></h4>
+      ${MODES.map(M => { const on = md.m === M.m, v = md.v ?? M.v;
+        return `<button class="opt ${on ? 'on' : ''}" data-mode="${l.k}:${M.m}">${M.n}${on && M.v != null ? `<span class="pc" id="pc-${l.k}">${Math.round(v * 100)} %</span>` : ''}</button>${on && M.v != null ? `<input type="range" data-rng="${l.k}" min="${M.m.startsWith('swap') ? 1 : 5}" max="${M.m.startsWith('swap') ? 99 : 100}" value="${Math.round(v * 100)}" aria-label="${M.lbl}">` : ''}`; }).join('')}
+      </div>`; }).join('')}
+  </div>
+  <div class="hint" style="margin-top:8px">Auf der Zeitleiste: Punkte ziehen (rastet auf Beats, Umschalt = frei), Klick in den Übergang setzt einen Punkt, die Raute in der Mitte eines Segments biegt die Kurve, Doppelklick löscht. Den lila Reiter oben ziehen verschiebt den Übergang, seine rechte Kante ändert die Länge.</div>`;
 }
-function edDown(ev) {
+function renderList(m, L) {
+  const el = $('#pList');
+  if (!m.items.length) { el.innerHTML = '<div class="empty">Noch leer. Füge Tracks aus der Bibliothek hinzu.</div>'; return; }
+  el.innerHTML = `<div class="scroll"><table class="pl"><thead><tr><th></th><th>Titel</th><th>Artist</th><th>Übergang danach</th><th class="r">Takte</th><th class="r">Länge</th><th>Key</th><th>Match</th><th class="r">BPM</th><th>Faktor</th><th class="r">${m.keylock !== false ? 'Tempo' : 'Pitch'}</th><th></th></tr></thead><tbody>
+  ${m.items.map((it, i) => { const t = trk(it.tid) || { title: '(fehlt)' }, e = L.T[i], tr = m.trans[i], nx = i < m.items.length - 1 ? trk(m.items[i + 1].tid) : null, c = nx ? compat(t, nx) : -2, p0 = e ? (e.rMin - 1) * 100 : 0, p1 = e ? (e.rMax - 1) * 100 : 0, p = Math.abs(p1) > Math.abs(p0) ? p1 : p0;
+    return `<tr draggable="true" data-pi="${i}"><td class="mute">${i + 1}</td><td class="ttl">${esc(t.title)}</td><td class="mute ttl">${esc(t.artist || '')}</td>
+      <td>${tr ? `<span class="tsum" data-tj="${i}">${esc(presetName(tr))} · ${esc(transSum(tr))}</span>` : ''}</td><td class="r">${tr ? tr.bars : ''}</td>
+      <td class="r">${t.dur ? fmtT(t.dur) : '–'}</td><td><span class="key" style="background:${keyCol(t)}">${camS(t)}</span></td>
+      <td>${c > -2 ? `<span class="dot" style="background:${compatCol(c)}" title="${compatTxt(c)}"></span>` : ''}</td>
+      <td class="r">${t.bpm ? (t.gm ? '~' : '') + (t.bpm * (it.mult || 1)).toFixed(2) : '–'}</td>
+      <td><select data-mult="${i}" aria-label="Tempo-Faktor" style="min-height:30px;padding:2px 6px;font-size:13px">${[[.5, '½×'], [1, '1×'], [2, '2×']].map(([v, n]) => `<option value="${v}" ${(it.mult || 1) === v ? 'selected' : ''}>${n}</option>`).join('')}</select></td>
+      <td class="r" style="color:${Math.abs(p) > 8 ? 'var(--bad)' : 'inherit'}" title="Abweichung vom Originaltempo im Mix">${Math.abs(p1 - p0) > 0.05 ? `${p0 >= 0 ? '+' : ''}${p0.toFixed(1)} … ${p1 >= 0 ? '+' : ''}${p1.toFixed(1)} %` : `${p >= 0 ? '+' : ''}${p.toFixed(1)} %`}</td>
+      <td><button class="x" data-rm="${i}" aria-label="Entfernen">×</button></td></tr>`; }).join('')}</tbody></table></div>`;
+}
+
+/* Zeitleiste */
+const VW = { x0: 0, pps: 10 };
+let TG = null, tdrag = null;
+const tlW = () => { const c = $('#tlCv'); return c ? c.getBoundingClientRect().width : 1000; };
+function zoomAt(f, ax) { const T = VW.x0 + ax / VW.pps; VW.pps = clamp(VW.pps * f, 0.3, 600); VW.x0 = T - ax / VW.pps; drawAll(); }
+function zoomFit() { const L = layout(curMix()), x = L.X[S.selT]; if (!x) return zoomAll(); const W = tlW(); if (W < 50) return; const a = L.tOfB(x.bTs - 8), b = L.tOfB(x.bTe + 8); VW.pps = W / Math.max(1, b - a); VW.x0 = a; drawAll(); }
+function zoomAll() { const L = layout(curMix()), W = tlW(); if (W < 50 || !L.ok) return; VW.pps = W / Math.max(10, L.total * 1.02); VW.x0 = 0; drawAll(); }
+function geo(H) { const RUL = 22, HB = 22, gap = 6, TLH = 30, LH = (H - RUL - HB - gap - TLH - 4) / 2, LY = [RUL + HB, RUL + HB + LH + gap], CH = 18; return { RUL, HB, LH, LY, CH, TLY: LY[1] + LH + 4, TLH, cy0: LY.map(y => y + CH + 6), cy1: LY.map(y => y + LH - 10) }; }
+function drawTL() {
+  const cv = $('#tlCv'); if (!cv || curView !== 'mix') return;
+  const { g, W, H } = setupCv(cv), m = PB.on ? PB.m : curMix(), L = PB.on ? PB.L : layout(m), G = geo(H);
+  TG = { W, H, L, m, G };
+  g.fillStyle = '#0b0b0b'; g.fillRect(0, 0, W, H);
+  if (!L.ok) { g.fillStyle = '#9a9a9a'; g.font = '14px Segoe UI, system-ui, sans-serif'; g.fillText(m.items.length ? 'Einige Tracks sind noch nicht analysiert.' : 'Füge Tracks hinzu, um den Mix zu bauen.', 16, H / 2); return; }
+  if (!(VW.pps > 0.05) || !isFinite(VW.pps)) VW.pps = 10; if (!isFinite(VW.x0)) VW.x0 = 0;
+  VW.x0 = clamp(VW.x0, -W / VW.pps * .2, Math.max(0, L.total - W / VW.pps * .8));
+  const X = T => (T - VW.x0) * VW.pps, Pm = L.Pm, vEnd = VW.x0 + W / VW.pps;
+  for (let d = 0; d < 2; d++) { g.fillStyle = `rgba(${DECKRGB[d]},.035)`; g.fillRect(0, G.LY[d], W, G.LH); }
+  // Raster in Master-Schlägen (folgt der Tempo-Spur)
+  const bpx = Pm * VW.pps, bA = Math.floor(L.bOfT(Math.max(0, VW.x0))), bB = Math.ceil(L.bOfT(Math.min(L.total, vEnd)));
+  if (bpx > 3) for (let b = bA; b <= bB; b++) { const isBar = ((b % 4) + 4) % 4 === 0; if (!isBar && bpx < 7) continue; g.fillStyle = isBar ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.03)'; g.fillRect(X(L.tOfB(b)), G.LY[0], 1, G.TLY - G.LY[0]); }
+  // Zeitlineal
+  g.fillStyle = '#141414'; g.fillRect(0, 0, W, G.RUL); g.fillStyle = '#9a9a9a'; g.font = '11px Segoe UI, system-ui, sans-serif';
+  const steps = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600], st = steps.find(s => s * VW.pps > 70) || 900;
+  for (let s = Math.ceil(VW.x0 / st) * st; s < VW.x0 + W / VW.pps; s += st) { if (s < 0) continue; g.fillRect(X(s), G.RUL - 6, 1, 6); g.fillText(fmtT(s), X(s) + 3, 14); }
+  // Clips
+  L.T.forEach((e, i) => {
+    const d = i % 2, y = G.LY[d], a = X(e.S), b = X(e.E); if (b < 0 || a > W) return;
+    g.fillStyle = `rgba(${DECKRGB[d]},.07)`; g.fillRect(a, y, b - a, G.LH);
+    g.fillStyle = `rgba(${DECKRGB[d]},.38)`; g.fillRect(a, y, b - a, G.CH);
+    g.fillStyle = DECK[d]; g.fillRect(a, y, 2, G.LH);
+    const v0 = Math.max(0, a), vw = Math.min(W, b) - v0;
+    drawWave(g, e.t, v0, vw, (G.cy0[d] + G.cy1[d]) / 2, (G.cy1[d] - G.cy0[d]) / 2, px => { const T = VW.x0 + (v0 + px) / VW.pps; return T < e.S || T > e.E ? null : e.tauAt(T); });
+    // Taktnummern des Tracks (in seinen eigenen Schlägen)
+    const barPx = 4 * Pm * VW.pps, every = [1, 2, 4, 8, 16, 32, 64].find(k => k * barPx > 34) || 128;
+    g.font = '10px Segoe UI, system-ui, sans-serif';
+    const lbA = Math.floor((L.bOfT(Math.max(VW.x0, e.S)) - e.off) / 4);
+    for (let k = Math.max(0, Math.ceil(lbA / every) * every); ; k += every) { const T = L.tOfB(k * 4 + e.off); if (T > Math.min(e.E, vEnd)) break; if (T < e.S) continue; const px = X(T); g.fillStyle = 'rgba(255,255,255,.45)'; g.fillRect(px, y + G.CH, 1, 5); g.fillText(String(k + 1), px + 2, y + G.CH + 13); }
+    // Abschnitte: Kick (Deckfarbe) / Breakdown (hell) als Streifen am unteren Rand
+    if (e.t.sec) for (const sc of e.t.sec) {
+      const sa = Math.max(e.S, L.tOfB(sc.s * 4 * e.mult + e.off)), sb = Math.min(e.E, L.tOfB(sc.e * 4 * e.mult + e.off)); if (sb <= sa) continue;
+      const xa = X(sa), xb = X(sb); if (xb < 0 || xa > W) continue;
+      g.fillStyle = sc.kick ? `rgba(${DECKRGB[d]},.75)` : 'rgba(255,255,255,.35)'; g.fillRect(xa, y + G.LH - 6, Math.max(1, xb - xa - 1), 4);
+      if (!sc.kick && xb - xa > 46) { g.fillStyle = 'rgba(255,255,255,.7)'; g.font = '600 10px Segoe UI, system-ui, sans-serif'; g.fillText('Break', Math.max(xa, 0) + 4, y + G.LH - 9); }
+    }
+    g.save(); g.beginPath(); g.rect(a, y, b - a, G.CH); g.clip(); g.fillStyle = '#fff'; g.font = '600 11.5px Segoe UI, system-ui, sans-serif';
+    const lx = Math.max(a, 0) + 6; g.fillStyle = keyCol(e.t); g.fillRect(lx, y + 3, 26, 12); g.fillStyle = '#111'; g.font = '700 9.5px Segoe UI, system-ui, sans-serif'; g.fillText(camS(e.t), lx + 3, y + 12.5);
+    g.fillStyle = '#fff'; g.font = '600 11.5px Segoe UI, system-ui, sans-serif'; g.fillText(`${i + 1}  ${e.t.title}${e.t.artist ? ' – ' + e.t.artist : ''}`, lx + 32, y + 13); g.restore();
+  });
+  // Übergänge
+  const curveY = (d, v) => G.cy0[d] + (1 - v) * (G.cy1[d] - G.cy0[d]);
+  L.X.forEach((x, i) => {
+    const a = X(x.Ts), b = X(x.Te); if (b < -20 || a > W + 20) return;
+    const sel = i === S.selT, tr = m.trans[i], dA = i % 2, dB = (i + 1) % 2;
+    g.fillStyle = sel ? 'rgba(155,44,255,.08)' : 'rgba(155,44,255,.03)'; g.fillRect(a, G.LY[0], b - a, H - G.LY[0]);
+    g.strokeStyle = sel ? '#9b2cff' : 'rgba(155,44,255,.5)'; g.lineWidth = sel ? 2 : 1; g.strokeRect(a + .5, G.LY[0] + .5, b - a - 1, H - G.LY[0] - 2);
+    g.fillStyle = sel ? '#9b2cff' : 'rgba(155,44,255,.55)'; g.beginPath(); g.roundRect ? g.roundRect(a, G.RUL + 2, b - a, G.HB - 4, 4) : g.rect(a, G.RUL + 2, b - a, G.HB - 4); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(b - 5, G.RUL + 6, 2, G.HB - 12);
+    g.save(); g.beginPath(); g.rect(a, G.RUL, b - a - 8, G.HB); g.clip(); g.fillStyle = '#fff'; g.font = '600 11.5px Segoe UI, system-ui, sans-serif';
+    g.fillText(`${i + 1}  ${presetName(tr)} · ${tr.bars} T${x.warn ? '  !' : ''}`, a + 6, G.RUL + 15); g.restore();
+    const order = LANES.filter(l => l.k !== S.lane).concat(sel ? [laneOf(S.lane)] : []);
+    for (const l of order) for (const [side, d] of [['A', dA], ['B', dB]]) {
+      const pts = tr.lanes[l.k][side], act = sel && l.k === S.lane, md = tr.modes[l.k];
+      if (!act && md && md.m === 'none') continue;
+      g.strokeStyle = l.c; g.globalAlpha = act ? 1 : sel ? .55 : .3; g.lineWidth = act ? 2.4 : 1.3;
+      g.beginPath();
+      for (let s = 0; s <= 160; s++) { const u = s / 160, px = a + u * (b - a), py = curveY(d, curveVal(pts, u)); s ? g.lineTo(px, py) : g.moveTo(px, py); }
+      g.stroke(); g.globalAlpha = 1;
+      if (act) {
+        pts.forEach(([u, v], n) => {
+          const px = a + u * (b - a), py = curveY(d, v), on = tdrag && tdrag.k === 'pt' && tdrag.side === side && tdrag.n === n;
+          g.fillStyle = on ? '#fff' : l.c; g.beginPath(); g.arc(px, py, 5.5, 0, 7); g.fill(); g.strokeStyle = '#0b0b0b'; g.lineWidth = 2; g.stroke();
+          if (n > 0 && Math.abs(v - pts[n - 1][1]) > .02 && (u - pts[n - 1][0]) * (b - a) > 22) {
+            const um = (pts[n - 1][0] + u) / 2, mx = a + um * (b - a), my = curveY(d, curveVal(pts, um));
+            g.fillStyle = '#0b0b0b'; g.strokeStyle = l.c; g.lineWidth = 1.5; g.beginPath(); g.moveTo(mx, my - 5); g.lineTo(mx + 5, my); g.lineTo(mx, my + 5); g.lineTo(mx - 5, my); g.closePath(); g.fill(); g.stroke();
+          }
+        });
+      }
+    }
+  });
+  // Tempo-Spur
+  { const y0 = G.TLY, h = G.TLH; g.fillStyle = '#121212'; g.fillRect(0, y0, W, h);
+    let lo = Infinity, hi = -Infinity; for (let px = 0; px <= W; px += 4) { const T = clamp(VW.x0 + px / VW.pps, 0, L.total), v = L.tempoAt(L.bOfT(T)); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    if (hi - lo < 2) { const c = (hi + lo) / 2; lo = c - 1; hi = c + 1; }
+    const ty = v => y0 + h - 5 - (v - lo) / (hi - lo) * (h - 12);
+    g.strokeStyle = '#ffb547'; g.lineWidth = 1.6; g.beginPath();
+    for (let px = 0; px <= W; px += 2) { const T = clamp(VW.x0 + px / VW.pps, 0, L.total), yy = ty(L.tempoAt(L.bOfT(T))); px ? g.lineTo(px, yy) : g.moveTo(px, yy); } g.stroke();
+    g.font = '600 10.5px Segoe UI, system-ui, sans-serif'; g.fillStyle = '#ffb547';
+    for (const e of L.T) { const T = Math.max(e.S, VW.x0) + 0.5; if (T > Math.min(e.E, vEnd) - 1) continue; const v = L.tempoAt(L.bOfT(T)); g.fillText(v.toFixed(1), X(T) + 4, y0 + 11); }
+    for (const x of L.X) if (x.Tr0 != null && x.Tr1 > x.Tr0) { const a = X(x.Tr0), b = X(x.Tr1); if (b < 0 || a > W) continue; g.fillStyle = 'rgba(255,181,71,.12)'; g.fillRect(a, y0, b - a, h); }
+    g.fillStyle = '#666'; g.fillText('BPM', W - 30, y0 + h - 6); }
+  // Echo-Out-Markierung
+  L.X.forEach((x, i) => { const ec = m.trans[i].fx && m.trans[i].fx.echo; if (!ec || !ec.on) return; const T = x.Ts + ec.at * (x.Te - x.Ts), px = X(T); if (px < 0 || px > W) return; const y = G.LY[i % 2]; g.fillStyle = '#c77dff'; g.fillRect(px - 1, y + G.CH, 2, G.LH - G.CH); g.font = '700 10px Segoe UI, system-ui, sans-serif'; g.fillText('ECHO', px + 4, y + G.CH + 26); });
+  if (tdrag && tdrag.lbl) { g.font = '600 12px Segoe UI, system-ui, sans-serif'; const tw = g.measureText(tdrag.lbl).width, lx = clamp(tdrag.px + 12, 4, W - tw - 12), ly = Math.max(16, tdrag.py - 14); g.fillStyle = 'rgba(14,14,14,.9)'; g.fillRect(lx - 5, ly - 14, tw + 10, 20); g.fillStyle = '#fff'; g.fillText(tdrag.lbl, lx, ly); }
+  const p = X(pbPos()); if (p >= 0 && p <= W) { g.fillStyle = '#fff'; g.fillRect(p - 1, 0, 2, H); g.beginPath(); g.moveTo(p - 6, 0); g.lineTo(p + 6, 0); g.lineTo(p, 8); g.fill(); }
+}
+function drawMini() {
+  const cv = $('#miniCv'); if (!cv || curView !== 'mix') return;
+  const { g, W, H } = setupCv(cv), m = PB.on ? PB.m : curMix(), L = PB.on ? PB.L : layout(m);
+  g.fillStyle = '#181818'; g.fillRect(0, 0, W, H); if (!L.ok) return;
+  const k = W / L.total, rh = (H - 8) / 2;
+  L.T.forEach((e, i) => { g.fillStyle = `rgba(${DECKRGB[i % 2]},.55)`; g.fillRect(e.S * k, 4 + (i % 2) * rh, Math.max(1, (e.E - e.S) * k), rh - 2); });
+  L.X.forEach((x, i) => { g.fillStyle = i === S.selT ? '#c77dff' : 'rgba(155,44,255,.7)'; g.fillRect(x.Ts * k, 0, Math.max(2, (x.Te - x.Ts) * k), 3); });
+  const W2 = tlW(), v0 = VW.x0 * k, vw = W2 / VW.pps * k;
+  g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.strokeRect(Math.max(0, v0) + .5, 1, Math.min(W, vw), H - 2);
+  g.fillStyle = '#fff'; g.fillRect(pbPos() * k, 0, 1.5, H);
+}
+function tlHit(ev) {
+  if (!TG || !TG.L.ok) return null;
+  const r = $('#tlCv').getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top, { L, m, G } = TG;
+  const T = VW.x0 + px / VW.pps, X = t => (t - VW.x0) * VW.pps, i = S.selT, x = L.X[i];
+  if (x && m.trans[i]) {
+    const a = X(x.Ts), b = X(x.Te), tr = m.trans[i];
+    for (const [side, d] of [['A', i % 2], ['B', (i + 1) % 2]]) {
+      const pts = tr.lanes[S.lane][side], cy = v => G.cy0[d] + (1 - v) * (G.cy1[d] - G.cy0[d]);
+      for (let n = 0; n < pts.length; n++) {
+        const [u, v] = pts[n]; if (Math.hypot(a + u * (b - a) - px, cy(v) - py) < 9) return { k: 'pt', i, side, n, px, py, T };
+        if (n > 0 && Math.abs(v - pts[n - 1][1]) > .02) { const um = (pts[n - 1][0] + u) / 2; if (Math.hypot(a + um * (b - a) - px, cy(curveVal(pts, um)) - py) < 8) return { k: 'bend', i, side, n, px, py, T }; }
+      }
+    }
+  }
+  if (py >= G.RUL && py < G.RUL + G.HB) for (let j = 0; j < L.X.length; j++) { const a = X(L.X[j].Ts), b = X(L.X[j].Te); if (px >= a && px <= b + 3) return { k: Math.abs(px - b) < 8 ? 'len' : 'move', i: j, px, py, T }; }
+  if (x && py >= G.LY[0]) { const a = X(x.Ts), b = X(x.Te); if (px >= a && px <= b) { const d = py < G.LY[1] ? 0 : 1, side = d === i % 2 ? 'A' : 'B', u = (px - a) / (b - a), v = clamp(1 - (py - G.cy0[d]) / (G.cy1[d] - G.cy0[d]), 0, 1); return { k: 'add', i, side, u, v, px, py, T }; } }
+  for (let j = 0; j < L.X.length; j++) { const a = X(L.X[j].Ts), b = X(L.X[j].Te); if (py >= G.LY[0] && px >= a && px <= b) return { k: 'sel', i: j, px, py, T }; }
+  return { k: 'empty', px, py, T };
+}
+function snapU(u, ev, lo, hi) { const n = TG.L.X[S.selT].len; return clamp(ev.shiftKey ? u : Math.round(u * n) / n, lo, hi); }
+function snapV(v, ev) { if (ev.shiftKey) return v; const d = laneOf(S.lane).d; for (const s of [0, 1, d]) if (Math.abs(v - s) < .035) return s; return v; }
+function markManual(tr) { tr.modes[S.lane] = MD('man'); tr.preset = 'custom'; }
+function tlDown(ev) {
+  const h = tlHit(ev); if (!h) return;
+  $('#tlCv').setPointerCapture(ev.pointerId);
+  const m = curMix();
+  if (h.k === 'sel') { S.selT = h.i; renderMix(); return; }
+  if (h.k === 'empty') { tdrag = { k: 'pan', x: ev.clientX, x0: VW.x0, moved: false, T: h.T }; return; }
   if (PB.on) stop();
-  const h = edHit(ev); if (!h || !h.inside && h.n < 0) return;
-  const tr = curMix().trans[S.selT];
-  if (ev.altKey && h.n > 0 && h.n < h.pts.length - 1) { edit(m => { m.trans[S.selT].lanes[S.lane][h.d].splice(h.n, 1); m.trans[S.selT].preset = 'custom'; }); return; }
-  snap();
-  let n = h.n;
-  if (n < 0) { const pts = tr.lanes[S.lane][h.d]; const [u, v] = snapUV(h, ev, 0.0001, 0.9999); n = pts.findIndex(p => p[0] > u); if (n < 0) n = pts.length - 1; pts.splice(n, 0, [u, v]); }
-  tr.preset = 'custom';
-  drag = { d: h.d, n, px: h.px, py: h.py, lbl: '' };
-  $('#edCv').setPointerCapture(ev.pointerId); edMove(ev);
+  if (h.k === 'move' || h.k === 'len') {
+    if (h.i !== S.selT) { S.selT = h.i; renderTrans(m, layout(m)); }
+    snap(); const L = layout(m); tdrag = { k: h.k, i: h.i, T: h.T, b0: L.bOfT(h.T), out: L.X[h.i].out, bars: m.trans[h.i].bars, bTs: L.X[h.i].bTs, L, px: h.px, py: h.py }; return;
+  }
+  snap(); const tr = m.trans[S.selT];
+  if (h.k === 'add') { const pts = tr.lanes[S.lane][h.side], u = snapU(h.u, ev, 1e-4, 1 - 1e-4); let n = pts.findIndex(p => p[0] > u); if (n < 0) n = pts.length - 1; pts.splice(n, 0, [u, snapV(h.v, ev), 0]); markManual(tr); tdrag = { k: 'pt', side: h.side, n, px: h.px, py: h.py }; tlMove(ev); return; }
+  if (h.k === 'pt') { markManual(tr); tdrag = { k: 'pt', side: h.side, n: h.n, px: h.px, py: h.py }; return; }
+  if (h.k === 'bend') { markManual(tr); const p = tr.lanes[S.lane][h.side][h.n]; tdrag = { k: 'bend', side: h.side, n: h.n, y: ev.clientY, c0: p[2] || 0, px: h.px, py: h.py }; }
 }
-function edMove(ev) {
-  if (!drag) { const h = edHit(ev); $('#edCv').style.cursor = h && h.n >= 0 ? 'grab' : h && h.inside ? 'crosshair' : 'default'; return; }
-  const h = edHit(ev); if (!h) return; h.d = drag.d;
-  const { top, rh } = ED, y = drag.d === 'A' ? top : top + rh + 4;
-  h.v = clamp(1 - (h.py - y - 6) / (rh - 12), 0, 1);
-  const pts = curMix().trans[S.selT].lanes[S.lane][drag.d], n = drag.n, last = pts.length - 1;
-  const lo = n === 0 ? 0 : n === last ? 1 : pts[n - 1][0] + 0.0001, hi = n === 0 ? 0 : n === last ? 1 : pts[n + 1][0] - 0.0001;
-  const [u, v] = snapUV(h, ev, lo, hi); pts[n] = [u, v];
-  const beat = u * ED.x.len;
-  drag.px = h.px; drag.py = h.py; drag.lbl = `${drag.d} · ${LANES.find(l => l.k === S.lane).n} ${laneTxt(S.lane, v)} · Takt ${Math.floor(beat / 4) + 1}.${Math.floor(beat % 4) + 1}`;
-  drawEditor();
+function tlMove(ev) {
+  if (!tdrag) { const h = tlHit(ev), c = $('#tlCv'); if (c) c.style.cursor = !h ? 'default' : h.k === 'pt' || h.k === 'bend' ? 'grab' : h.k === 'len' ? 'ew-resize' : h.k === 'move' ? 'grab' : h.k === 'add' ? 'crosshair' : h.k === 'sel' ? 'pointer' : 'default'; return; }
+  const m = curMix(), r = $('#tlCv').getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top, T = VW.x0 + px / VW.pps;
+  if (tdrag.k === 'pan') { if (Math.abs(ev.clientX - tdrag.x) > 3) tdrag.moved = true; VW.x0 = tdrag.x0 - (ev.clientX - tdrag.x) / VW.pps; drawAll(); return; }
+  if (tdrag.k === 'move') { const step = ev.shiftKey ? 1 : 4, db = Math.round((tdrag.L.bOfT(T) - tdrag.b0) / step) * step; m.trans[tdrag.i].out = tdrag.out + db; tdrag.lbl = `Position ${db >= 0 ? '+' : ''}${db} Beats`; tdrag.px = px; tdrag.py = 40; drawAll(); return; }
+  if (tdrag.k === 'len') { const bars = Math.max(1, Math.round((tdrag.L.bOfT(T) - tdrag.bTs) / 4)); m.trans[tdrag.i].bars = Math.min(128, bars); tdrag.lbl = bars + ' Takte'; tdrag.px = px; tdrag.py = 40; drawAll(); return; }
+  const tr = m.trans[S.selT], pts = tr.lanes[S.lane][tdrag.side], { G, L } = TG, x = L.X[S.selT], d = tdrag.side === 'A' ? S.selT % 2 : (S.selT + 1) % 2;
+  if (tdrag.k === 'bend') { const p = pts[tdrag.n], dir = Math.sign(p[1] - pts[tdrag.n - 1][1]) || 1; p[2] = clamp(tdrag.c0 - dir * (tdrag.y - ev.clientY) / 90, -1, 1); tdrag.lbl = 'Biegung ' + Math.round(p[2] * 100); tdrag.px = px; tdrag.py = py; drawTL(); return; }
+  const n = tdrag.n, last = pts.length - 1, a = (x.Ts - VW.x0) * VW.pps, b = (x.Te - VW.x0) * VW.pps;
+  let u = (px - a) / (b - a), v = clamp(1 - (py - G.cy0[d]) / (G.cy1[d] - G.cy0[d]), 0, 1);
+  const lo = n === 0 ? 0 : n === last ? 1 : pts[n - 1][0] + 1e-4, hi = n === 0 ? 0 : n === last ? 1 : pts[n + 1][0] - 1e-4;
+  u = snapU(u, ev, lo, hi); v = snapV(v, ev); pts[n] = [u, v, pts[n][2] || 0];
+  const beat = u * x.len; tdrag.lbl = `${tdrag.side === 'A' ? 'Deck ' + (S.selT % 2 + 1) : 'Deck ' + ((S.selT + 1) % 2 + 1)} · ${laneOf(S.lane).n} ${laneTxt(S.lane, v)} · Takt ${Math.floor(beat / 4) + 1}.${Math.floor(beat % 4) + 1}`;
+  tdrag.px = px; tdrag.py = py; drawTL();
 }
-function edUp() { if (!drag) return; drag = null; saveMixes(); renderMix(); }
-function edDbl(ev) { const h = edHit(ev); if (h && h.n > 0 && h.n < h.pts.length - 1) edit(m => { m.trans[S.selT].lanes[S.lane][h.d].splice(h.n, 1); m.trans[S.selT].preset = 'custom'; }); }
+function tlUp() {
+  if (!tdrag) return; const t = tdrag; tdrag = null;
+  if (t.k === 'pan') { if (!t.moved) { PB.on ? play(t.T) : (PB.cursor = Math.max(0, t.T), $('#pos').textContent = fmtT(PB.cursor), drawAll()); } return; }
+  saveMixes(); renderMix();
+}
+function tlDbl(ev) { const h = tlHit(ev); if (h && h.k === 'pt') { const pts = curMix().trans[S.selT].lanes[S.lane][h.side]; if (h.n > 0 && h.n < pts.length - 1) edit(m => { m.trans[S.selT].lanes[S.lane][h.side].splice(h.n, 1); markManual(m.trans[S.selT]); }); } }
+function selectTrans(i) { const m = curMix(); S.selT = clamp(i, 0, Math.max(0, m.trans.length - 1)); const L = layout(m), x = L.X[S.selT]; if (x) { const W = tlW(); if ((x.Ts - VW.x0) * VW.pps < 0 || (x.Te - VW.x0) * VW.pps > W) VW.x0 = x.Ts - (W / VW.pps - (x.Te - x.Ts)) / 2; } renderMix(); }
 
 /* ---------- Export ---------- */
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -855,13 +1237,21 @@ async function renderMixFile() {
       const b = new Uint8Array(h.buffer); if (!out) crc = crcUp(crc, b); await emit(b); dataLen += 44; }
     let written = 0;
     const T = 0.891, sc = x => { const a = Math.abs(x); if (a <= T) return x; return Math.sign(x) * (T + (1 - T) * Math.tanh((a - T) / (1 - T))); };
+    // Echo-Fahnen über Abschnittsgrenzen: Vorlauf so wählen, dass das Delay ab Echo-Start mitläuft
+    const echoes = L.X.map((x, k) => { const ec = m.trans[k].fx && m.trans[k].fx.echo; return ec && ec.on ? { st: x.Ts + ec.at * (x.Te - x.Ts), end: x.Te + echoTail(L, x, ec) } : null; }).filter(Boolean);
     for (let c = 0; c < total; c += CH) {
       stat(`Rendere ${fmtT(c)} / ${fmtT(total)}`);
-      const w0 = c - PRE, w1 = Math.min(total, c + CH), len = Math.ceil((w1 - w0) * sr) + 1;
+      let pre = PRE; for (const ec of echoes) if (ec.end > c && ec.st < c) pre = Math.max(pre, Math.min(30, c - ec.st + 0.2));
+      const w0 = c - pre, w1 = Math.min(total, c + CH), len = Math.ceil((w1 - w0) * sr) + 1;
       const ctx = new OfflineAudioContext(2, len, sr), mg = ctx.createGain(); mg.gain.value = gain; mg.connect(ctx.destination);
-      for (const e of L.T) { if (e.E <= Math.max(0, w0) || e.S >= w1) continue; const buf = await decode(e.t.id); schedTrack(ctx, m, L, e.i, buf, Math.max(0, w0), w1, T2 => T2 - w0, mg); }
+      for (const e of L.T) {
+        if (e.E <= Math.max(0, w0) || e.S >= w1) continue;
+        const wb = await warpBuf(e, m.keylock !== false, e.S, e.E, p => stat(`Bereite „${e.t.title}“ vor … ${Math.round(p * 100)} %`));
+        stat(`Rendere ${fmtT(c)} / ${fmtT(total)}`);
+        schedTrack(ctx, m, L, e.i, wb, Math.max(0, w0), w1, T2 => T2 - w0, mg);
+      }
       const out = await ctx.startRendering();
-      const s0 = Math.round(PRE * sr), cnt = Math.min(Math.round(CH * sr), N - written, out.length - s0);
+      const s0 = Math.round(pre * sr), cnt = Math.min(Math.round(CH * sr), N - written, out.length - s0);
       const l = out.getChannelData(0), r = out.getChannelData(1);
       if (enc) {
         const li = new Int16Array(cnt), ri = new Int16Array(cnt);
@@ -960,7 +1350,7 @@ const dz = $('#drop');
 document.addEventListener('dragleave', e => { if (!e.relatedTarget) dz.classList.remove('hot'); });
 document.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) { e.preventDefault(); dz.classList.remove('hot'); if (curView !== 'start') location.hash = 'bibliothek'; importFiles([...e.dataTransfer.files]); } });
 $('#q').oninput = e => { S.q = e.target.value; renderTable(); };
-$('#bpmRange').onchange = e => { S.set.bpmLo = +e.target.value; saveMixes(); toast('Gilt für neue Analysen'); };
+$('#bpmRange').onchange = e => { const [a, b] = e.target.value.split('-').map(Number); S.set.bpmLo = a; S.set.bpmHi = b; saveMixes(); toast('Gilt für neue Analysen – „Ordner analysieren“ wendet ihn auf vorhandene Tracks an'); };
 $('#tLufs').onchange = e => { S.set.lufs = +e.target.value; saveMixes(); renderTable(); renderInsp(); };
 $('#anaF').onclick = () => { const ids = visibleTracks().map(t => t.id); if (!ids.length) return toast('Keine Tracks in diesem Ordner'); enqueue(ids); };
 $('#addSel').onclick = () => { if (!S.picks.size) return toast('Erst Tracks per Häkchen wählen'); addToMix(visibleTracks().filter(t => S.picks.has(t.id)).map(t => t.id)); };
@@ -990,15 +1380,37 @@ $('#insp').addEventListener('click', async e => {
     return;
   }
   if (d.ib) { let b = t.bpm; b = d.ib === 'half' ? b / 2 : d.ib === 'dbl' ? b * 2 : d.ib === 'round' ? Math.round(b) : b + +d.ib; t.bpm = Math.round(clamp(b, 40, 250) * 1000) / 1000; return saveTrack(t); }
-  if (d.ig) { const P = 60 / t.bpm; t.t0 = ((t.t0 + +d.ig) % (4 * P) + 4 * P) % (4 * P); return saveTrack(t); }
-  if (d.id) { const P = 60 / t.bpm; t.t0 = ((t.t0 + +d.id * P) % (4 * P) + 4 * P) % (4 * P); return saveTrack(t); }
+  if (d.ig) { const P = 60 / t.bpm; if (t.gm) t.gm.forEach(mk => mk.t += +d.ig); else t.t0 = ((t.t0 + +d.ig) % (4 * P) + 4 * P) % (4 * P); return saveTrack(t); }
+  if (d.id) { const P = 60 / t.bpm; if (t.gm) t.gm.forEach(mk => mk.b -= +d.id); else t.t0 = ((t.t0 + +d.id * P) % (4 * P) + 4 * P) % (4 * P); return saveTrack(t); }
   if (d.star) { t.rating = t.rating === +d.star ? 0 : +d.star; return saveTrack(t); }
   if (e.target.id === 'iRe') { enqueue([t.id]); return; }
+  if (e.target.id === 'iFlexOff') { const g = gridOf(t, 1); t.t0 = g.bt(0); t.gm = null; return saveTrack(t); }
+  if (e.target.id === 'iRestore') { t.t0 = t.t0A; t.bpm = t.bpmA; t.gm = t.gmA ? clone(t.gmA) : null; return saveTrack(t); }
   if (e.target.id === 'iMix') { addToMix([t.id]); return; }
   if (e.target.id === 'iDel') { if (!e.target.dataset.arm) { e.target.dataset.arm = 1; e.target.textContent = 'Wirklich löschen?'; return; }
     S.tracks = S.tracks.filter(x => x.id !== t.id); await DB.del('tracks', t.id); await DB.del('blobs', t.id); bufCache.delete(t.id);
     for (const m of S.mixes) { m.items = m.items.filter(it => it.tid !== t.id); syncTrans(m); } saveMixes(); S.sel = null; renderFolders(); renderTable(); renderInsp(); return; }
   const ov = e.target.closest('#iOvW'); if (ov && t.wave) { const r = ov.getBoundingClientRect(), T = (e.clientX - r.left) / r.width * t.dur; S.zoomT = Math.max(0, T); if (a.dataset.t === t.id) a.currentTime = T; drawInsp(); }
+});
+$('#insp').addEventListener('pointerdown', e => {
+  if (e.target.id !== 'iZm' || !ZM) return; const t = trk(S.sel); if (!t) return;
+  const r = e.target.getBoundingClientRect(), x = e.clientX - r.left, T = ZM.z0 + x / ZM.W * ZM.span;
+  const k = Math.round(ZM.gr.bAt(T)), xk = (ZM.gr.bt(k) - ZM.z0) / ZM.span * ZM.W;
+  if (Math.abs(xk - x) > 8) return;
+  ZM.drag = { k, x0: e.clientX, t0: ZM.gr.bt(k), lbl: '' }; e.target.setPointerCapture(e.pointerId);
+});
+$('#insp').addEventListener('pointermove', e => {
+  if (e.target.id !== 'iZm' || !ZM) return; const t = trk(S.sel);
+  if (!ZM.drag) { const r = e.target.getBoundingClientRect(), x = e.clientX - r.left, T = ZM.z0 + x / ZM.W * ZM.span, k = Math.round(ZM.gr.bAt(T)); e.target.style.cursor = Math.abs((ZM.gr.bt(k) - ZM.z0) / ZM.span * ZM.W - x) <= 8 ? 'ew-resize' : 'default'; return; }
+  const dt = (e.clientX - ZM.drag.x0) / ZM.W * ZM.span; setMarker(t, ZM.drag.k, ZM.drag.t0 + dt);
+  ZM.gr = gridOf(t, 1);
+  ZM.drag.lbl = `Schlag ${ZM.drag.k + 1}: ${dt >= 0 ? '+' : ''}${(dt * 1000).toFixed(1)} ms`; drawInsp();
+});
+$('#insp').addEventListener('pointerup', () => { if (ZM && ZM.drag) { ZM.drag = null; const t = trk(S.sel); if (t) saveTrack(t); } });
+$('#insp').addEventListener('dblclick', e => {
+  if (e.target.id !== 'iZm' || !ZM) return; const t = trk(S.sel); if (!t || !t.gm) return;
+  const r = e.target.getBoundingClientRect(), x = e.clientX - r.left, T = ZM.z0 + x / ZM.W * ZM.span, k = Math.round(ZM.gr.bAt(T));
+  if (t.gm.some(mk => mk.b === k)) { removeMarker(t, k); saveTrack(t); }
 });
 $('#insp').addEventListener('change', e => {
   const t = trk(S.sel); if (!t) return;
@@ -1014,54 +1426,84 @@ $('#mSel').onchange = e => { stop(); S.set.mix = e.target.value; hist.u = []; hi
 $('#mName').onchange = e => edit(m => m.name = e.target.value.trim() || 'Mein Mix');
 $('#mNew').onclick = () => { stop(); newMix('Mix ' + (S.mixes.length + 1)); hist.u = []; hist.r = []; saveMixes(); renderMix(); };
 $('#mDel').onclick = e => { if (!e.target.dataset.arm) { e.target.dataset.arm = 1; e.target.textContent = 'Sicher?'; setTimeout(() => { e.target.textContent = 'Löschen'; delete e.target.dataset.arm; }, 3000); return; } stop(); S.mixes = S.mixes.filter(m => m.id !== S.set.mix); if (!S.mixes.length) newMix(); S.set.mix = S.mixes[0].id; hist.u = []; hist.r = []; saveMixes(); renderMix(); };
-$('#mAuto').onchange = e => edit(m => m.bpm = e.target.checked ? null : (layout(m).Bm || 124));
-$('#mBpm').onchange = e => { const v = +e.target.value; if (v > 50 && v < 220) edit(m => m.bpm = v); };
+$('#mTempo').onchange = e => { stop(); edit(m => { m.tempo.mode = e.target.value; if (e.target.value === 'fixed' && !m.tempo.bpm) m.tempo.bpm = Math.round(layout(m).Bm * 100) / 100; }); };
+$('#mBpm').onchange = e => { const v = +e.target.value; if (v > 50 && v < 260) { stop(); edit(m => m.tempo.bpm = v); } };
+$('#mKey').onchange = e => { stop(); edit(m => m.keylock = e.target.checked); toast(e.target.checked ? 'Keylock an – die Tonhöhe bleibt erhalten' : 'Keylock aus – die Tonhöhe folgt dem Tempo'); };
 $('#aPre').onchange = e => { S.set.aPre = e.target.value; saveMixes(); };
 $('#aBars').onchange = e => { S.set.aBars = +e.target.value; saveMixes(); };
 $('#aGo').onclick = () => { const p = presetById(S.set.aPre); edit(m => { m.trans = m.trans.map(t => Object.assign(defTrans(p, +S.set.aBars), { key: t.key })); }); toast('Alle Übergänge: ' + p.name + ', ' + S.set.aBars + ' Takte'); };
 $('#undo').onclick = undo; $('#redo').onclick = redo;
 $('#play').onclick = () => { if (PB.on) stop(); else play(PB.cursor >= (layout(curMix()).total || 0) - 0.5 ? 0 : PB.cursor); };
-$('#stop').onclick = () => { stop(); PB.cursor = 0; $('#pos').textContent = fmtT(0); drawOverview(); drawEditor(); };
+$('#stop').onclick = () => { stop(); PB.cursor = 0; $('#pos').textContent = fmtT(0); drawAll(); };
+$('#prevT').onclick = () => selectTrans(S.selT - 1);
+$('#nextT').onclick = () => selectTrans(S.selT + 1);
+$('#zIn').onclick = () => zoomAt(1.5, tlW() / 2); $('#zOut').onclick = () => zoomAt(1 / 1.5, tlW() / 2);
+$('#zFit').onclick = zoomFit; $('#zAll').onclick = zoomAll;
 $('#pAdd').onclick = picker;
-$('#ovw').addEventListener('click', e => {
-  if (!OV || !OV.L.ok) return; const r = e.currentTarget.getBoundingClientRect(), T = (e.clientX - r.left) / r.width * OV.L.total;
-  const xi = OV.L.X.findIndex(x => T >= x.Ts && T <= x.Te);
-  const was = PB.on; if (xi >= 0 && xi !== S.selT) { S.selT = xi; renderMix(); }
-  if (was) play(T); else { PB.cursor = T; $('#pos').textContent = fmtT(T); drawOverview(); drawEditor(); }
-});
-$('#plist').addEventListener('click', e => {
-  const rm = e.target.dataset.rm; if (rm != null) { stop(); edit(m => { m.items.splice(+rm, 1); syncTrans(m); }); return; }
-  const tj = e.target.closest('[data-tj]'); if (tj) { S.selT = +tj.dataset.tj; renderMix(); }
-});
-let dragI = null;
-$('#plist').addEventListener('dragstart', e => { const p = e.target.closest('[data-pi]'); if (!p) return; dragI = +p.dataset.pi; p.classList.add('dragging'); e.dataTransfer.setData('text/plain', 'x'); });
-$('#plist').addEventListener('dragover', e => { if (dragI != null) e.preventDefault(); });
-$('#plist').addEventListener('drop', e => { e.preventDefault(); const p = e.target.closest('[data-pi]'); if (dragI == null || !p) return; const to = +p.dataset.pi, from = dragI; dragI = null; if (to === from) return renderMix(); stop(); edit(m => { const [it] = m.items.splice(from, 1); m.items.splice(to, 0, it); syncTrans(m); }); });
-$('#plist').addEventListener('dragend', () => { dragI = null; document.querySelectorAll('.pi.dragging').forEach(x => x.classList.remove('dragging')); });
-$('#ed').addEventListener('click', e => {
-  const d = e.target.dataset, i = S.selT; if (e.target.disabled) return;
-  if (d.nav) { S.selT = clamp(i + +d.nav, 0, curMix().trans.length - 1); return renderMix(); }
+document.querySelector('.tabs').addEventListener('click', e => { const t = e.target.dataset.tab; if (!t) return; S.tab = t; document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); $('#pTrans').hidden = t !== 'trans'; $('#pList').hidden = t !== 'list'; });
+// Zeitleiste
+const tlc = $('#tlCv');
+tlc.addEventListener('pointerdown', tlDown); tlc.addEventListener('pointermove', tlMove);
+tlc.addEventListener('pointerup', tlUp); tlc.addEventListener('pointercancel', tlUp); tlc.addEventListener('dblclick', tlDbl);
+tlc.addEventListener('wheel', e => { e.preventDefault(); const r = tlc.getBoundingClientRect(); if (e.ctrlKey || e.metaKey) zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left); else { VW.x0 += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) / VW.pps; drawAll(); } }, { passive: false });
+// Minimap
+let miniDrag = false;
+const miniGo = e => { const L = layout(curMix()); if (!L.ok) return; const r = $('#miniCv').getBoundingClientRect(), T = (e.clientX - r.left) / r.width * L.total; VW.x0 = T - tlW() / VW.pps / 2; drawAll(); };
+$('#miniCv').addEventListener('pointerdown', e => { miniDrag = true; $('#miniCv').setPointerCapture(e.pointerId); miniGo(e); });
+$('#miniCv').addEventListener('pointermove', e => { if (miniDrag) miniGo(e); });
+$('#miniCv').addEventListener('pointerup', () => miniDrag = false);
+// Übergangs-Panel
+$('#pTrans').addEventListener('click', e => {
+  const btn = e.target.closest('button,input,h4'); if (!btn || btn.disabled) return;
+  const d = btn.dataset, i = S.selT;
+  if (d.nav) return selectTrans(i + +d.nav);
   if (d.lane) { S.lane = d.lane; return renderMix(); }
+  if (d.mode) { const [k, md] = d.mode.split(':'); S.lane = k; return edit(m => { const tr = m.trans[i], old = tr.modes[k] || {}, M = modeOf(md); tr.modes[k] = { m: md, v: old.m === md ? old.v : M.v }; if (md !== 'man') tr.lanes[k] = genLane(k, tr.modes[k]); tr.preset = 'custom'; }); }
+  if (d.pre) { const p = presetById(d.pre); if (p) edit(m => applyPreset(m.trans[i], p)); return; }
+  if (d.pdel) { S.presets = S.presets.filter(p => p.id !== d.pdel); DB.put('kv', { id: 'presets', v: S.presets }); if (S.set.aPre === d.pdel) S.set.aPre = 'b-swap'; return renderMix(); }
   if (d.bars) return edit(m => m.trans[i].bars = +d.bars);
+  if (d.rpos) { stop(); return edit(m => m.trans[i].ramp.pos = d.rpos); }
+  if (d.rbars) { stop(); return edit(m => m.trans[i].ramp.bars = +d.rbars); }
+  if (d.elen) return edit(m => m.trans[i].fx.echo.len = +d.elen);
+  if (d.sec) { const [kind, b] = d.sec.split(':'); return edit(m => { if (kind === 'out') m.trans[i].out = +b; else m.trans[i].in = +b; }); }
   if (d.out) return edit(m => { const L = layout(m); m.trans[i].out = d.out === 'auto' ? null : (L.X[i] ? L.X[i].out : 0) + +d.out; });
   if (d.in) return edit(m => m.trans[i].in += +d.in);
   if (d.nud) return edit(m => m.trans[i].nudge = (m.trans[i].nudge || 0) + +d.nud);
   if (d.gb) { const t = trk(curMix().items[i + 1].tid); t.t0 = t.t0 + +d.gb; if (t.t0 < 0) t.t0 += 4 * 60 / t.bpm; return saveTrack(t); }
-  const id = e.target.id;
-  if (id === 'eAud') { const L = layout(curMix()), x = L.X[i]; if (x) play(x.Ts - 4 * L.Pm, x.Te + 4 * L.Pm); return; }
-  if (id === 'eApply') { const p = presetById($('#ePre').value); if (p) edit(m => { m.trans[i].lanes = clone(p.lanes); m.trans[i].preset = p.id; if (p.bars) m.trans[i].bars = p.bars; }); return; }
-  if (id === 'eCopy') { const m = curMix(), L = layout(m), tr = m.trans[i], A = trk(m.items[i].tid), x = L.X[i]; const nB = Math.floor((A.dur - A.t0) / (60 / A.bpm)); S.clip = { lanes: clone(tr.lanes), bars: tr.bars, in: tr.in, nudge: tr.nudge || 0, auto: tr.out == null, fromEnd: x ? nB - x.out : null, preset: tr.preset }; toast('Übergang kopiert'); return renderMix(); }
-  if (id === 'ePaste' && S.clip) { const c = S.clip; edit(m => { const tr = m.trans[i]; tr.lanes = clone(c.lanes); tr.preset = c.preset; if (S.set.pastePos) { tr.bars = c.bars; tr.in = c.in; tr.nudge = c.nudge; if (c.auto || c.fromEnd == null) tr.out = null; else { const A = trk(m.items[i].tid), nB = Math.floor((A.dur - A.t0) / (60 / A.bpm)); tr.out = Math.max(0, nB - c.fromEnd); } } }); toast('Übergang eingefügt'); return; }
-  if (id === 'ePastePos') { S.set.pastePos = e.target.checked; saveMixes(); return; }
-  if (id === 'eAll') { const tr = curMix().trans[i]; edit(m => m.trans.forEach((t, j) => { if (j !== i) { t.lanes = clone(tr.lanes); t.preset = tr.preset; t.bars = tr.bars; } })); toast('Kurven und Länge auf alle Übergänge übertragen'); return; }
-  if (id === 'eReset') { const l = LANES.find(q => q.k === S.lane); return edit(m => { m.trans[i].lanes[S.lane] = { A: flat(l.d), B: flat(l.d) }; m.trans[i].preset = 'custom'; }); }
-  if (id === 'pSave') { const n = $('#pName').value.trim(); if (!n) { toast('Bitte einen Namen eingeben'); $('#pName').focus(); return; } const tr = curMix().trans[i]; const p = { id: 'u-' + uid(), name: n, lanes: clone(tr.lanes), bars: tr.bars }; S.presets.push(p); DB.put('kv', { id: 'presets', v: S.presets }); edit(m => m.trans[i].preset = p.id); toast('Preset „' + n + '“ gesichert'); return; }
-  if (id === 'pDel') { const pid = curMix().trans[i].preset; S.presets = S.presets.filter(p => p.id !== pid); DB.put('kv', { id: 'presets', v: S.presets }); if (S.set.aPre === pid) S.set.aPre = 'b-swap'; edit(m => m.trans[i].preset = 'custom'); return; }
+  const id = btn.id;
+  if (id === 'eAud') { const L = layout(curMix()), x = L.X[i]; if (x) play(L.tOfB(x.bTs - 16), L.tOfB(Math.min(x.bTe + 16, (x.r1 || x.bTe) + 8))); return; }
+  if (id === 'eCopy') { const m = curMix(), L = layout(m), tr = m.trans[i], A = trk(m.items[i].tid), x = L.X[i]; const nB = Math.floor(gridOf(A, m.items[i].mult).bAt(A.dur)); S.clip = { lanes: clone(tr.lanes), modes: clone(tr.modes), fx: clone(tr.fx), ramp: clone(tr.ramp), bars: tr.bars, in: tr.in, nudge: tr.nudge || 0, auto: tr.out == null, fromEnd: x ? nB - x.out : null, preset: tr.preset }; toast('Übergang kopiert'); return renderMix(); }
+  if (id === 'ePaste' && S.clip) { const c = S.clip; edit(m => { const tr = m.trans[i]; tr.lanes = clone(c.lanes); tr.modes = clone(c.modes); tr.fx = clone(c.fx || FX0()); tr.preset = c.preset; if (S.set.pastePos) { tr.bars = c.bars; tr.in = c.in; tr.nudge = c.nudge; if (c.ramp) tr.ramp = clone(c.ramp); if (c.auto || c.fromEnd == null) tr.out = null; else { const A = trk(m.items[i].tid), nB = Math.floor(gridOf(A, m.items[i].mult).bAt(A.dur)); tr.out = Math.max(0, nB - c.fromEnd); } } }); toast('Übergang eingefügt'); return; }
+  if (id === 'ePastePos') { S.set.pastePos = btn.checked; saveMixes(); return; }
+  if (id === 'eEcho') { const on = btn.checked; edit(m => { m.trans[i].fx.echo.on = on; m.trans[i].preset = 'custom'; }); return; }
+  if (id === 'eAll') { const tr = curMix().trans[i]; edit(m => m.trans.forEach((t, j) => { if (j !== i) { t.lanes = clone(tr.lanes); t.modes = clone(tr.modes); t.fx = clone(tr.fx); t.ramp = clone(tr.ramp); t.preset = tr.preset; t.bars = tr.bars; } })); toast('Kurven und Länge auf alle Übergänge übertragen'); return; }
+  if (id === 'pSave') { const n = $('#pName').value.trim(); if (!n) { toast('Bitte einen Namen eingeben'); $('#pName').focus(); return; } const tr = curMix().trans[i]; const p = { id: 'u-' + uid(), name: n, modes: clone(tr.modes), lanes: clone(tr.lanes), fx: clone(tr.fx), bars: tr.bars }; S.presets.push(p); DB.put('kv', { id: 'presets', v: S.presets }); edit(m => m.trans[i].preset = p.id); toast('Preset „' + n + '“ gesichert'); }
 });
-$('#ed').addEventListener('pointerdown', e => { if (e.target.id === 'edCv') edDown(e); });
-$('#ed').addEventListener('pointermove', e => { if (e.target.id === 'edCv') edMove(e); });
-$('#ed').addEventListener('pointerup', edUp); $('#ed').addEventListener('pointercancel', edUp);
-$('#ed').addEventListener('dblclick', e => { if (e.target.id === 'edCv') edDbl(e); });
+$('#pTrans').addEventListener('pointerdown', e => { if (e.target.dataset.rng || e.target.id === 'eEchoAt' || e.target.id === 'eEchoFb') snap(); });
+$('#pTrans').addEventListener('input', e => {
+  const id = e.target.id; if (id !== 'eEchoAt' && id !== 'eEchoFb') return;
+  const ec = curMix().trans[S.selT].fx.echo, v = +e.target.value / 100;
+  if (id === 'eEchoAt') { ec.at = v; $('#eEchoAtV').textContent = e.target.value + ' %'; } else { ec.fb = v; $('#eEchoFbV').textContent = e.target.value + ' %'; }
+  drawAll();
+});
+$('#pTrans').addEventListener('change', e => { if (e.target.id === 'eEchoAt' || e.target.id === 'eEchoFb') saveMixes(); });
+$('#pTrans').addEventListener('input', e => {
+  const k = e.target.dataset.rng; if (!k) return;
+  const tr = curMix().trans[S.selT]; tr.modes[k].v = +e.target.value / 100; tr.lanes[k] = genLane(k, tr.modes[k]); tr.preset = 'custom';
+  const pc = $('#pc-' + k); if (pc) pc.textContent = e.target.value + ' %'; S.lane = k; drawAll();
+});
+$('#pTrans').addEventListener('change', e => { if (e.target.dataset.rng) { saveMixes(); renderMix(); } });
+// Playlist
+$('#pList').addEventListener('change', e => { const k = e.target.dataset.mult; if (k == null) return; stop(); edit(m => { m.items[+k].mult = +e.target.value; }); });
+$('#pList').addEventListener('click', e => {
+  const rm = e.target.dataset.rm; if (rm != null) { stop(); edit(m => { m.items.splice(+rm, 1); syncTrans(m); }); return; }
+  const tj = e.target.closest('[data-tj]'); if (tj) { document.querySelector('[data-tab="trans"]').click(); selectTrans(+tj.dataset.tj); zoomFit(); }
+});
+let dragI = null;
+$('#pList').addEventListener('dragstart', e => { const p = e.target.closest('[data-pi]'); if (!p) return; dragI = +p.dataset.pi; p.classList.add('dragging'); e.dataTransfer.setData('text/plain', 'x'); });
+$('#pList').addEventListener('dragover', e => { if (dragI != null) e.preventDefault(); });
+$('#pList').addEventListener('drop', e => { e.preventDefault(); const p = e.target.closest('[data-pi]'); if (dragI == null || !p) return; const to = +p.dataset.pi, from = dragI; dragI = null; if (to === from) return renderMix(); stop(); edit(m => { const [it] = m.items.splice(from, 1); m.items.splice(to, 0, it); syncTrans(m); }); });
+$('#pList').addEventListener('dragend', () => { dragI = null; document.querySelectorAll('.pl tr.dragging').forEach(x => x.classList.remove('dragging')); });
 $('#rGo').onclick = renderMixFile;
 $('#rDl').onclick = () => { if (lastFile && lastFile.blob) saveFile(lastFile.name, lastFile.blob); };
 $('#rShow').onclick = () => { if (lastFile && lastFile.path) NATIVE.showInFolder(lastFile.path); };
@@ -1073,7 +1515,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === ' ' && curView === 'mix') { e.preventDefault(); $('#play').click(); }
 });
 window.addEventListener('hashchange', route);
-const ro = new ResizeObserver(() => { if (curView === 'mix') { drawOverview(); drawEditor(); } else { drawInsp(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) drawHero(); } });
+const ro = new ResizeObserver(() => { if (curView === 'mix') { drawAll(); } else { drawInsp(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) drawHero(); } });
 ro.observe(document.body);
 
 /* ---------- Start ---------- */
@@ -1084,8 +1526,9 @@ ro.observe(document.body);
   const kv = await DB.all('kv'), get = k => (kv.find(x => x.id === k) || {}).v;
   S.mixes = get('mixes') || []; S.presets = get('presets') || []; Object.assign(S.set, get('settings') || {});
   if (!S.mixes.length) newMix('Mein Mix');
-  for (const m of S.mixes) syncTrans(m);
-  $('#bpmRange').value = String(S.set.bpmLo); $('#tLufs').value = String(S.set.lufs);
+  for (const m of S.mixes) { fixMix(m); syncTrans(m); }
+  if (!S.set.bpmHi) { S.set.bpmLo = 140; S.set.bpmHi = 220; } // neuer Standard: schnelle Tracks
+  $('#bpmRange').value = S.set.bpmLo + '-' + S.set.bpmHi; if (!$('#bpmRange').value) $('#bpmRange').value = '140-220'; $('#tLufs').value = String(S.set.lufs);
   if (NATIVE) { document.documentElement.classList.add('native'); try { $('#ver').textContent = '7evenMIX ' + await NATIVE.version() + ' für Windows'; } catch { } }
   else { const w = $('#rFmt option[value="wav"]'); if (w) w.textContent = 'WAV 16 Bit (ZIP)'; }
   renderFolders(); route();

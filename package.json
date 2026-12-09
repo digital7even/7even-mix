@@ -1,7 +1,7 @@
 {
   "name": "7even-mix",
   "productName": "7evenMIX",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Komplette DJ-Mixe planen, beatgenau überblenden und als MP3 oder WAV rendern.",
   "main": "src/main.js",
   "author": "digital7even",

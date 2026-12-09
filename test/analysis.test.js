@@ -2,7 +2,7 @@
 // Prüft die Analyse mit synthetischen Tracks: Tempo, Beatgrid, Downbeat und Tonart.
 const test = require('node:test');
 const assert = require('node:assert');
-const { analyze } = require('../src/ui/analysis.js');
+const { analyze, stretch } = require('../src/ui/analysis.js');
 
 function synth(bpm, t0, bars, root, minor, sr = 44100) {
   const P = 60 / bpm, dur = t0 + bars * 4 * P + 2, n = Math.floor(dur * sr);
@@ -30,9 +30,11 @@ const cases = [
   { bpm: 122.5, t0: 0.8, root: 7, minor: false }
 ];
 
-for (const c of cases) {
-  test(`${c.bpm} BPM, Downbeat ${c.t0} s`, () => {
-    const r = analyze(synth(c.bpm, c.t0, 64, c.root, c.minor), 44100, { bpmLo: 80 });
+const fast = [140, 150, 174, 190, 200, 218].map((bpm, i) => ({ bpm, t0: [0.2, 0.3, 1.2, 0.1, 0.6, 0.15][i], root: 9, minor: true, fast: true }));
+
+for (const c of cases.concat(fast)) {
+  test(`${c.bpm} BPM, Downbeat ${c.t0} s${c.fast ? ' (Bereich 140–220)' : ''}`, () => {
+    const r = analyze(synth(c.bpm, c.t0, c.fast ? 96 : 64, c.root, c.minor), 44100, c.fast ? { bpmLo: 140, bpmHi: 220 } : { bpmLo: 80 });
     assert.ok(Math.abs(r.bpm - c.bpm) < 0.02, `BPM ${r.bpm}`);
     const P = 60 / c.bpm;
     let err = ((r.t0 - c.t0) % P + P) % P; if (err > P / 2) err -= P;
@@ -44,3 +46,36 @@ for (const c of cases) {
     assert.strictEqual(r.wave.pk.length, r.wave.lo.length);
   });
 }
+
+test('Keylock: Tempo ändert sich, Tonhöhe bleibt', () => {
+  const sr = 44100, n = sr * 8, x = new Float32Array(n);
+  for (let i = 0; i < n; i++) x[i] = Math.sin(2 * Math.PI * 440 * i / sr);
+  for (const r of [0.9, 1.06, 1.15]) {
+    const [y] = stretch([x], r);
+    assert.ok(Math.abs(y.length - n / r) < 2, 'Länge');
+    let zc = 0; for (let i = sr; i < y.length - sr; i++) if (y[i - 1] < 0 && y[i] >= 0) zc++;
+    const f = zc / ((y.length - 2 * sr) / sr);
+    assert.ok(Math.abs(f - 440) < 3, `Tonhöhe ${f.toFixed(1)} Hz bei Rate ${r}`);
+  }
+});
+
+test('Flex-Grid: Tempo-Rampe 150 → 153 BPM wird erkannt und genau abgebildet', () => {
+  const sr = 44100, fn = b => b < 160 ? 150 : b < 288 ? 150 + 3 * (b - 160) / 128 : 153, beats = [];
+  let t = 0.1; for (let b = 0; b < 480; b++) { beats.push(t); t += 60 / fn(b); }
+  const n = Math.ceil((t + 2) * sr), L = new Float32Array(n);
+  let seed = 3; const rnd = () => ((seed = seed * 16807 % 2147483647) / 2147483647) * 2 - 1;
+  for (const bt of beats) { const s = Math.floor(bt * sr); for (let i = 0; i < 0.3 * sr && s + i < n; i++) { const x = i / sr; L[s + i] += Math.sin(2 * Math.PI * (50 * x + 120 * (1 - Math.exp(-x * 25)) / 25)) * Math.exp(-x * 7) * 0.8 + (i < 60 ? rnd() * 0.6 : 0); } }
+  const r = analyze([L, L], sr, { bpmLo: 140, bpmHi: 220 });
+  assert.ok(r.gm && r.gm.length >= 2, 'kein Flex-Grid erkannt');
+  const g = r.gm, bt = b => { let i = 0; while (i < g.length - 2 && b > g[i + 1].b) i++; const a = g[i], c = g[i + 1]; return a.t + (b - a.b) * (c.t - a.t) / (c.b - a.b); };
+  // Schlagnummer 0 des Rasters dem passenden echten Schlag zuordnen
+  const base = beats.findIndex(x => Math.abs(x - bt(0)) < 0.1);
+  let mx = 0; for (let k = base + 8; k < beats.length - 20; k++) mx = Math.max(mx, Math.abs(bt(k - base) - beats[k]));
+  assert.ok(mx < 0.006, `max. Abweichung ${(mx * 1000).toFixed(1)} ms`);
+});
+
+test('Festes Tempo bleibt festes Raster (kein Flex-Grid)', () => {
+  const r = analyze(synth(155, 0.2, 96, 9, true), 44100, { bpmLo: 140, bpmHi: 220 });
+  assert.strictEqual(r.gm, null);
+  assert.ok(Array.isArray(r.sec) && r.sec.length >= 1);
+});

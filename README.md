@@ -28,22 +28,33 @@ Für Windows 10 und 11 · läuft komplett lokal · keine Anmeldung</p>
 - Die Audiodateien bleiben, wo sie sind; 7evenMIX merkt sich nur den Pfad
 
 **Analyse**
-- Tempo (BPM), Beatgrid und Downbeat
+- Tempo (BPM), Beatgrid und Downbeat – optimiert für schnelle Musik von 140 bis 220 BPM, wahlweise 70–140, 80–160 oder 90–180
 - Tonart in klassischer, Camelot- und Open-Key-Schreibweise
 - Lautheit (LUFS integriert), Peak und automatischer Gain-Ausgleich auf eine Ziel-Lautheit
 - Energie-Einschätzung von 1 bis 10
 - Farbige Wellenform (Bässe, Mitten, Höhen) mit Grid-Kontrolle über 4 Takte
+- **Flex-Grid:** Tracks mit Tempowechsel werden erkannt und bekommen ein Grid mit Markern, das dem Tempoverlauf folgt
+- Abschnitte: Kick-Passagen und Breakdowns werden markiert und als Sprungpunkte für Übergänge angeboten
 
 **Selbst nachjustieren**
 - BPM in 0,01-Schritten, halbieren, verdoppeln, runden
 - Beatgrid millisekundengenau verschieben, Downbeat um einzelne Beats versetzen
+- Flex-Grid-Marker per Ziehen setzen oder verschieben, per Doppelklick entfernen, mit einem Klick zurück zum festen Grid
 
 **Mix-Editor**
-- Alle Tracks laufen synchron zu einem Master-Tempo (automatisch oder fest)
-- Übergänge über 4, 8, 16, 32 oder 64 Takte; Mix-Out und Mix-In takt- oder beatgenau
+- Studio-Zeitleiste mit zwei Decks: Tracks wechseln sich ab, jeder Übergang ist ein eigener Bereich mit Reiter
+- Übersicht über den ganzen Mix, Zoom (Strg + Mausrad) und Scrollen mit dem Mausrad
+- Deck-Regler zeigen an der Abspielposition Lautstärke, Höhen, Mitten, Tiefen, Bass und Filter
+- **Tempo-Spur:** Das Mix-Tempo folgt den Tracks und steigt oder fällt in einer Rampe über 4 bis 32 Takte – vor, während oder nach dem Übergang. Alternativ ein festes Tempo für den ganzen Mix
+- Pro Track Faktor ½× oder 2× (Half- und Double-Time) für große Tempounterschiede
+- **Keylock:** Die Tonhöhe bleibt beim Angleichen des Tempos erhalten, auch in Tempo-Rampen (abschaltbar)
+- Übergänge über 1 bis 64 Takte; Länge und Position direkt auf der Zeitleiste ziehen oder takt- und beatgenau einstellen
 - Phasenkorrektur pro Übergang in Millisekunden
-- Kurven für **Lautstärke, Bass, Tiefen, Mitten, Höhen und Filter**, getrennt für beide Decks, direkt auf den Wellenformen gezeichnet
-- Presets: Bass-Swap, Smooth Blend, 3-Band-Staffel, Filter-Fade, Quick Cut
+- Für jede Spur – **Lautstärke, Bass, Tiefen, Mitten, Höhen, Filter** – ein Modus: Keine, Crossfade, Einblenden, Ausblenden, Swap, Swap-Fade oder Manuell, jeweils mit einstellbarer Länge bzw. Position
+- Eigene Kurven direkt auf den Wellenformen: Punkte setzen und ziehen, Segmente per Raute biegen
+- **Echo-Out:** Track A mit Beat-synchronem Echo (½, ¾, 1 oder 2 Beats, einstellbares Feedback) ausklingen lassen
+- Übergänge mit einem Klick an einen Breakdown oder Kick-Einsatz von Track A bzw. B legen
+- Presets: Bass-Swap, Crossfade, Höhen zuerst, Bass zuerst, Filter-Fade, Echo-Out, Quick Cut
 - Eigene Presets speichern, Übergänge kopieren und einfügen – auf Wunsch mit Länge und Mixpunkten
 - Ein Preset mit einem Klick auf alle Übergänge des Sets legen
 - Harmonie-Anzeige zwischen zwei Tracks und Warnung bei überlappenden Übergängen
@@ -69,8 +80,8 @@ Ohne Installation geht es mit `7evenMIX-<Version>-portable.exe`: einfach herunte
 
 1. **Bibliothek:** Tracks hineinziehen. Die Analyse startet automatisch.
 2. **Prüfen:** Einen Track anklicken und im Grid-Ausschnitt kontrollieren, ob die Linien auf den Kicks liegen. Falls nicht: Grid oder Downbeat verschieben.
-3. **Mix-Editor:** Tracks hinzufügen, per Drag & Drop sortieren, unter *Auto-Mix* ein Preset und die Taktlänge wählen.
-4. **Feinschliff:** Einen Übergang auswählen, Spur wählen (z. B. *Bass*) und die Kurve auf der Wellenform anpassen. Mit *Übergang vorhören* direkt kontrollieren.
+3. **Mix-Editor:** Tracks hinzufügen, unter *Playlist* per Drag & Drop sortieren, unter *Automix* ein Preset und die Taktlänge wählen.
+4. **Feinschliff:** Einen Übergang anklicken. Unten pro Spur einen Modus wählen (z. B. *Bass → Swap 50 %*) oder auf der Zeitleiste eigene Kurven zeichnen. Unter *Tempo-Übergang* festlegen, wann sich das Tempo zum nächsten Track hin bewegt. Mit *Übergang vorhören* direkt kontrollieren.
 5. **Rendern:** Format wählen, *Rendern* klicken, Speicherort angeben.
 
 | Tastenkürzel | Funktion |
@@ -78,17 +89,21 @@ Ohne Installation geht es mit `7evenMIX-<Version>-portable.exe`: einfach herunte
 | Leertaste | Abspielen / Pause im Mix-Editor |
 | Strg + Z | Rückgängig |
 | Strg + Y / Strg + Umschalt + Z | Wiederholen |
-| Umschalt beim Ziehen | Kurvenpunkt frei setzen (ohne Raster) |
+| Strg + Mausrad | Zeitleiste zoomen |
+| Mausrad | Zeitleiste scrollen |
+| Umschalt beim Ziehen | Kurvenpunkt oder Übergang frei setzen (ohne Raster) |
+| Raute in der Segmentmitte ziehen | Kurve biegen |
 | Doppelklick auf Punkt | Kurvenpunkt löschen |
 
 ![Bibliothek](docs/screenshot-library.png)
 
 ## Gut zu wissen
 
-- **Tonhöhe:** Beim Angleichen des Tempos ändert sich die Tonhöhe mit, wie bei einem Player mit ausgeschaltetem Master Tempo. Key-Lock ist in Arbeit.
+- **Keylock:** Ist im Mix-Editor standardmäßig an. Beim Abspielen rechnet 7evenMIX die Tracks kurz vor. Ohne Keylock ändert sich die Tonhöhe mit dem Tempo, wie bei einem Plattenspieler.
+- **Tempo-Spur:** Die BPM-Kurve unter den Decks zeigt das Mix-Tempo. Am besten klingen Sets, in denen das Tempo von Track zu Track schrittweise steigt; für große Sprünge eignen sich Echo-Out oder der ½×/2×-Faktor.
 - **Datenschutz:** Alle Analysen und Renderings laufen auf deinem Rechner. Es werden keine Daten übertragen.
 - **Gespeicherte Daten** (Bibliothek, Mixe, Presets) liegen im Benutzerprofil unter `%APPDATA%\7evenMIX`. Werden Audiodateien verschoben, findet 7evenMIX sie nicht mehr; dann den Track einfach neu hinzufügen.
-- Die Analyse ist für Musik mit festem Tempo ausgelegt (House, Techno, Pop, Hip-Hop …). Bei Tracks mit Tempowechseln das Grid manuell prüfen.
+- Die Analyse ist für Musik mit festem Tempo ausgelegt (Hardstyle, Hardcore, Drum & Bass, Techno, House …). Für langsamere Musik in der Bibliothek einen anderen BPM-Bereich wählen. Tracks mit Tempowechsel erhalten automatisch ein Flex-Grid (in der Bibliothek mit „~“ vor dem BPM-Wert gekennzeichnet).
 
 ## Selbst bauen
 
