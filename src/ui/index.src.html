@@ -150,10 +150,12 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .lib{max-width:1400px;margin:0 auto;padding:0 max(4vw,16px) 60px}
 .libhead{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:8px 0 14px}
 .libhead h2{font-size:clamp(24px,2.6vw,32px);margin-right:auto}
-.libgrid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px}
+.libgrid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px}
 .folders{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:8px;align-self:start}
 .fo{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:7px;cursor:pointer;min-height:40px}
-.fo:hover{background:var(--p2)}.fo.cur{background:var(--p3)}.fo.drop{outline:2px dashed var(--acc)}
+.fo:hover{background:var(--p2)}.fhead{padding:12px 10px 6px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}.fhead:first-child{padding-top:4px}
+.fo.ep{padding-left:30px}.fo.ser{font-weight:600}.fo .tw{width:14px;display:inline-flex;color:var(--mute)}.fo .fx{min-height:26px;padding:0 6px;opacity:.6}.fo .fx:hover{opacity:1}
+.newEp{margin:4px 0 6px 30px;min-height:30px;font-size:12.5px;color:#c9a7ff;background:transparent;border-style:dashed}.fo.cur{background:var(--p3)}.fo.drop{outline:2px dashed var(--acc)}
 .fo .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fo .c{color:var(--mute);font-size:13px}
 .fadd{display:flex;gap:6px;margin-top:8px}.fadd input{flex:1;width:100%}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
@@ -180,7 +182,7 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
 @media(max-width:760px){.libgrid{grid-template-columns:minmax(0,1fr)}.folders{display:flex;flex-wrap:wrap;gap:4px}.fo{flex:0 0 auto}.fadd{flex-basis:100%}}
 </style>
 <section class="lib" id="bibliothek">
-  <div class="libhead"><h2 class="sm mute" style="font-size:14px;font-weight:600">Bibliothek</h2>
+  <div class="libhead"><h2 class="sm mute" style="font-size:14px;font-weight:600">Tracks &amp; Playlists</h2>
     <label class="sm mute">BPM-Bereich <select id="bpmRange"><option value="140-220">140–220 (schnell)</option><option value="90-180">90–180</option><option value="80-160">80–160</option><option value="70-140">70–140</option></select></label>
     <label class="sm mute">Ziel-Lautheit <select id="tLufs"><option value="-9">−9 LUFS</option><option value="-11">−11 LUFS</option><option value="-12">−12 LUFS</option><option value="-14">−14 LUFS</option></select></label>
   </div>
@@ -263,6 +265,9 @@ details.fold>summary small{color:var(--mute);font-weight:500}
 .ef select{min-height:34px;padding:4px 8px;font-size:14px}
 .stp{display:flex;align-items:center;gap:2px}.stp .btn{min-width:32px;padding:4px 6px}.stp b{min-width:92px;text-align:center;font-size:14px}
 .lanes6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding-bottom:6px}
+.podg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pc{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.pc h4{margin:0;font:600 15px var(--head);display:flex;align-items:center;gap:8px}.pc .erow{margin:2px 0}
+@media(max-width:900px){.podg{grid-template-columns:1fr}}
 .ln{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
 .ln.act{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}.ln h4{margin:0;font:600 13px var(--body);display:flex;align-items:center;gap:6px}.ln h4 i{width:10px;height:3px;border-radius:2px}.ln h4 small{margin-left:auto;color:var(--mute);font-weight:500}
 .ln select{min-height:32px;padding:3px 6px;font-size:13px;width:100%}.ln input[type=range]{width:100%;accent-color:var(--acc)}
@@ -340,9 +345,11 @@ table.pl{width:100%;border-collapse:collapse;font-size:14px}
     <span class="mute sm" id="mInfo"></span>
     <div class="grp" style="padding:3px 6px"><button class="btn sm" id="zOut" title="Herauszoomen">−</button><button class="btn sm" id="zFit">Übergang</button><button class="btn sm" id="zAll">Alles</button><button class="btn sm" id="zIn" title="Hineinzoomen">+</button></div>
   </div>
-  <div class="tabs"><button class="on" data-tab="trans">Übergang</button><button data-tab="list">Playlist</button></div>
+  <div class="tabs"><button class="on" data-tab="trans">Übergang</button><button data-tab="list">Playlist</button><button data-tab="pod" hidden>Podcast</button></div>
   <section class="panel" id="pTrans"></section>
   <section class="panel" id="pList" hidden></section>
+  <section class="panel" id="pPod" hidden></section>
+  <input type="file" id="podFile" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aif,.aiff" hidden>
   <div class="render">
     <h3>Mix rendern</h3>
     <select id="rFmt" aria-label="Format"><option value="mp3-320">MP3 320 kbit/s</option><option value="mp3-256">MP3 256 kbit/s</option><option value="mp3-192">MP3 192 kbit/s</option><option value="wav">WAV 16 Bit</option></select>
@@ -364,6 +371,11 @@ const NATIVE = window.native || null; // Desktop-Brücke (Windows/Linux)
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const IC = { // Linien-Icons für dynamisch erzeugte Buttons
+  l: '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>',
+  r: '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>',
+  x: '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>'
+};
 const fmtT = s => { if (!isFinite(s)) return '–'; s = Math.max(0, s); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = Math.floor(s % 60); return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
 const clone = o => JSON.parse(JSON.stringify(o));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -415,7 +427,7 @@ function partsOf(t, mult) {
 const needsCheck = () => false; // Abschnitte sind vorerst nur intern (Standard-Übergang am Ende des letzten Climax)
 const partsState = t => !t || !t.bpm ? 'none' : !t.parts ? 'missing' : needsCheck(t) ? 'check' : 'ok';
 /* ---------- Einstellungen ---------- */
-const SETD = { outDev: '', latHint: 'interactive', latMs: 0, saveMode: 'ask', saveDir: '', beta: false };
+const SETD = { outDev: '', latHint: 'interactive', latMs: 0, saveMode: 'ask', saveDir: '', beta: false, podcast: false };
 const setv = k => S.set[k] ?? SETD[k];
 async function outDevices() {
   try { const l = await navigator.mediaDevices.enumerateDevices(); return l.filter(d => d.kind === 'audiooutput' && d.deviceId !== 'communications'); } catch { return []; }
@@ -439,6 +451,10 @@ async function showSettings() {
       <div class="row"><label><input type="radio" name="sSave" value="dir" ${setv('saveMode') === 'dir' ? 'checked' : ''}> Immer in diesen Ordner</label><span class="sm" id="sDirTxt" style="overflow-wrap:anywhere;flex:1">${esc(setv('saveDir') || 'noch kein Ordner gewählt')}</span><button class="btn sm" id="sDirPick" ${NATIVE && NATIVE.pickFolder ? '' : 'disabled'}>Ordner wählen …</button></div>
       <div class="hint">Gilt für gerenderte Mixe und Tracklisten. Vorhandene Dateien werden nie überschrieben – es wird dann „(2)“ angehängt.</div>
     </section>
+    <section><h4>Podcast</h4>
+      <div class="row"><label class="sw"><input type="checkbox" id="sPod" ${setv('podcast') ? 'checked' : ''}>Podcast-Funktionen anzeigen</label></div>
+      <div class="hint">Intro und Outro für jeden Mix sowie eine Sprachspur mit automatischem Absenken der Musik (Ducking). Im Mix-Editor erscheint dann der Reiter „Podcast“.</div>
+    </section>
     <section><h4>Beta-Funktionen</h4>
       <div class="row"><label class="sw"><input type="checkbox" id="sBeta" ${setv('beta') ? 'checked' : ''}>Beta-Funktionen aktivieren</label></div>
       <div class="betaw"><span style="display:inline-flex;vertical-align:-3px;margin-right:4px"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14.5 13.5h-13z"/><path d="M8 6.8v3M8 11.9v.1"/></svg></span>Beta-Funktionen sind noch ungetestet und können Fehler enthalten. Nutze sie nur, wenn du neue Funktionen vorab ausprobieren möchtest.</div>
@@ -454,6 +470,7 @@ async function showSettings() {
   host.querySelector('#sLat').onchange = e => { S.set.latMs = clamp(Math.round(+e.target.value || 0), -300, 300); e.target.value = S.set.latMs; saveMixes(); };
   host.querySelectorAll('[name="sSave"]').forEach(r => r.onchange = async () => { S.set.saveMode = r.value; if (r.value === 'dir' && !setv('saveDir')) await pickDir(); saveMixes(); });
   host.querySelector('#sDirPick').onclick = pickDir;
+  host.querySelector('#sPod').onchange = e => { S.set.podcast = e.target.checked; saveMixes(); if (!S.set.podcast && S.tab === 'pod') S.tab = 'trans'; podTabs(); if (curView === 'mix') renderMix(); };
   host.querySelector('#sBeta').onchange = e => { S.set.beta = e.target.checked; saveMixes(); document.documentElement.classList.toggle('beta', S.set.beta); showSettings(); };
   async function pickDir() { const d = await NATIVE.pickFolder(setv('saveDir')); if (d) { S.set.saveDir = d; S.set.saveMode = 'dir'; const t = host.querySelector('#sDirTxt'); if (t) t.textContent = d; const r = host.querySelector('[name="sSave"][value="dir"]'); if (r) r.checked = true; saveMixes(); } else if (!setv('saveDir')) { S.set.saveMode = 'ask'; const r = host.querySelector('[name="sSave"][value="ask"]'); if (r) r.checked = true; } }
 }
@@ -530,19 +547,33 @@ async function readID3(file) {
     return out;
   } catch { return {}; }
 }
+/* Ein Track kann in mehreren Playlists/Folgen liegen (t.folders). Ordner: kind 'dj' (Playlist), 'series' (Podcast-Serie), 'episode' (Folge, parent = Serie). */
+const inF = (t, fid) => !!(t && t.folders && t.folders.includes(fid));
+const fold = id => S.folders.find(f => f.id === id);
+const isPl = id => { const f = fold(id); return !!f && f.kind !== 'series'; };
+const fLabel = f => !f ? '' : f.kind === 'episode' ? `${(fold(f.parent) || {}).name || 'Podcast'} – ${f.name}` : f.name;
+// Aus einer Playlist/Folge entfernen; liegt der Track danach nirgends mehr, wird er komplett gelöscht
+async function removeFromFolder(ids, fid) {
+  const gone = [];
+  for (const id of ids) { const t = trk(id); if (!t) continue; t.folders = (t.folders || []).filter(x => x !== fid); if (!t.folders.length) gone.push(id); else await DB.put('tracks', t); }
+  for (const m of S.mixes) if (m.pl === fid) { const set = new Set(ids); m.items = m.items.filter(it => !set.has(it.tid)); syncTrans(m); }
+  saveMixes(); if (gone.length) await deleteTracks(gone); else { renderFolders(); renderTable(); renderInsp(); }
+  return gone.length;
+}
+async function addToFolder(ids, fid) { for (const id of ids) { const t = trk(id); if (t && !inF(t, fid)) { (t.folders = t.folders || []).push(fid); await DB.put('tracks', t); } } renderFolders(); renderTable(); }
 const nextPos = () => S.tracks.reduce((a, t) => Math.max(a, t.pos ?? t.added ?? 0), 0) + 1;
 async function importFiles(files) {
-  const ids = [];
+  const ids = []; let linked = 0;
   for (const f of files) {
     if (!/^audio\//.test(f.type) && !/\.(mp3|wav|flac|aiff?|m4a|ogg|aac)$/i.test(f.name)) continue;
     const id = uid(), tag = await readID3(f);
     const base = f.name.replace(/\.[^.]+$/, ''), m = base.split(' - ');
-    const t = { id, pos: nextPos(), file: f.name, size: f.size, title: tag.title || (m.length > 1 ? m.slice(1).join(' - ') : base), artist: tag.artist || (m.length > 1 ? m[0] : ''), folder: S.folder === 'all' ? null : S.folder, added: Date.now(), status: 'neu', rating: 0, comment: '', gain: 0 };
+    const t = { id, pos: nextPos(), file: f.name, size: f.size, title: tag.title || (m.length > 1 ? m.slice(1).join(' - ') : base), artist: tag.artist || (m.length > 1 ? m[0] : ''), folders: isPl(S.folder) ? [S.folder] : [], added: Date.now(), status: 'neu', rating: 0, comment: '', gain: 0 };
     const path = NATIVE && NATIVE.pathFor ? NATIVE.pathFor(f) : '';
-    if (path) { if (S.tracks.some(x => x.path === path)) continue; t.path = path; } else await DB.put('blobs', { id, data: f });
+    if (path) { const ex = S.tracks.find(x => x.path === path); if (ex) { if (isPl(S.folder) && !inF(ex, S.folder)) { (ex.folders = ex.folders || []).push(S.folder); await DB.put('tracks', ex); linked++; } continue; } t.path = path; } else await DB.put('blobs', { id, data: f });
     await DB.put('tracks', t); S.tracks.push(t); ids.push(id);
   }
-  if (!ids.length) { toast('Keine unterstützten Audiodateien gefunden'); return; }
+  if (!ids.length) { if (linked) { renderFolders(); renderTable(); toast(linked + (linked === 1 ? ' Track war schon in der Bibliothek und wurde hinzugefügt' : ' Tracks waren schon in der Bibliothek und wurden hinzugefügt')); } else toast('Keine unterstützten Audiodateien gefunden'); return; }
   toast(ids.length + (ids.length === 1 ? ' Track hinzugefügt' : ' Tracks hinzugefügt'));
   renderFolders(); enqueue(ids);
 }
@@ -587,27 +618,38 @@ const COLS = [
 ];
 function visibleTracks() {
   const q = S.q.trim().toLowerCase();
-  let a = S.tracks.filter(t => S.folder === 'all' || (S.folder === 'none' ? !t.folder : t.folder === S.folder));
+  let a = S.tracks.filter(t => S.folder === 'all' || (S.folder === 'none' ? !(t.folders || []).length : inF(t, S.folder)));
   if (q) a = a.filter(t => [t.title, t.artist, t.file, camS(t), keyName(t), t.bpm && t.bpm.toFixed(1), t.comment].join(' ').toLowerCase().includes(q));
   const k = S.sort.k, d = S.sort.d;
   const val = t => k === 'pos' ? (t.pos ?? t.added) : k === 'key' ? (cam(t) ? cam(t).n * 2 + (cam(t).l === 'B') : 99) : k === 'title' ? (t.title || '').toLowerCase() : k === 'gain' ? autoGain(t) : t[k] ?? -1e9;
   return a.sort((x, y) => { const u = val(x), v = val(y); return (u > v ? 1 : u < v ? -1 : 0) * d; });
 }
 function renderFolders() {
-  const cnt = id => S.tracks.filter(t => id === 'all' || (id === 'none' ? !t.folder : t.folder === id)).length;
-  const row = (id, n, del) => `<div class="fo${S.folder === id ? ' cur' : ''}" data-f="${id}"><span class="n">${esc(n)}</span><span class="c">${cnt(id)}</span>${del ? `<button class="btn sm" data-fdel="${id}" title="Playlist löschen" style="min-height:28px;padding:0 7px"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button>` : ''}</div>`;
-  $('#folders').innerHTML = `<div class="sm mute" style="padding:4px 10px 6px;font-weight:600">Playlists</div>` + S.folders.map(f => row(f.id, f.name, 1)).join('') +
-    `<form class="fadd" id="fadd"><input type="text" id="fname" placeholder="Neue Playlist" aria-label="Neue Playlist"><button class="btn sm">+</button></form>` +
-    `<div class="sm mute" style="padding:12px 10px 6px;font-weight:600">Bibliothek</div>` + row('all', 'Alle Tracks') + row('none', 'Ohne Playlist');
+  const cnt = id => S.tracks.filter(t => id === 'all' || (id === 'none' ? !(t.folders || []).length : inF(t, id))).length;
+  const del = id => `<button class="btn sm fx" data-fdel="${id}" title="Löschen" aria-label="Löschen">${IC.x}</button>`;
+  const row = (id, n, d, cls = '') => `<div class="fo${S.folder === id ? ' cur' : ''} ${cls}" data-f="${id}"><span class="n">${esc(n)}</span><span class="c">${cnt(id)}</span>${d ? del(id) : ''}</div>`;
+  const head = (t, extra = '') => `<div class="fhead">${t}${extra}</div>`;
+  const dj = S.folders.filter(f => !f.kind || f.kind === 'dj'), ser = S.folders.filter(f => f.kind === 'series');
+  S.fOpen = S.fOpen || {};
+  $('#folders').innerHTML =
+    head('Tracks &amp; Playlists') + row('all', 'Alle Tracks') + (cnt('none') ? row('none', 'Ohne Playlist') : '') +
+    head('DJ Sets') + dj.map(f => row(f.id, f.name, 1)).join('') +
+    `<form class="fadd" data-kind="dj"><input type="text" name="n" placeholder="Neue Playlist" aria-label="Neue Playlist"><button class="btn sm" aria-label="Anlegen">+</button></form>` +
+    head('Podcasts') + ser.map(sr => { const eps = S.folders.filter(f => f.kind === 'episode' && f.parent === sr.id), open = S.fOpen[sr.id] !== false;
+      return `<div class="fo ser" data-ser="${sr.id}"><span class="tw">${open ? '▾' : '▸'}</span><span class="n">${esc(sr.name)}</span><span class="c" title="${eps.length} ${eps.length === 1 ? 'Folge' : 'Folgen'}">${eps.length}</span>${del(sr.id)}</div>` +
+        (open ? eps.map(f => row(f.id, f.name, 1, 'ep')).join('') + `<button class="btn sm ep newEp" data-newep="${sr.id}">+ Neue Folge hinzufügen</button>` : ''); }).join('') +
+    `<form class="fadd" data-kind="series"><input type="text" name="n" placeholder="Neue Podcast-Serie" aria-label="Neue Podcast-Serie"><button class="btn sm" aria-label="Anlegen">+</button></form>`;
+  $('#folders').querySelectorAll('.tw').forEach(x => x.outerHTML = `<span class="tw">${x.textContent === '▾' ? '<svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px"><path d="M4 6l4 4 4-4"/></svg>' : '<svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px"><path d="M6 4l4 4-4 4"/></svg>'}</span>`);
 }
 function renderWizLib() {
   const el = $('#wizLib'); if (!el) return; const m = curMix(), f = S.folders.find(x => x.id === S.folder);
-  el.innerHTML = f ? `Playlist <b style="color:#fff">„${esc(f.name)}“</b> – Dateien hierher ziehen oder über „Tracks hinzufügen“ wählen. Mit „Weiter“ wird sie zum Mix${S.mixes.find(x => x.pl === f.id) ? ' „' + esc(S.mixes.find(x => x.pl === f.id).name) + '“' : ''}.`
-    : S.folders.length ? 'Wähle links eine Playlist für deinen Mix – oder lege unter „Neue Playlist“ eine an.' : 'Lege links unter „Neue Playlist“ eine Playlist für deinen Mix an und zieh deine Dateien hinein.';
+  el.innerHTML = f && f.kind === 'episode' ? `Folge <b style="color:#fff">„${esc(f.name)}“</b> aus „${esc((fold(f.parent) || {}).name || '')}“ – Dateien hierher ziehen oder über „Tracks hinzufügen“ wählen. Intro, Outro und Sprachclips legst du im Mix unter „Podcast“ fest.`
+    : f ? `Playlist <b style="color:#fff">„${esc(f.name)}“</b> – Dateien hierher ziehen oder über „Tracks hinzufügen“ wählen. Mit „Weiter“ wird sie zum Mix${S.mixes.find(x => x.pl === f.id) ? ' „' + esc(S.mixes.find(x => x.pl === f.id).name) + '“' : ''}.`
+    : S.folders.length ? 'Wähle links eine Playlist oder Podcast-Folge – oder lege unter „DJ Sets“ eine neue Playlist bzw. unter „Podcasts“ eine Serie an.' : 'Lege links unter „Neue Playlist“ eine Playlist für deinen Mix an und zieh deine Dateien hinein.';
 }
 function renderSelBar() {
-  const n = [...S.picks].filter(id => trk(id)).length, inPl = S.folder !== 'all' && S.folder !== 'none';
-  $('#selBar').innerHTML = n ? `<span class="sm" style="font-weight:600">${n} ausgewählt</span><button class="btn" id="addSel">Zum Mix</button>${inPl ? '<button class="btn" id="unPl">Aus Playlist entfernen</button>' : ''}<button class="btn" id="delSel" style="color:var(--bad)">${n === visibleTracks().length && n > 1 ? 'Alle löschen' : 'Löschen'}</button>`
+  const n = [...S.picks].filter(id => trk(id)).length, inPl = isPl(S.folder);
+  $('#selBar').innerHTML = n ? `<span class="sm" style="font-weight:600">${n} ausgewählt</span><button class="btn" id="addSel">Zum Mix</button><button class="btn" id="delSel" style="color:var(--bad)" title="${inPl ? 'Entfernt die Tracks aus dieser Playlist. Liegen sie in keiner anderen Playlist oder Folge, werden sie komplett gelöscht.' : 'Löscht die Tracks komplett aus allen Playlists und Folgen.'}">${n === visibleTracks().length && n > 1 ? (inPl ? 'Alle entfernen' : 'Alle löschen') : (inPl ? 'Entfernen' : 'Löschen')}</button>`
     : `<span class="hint">Häkchen setzen, um mehrere Tracks zu verschieben oder zu löschen</span>`;
 }
 function renderTable() {
@@ -638,7 +680,7 @@ function renderTable() {
 }
 function renderInsp() {
   const t = trk(S.sel); const el = $('#insp');
-  if (!t) { el.innerHTML = ''; return; }
+  if (!t || (curView === 'lib' && !visibleTracks().includes(t))) { el.innerHTML = ''; return; } // nur Tracks der gewählten Playlist zeigen
   const P = t.bpm ? 60 / t.bpm : 0;
   el.innerHTML = `<div class="insp" ${curView === 'parts' ? 'style="margin-top:0"' : ''}>
   ${curView === 'parts' ? `<div class="ihead" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px"><span class="sm mute">Liegen die roten Linien (Taktanfang) und die weißen Linien genau am Anfang der Kicks?</span><button class="btn pri" id="iGridOk">${t.gridOk ? 'Geprüft' : 'Grid stimmt'} <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg> – nächster Track</button></div>` : ''}
@@ -664,10 +706,10 @@ function renderInsp() {
   <div class="ctl"><label>Downbeat</label><button class="btn sm" data-id="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>1 Beat</button><button class="btn sm" data-id="1">1 Beat<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><span class="hint">wenn „1“ nicht auf dem Taktanfang liegt</span></div>` : ''}
   <div class="ctl"><label>Gain-Korrektur</label><input type="number" id="iGain" step="0.5" value="${t.gain || 0}" aria-label="Gain dB"><span class="hint">dB zusätzlich zum Auto-Gain (${t.lufs != null ? (autoGain(t) >= 0 ? '+' : '') + autoGain(t).toFixed(1) + ' dB gesamt' : 'nach Analyse'})</span></div>
   <div class="ctl"><label>Bewertung</label><span class="stars">${[1, 2, 3, 4, 5].map(i => `<button data-star="${i}" class="${i <= (t.rating || 0) ? 'on' : ''}" aria-label="${i} Sterne">★</button>`).join('')}</span></div>
-  <div class="ctl"><label>Playlist</label><select id="iFold"><option value="">Ohne Playlist</option>${S.folders.map(f => `<option value="${f.id}" ${t.folder === f.id ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</select>
+  <div class="ctl"><label>Playlists</label>${(t.folders || []).map(fold).filter(Boolean).map(f => `<span class="ptag" style="background:var(--p3);color:#ddd">${esc(fLabel(f))}</span>`).join(' ') || '<span class="hint">keiner zugeordnet</span>'}<select id="iFold" style="min-height:32px"><option value="">+ Hinzufügen zu …</option>${S.folders.filter(f => f.kind !== 'series' && !inF(t, f.id)).map(f => `<option value="${f.id}">${esc(fLabel(f))}</option>`).join('')}</select></div>
     <label>Kommentar</label><input type="text" id="iCom" value="${esc(t.comment || '')}" style="flex:1 1 200px"></div>
   ${t.path ? `<div class="ctl"><label>Datei</label><span class="sm mute" style="overflow-wrap:anywhere">${esc(t.path)}</span></div>` : ''}
-  <div class="ctl"><button class="btn sm" id="iRe">Neu analysieren</button>${t.t0A != null ? '<button class="btn sm" id="iRestore">Grid aus Analyse</button>' : ''}<button class="btn sm" id="iMix" ${t.bpm ? '' : 'disabled'}>Zum Mix hinzufügen</button><button class="btn sm" id="iDel">Track löschen</button></div>
+  <div class="ctl"><button class="btn sm" id="iRe">Neu analysieren</button>${t.t0A != null ? '<button class="btn sm" id="iRestore">Grid aus Analyse</button>' : ''}<button class="btn sm" id="iMix" ${t.bpm ? '' : 'disabled'}>Zum Mix hinzufügen</button><button class="btn sm" id="iDel">${isPl(S.folder) && curView === 'lib' ? 'Aus Playlist entfernen' : 'Track löschen'}</button></div>
   </div>`;
   drawInsp();
 }
@@ -838,7 +880,7 @@ function syncTrans(m) {
   for (const t of m.trans) if (t.key) { arch[t.key] = t; outOf[t.key.split('>')[0]] = t; }
   m.trans = m.items.slice(0, -1).map((it, i) => {
     const key = it.u + '>' + m.items[i + 1].u; let t = arch[key];
-    if (!t) { const base = outOf[it.u]; t = base ? Object.assign(clone(base), { key, in: 0, nudge: 0 }) : Object.assign(defTrans(), { key }); }
+    if (!t) { const base = outOf[it.u]; t = base ? Object.assign(clone(base), { key, in: 0, nudge: 0 }) : m.tpl ? Object.assign(clone(m.tpl), { key }) : Object.assign(defTrans(), { key }); }
     return fixTrans(t);
   });
   const us = new Set(m.items.map(x => x.u));
@@ -1062,7 +1104,9 @@ async function play(T0, T1) {
   const m = curMix(), L = layout(m); if (!L.ok) { toast('Mix ist leer oder noch nicht analysiert'); return; }
   try { if (!PB.ctx) { PB.ctx = new AudioContext({ latencyHint: setv('latHint') }); await applyAudioOut(); } await PB.ctx.resume(); } catch { toast('Audio wird von diesem Browser blockiert'); return; }
   $('#aud').pause();
-  T0 = clamp(T0, 0, L.total); const end = Math.min(T1 ?? L.total, L.total);
+  const plan = podPlan(m, L); try { await podLoad(plan); } catch (err) { toast(err.message); }
+  const t0 = plan ? plan.Tmin : 0, tEnd = plan ? plan.Tend : L.total;
+  T0 = clamp(T0, t0, tEnd); const end = Math.min(T1 ?? tEnd, tEnd);
   const kl = m.keylock !== false, first = L.T.filter(e => e.S <= T0 + 1 && e.E > T0);
   // Erste Puffer vorbereiten, damit alles synchron startet
   $('#play').disabled = true; const info = $('#mInfo'), was = info.textContent;
@@ -1072,9 +1116,10 @@ async function play(T0, T1) {
   info.textContent = was; $('#play').disabled = false;
   Object.assign(PB, { on: true, T0, T1: end, base: PB.ctx.currentTime + 0.2, m: clone(m), L, srcs: [], done: new Set(), pre });
   PB.master = PB.ctx.createGain(); PB.master.gain.value = Math.pow(10, +$('#rGain').value / 20); PB.master.connect(PB.ctx.destination);
+  const toC = T => PB.base + (T - PB.T0); PB.plan = plan; PB.bus = podBus(PB.ctx, plan, toC, T0, end, PB.master); PB.srcs.push(...podVoices(PB.ctx, plan, toC, T0, end, PB.master));
   $('#play').textContent = 'Pause';
   tick(); PB.timer = setInterval(tick, 300);
-  const loop = () => { if (!PB.on) return; const p = pbPos(); $('#pos').textContent = fmtT(p); const W = tlW(), xx = (p - VW.x0) * VW.pps; if (!tdrag && (xx > W * .92 || xx < 0)) VW.x0 = p - W * .08 / VW.pps; drawAll(); PB.raf = requestAnimationFrame(loop); }; loop();
+  const loop = () => { if (!PB.on) return; const p = pbPos(); $('#pos').textContent = fmtT(p - (PB.plan ? PB.plan.Tmin : 0)); const W = tlW(), xx = (p - VW.x0) * VW.pps; if (!tdrag && (xx > W * .92 || xx < 0)) VW.x0 = p - W * .08 / VW.pps; drawAll(); PB.raf = requestAnimationFrame(loop); }; loop();
 }
 // Jeder Track wird einmal ab Startposition bis zu seinem Ende vorbereitet (keine Nahtstellen)
 async function tick() {
@@ -1082,14 +1127,14 @@ async function tick() {
   if (now >= PB.T1) { PB.cursor = PB.T1; stop(); return; }
   const kl = PB.m.keylock !== false;
   for (const e of PB.L.T) {
-    if (PB.done.has(e.i) || e.E <= now || e.S > now + 25 || e.E <= PB.T0) continue;
+    if (PB.done.has(e.i) || e.E <= now || e.S > now + 25 || e.E <= PB.T0 || (PB.plan && e.S >= PB.plan.Mend)) continue;
     PB.done.add(e.i);
     try {
       const a = Math.max(PB.T0, e.S), b = Math.min(e.E, PB.T1);
       const wb = PB.pre && PB.pre.has(e.i) ? PB.pre.get(e.i) : await warpBuf(e, kl, a, b);
       if (!PB.on) return;
       const from = Math.max(a, pbPos() + 0.05);
-      const s = schedTrack(PB.ctx, PB.m, PB.L, e.i, wb, from, b, T => PB.base + (T - PB.T0), PB.master); if (s) PB.srcs.push(s);
+      const s = schedTrack(PB.ctx, PB.m, PB.L, e.i, wb, from, b, T => PB.base + (T - PB.T0), PB.bus || PB.master); if (s) PB.srcs.push(s);
     } catch (err) { console.error(err); toast('Track konnte nicht geladen werden: ' + e.t.title); }
   }
 }
@@ -1098,9 +1143,91 @@ function stop() {
   PB.on = false; clearInterval(PB.timer); cancelAnimationFrame(PB.raf);
   for (const s of PB.srcs) try { s.stop(); } catch { }
   if (PB.master) try { PB.master.disconnect(); } catch { }
-  PB.srcs = []; PB.pre = null; const b = $('#play'); if (b) b.textContent = 'Abspielen';
+  PB.srcs = []; PB.pre = null; PB.bus = null; const b = $('#play'); if (b) b.textContent = 'Abspielen';
   if (curView === 'mix') drawAll();
 }
+
+
+/* ---------- Podcast: Intro, Outro und Sprachspur ----------
+   Zeit in Mix-Sekunden (0 = Start von Track 1). Das Intro darf davor liegen (negative Zeit).
+   Musik läuft über einen eigenen Bus: Lautstärke-Hüllkurve (Intro/Outro), Ducking unter Sprache, Tiefpass („aus der Tiefe“). */
+const VOX = new Map(); // id → AudioBuffer
+async function voiceBuf(id) {
+  if (VOX.has(id)) return VOX.get(id);
+  const rec = await DB.get('blobs', id); if (!rec) throw new Error('Sprachdatei fehlt');
+  const b = await decodeCtx().decodeAudioData(await rec.data.arrayBuffer()); VOX.set(id, b); return b;
+}
+async function addVoice(file) {
+  const ab = await file.arrayBuffer(), buf = await decodeCtx().decodeAudioData(ab.slice(0));
+  // Ende der Sprache: letzter Abschnitt (20 ms), der lauter ist als −40 dB unter der Spitze
+  const ch = buf.getChannelData(0), W = Math.round(buf.sampleRate * 0.02); let pk = 1e-9;
+  for (let i = 0; i < ch.length; i++) pk = Math.max(pk, Math.abs(ch[i]));
+  let se = buf.duration;
+  for (let j = Math.floor(ch.length / W) - 1; j >= 0; j--) { let q = 0; for (let i = j * W; i < (j + 1) * W; i++) q += ch[i] * ch[i]; if (Math.sqrt(q / W) > pk * 0.01) { se = (j + 1) * W / buf.sampleRate; break; } }
+  const id = 'v-' + uid(); await DB.put('blobs', { id, data: new Blob([ab]) }); VOX.set(id, buf);
+  return { id, name: file.name.replace(/\.[^.]+$/, ''), dur: buf.duration, se: Math.min(se, buf.duration) };
+}
+const dbLin = d => Math.pow(10, d / 20);
+function podPlan(m, L) {
+  const P = m.pod; if (!(setv('podcast') || m.ep) || !P || !L || !L.ok) return null;
+  const bed = dbLin(P.bed ?? -16), duck = dbLin(P.duck ?? -14);
+  const G = [], F = [], D = [], V = []; let Tmin = 0, Tend = L.total, Mend = L.total, intro = null, outro = null;
+  if (P.intro && P.intro.on !== false) {
+    const I = P.intro, lead = I.lead ?? 8, build = I.build ?? 6, TI = lead - I.se;
+    intro = { TI, lead, build }; Tmin = Math.min(0, TI);
+    V.push({ id: I.id, at: TI, dur: I.dur, vol: I.vol ?? 1, kind: 'intro', name: I.name });
+    // Musik kommt leise und dumpf hervor, nach der Sprache baut sie sich vollständig auf
+    G.push([0, 0.0001], [Math.min(2, lead), bed], [lead, bed], [lead + build, 1]);
+    F.push([0, 300], [lead, 450], [lead + build, 20000]);
+  }
+  if (P.outro && P.outro.on !== false && L.T.length) {
+    const O = P.outro, n = L.T.length, e = L.T[n - 1], fade = O.fade ?? 6;
+    const ps = partsOf(e.t, e.mult), lc = ps.filter(x => x.type === 'climax').pop(), nB = Math.floor(gridOf(e.t, e.mult).bAt(e.t.dur));
+    let Os = lc && lc.e < nB - 8 ? L.tOfB(lc.e + e.off) : e.E - 40;
+    if (O.shift) Os = L.tOfB(L.bOfT(Os) + 4 * O.shift);
+    const lo = (n > 1 ? L.X[n - 2].Te : e.S) + fade + 1; Os = clamp(Os, Math.min(lo, e.E - 2), e.E - 1);
+    Mend = Math.min(e.E, Os + O.se + 4); Tend = Math.max(Mend, Os + O.dur);
+    outro = { Os, fade, Mend };
+    V.push({ id: O.id, at: Os, dur: O.dur, vol: O.vol ?? 1, kind: 'outro', name: O.name });
+    G.push([Os - fade, 1], [Os, bed], [Os + O.se, bed], [Mend, 0.0001]);
+    F.push([Os - fade, 20000], [Os, 600]);
+  }
+  for (const c of P.clips || []) {
+    V.push({ id: c.id, at: c.at, dur: c.dur, vol: c.vol ?? 1, kind: 'clip', name: c.name });
+    D.push([c.at - 0.35, 1], [c.at, duck], [c.at + c.se, duck], [c.at + c.se + 0.9, 1]);
+  }
+  const srt = a => a.sort((x, y) => x[0] - y[0]);
+  return { G: srt(G), F: srt(F), D: srt(D), V, Tmin, Tend, Mend, intro, outro };
+}
+const podT0 = (m, L) => { const p = podPlan(m, L); return p ? p.Tmin : 0; };
+const podEnd = (m, L) => { const p = podPlan(m, L); return p ? p.Tend : L.total; };
+function envAt(pts, T, def, geo) {
+  if (!pts.length) return def; if (T <= pts[0][0]) return pts[0][1]; if (T >= pts[pts.length - 1][0]) return pts[pts.length - 1][1];
+  let i = 0; while (pts[i + 1][0] < T) i++; const [a, va] = pts[i], [b, vb] = pts[i + 1], f = (T - a) / Math.max(1e-6, b - a);
+  return geo ? va * Math.pow(vb / va, f) : va + (vb - va) * f;
+}
+function schedEnv(param, pts, def, toC, Ta, Tb, geo) {
+  param.setValueAtTime(envAt(pts, Ta, def, geo), Math.max(0, toC(Ta)));
+  for (const [T, v] of pts) if (T > Ta && T <= Tb + 1) geo ? param.exponentialRampToValueAtTime(Math.max(1e-4, v), toC(T)) : param.linearRampToValueAtTime(v, toC(T));
+}
+// Musik-Bus aufbauen; gibt den Eingang zurück, an den die Tracks angeschlossen werden
+function podBus(ctx, plan, toC, Ta, Tb, master) {
+  if (!plan) return master;
+  const g = ctx.createGain(), d = ctx.createGain(), lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.5;
+  g.connect(d); d.connect(lp); lp.connect(master);
+  schedEnv(g.gain, plan.G, 1, toC, Ta, Tb); schedEnv(d.gain, plan.D, 1, toC, Ta, Tb); schedEnv(lp.frequency, plan.F, 20000, toC, Ta, Tb, true);
+  return g;
+}
+function podVoices(ctx, plan, toC, Ta, Tb, master) {
+  const out = []; if (!plan) return out;
+  for (const v of plan.V) {
+    if (v.at + v.dur <= Ta || v.at >= Tb) continue; const b = VOX.get(v.id); if (!b) continue;
+    const s = ctx.createBufferSource(), gn = ctx.createGain(); s.buffer = b; gn.gain.value = v.vol; s.connect(gn); gn.connect(master);
+    const off = Math.max(0, Ta - v.at); s.start(Math.max(0, toC(Math.max(v.at, Ta))), off); out.push(s);
+  }
+  return out;
+}
+const podLoad = plan => plan ? Promise.all(plan.V.map(v => voiceBuf(v.id))) : Promise.resolve();
 
 /* ---------- Mix-Ansicht ---------- */
 const hist = { u: [], r: [] };
@@ -1122,16 +1249,16 @@ function mixForPlaylist(fid) {
   let m = S.mixes.find(x => x.pl === fid); if (m) return m;
   const c = curMix(), f = S.folders.find(x => x.id === fid);
   if (c && !c.pl && !c.items.length) { c.pl = fid; if (f && (c.name === 'Mein Mix' || !c.name)) c.name = f.name; return c; }
-  m = newMix(f ? f.name : 'Mix ' + (S.mixes.length + 1)); m.pl = fid; return m;
+  m = newMix(f ? fLabel(f) : 'Mix ' + (S.mixes.length + 1)); m.pl = fid; if (f && f.kind === 'episode') { m.ep = true; m.pod = m.pod || { clips: [] }; } return m;
 }
 function syncFromPlaylist(m) {
   if (!m || !m.pl) return 0;
-  const have = new Set(m.items.map(it => it.tid)), add = S.tracks.filter(t => t.folder === m.pl && t.bpm && !have.has(t.id)).sort((a, b) => (a.pos ?? a.added) - (b.pos ?? b.added));
+  const have = new Set(m.items.map(it => it.tid)), add = S.tracks.filter(t => inF(t, m.pl) && t.bpm && !have.has(t.id)).sort((a, b) => (a.pos ?? a.added) - (b.pos ?? b.added));
   if (!add.length) return 0;
   snap(); for (const t of add) m.items.push({ u: uid(), tid: t.id, mult: 1 }); syncTrans(m); saveMixes();
   return add.length;
 }
-const plName = m => { const f = m && m.pl && S.folders.find(x => x.id === m.pl); return f ? f.name : null; };
+const plName = m => { const f = m && m.pl && fold(m.pl); return f ? fLabel(f) : null; };
 const transSum = tr => LANES.filter(l => tr.modes[l.k] && tr.modes[l.k].m !== 'none').map(l => { const md = tr.modes[l.k], M = modeOf(md.m); return l.s + ' ' + M.s + (md.m !== 'man' && M.v != null ? Math.round((md.v ?? M.v) * 100) : ''); }).join(' · ') || 'keine Kurven';
 const presetName = tr => (presetById(tr.preset) || { name: 'Eigene' }).name;
 const DECK = ['#ff2e93', '#14c9d6'], DECKRGB = ['255,46,147', '20,201,214'];
@@ -1146,8 +1273,8 @@ function renderMix() {
   $('#aPre').innerHTML = allPresets().map(p => `<option value="${p.id}" ${p.id === S.set.aPre ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
   $('#aBars').value = String(S.set.aBars);
   $('#undo').disabled = !hist.u.length; $('#redo').disabled = !hist.r.length;
-  $('#mInfo').textContent = L.ok ? `${m.items.length} Tracks · ${fmtT(L.total)}` : m.items.length ? 'Einige Tracks sind noch nicht analysiert' : '';
-  S.selT = clamp(S.selT, 0, Math.max(0, m.trans.length - 1));
+  $('#mInfo').textContent = L.ok ? `${m.items.length} Tracks · ${fmtT(podEnd(m, L) - podT0(m, L))}${podPlan(m, L) ? ' mit Podcast' : ''}` : m.items.length ? 'Einige Tracks sind noch nicht analysiert' : '';
+  S.selT = clamp(S.selT, 0, Math.max(0, m.trans.length - 1)); podTabs(); if (S.tab === 'pod') renderPod();
   if (S.viewFor !== m.id && L.ok && curView === 'mix') { S.viewFor = m.id; requestAnimationFrame(() => m.trans.length ? zoomFit() : zoomAll()); }
   renderDecks(); renderTrans(m, L); renderList(m, L);
   requestAnimationFrame(drawAll);
@@ -1262,7 +1389,8 @@ function drawTL() {
   g.fillStyle = '#0b0b0b'; g.fillRect(0, 0, W, H);
   if (!L.ok) { g.fillStyle = '#9a9a9a'; g.font = '14px Segoe UI, system-ui, sans-serif'; g.fillText(m.items.length ? 'Einige Tracks sind noch nicht analysiert.' : 'Füge Tracks hinzu, um den Mix zu bauen.', 16, H / 2); return; }
   if (!(VW.pps > 0.05) || !isFinite(VW.pps)) VW.pps = 10; if (!isFinite(VW.x0)) VW.x0 = 0;
-  VW.x0 = clamp(VW.x0, -W / VW.pps * .2, Math.max(0, L.total - W / VW.pps * .8));
+  const plan = podPlan(m, L), t0 = plan ? plan.Tmin : 0, tEnd = plan ? plan.Tend : L.total; TG.t0 = t0;
+  VW.x0 = clamp(VW.x0, t0 - W / VW.pps * .2, Math.max(t0, tEnd - W / VW.pps * .8));
   const X = T => (T - VW.x0) * VW.pps, Pm = L.Pm, vEnd = VW.x0 + W / VW.pps;
   for (let d = 0; d < 2; d++) { g.fillStyle = `rgba(${DECKRGB[d]},.035)`; g.fillRect(0, G.LY[d], W, G.LH); }
   // Raster in Master-Schlägen (folgt der Tempo-Spur)
@@ -1271,7 +1399,15 @@ function drawTL() {
   // Zeitlineal
   g.fillStyle = '#141414'; g.fillRect(0, 0, W, G.RUL); g.fillStyle = '#9a9a9a'; g.font = '11px Segoe UI, system-ui, sans-serif';
   const steps = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600], st = steps.find(s => s * VW.pps > 70) || 900;
-  for (let s = Math.ceil(VW.x0 / st) * st; s < VW.x0 + W / VW.pps; s += st) { if (s < 0) continue; g.fillRect(X(s), G.RUL - 6, 1, 6); g.fillText(fmtT(s), X(s) + 3, 14); }
+  for (let s = Math.ceil((VW.x0 - t0) / st) * st; s < VW.x0 - t0 + W / VW.pps; s += st) { if (s < 0) continue; g.fillRect(X(s + t0), G.RUL - 6, 1, 6); g.fillText(fmtT(s), X(s + t0) + 3, 14); }
+  // Podcast: Sprachteile im Lineal, Musik nach dem Outro ausgegraut
+  if (plan) {
+    if (plan.Mend < L.total) { g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(X(plan.Mend), G.RUL, W, G.TLY - G.RUL); }
+    for (const v of plan.V) { const a = X(v.at), b = X(v.at + v.dur); if (b < 0 || a > W) continue;
+      g.fillStyle = 'rgba(166,52,231,.18)'; g.fillRect(a, G.RUL, b - a, G.TLY - G.RUL);
+      g.fillStyle = '#a634e7'; g.fillRect(a, 2, Math.max(2, b - a), G.RUL - 4);
+      g.save(); g.beginPath(); g.rect(a, 0, b - a, G.RUL); g.clip(); g.fillStyle = '#fff'; g.font = '600 11px Segoe UI, system-ui, sans-serif'; g.fillText((v.kind === 'intro' ? 'Intro · ' : v.kind === 'outro' ? 'Outro · ' : '') + v.name, a + 5, 15); g.restore(); }
+  }
   // Clips
   L.T.forEach((e, i) => {
     const d = i % 2, y = G.LY[d], a = X(e.S), b = X(e.E); if (b < 0 || a > W) return;
@@ -1390,7 +1526,7 @@ function tlDown(ev) {
 function tlMove(ev) {
   if (!tdrag) { const h = tlHit(ev), c = $('#tlCv'); if (c && ev.clientY - c.getBoundingClientRect().top < 22) { c.style.cursor = 'col-resize'; return; } if (c) c.style.cursor = !h ? 'default' : h.k === 'pt' || h.k === 'bend' ? 'grab' : h.k === 'len' ? 'ew-resize' : h.k === 'move' ? 'grab' : h.k === 'add' ? 'crosshair' : h.k === 'sel' ? 'pointer' : 'default'; return; }
   const m = curMix(), r = $('#tlCv').getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top, T = VW.x0 + px / VW.pps;
-  if (tdrag.k === 'scrub') { PB.cursor = clamp(T, 0, layout(m).total); $('#pos').textContent = fmtT(PB.cursor); drawAll(); return; }
+  if (tdrag.k === 'scrub') { const L2 = layout(m), a0 = podT0(m, L2); PB.cursor = clamp(T, a0, podEnd(m, L2)); PB.moved = true; $('#pos').textContent = fmtT(PB.cursor - a0); drawAll(); return; }
   if (tdrag.k === 'pan') { if (Math.abs(ev.clientX - tdrag.x) > 3) tdrag.moved = true; VW.x0 = tdrag.x0 - (ev.clientX - tdrag.x) / VW.pps; drawAll(); return; }
   if (tdrag.k === 'move') { const step = ev.shiftKey ? 1 : 4, db = Math.round((tdrag.L.bOfT(T) - tdrag.b0) / step) * step; m.trans[tdrag.i].out = tdrag.out + db; tdrag.lbl = `Position ${db >= 0 ? '+' : ''}${db} Beats`; tdrag.px = px; tdrag.py = 40; drawAll(); return; }
   if (tdrag.k === 'len') { const bars = Math.max(1, Math.round((tdrag.L.bOfT(T) - tdrag.bTs) / 4)); m.trans[tdrag.i].bars = Math.min(128, bars); tdrag.lbl = bars + ' Takte'; tdrag.px = px; tdrag.py = 40; drawAll(); return; }
@@ -1406,7 +1542,7 @@ function tlMove(ev) {
 function tlUp() {
   if (!tdrag) return; const t = tdrag; tdrag = null;
   if (t.k === 'scrub') { if (t.was) play(PB.cursor); return; }
-  if (t.k === 'pan') { if (!t.moved) { PB.on ? play(t.T) : (PB.cursor = Math.max(0, t.T), $('#pos').textContent = fmtT(PB.cursor), drawAll()); } return; }
+  if (t.k === 'pan') { if (!t.moved) { const a0 = TG.t0 || 0; PB.moved = true; PB.on ? play(t.T) : (PB.cursor = Math.max(a0, t.T), $('#pos').textContent = fmtT(PB.cursor - a0), drawAll()); } return; }
   saveMixes(); renderMix();
 }
 function tlDbl(ev) { const h = tlHit(ev); if (h && h.k === 'pt') { const pts = curMix().trans[S.selT].lanes[S.lane][h.side]; if (h.n > 0 && h.n < pts.length - 1) edit(m => { m.trans[S.selT].lanes[S.lane][h.side].splice(h.n, 1); markManual(m.trans[S.selT]); }); } }
@@ -1427,7 +1563,9 @@ let lastFile = null, rendering = false;
 async function renderMixFile() {
   if (rendering) return; stop();
   const m = clone(curMix()), L = layout(m); if (!L.ok) { toast('Mix ist leer oder noch nicht analysiert'); return; }
-  const fmt = $('#rFmt').value, sr = 44100, total = L.total, N = Math.ceil(total * sr), CH = 30, PRE = 1;
+  const plan = podPlan(m, L); try { await podLoad(plan); } catch (err) { toast(err.message); return; }
+  const tA = plan ? plan.Tmin : 0, tB = plan ? plan.Tend : L.total;
+  const fmt = $('#rFmt').value, sr = 44100, total = tB - tA, N = Math.ceil(total * sr), CH = 30, PRE = 1;
   const gain = Math.pow(10, +$('#rGain').value / 20);
   const base = ('7evenMIX - ' + m.name).replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || '7evenMIX';
   // Desktop: direkt in die gewählte Datei schreiben (kein ZIP, kein Arbeitsspeicher-Stau)
@@ -1447,16 +1585,17 @@ async function renderMixFile() {
     const T = 0.891, sc = x => { const a = Math.abs(x); if (a <= T) return x; return Math.sign(x) * (T + (1 - T) * Math.tanh((a - T) / (1 - T))); };
     // Echo-Fahnen über Abschnittsgrenzen: Vorlauf so wählen, dass das Delay ab Echo-Start mitläuft
     const echoes = L.X.map((x, k) => { const ec = m.trans[k].fx && m.trans[k].fx.echo; return ec && ec.on ? { st: x.Ts + ec.at * (x.Te - x.Ts), end: x.Te + echoTail(L, x, ec) } : null; }).filter(Boolean);
-    for (let c = 0; c < total; c += CH) {
-      stat(`Rendere ${fmtT(c)} / ${fmtT(total)}`);
+    for (let c = tA; c < tB; c += CH) {
+      stat(`Rendere ${fmtT(c - tA)} / ${fmtT(total)}`);
       let pre = PRE; for (const ec of echoes) if (ec.end > c && ec.st < c) pre = Math.max(pre, Math.min(30, c - ec.st + 0.2));
-      const w0 = c - pre, w1 = Math.min(total, c + CH), len = Math.ceil((w1 - w0) * sr) + 1;
+      const w0 = c - pre, w1 = Math.min(tB, c + CH), len = Math.ceil((w1 - w0) * sr) + 1;
       const ctx = new OfflineAudioContext(2, len, sr), mg = ctx.createGain(); mg.gain.value = gain; mg.connect(ctx.destination);
+      const bus = podBus(ctx, plan, T2 => T2 - w0, w0, w1, mg); podVoices(ctx, plan, T2 => T2 - w0, w0, w1, mg);
       for (const e of L.T) {
-        if (e.E <= Math.max(0, w0) || e.S >= w1) continue;
+        if (e.E <= Math.max(0, w0) || e.S >= w1 || (plan && e.S >= plan.Mend)) continue;
         const wb = await warpBuf(e, m.keylock !== false, e.S, e.E, p => stat(`Bereite „${e.t.title}“ vor … ${Math.round(p * 100)} %`));
-        stat(`Rendere ${fmtT(c)} / ${fmtT(total)}`);
-        schedTrack(ctx, m, L, e.i, wb, Math.max(0, w0), w1, T2 => T2 - w0, mg);
+        stat(`Rendere ${fmtT(c - tA)} / ${fmtT(total)}`);
+        schedTrack(ctx, m, L, e.i, wb, Math.max(0, w0), Math.min(w1, plan ? plan.Mend : w1), T2 => T2 - w0, bus);
       }
       const out = await ctx.startRendering();
       const s0 = Math.round(pre * sr), cnt = Math.min(Math.round(CH * sr), N - written, out.length - s0);
@@ -1471,7 +1610,7 @@ async function renderMixFile() {
         const b = new Int16Array(cnt * 2); for (let j = 0; j < cnt; j++) { b[2 * j] = sc(l[s0 + j]) * 32767; b[2 * j + 1] = sc(r[s0 + j]) * 32767; }
         const u8 = new Uint8Array(b.buffer); if (!out) crc = crcUp(crc, u8); await emit(u8); dataLen += u8.length;
       }
-      written += cnt; prog(Math.min(1, w1 / total)); await sleep(0);
+      written += cnt; prog(Math.min(1, (w1 - tA) / total)); await sleep(0);
     }
     if (enc) { const f = enc.flush(); if (f.length) await emit(new Uint8Array(f)); }
     if (out) { await NATIVE.saveClose(out.id); lastFile = { path: out.path }; stat(`Gespeichert: ${out.path.split(/[\\/]/).pop()} · ${fmtT(total)}`); prog(1); $('#rShow').hidden = false; }
@@ -1496,7 +1635,8 @@ async function saveFile(name, data) {
 }
 function tracklist() {
   const m = curMix(), L = layout(m); if (!L.ok) return '';
-  return `${m.name}\n${L.Bm.toFixed(2)} BPM · ${fmtT(L.total)}\n\n` + L.T.map((e, i) => { const at = i ? (L.X[i - 1].Ts + L.X[i - 1].Te) / 2 : 0; return `${fmtT(at).padStart(5, '0')}  ${e.t.artist ? e.t.artist + ' – ' : ''}${e.t.title}  [${e.t.bpm.toFixed(1)} BPM, ${camS(e.t)}]`; }).join('\n') + '\n\nErstellt mit 7evenMIX\n';
+  const pl = podPlan(m, L), t0 = pl ? pl.Tmin : 0, tot = pl ? pl.Tend - t0 : L.total;
+  return `${m.name}\n${L.Bm.toFixed(2)} BPM · ${fmtT(tot)}\n\n` + (pl && pl.intro ? `${fmtT(0).padStart(5, '0')}  Intro\n` : '') + L.T.map((e, i) => { const at = (i ? (L.X[i - 1].Ts + L.X[i - 1].Te) / 2 : 0) - t0; return `${fmtT(at).padStart(5, '0')}  ${e.t.artist ? e.t.artist + ' – ' : ''}${e.t.title}  [${e.t.bpm.toFixed(1)} BPM, ${camS(e.t)}]`; }).join('\n') + '\n\nErstellt mit 7evenMIX\n';
 }
 
 /* ---------- Track-Auswahl-Dialog ---------- */
@@ -1505,12 +1645,12 @@ function picker() {
   const host = $('#dlgHost'); let f = 'all', q = '';
   const sel = new Set();
   const draw = () => {
-    const list = ana.filter(t => (f === 'all' || t.folder === f) && (!q || (t.title + ' ' + t.artist).toLowerCase().includes(q)));
+    const list = ana.filter(t => (f === 'all' || inF(t, f)) && (!q || (t.title + ' ' + t.artist).toLowerCase().includes(q)));
     host.querySelector('.list').innerHTML = list.length ? list.map(t => `<label class="row"><input type="checkbox" data-ps="${t.id}" ${sel.has(t.id) ? 'checked' : ''}><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.title)} <span class="mute">${esc(t.artist)}</span></span><span>${t.bpm.toFixed(1)}</span><span class="key" style="background:${keyCol(t)}">${camS(t)}</span></label>`).join('') : '<div class="empty">Keine analysierten Tracks. Lade zuerst Tracks in die Bibliothek.</div>';
     host.querySelector('#psN').textContent = sel.size + ' gewählt';
   };
   host.innerHTML = `<div class="dlg"><div><h3 style="font-weight:500;font-size:18px">Tracks zum Mix hinzufügen</h3>
-   <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><select id="psF"><option value="all">Alle Tracks</option>${S.folders.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><input type="search" id="psQ" placeholder="Suchen" style="flex:1"></div>
+   <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><select id="psF"><option value="all">Alle Tracks</option>${S.folders.filter(x => x.kind !== 'series').map(x => `<option value="${x.id}">${esc(fLabel(x))}</option>`).join('')}</select><input type="search" id="psQ" placeholder="Suchen" style="flex:1"></div>
    <div class="list"></div><div style="display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap"><span class="mute sm" id="psN" style="margin-right:auto"></span><label class="sm mute">Einfügen <select id="psAt"><option value="">am Ende</option><option value="0">am Anfang</option>${curMix().items.map((it, j) => j < curMix().items.length - 1 ? `<option value="${j + 1}">nach ${j + 1}. ${esc((trk(it.tid) || {}).title || '')}</option>` : '').join('')}</select></label><button class="btn" id="psX">Abbrechen</button><button class="btn pri" id="psOk">Hinzufügen</button></div></div></div>`;
   draw();
   host.querySelector('#psF').onchange = e => { f = e.target.value; draw(); };
@@ -1712,18 +1852,58 @@ async function deleteTracks(ids) {
 $('#selBar').addEventListener('click', async e => {
   const ids = visibleTracks().filter(t => S.picks.has(t.id)).map(t => t.id); if (!ids.length) return;
   if (e.target.id === 'addSel') addToMix(ids);
-  if (e.target.id === 'unPl') { for (const id of ids) { const t = trk(id); t.folder = null; await DB.put('tracks', t); } S.picks.clear(); renderFolders(); renderTable(); toast(ids.length + (ids.length === 1 ? ' Track' : ' Tracks') + ' aus der Playlist entfernt (bleiben in der Bibliothek)'); }
-  if (e.target.id === 'delSel') { if (!e.target.dataset.arm) { e.target.dataset.arm = 1; e.target.textContent = `Wirklich ${ids.length} löschen?`; return; } await deleteTracks(ids); toast(ids.length + (ids.length === 1 ? ' Track gelöscht' : ' Tracks gelöscht')); }
+  if (e.target.id === 'delSel') { const inPl = isPl(S.folder); if (!e.target.dataset.arm) { e.target.dataset.arm = 1; e.target.textContent = inPl ? `Wirklich ${ids.length} entfernen?` : `Wirklich ${ids.length} löschen?`; return; }
+    S.picks.clear(); if (inPl) { const g = await removeFromFolder(ids, S.folder); toast(`${ids.length} entfernt` + (g ? ` · ${g} davon lagen nirgends sonst und wurden komplett gelöscht` : '')); } else { await deleteTracks(ids); toast(ids.length + (ids.length === 1 ? ' Track gelöscht' : ' Tracks gelöscht')); } }
 });
 $('#folders').addEventListener('click', async e => {
   const del = e.target.closest('[data-fdel]');
-  if (del) { const id = del.dataset.fdel; if (del.dataset.arm) { S.folders = S.folders.filter(f => f.id !== id); await DB.del('folders', id); for (const t of S.tracks) if (t.folder === id) { t.folder = null; DB.put('tracks', t); } if (S.folder === id) S.folder = 'all'; renderFolders(); renderTable(); } else { del.dataset.arm = 1; del.textContent = 'löschen?'; } return; }
-  const f = e.target.closest('[data-f]'); if (f) { S.folder = f.dataset.f; S.picks.clear(); renderFolders(); renderTable(); }
+  if (del) { e.stopPropagation(); const id = del.dataset.fdel, f = fold(id);
+    if (!del.dataset.arm) { del.dataset.arm = 1; del.innerHTML = 'löschen?'; del.style.opacity = 1; return; }
+    const ids = [id, ...S.folders.filter(x => x.parent === id).map(x => x.id)];
+    for (const fid of ids) { const tids = S.tracks.filter(t => inF(t, fid)).map(t => t.id); if (tids.length) await removeFromFolder(tids, fid); }
+    S.folders = S.folders.filter(x => !ids.includes(x.id)); for (const fid of ids) await DB.del('folders', fid);
+    S.mixes = S.mixes.filter(m => !ids.includes(m.pl)); if (!S.mixes.length) newMix('Mein Mix'); if (!S.mixes.find(m => m.id === S.set.mix)) S.set.mix = S.mixes[0].id; saveMixes();
+    if (ids.includes(S.folder)) S.folder = 'all'; renderFolders(); renderTable(); toast(`„${f.name}“ gelöscht`); return; }
+  const ne = e.target.closest('[data-newep]'); if (ne) return newEpisode(ne.dataset.newep);
+  const sr = e.target.closest('[data-ser]'); if (sr) { S.fOpen = S.fOpen || {}; S.fOpen[sr.dataset.ser] = S.fOpen[sr.dataset.ser] === false; renderFolders(); return; }
+  const f = e.target.closest('[data-f]'); if (f) { S.folder = f.dataset.f; S.picks.clear(); if (S.sel && !inF(trk(S.sel), S.folder) && S.folder !== 'all') S.sel = null; const m = S.mixes.find(x => x.pl === S.folder); if (m && m.id !== S.set.mix) { stop(); S.set.mix = m.id; hist.u = []; hist.r = []; saveMixes(); } renderFolders(); renderTable(); renderInsp(); }
 });
-$('#folders').addEventListener('submit', async e => { e.preventDefault(); const n = $('#fname').value.trim(); if (!n) return; const f = { id: uid(), name: n }; S.folders.push(f); await DB.put('folders', f); S.folder = f.id; renderFolders(); renderTable(); });
+$('#folders').addEventListener('submit', async e => {
+  e.preventDefault(); const fm = e.target, n = fm.n.value.trim(); if (!n) return; const kind = fm.dataset.kind;
+  const f = { id: uid(), name: n, kind }; S.folders.push(f); await DB.put('folders', f);
+  if (kind === 'series') { renderFolders(); toast(`Serie „${n}“ angelegt`); return newEpisode(f.id); }
+  S.folder = f.id; renderFolders(); renderTable();
+});
+// Neue Folge: Intro/Outro der vorherigen Folge übernehmen, weitere Einstellungen auf Nachfrage
+function newEpisode(sid) {
+  const sr = fold(sid); if (!sr) return; const eps = S.folders.filter(f => f.kind === 'episode' && f.parent === sid), prev = eps[eps.length - 1], pm = prev && S.mixes.find(m => m.pl === prev.id);
+  const host = $('#dlgHost'), hasIO = pm && pm.pod && (pm.pod.intro || pm.pod.outro);
+  host.innerHTML = `<div class="dlg"><div style="width:min(520px,100%)"><h3 style="font-weight:500;font-size:19px">Neue Folge in „${esc(sr.name)}“</h3>
+    <div class="row" style="display:flex;gap:8px;align-items:center;margin:12px 0"><label class="sm mute" style="min-width:60px">Name</label><input type="text" id="epName" value="Folge ${eps.length + 1}" style="flex:1"></div>
+    ${prev ? `${hasIO ? `<p class="sm" style="margin:6px 0">Intro und Outro werden aus „${esc(prev.name)}“ übernommen – du kannst sie im Mix unter „Podcast“ jederzeit ändern.</p>` : ''}
+      <p style="margin:10px 0 6px;font-weight:600">Einstellungen aus „${esc(prev.name)}“ übernehmen?</p><p class="hint" style="margin:0 0 12px">Übergangs-Vorlage, Tempo-Modus, Keylock und Lautstärke der Musik unter Sprache.</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="epCancel">Abbrechen</button><button class="btn" data-epgo="0">Nein, Standard</button><button class="btn pri" data-epgo="1">Ja, übernehmen</button></div>`
+      : `<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="epCancel">Abbrechen</button><button class="btn pri" data-epgo="0">Folge anlegen</button></div>`}</div></div>`;
+  const inp = host.querySelector('#epName'); inp.select();
+  host.querySelector('#epCancel').onclick = () => host.innerHTML = '';
+  host.querySelectorAll('[data-epgo]').forEach(b => b.onclick = async () => {
+    const take = b.dataset.epgo === '1', name = inp.value.trim() || `Folge ${eps.length + 1}`;
+    const f = { id: uid(), name, kind: 'episode', parent: sid }; S.folders.push(f); await DB.put('folders', f);
+    const m = newMix(`${sr.name} – ${name}`); m.pl = f.id; m.ep = true; m.pod = { clips: [] };
+    if (pm && pm.pod) { if (pm.pod.intro) m.pod.intro = clone(pm.pod.intro); if (pm.pod.outro) m.pod.outro = clone(pm.pod.outro); }
+    if (take && pm) {
+      m.tempo = clone(pm.tempo); m.keylock = pm.keylock; if (pm.pod) { m.pod.bed = pm.pod.bed; m.pod.duck = pm.pod.duck; }
+      const tr = pm.trans[0] || pm.tpl; if (tr) { m.tpl = clone(tr); delete m.tpl.key; m.tpl.out = null; m.tpl.in = 0; m.tpl.nudge = 0; }
+    }
+    stop(); S.set.mix = m.id; hist.u = []; hist.r = []; saveMixes();
+    S.fOpen = S.fOpen || {}; S.fOpen[sid] = true; S.folder = f.id; host.innerHTML = '';
+    if (curView !== 'lib') location.hash = 'bibliothek'; S.sel = null; renderFolders(); renderTable(); renderInsp(); toast(`„${name}“ angelegt – jetzt Tracks hinzufügen`);
+  });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') host.querySelector('[data-epgo]:last-child').click(); });
+}
 $('#folders').addEventListener('dragover', e => { const f = e.target.closest('[data-f]'); if (f && e.dataTransfer.types.includes('text/x-track')) { e.preventDefault(); f.classList.add('drop'); } });
 $('#folders').addEventListener('dragleave', e => { const f = e.target.closest('[data-f]'); if (f) f.classList.remove('drop'); });
-$('#folders').addEventListener('drop', async e => { const f = e.target.closest('[data-f]'); if (!f) return; e.preventDefault(); e.stopPropagation(); f.classList.remove('drop'); const ids = e.dataTransfer.getData('text/x-track').split(','); const to = f.dataset.f === 'all' || f.dataset.f === 'none' ? null : f.dataset.f; for (const id of ids) { const t = trk(id); if (t) { t.folder = to; await DB.put('tracks', t); } } renderFolders(); renderTable(); toast(ids.length + ' verschoben'); });
+$('#folders').addEventListener('drop', async e => { const f = e.target.closest('[data-f]'); if (!f) return; e.preventDefault(); e.stopPropagation(); f.classList.remove('drop'); const to = f.dataset.f; if (!isPl(to)) return; const ids = e.dataTransfer.getData('text/x-track').split(','); await addToFolder(ids, to); toast(`${ids.length} zu „${fold(to).name}“ hinzugefügt`); });
 $('#tb').addEventListener('dragstart', e => { const r = e.target.closest('[data-t]'); if (!r) return; const ids = S.picks.has(r.dataset.t) ? [...S.picks] : [r.dataset.t]; e.dataTransfer.setData('text/x-track', ids.join(',')); r.classList.add('dragging'); });
 // Reihenfolge per Drag & Drop: Zeilen auf eine andere Zeile ziehen
 $('#tb').addEventListener('dragover', e => { const r = e.target.closest('[data-t]'); if (!r || !e.dataTransfer.types.includes('text/x-track')) return; e.preventDefault(); document.querySelectorAll('#tb tr.dropT').forEach(x => x !== r && x.classList.remove('dropT')); r.classList.add('dropT'); });
@@ -1766,8 +1946,8 @@ $('#insp').addEventListener('click', async e => {
   if (e.target.id === 'iRestore') { t.t0 = t.t0A; t.bpm = t.bpmA; t.gm = t.gmA ? clone(t.gmA) : null; return saveTrack(t); }
   if (e.target.id === 'iMix') { addToMix([t.id]); return; }
   if (e.target.id === 'iGridOk') { gridNext(); return; }
-  if (e.target.id === 'iDel') { if (!e.target.dataset.arm) { e.target.dataset.arm = 1; e.target.textContent = 'Wirklich löschen?'; return; }
-    await deleteTracks([t.id]); return; }
+  if (e.target.id === 'iDel') { if (!e.target.dataset.arm) { e.target.dataset.arm = 1; e.target.textContent = isPl(S.folder) ? 'Wirklich entfernen?' : 'Wirklich löschen?'; return; }
+    if (isPl(S.folder) && curView === 'lib') await removeFromFolder([t.id], S.folder); else await deleteTracks([t.id]); return; }
 
 });
 // Übersicht: gedrückt halten und ziehen verschiebt den Ausschnitt (und die Wiedergabe)
@@ -1816,7 +1996,7 @@ $('#insp').addEventListener('change', e => {
   const t = trk(S.sel); if (!t) return;
   if (e.target.id === 'iBpm') { const v = +e.target.value; if (v > 40 && v < 250) { t.bpm = v; saveTrack(t); } }
   if (e.target.id === 'iGain') { t.gain = clamp(+e.target.value || 0, -24, 24); saveTrack(t); }
-  if (e.target.id === 'iFold') { t.folder = e.target.value || null; saveTrack(t); renderFolders(); }
+  if (e.target.id === 'iFold' && e.target.value) { addToFolder([t.id], e.target.value).then(renderInsp); }
   if (e.target.id === 'iCom') { t.comment = e.target.value; DB.put('tracks', t); }
 });
 $('#aud').ontimeupdate = () => { const a = $('#aud'), p = $('#iPos'); if (p && a.dataset.t === S.sel) { p.textContent = fmtT(a.currentTime); drawInsp(); } };
@@ -1825,7 +2005,7 @@ $('#aud').ontimeupdate = () => { const a = $('#aud'), p = $('#iPos'); if (p && a
 /* ---------- Ereignisse: Start & Assistent ---------- */
 $('#newMixF').addEventListener('submit', async e => {
   e.preventDefault(); const n = $('#newMixN').value.trim() || 'Mix ' + (S.mixes.length + 1);
-  const f = { id: uid(), name: n }; S.folders.push(f); await DB.put('folders', f);
+  const f = { id: uid(), name: n, kind: 'dj' }; S.folders.push(f); await DB.put('folders', f);
   const c = curMix(); let m;
   if (c && !c.items.length && !c.pl) { m = c; m.name = n; } else m = newMix(n);
   m.pl = f.id; S.set.mix = m.id; S.folder = f.id; hist.u = []; hist.r = []; saveMixes(); $('#newMixN').value = '';
@@ -1833,9 +2013,9 @@ $('#newMixF').addEventListener('submit', async e => {
 });
 $('#resume').addEventListener('click', e => { const b = e.target.closest('[data-resume]'); if (!b) return; const m = S.mixes.find(x => x.id === b.dataset.resume); if (!m) return; stop(); S.set.mix = m.id; if (m.pl) S.folder = m.pl; hist.u = []; hist.r = []; saveMixes(); location.hash = m.items.length ? 'mix' : 'bibliothek'; });
 $('#go2').onclick = () => {
-  if (S.folder !== 'all' && S.folder !== 'none') {
+  if (isPl(S.folder)) {
     const m = mixForPlaylist(S.folder); if (m.id !== S.set.mix) { stop(); hist.u = []; hist.r = []; } S.set.mix = m.id; saveMixes();
-    if (!S.tracks.some(t => t.folder === S.folder)) return toast('Die Playlist ist noch leer – zieh zuerst Dateien hinein');
+    if (!S.tracks.some(t => inF(t, S.folder))) return toast('Die Playlist ist noch leer – zieh zuerst Dateien hinein');
   } else if (S.picks.size) addToMix([...S.picks]);
   else if (!curMix().items.length) return toast('Wähle eine Playlist oder markiere Tracks per Häkchen');
   location.hash = 'beatgrid';
@@ -1855,6 +2035,61 @@ $('#oList').addEventListener('dragover', e => { if (oDrag != null) e.preventDefa
 $('#oList').addEventListener('drop', e => { e.preventDefault(); const r = e.target.closest('[data-oi]'); if (oDrag == null || !r) return; const to = +r.dataset.oi, from = oDrag; oDrag = null; if (to === from) return renderOrder(); stop(); edit(m => { const [it] = m.items.splice(from, 1); m.items.splice(to, 0, it); syncTrans(m); }, true); renderOrder(); });
 $('#oList').addEventListener('dragend', () => { oDrag = null; renderOrder(); });
 
+
+/* ---------- Podcast-Reiter ---------- */
+function renderPod() {
+  const el = $('#pPod'), m = curMix(), P = m.pod || {}, L = layout(m), plan = podPlan(m, L), t0 = plan ? plan.Tmin : 0;
+  const sec = v => (v >= 0 ? '' : '−') + fmtT(Math.abs(v));
+  const card = (k, title, desc) => { const x = P[k];
+    if (!x) return `<div class="pc"><h4>${title}</h4><p class="hint">${desc}</p><button class="btn sm pri" data-pf="${k}">${title}-Datei wählen …</button></div>`;
+    return `<div class="pc"><h4>${title}<label class="sw" style="margin-left:auto;font-weight:500"><input type="checkbox" data-pon="${k}" ${x.on !== false ? 'checked' : ''}>aktiv</label></h4>
+      <div class="sm"><b>${esc(x.name)}</b> <span class="mute">· ${fmtT(x.dur)} · Sprache bis ${fmtT(x.se)}</span></div>
+      ${k === 'intro' ? `<div class="erow"><span class="lbl" style="margin-left:0">Musik setzt ein</span><div class="stp"><button class="btn sm" data-pv="intro.lead:-1">${IC.l}</button><b>${x.lead ?? 8} s</b><button class="btn sm" data-pv="intro.lead:1">${IC.r}</button></div><span class="sm mute">vor Sprachende</span></div>
+        <div class="erow"><span class="lbl" style="margin-left:0">Aufbau danach</span><div class="stp"><button class="btn sm" data-pv="intro.build:-1">${IC.l}</button><b>${x.build ?? 6} s</b><button class="btn sm" data-pv="intro.build:1">${IC.r}</button></div></div>`
+      : `<div class="erow"><span class="lbl" style="margin-left:0">Outro beginnt</span><div class="stp"><button class="btn sm" data-pv="outro.shift:-1" title="4 Takte früher">${IC.l}</button><b>${plan && plan.outro ? fmtT(plan.outro.Os - t0) : '–'}</b><button class="btn sm" data-pv="outro.shift:1" title="4 Takte später">${IC.r}</button></div><span class="sm mute">${x.shift ? (x.shift > 0 ? '+' : '') + x.shift * 4 + ' Takte' : 'Ende letzter Climax'}</span></div>
+        <div class="erow"><span class="lbl" style="margin-left:0">Ausblenden</span><div class="stp"><button class="btn sm" data-pv="outro.fade:-1">${IC.l}</button><b>${x.fade ?? 6} s</b><button class="btn sm" data-pv="outro.fade:1">${IC.r}</button></div><span class="sm mute">vor dem Outro</span></div>`}
+      <div class="erow"><span class="lbl" style="margin-left:0">Lautstärke</span><input type="range" min="0" max="150" value="${Math.round((x.vol ?? 1) * 100)}" data-pvol="${k}" style="width:120px;accent-color:var(--acc)"><span class="sm" id="pvol-${k}">${Math.round((x.vol ?? 1) * 100)} %</span></div>
+      <div class="erow"><button class="btn sm pri" data-plisten="${k}">Anhören</button><button class="btn sm" data-pf="${k}">Ersetzen …</button><button class="btn sm" data-pdel="${k}">Entfernen</button></div></div>`; };
+  const clips = (P.clips || []).map((c, i) => `<div class="erow" style="border-top:1px solid var(--line);padding-top:8px"><b class="sm" style="min-width:160px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</b>
+      <span class="sm mute">${fmtT(c.dur)}</span><div class="stp"><button class="btn sm" data-pclip="${i}:-1" title="1 s früher">${IC.l}</button><b>${fmtT(c.at - t0)}</b><button class="btn sm" data-pclip="${i}:1" title="1 s später">${IC.r}</button></div>
+      <button class="btn sm" data-pclip="${i}:here">An Abspielposition</button><button class="btn sm" data-pclisten="${i}">Anhören</button><button class="btn sm" data-pclipdel="${i}" aria-label="Entfernen">${IC.x}</button></div>`).join('');
+  el.innerHTML = `<div class="podg">
+    ${card('intro', 'Intro', 'Sprache oder Jingle vor dem ersten Track. Die Musik kommt leise und gedämpft darunter hervor und baut sich nach der Sprache vollständig auf.')}
+    ${card('outro', 'Outro', 'Sprache oder Jingle zum Schluss. Der letzte Track blendet sanft darunter aus.')}
+    <div class="pc" style="grid-column:1/-1"><h4>Sprachspur <span class="sm mute" style="font-weight:500;margin-left:8px">Moderation zwischen den Tracks – die Musik wird darunter automatisch leiser</span></h4>
+      <div class="erow"><button class="btn sm pri" data-pf="clip">Sprachclip hinzufügen …</button><span class="sm mute">wird an der aktuellen Abspielposition eingefügt (${fmtT(Math.max(0, PB.cursor - t0))})</span>
+        <span style="flex:1"></span><label class="ef" style="flex-direction:row;align-items:center;gap:8px"><span>Musik unter Sprache</span><select data-psel="duck">${[-8, -11, -14, -18, -22].map(d => `<option value="${d}" ${(P.duck ?? -14) === d ? 'selected' : ''}>${d} dB</option>`).join('')}</select></label>
+        <label class="ef" style="flex-direction:row;align-items:center;gap:8px"><span>Unter Intro/Outro</span><select data-psel="bed">${[-10, -13, -16, -20, -24].map(d => `<option value="${d}" ${(P.bed ?? -16) === d ? 'selected' : ''}>${d} dB</option>`).join('')}</select></label></div>
+      ${clips || '<p class="hint" style="margin:6px 0 0">Noch keine Sprachclips.</p>'}</div></div>`;
+}
+let podTarget = null;
+$('#pPod').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, m = curMix(), L = layout(m);
+  if (d.pf) { podTarget = d.pf; $('#podFile').value = ''; $('#podFile').click(); return; }
+  if (d.pdel) { stop(); edit(mm => { delete mm.pod[d.pdel]; }); return; }
+  if (d.pv) { const [path, dv] = d.pv.split(':'), [k, f] = path.split('.'); edit(mm => { const x = mm.pod[k]; const lim = { lead: [1, 30, 8], build: [1, 20, 6], fade: [1, 20, 6], shift: [-32, 32, 0] }[f]; x[f] = clamp((x[f] ?? lim[2]) + +dv, lim[0], lim[1]); }); return; }
+  if (d.pclip) { const [i, v] = d.pclip.split(':'); edit(mm => { const c = mm.pod.clips[+i]; c.at = v === 'here' ? PB.cursor : c.at + +v; }); return; }
+  if (d.pclipdel != null) { edit(mm => mm.pod.clips.splice(+d.pclipdel, 1)); return; }
+  const plan = podPlan(m, L); if (!plan) return;
+  if (d.plisten === 'intro' && plan.intro) return play(plan.Tmin, plan.intro.lead + plan.intro.build + 6);
+  if (d.plisten === 'outro' && plan.outro) return play(plan.outro.Os - plan.outro.fade - 4, plan.Tend);
+  if (d.pclisten != null) { const c = m.pod.clips[+d.pclisten]; return play(c.at - 4, c.at + c.se + 4); }
+});
+$('#pPod').addEventListener('change', e => {
+  const d = e.target.dataset;
+  if (d.pon) return edit(m => { m.pod[d.pon].on = e.target.checked; });
+  if (d.psel) return edit(m => { m.pod[d.psel] = +e.target.value; });
+  if (d.pvol) return edit(m => { m.pod[d.pvol].vol = +e.target.value / 100; });
+});
+$('#pPod').addEventListener('input', e => { const k = e.target.dataset.pvol; if (k) { const s2 = $('#pvol-' + k); if (s2) s2.textContent = e.target.value + ' %'; } });
+$('#podFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f || !podTarget) return; const k = podTarget; podTarget = null;
+  let v; try { toast('Lade „' + f.name + '“ …'); v = await addVoice(f); } catch (err) { console.error(err); return toast('Datei konnte nicht gelesen werden'); }
+  stop();
+  edit(m => { m.pod = m.pod || {}; if (k === 'clip') (m.pod.clips = m.pod.clips || []).push(Object.assign(v, { at: Math.max(0, PB.cursor), vol: 1 })); else m.pod[k] = Object.assign(m.pod[k] && m.pod[k].on === false ? { on: false } : {}, m.pod[k] ? { lead: m.pod[k].lead, build: m.pod[k].build, fade: m.pod[k].fade, shift: m.pod[k].shift, vol: m.pod[k].vol } : {}, v); });
+  toast(k === 'clip' ? 'Sprachclip eingefügt' : (k === 'intro' ? 'Intro' : 'Outro') + ' gesetzt');
+});
+
 /* ---------- Ereignisse: Mix ---------- */
 $('#mSel').onchange = e => { stop(); S.set.mix = e.target.value; hist.u = []; hist.r = []; S.selT = 0; saveMixes(); renderMix(); };
 $('#mName').onchange = e => edit(m => m.name = e.target.value.trim() || 'Mein Mix');
@@ -1867,14 +2102,19 @@ $('#aPre').onchange = e => { S.set.aPre = e.target.value; saveMixes(); };
 $('#aBars').onchange = e => { S.set.aBars = +e.target.value; saveMixes(); };
 $('#aGo').onclick = () => { const p = presetById(S.set.aPre); edit(m => { m.trans = m.trans.map(t => Object.assign(defTrans(p, +S.set.aBars), { key: t.key })); }); toast('Alle Übergänge: ' + p.name + ', ' + S.set.aBars + ' Takte'); };
 $('#undo').onclick = undo; $('#redo').onclick = redo;
-$('#play').onclick = () => { if (PB.on) stop(); else play(PB.cursor >= (layout(curMix()).total || 0) - 0.5 ? 0 : PB.cursor); };
-$('#stop').onclick = () => { stop(); PB.cursor = 0; $('#pos').textContent = fmtT(0); drawAll(); };
+$('#play').onclick = () => { if (PB.on) return stop(); const m = curMix(), L = layout(m), t0 = podT0(m, L); play(PB.cursor >= podEnd(m, L) - 0.5 || (PB.cursor <= 0 && t0 < 0 && !PB.moved) ? t0 : PB.cursor); };
+$('#stop').onclick = () => { stop(); const m = curMix(); PB.cursor = podT0(m, layout(m)); PB.moved = false; $('#pos').textContent = fmtT(0); drawAll(); };
 $('#prevT').onclick = () => selectTrans(S.selT - 1);
 $('#nextT').onclick = () => selectTrans(S.selT + 1);
 $('#zIn').onclick = () => zoomAt(1.5, tlW() / 2); $('#zOut').onclick = () => zoomAt(1 / 1.5, tlW() / 2);
 $('#zFit').onclick = zoomFit; $('#zAll').onclick = zoomAll;
 $('#pAdd').onclick = picker;
-document.querySelector('.tabs').addEventListener('click', e => { const t = e.target.dataset.tab; if (!t) return; S.tab = t; document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); $('#pTrans').hidden = t !== 'trans'; $('#pList').hidden = t !== 'list'; });
+function podTabs() {
+  const on = setv('podcast') || !!curMix().ep; document.querySelector('[data-tab="pod"]').hidden = !on; if (!on && S.tab === 'pod') S.tab = 'trans';
+  const t = S.tab || 'trans'; document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  $('#pTrans').hidden = t !== 'trans'; $('#pList').hidden = t !== 'list'; $('#pPod').hidden = t !== 'pod';
+}
+document.querySelector('.tabs').addEventListener('click', e => { const t = e.target.dataset.tab; if (!t) return; S.tab = t; podTabs(); if (t === 'pod') renderPod(); });
 // Zeitleiste
 const tlc = $('#tlCv');
 tlc.addEventListener('pointerdown', tlDown); tlc.addEventListener('pointermove', tlMove);
@@ -1968,6 +2208,8 @@ ro.observe(document.body);
 (async () => {
   await openDB();
   S.folders = await DB.all('folders'); S.tracks = (await DB.all('tracks')).sort((a, b) => a.added - b.added);
+  for (const f of S.folders) if (!f.kind) f.kind = 'dj';
+  for (const t of S.tracks) { if (!t.folders) { t.folders = t.folder ? [t.folder] : []; delete t.folder; DB.put('tracks', t); } }
   for (const t of S.tracks) { MEM.tracks.set(t.id, t); if (t.status === 'läuft' || t.status === 'wartet') t.status = t.bpm ? 'fertig' : 'neu'; }
   const kv = await DB.all('kv'), get = k => (kv.find(x => x.id === k) || {}).v;
   S.mixes = get('mixes') || []; S.presets = get('presets') || []; Object.assign(S.set, get('settings') || {});
