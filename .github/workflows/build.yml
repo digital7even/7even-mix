@@ -11,11 +11,12 @@ on:
 permissions:
   contents: write
 
+env:
+  VERSION: 1.3.${{ github.run_number }}
+
 jobs:
   windows:
     runs-on: windows-latest
-    env:
-      VERSION: 1.2.${{ github.run_number }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -31,13 +32,53 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
       - uses: actions/upload-artifact@v4
         with:
-          name: 7evenMIX-${{ env.VERSION }}
-          path: dist/*.exe
-      - name: Release veröffentlichen
-        shell: bash
+          name: windows
+          path: |
+            dist/*.exe
+            dist/*.blockmap
+            dist/latest.yml
+
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build:ui
+      - name: Linux-Anwendung bauen (AppImage und deb)
+        run: npx electron-builder --linux AppImage deb --x64 --publish never --config.extraMetadata.version="$VERSION"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            dist/*.AppImage
+            dist/*.deb
+            dist/latest-linux.yml
+
+  release:
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Release mit Versionshinweisen veröffentlichen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$VERSION" dist/7evenMIX-Setup-$VERSION.exe dist/7evenMIX-$VERSION-portable.exe \
-            --target "$GITHUB_SHA" --title "7evenMIX $VERSION" \
-            --notes "**Installation:** \`7evenMIX-Setup-$VERSION.exe\` herunterladen und starten. Ohne Installation: die portable Version direkt ausführen. Windows 10/11, 64 Bit."
+          {
+            cat NOTES.md
+            echo
+            echo "## Installation"
+            echo
+            echo "- **Windows 10/11:** \`7evenMIX-Setup-$VERSION.exe\` herunterladen und starten. Ohne Installation: \`7evenMIX-$VERSION-portable.exe\`."
+            echo "- **Ubuntu / Linux:** \`7evenMIX-$VERSION-amd64.deb\` per Doppelklick installieren – oder \`7evenMIX-$VERSION-x86_64.AppImage\` ausführbar machen und starten."
+            echo "- **Update:** Ist 7evenMIX schon installiert, erscheint das Update automatisch auf dem Startbildschirm. Bibliothek, Mixe und Presets bleiben erhalten."
+          } > notes.md
+          ls -la out
+          gh release create "v$VERSION" out/* --target "$GITHUB_SHA" --title "7evenMIX $VERSION" --notes-file notes.md

@@ -1,6 +1,5 @@
 'use strict';
 // Baut die Oberfläche: fügt Analyse-Worker und Icon ein und legt alles unter src/app/ ab.
-// Mit --web entsteht zusätzlich dist-web/index.html (eine einzelne, eigenständige Datei).
 const fs = require('fs');
 const path = require('path');
 
@@ -27,8 +26,4 @@ const lame = path.join(R, 'node_modules', 'lamejs', 'lame.min.js');
 if (fs.existsSync(lame)) fs.copyFileSync(lame, path.join(APP, 'vendor', 'lame.min.js'));
 else console.warn('Hinweis: lamejs nicht installiert – MP3-Export lädt den Encoder dann aus dem Netz.');
 
-if (process.argv.includes('--web')) {
-  fs.mkdirSync(path.join(R, 'dist-web'), { recursive: true });
-  fs.writeFileSync(path.join(R, 'dist-web', 'index.html'), html);
-}
 console.log('Oberfläche gebaut:', path.relative(R, path.join(APP, 'index.html')), (html.length / 1024).toFixed(0) + ' KB');

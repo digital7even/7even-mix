@@ -1,5 +1,5 @@
 'use strict';
-// Schmale Brücke zwischen Oberfläche und Windows: nur diese Funktionen sind erreichbar.
+// Schmale Brücke zwischen Oberfläche und Betriebssystem: nur diese Funktionen sind erreichbar.
 const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
 contextBridge.exposeInMainWorld('native', {
@@ -10,10 +10,19 @@ contextBridge.exposeInMainWorld('native', {
     const u8 = await ipcRenderer.invoke('read-file', p);
     return u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
   },
-  saveOpen: (name, kind) => ipcRenderer.invoke('save-open', name, kind),
+  saveOpen: (name, kind, dir) => ipcRenderer.invoke('save-open', name, kind, dir),
+  pickFolder: cur => ipcRenderer.invoke('pick-folder', cur),
   saveWrite: (id, u8) => ipcRenderer.invoke('save-write', id, u8),
   saveClose: id => ipcRenderer.invoke('save-close', id),
   saveAbort: id => ipcRenderer.invoke('save-abort', id),
-  saveFile: (name, u8) => ipcRenderer.invoke('save-file', name, u8),
-  showInFolder: p => ipcRenderer.invoke('show-in-folder', p)
+  saveFile: (name, u8, dir) => ipcRenderer.invoke('save-file', name, u8, dir),
+  showInFolder: p => ipcRenderer.invoke('show-in-folder', p),
+  update: {
+    state: () => ipcRenderer.invoke('update-state'),
+    check: () => ipcRenderer.invoke('update-check'),
+    releases: () => ipcRenderer.invoke('update-releases'),
+    install: () => ipcRenderer.invoke('update-install'),
+    onChange: fn => ipcRenderer.on('update', (_e, s) => fn(s))
+  },
+  openUrl: url => ipcRenderer.invoke('open-url', url)
 });

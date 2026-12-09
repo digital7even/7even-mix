@@ -466,7 +466,17 @@ function analyze(chs, sr, opt, progress) {
   let mE = 1e-12; for (let i = 0; i < nf; i++) mE = Math.max(mE, Math.sqrt(eL[i]), Math.sqrt(eM[i]) * 1.6, Math.sqrt(eH[i]) * 3);
   let mP = 1e-9; for (let i = 0; i < nf; i++) mP = Math.max(mP, pk[i]);
   const q8 = (a, s) => { const o = new Uint8Array(nf); for (let i = 0; i < nf; i++) o[i] = Math.min(255, Math.round(255 * a(i) / s)); return o; };
+  // Hochaufgelöste Hüllkurve (1 ms): Spitze und Effektivwert aus den Originalsamples, damit Kicks auch stark gezoomt exakt sitzen
+  const HR = 1000, nh = Math.floor(n / sr * HR), hpk = new Float32Array(nh), hrm = new Float32Array(nh);
+  let mxP = 1e-9, mxR = 1e-9;
+  for (let j = 0; j < nh; j++) {
+    const a0 = Math.floor(j * sr / HR), a1 = Math.min(n, Math.floor((j + 1) * sr / HR)); let p = 0, q = 0;
+    for (let i = a0; i < a1; i++) { const v = mono[i] < 0 ? -mono[i] : mono[i]; if (v > p) p = v; q += mono[i] * mono[i]; }
+    hpk[j] = p; hrm[j] = Math.sqrt(q / Math.max(1, a1 - a0)); if (p > mxP) mxP = p; if (hrm[j] > mxR) mxR = hrm[j];
+  }
+  const h8 = (a, m) => { const o = new Uint8Array(a.length); for (let i = 0; i < a.length; i++) o[i] = Math.min(255, Math.round(255 * a[i] / m)); return o; };
   const wave = {
+    v: 2, hr: HR, hp: h8(hpk, mxP), hq: h8(hrm, mxP), sh: N / 2 / sr2,
     fr, pk: q8(i => pk[i], mP),
     lo: q8(i => Math.sqrt(eL[Math.max(0, i - 4)]), mE), mi: q8(i => Math.sqrt(eM[Math.max(0, i - 4)]) * 1.6, mE), hi: q8(i => Math.sqrt(eH[Math.max(0, i - 4)]) * 3, mE)
   };
@@ -618,6 +628,7 @@ if (typeof self !== 'undefined' && typeof window === 'undefined' && typeof modul
   self.onmessage = e => {
     const { id, chs, sr, opt, type, rate } = e.data;
     try {
+      if (type === 'drop') { SRC.delete(e.data.key); self.postMessage({ id, result: true }); return; }
       if (type === 'src') { SRC.set(e.data.key, { chs, sr }); while (SRC.size > 4) SRC.delete(SRC.keys().next().value); self.postMessage({ id, result: true }); return; }
       if (type === 'warp') {
         const src = SRC.get(e.data.key); if (!src) { self.postMessage({ id, error: 'nosrc' }); return; }
