@@ -103,3 +103,11 @@ test('Stille am Anfang: Takt 1 liegt auf dem ersten Kick', () => {
     assert.strictEqual(r.bpm, 155);
   }
 });
+
+test('Tempo: bis 0,20 neben einer ganzen Zahl runden, sonst unverändert', () => {
+  for (const [bpm, want] of [[157.8, 158], [158.2, 158], [150.85, 151], [157.5, null], [156.6, null]]) {
+    const r = analyze(synth(bpm, 0.3, 64, 9, true), 44100, { bpmLo: 140, bpmHi: 220 });
+    if (want) assert.strictEqual(r.bpm, want, `${bpm} → ${r.bpm}`);
+    else { assert.ok(Math.abs(r.bpm - bpm) < 0.03, `${bpm} → ${r.bpm}`); assert.notStrictEqual(r.bpm, Math.round(r.bpm)); }
+  }
+});

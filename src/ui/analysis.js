@@ -82,6 +82,7 @@ function foldProfile(env, rate, bpm) {
   for (let k = 0; k < nb; k++) { const d = sm[(k + 4) % nb] - sm[k]; if (d > best) { best = d; at = k; } }
   return { score: best / (mean || 1), at, sm, nb, P };
 }
+const SNAP = 0.2; // BPM-Abstand zur ganzen Zahl, bis zu dem automatisch gerundet wird
 function refineGrid(mono, sr, bpm, t0) {
   const rate = 2000, h = sr / rate, m = Math.floor(mono.length / h), env = new Float32Array(m);
   // Mittelwert statt Spitze: Hardstyle-Master sind so limitiert, dass Spitzen fast konstant sind
@@ -92,10 +93,9 @@ function refineGrid(mono, sr, bpm, t0) {
   const c0 = best.bpm; for (let b = c0 - 0.005; b <= c0 + 0.005; b += 0.0005) tryB(b);
   if (!(best.score > 0.08)) return { bpm, t0, refined: false, env, rate };
   // Produzierte Tracks laufen praktisch immer auf ganzen (oder halben) BPM
-  // Glatte Tempi bevorzugen: ganze BPM bis ±0,15 (z. B. 157,99 → 158), halbe nur bei fast exakter Lage
-  for (const [c, tol, q] of [[Math.round(best.bpm), 0.15, 0.75], [Math.round(best.bpm * 2) / 2, 0.04, 0.9]]) {
-    if (Math.abs(best.bpm - c) < tol) { const r = foldProfile(env, rate, c); if (r.score >= best.score * q) { best = Object.assign(r, { bpm: c }); break; } }
-  }
+  // Glatte Tempi: bis 0,20 neben einer ganzen Zahl wird gerundet (157,80 → 158, 158,20 → 158),
+  // alles dazwischen bleibt so, wie es gemessen wurde. Die Phase wird für das gerundete Tempo neu bestimmt.
+  { const c = Math.round(best.bpm); if (Math.abs(best.bpm - c) <= SNAP + 1e-9) best = Object.assign(foldProfile(env, rate, c), { bpm: c }); }
   // Anschlag = halbe Höhe des steilsten Sprungs
   const { sm, nb, at } = best, lo = sm[at], hi = sm[(at + 6) % nb];
   let k = at, steps = 0; while (steps < 8 && sm[k % nb] < lo + 0.5 * (hi - lo)) { k++; steps++; }
@@ -370,7 +370,7 @@ function analyze(chs, sr, opt, progress) {
   // Feinausrichtung am Anschlag der echten Kick (Bass-Energie je Schlag als Gewicht)
   const rf = refineGrid(mono, sr, fb, tb);
   fb = rf.bpm; tb = rf.t0;
-  if (!rf.refined && Math.abs(fb - Math.round(fb)) <= 0.15) fb = Math.round(fb); // ohne Feinanalyse: trotzdem glattes Tempo
+  if (Math.abs(fb - Math.round(fb)) <= SNAP + 1e-9) fb = Math.round(fb); // auch ohne Feinanalyse glattes Tempo
   progress(0.78);
   const P = 60 / fb; Lf = fr * 60 / fb;
   tb = ((tb % P) + P) % P;

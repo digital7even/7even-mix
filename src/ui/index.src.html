@@ -56,11 +56,13 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .wm b{font-weight:500;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:0}
 .nav{display:flex;gap:4px;overflow-x:auto}
 .nav a{flex:none}
-@media(max-width:600px){.top{flex-wrap:nowrap;gap:10px}.wm{font-size:19px}.logo img{width:28px;height:28px}.nav a{padding:8px 8px}.qstat{display:none}}
+@media(max-width:600px){.top{flex-wrap:nowrap;gap:10px}.wm{font-size:19px}.logo img{width:28px;height:28px}.nav a{padding:8px 8px}.qstat{display:none}.gear{margin-left:auto!important}}
 .nav a{color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
 .nav a.cur{color:var(--ink);background:var(--p2);box-shadow:inset 0 -2px 0 var(--acc)}
 .qstat{margin-left:auto;font-size:13px;color:var(--mute)}
-.gear{background:var(--p2);border:1px solid var(--line);border-radius:10px;width:40px;height:40px;display:grid;place-items:center;color:#ddd;cursor:pointer;flex:none}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;flex:none}
+.btn .ic{vertical-align:-3px}.btn:has(.ic){display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.gear{margin-left:8px;background:var(--p2);border:1px solid var(--line);border-radius:10px;width:40px;height:40px;display:grid;place-items:center;color:#ddd;cursor:pointer;flex:none}
 .gear:hover{border-color:var(--acc);color:#fff}
 .sset{width:min(640px,100%)!important}.sset section{border-top:1px solid var(--line);padding:12px 0}.sset section:first-of-type{border-top:0}
 .sset h4{margin:0 0 8px;font:600 15px var(--head)}.sset .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.sset .row>label:first-child{min-width:130px;color:var(--mute);font-size:13px}
@@ -77,10 +79,10 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .chk{color:var(--mid);font-weight:700}
 </style>
 <header class="top">
-  <button class="gear" id="setBtn" title="Einstellungen" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <a class="logo" href="#start" aria-label="7evenMIX Start"><img src="/*ICON*/" alt=""><span class="wm"><b>7even</b>MIX</span></a>
   <nav class="nav"><a href="#start" data-v="start">Start</a><a href="#bibliothek" data-v="lib"><i>1</i>Tracks</a><a href="#beatgrid" data-v="parts"><i>2</i>Beatgrid</a><a href="#reihenfolge" data-v="order"><i>3</i>Reihenfolge</a><a href="#mix" data-v="mix"><i>4</i>Mix</a></nav>
   <span class="qstat" id="qstat"></span>
+  <button class="gear" id="setBtn" title="Einstellungen" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
 <main id="v-start">
@@ -88,7 +90,15 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px) max(4vw,16px) clamp(20px,3vw,40px);max-width:1400px;margin:0 auto}
 .hero h1{font-size:clamp(32px,4.4vw,52px)}
 .hero p{font-size:17px;color:#cfcfcf;max-width:34em}
-.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hfeat{list-style:none;margin:14px 0 4px;padding:0;display:flex;flex-direction:column;gap:7px;max-width:36em}
+.hfeat li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#bdbdbd;line-height:1.4}
+.hfeat li .ic{margin-top:3px;color:#c77dff}.hfeat b{color:#fff;font-weight:600}
+.hero h1 em{font-style:normal;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(105deg,transparent 0 40%,rgba(255,255,255,.38) 50%,transparent 60% 100%),var(--grad);
+  background-size:250% 100%,100% 100%;background-repeat:no-repeat;background-position:100% 0,0 0;animation:shine 10s linear infinite}
+/* Glanz läuft einmal in 10 Sekunden langsam über „beatgenau“ */
+@keyframes shine{from{background-position:100% 0,0 0}to{background-position:0% 0,0 0}}
+@media (prefers-reduced-motion:reduce){.hero h1 em{animation:none}}
 .hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .heroFig{height:clamp(260px,30vw,380px);border-radius:14px;background:var(--p1);border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 80px -30px rgba(155,44,255,.35)}
 .feats{max-width:1400px;margin:0 auto;padding:10px max(4vw,16px) clamp(30px,4vw,56px)}
@@ -108,8 +118,9 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 <section class="hero">
   <div>
     <h1>Komplette DJ-Mixe, <em>beatgenau</em> gerendert.</h1>
-    <p>In vier Schritten vom Ordner voller Tracks zum fertigen Mix als MP3 oder WAV.</p>
-    <form class="acts" id="newMixF"><input type="text" id="newMixN" placeholder="Name des Mixes, z. B. Hardstyle Set" aria-label="Name des neuen Mixes" style="flex:1 1 220px"><button class="btn pri">Neuen Mix starten</button></form>
+    <p>7evenMIX baut aus deinen Tracks einen kompletten, beatgenauen Mix – gemacht für DJs und Podcaster.</p>
+    <ul class="hfeat"><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Automatische Analyse</b> BPM, Beatgrid, Tonart und Lautheit – das Raster sitzt genau auf dem Kick.</span></li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Synchrone Übergänge</b> Tracks laufen beatgenau übereinander, das Tempo steigt in sauberen Rampen.</span></li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Kurven wie am Pult</b> Presets oder eigene Kurven für Lautstärke, Bass, Mitten, Höhen und Filter.</span></li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Keylock & Echo-Out</b> Tonhöhe bleibt beim Angleichen erhalten, harte Wechsel klingen mit Echo aus.</span></li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Fertiger Mix</b> Export als MP3 oder WAV mit Tracklist – alles läuft offline auf deinem Rechner.</span></li></ul>
+    <form class="acts" id="newMixF"><input type="text" id="newMixN" placeholder="Name des Mixes, z. B. Sommer-Set 2026" aria-label="Name des neuen Mixes" style="flex:1 1 220px"><button class="btn pri">Neuen Mix starten</button></form>
     <div class="acts" id="resume"></div>
   </div>
   <div class="heroFig fig"><canvas id="heroCv"></canvas></div>
@@ -134,7 +145,7 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 </main>
 
 <main id="v-lib" hidden>
-<div class="wiz"><span class="wn">Schritt 1 von 4</span><h2>Tracks &amp; Playlist</h2><p id="wizLib">Wähle links eine Playlist oder lege eine neue an und zieh deine Dateien hinein.</p><span class="acts"><a class="btn" href="#start">← Start</a><button class="btn pri" id="go2">Weiter: Beatgrid prüfen →</button></span></div>
+<div class="wiz"><span class="wn">Schritt 1 von 4</span><h2>Tracks &amp; Playlist</h2><p id="wizLib">Wähle links eine Playlist oder lege eine neue an und zieh deine Dateien hinein.</p><span class="acts"><a class="btn" href="#start"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 4 3.5 8l4 4"/></svg>Start</a><button class="btn pri" id="go2">Weiter: Beatgrid prüfen<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></button></span></div>
 <style>
 .lib{max-width:1400px;margin:0 auto;padding:0 max(4vw,16px) 60px}
 .libhead{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:8px 0 14px}
@@ -205,12 +216,12 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
 .ptbtn.on{opacity:1;box-shadow:0 0 0 2px #fff inset}
 @media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="wiz"><span class="wn">Schritt 2 von 4</span><h2>Beatgrid prüfen</h2><p>Für saubere Übergänge müssen die Linien genau auf den Kicks liegen. Prüfe jeden Track kurz und korrigiere ihn bei Bedarf – <span id="gridSum"></span></p><span class="acts"><a class="btn" href="#bibliothek">← Tracks</a><a class="btn pri" href="#reihenfolge">Weiter: Reihenfolge →</a></span></div>
+<div class="wiz"><span class="wn">Schritt 2 von 4</span><h2>Beatgrid prüfen</h2><p>Für saubere Übergänge müssen die Linien genau auf den Kicks liegen. Prüfe jeden Track kurz und korrigiere ihn bei Bedarf – <span id="gridSum"></span></p><span class="acts"><a class="btn" href="#bibliothek"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 4 3.5 8l4 4"/></svg>Tracks</a><a class="btn pri" href="#reihenfolge">Weiter: Reihenfolge<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a></span></div>
 <div class="pgrid"><aside class="plist2" id="pTracks"></aside><section id="pEd"></section></div>
 </main>
 
 <main id="v-order" hidden>
-<div class="wiz"><span class="wn">Schritt 3 von 4</span><h2>Reihenfolge festlegen</h2><p>Zeilen per Drag &amp; Drop verschieben oder automatisch anordnen lassen. Fertige Übergänge bleiben dabei erhalten.</p><span class="acts"><a class="btn" href="#beatgrid">← Beatgrid</a><a class="btn pri" href="#mix">Weiter: Mix bauen →</a></span></div>
+<div class="wiz"><span class="wn">Schritt 3 von 4</span><h2>Reihenfolge festlegen</h2><p>Zeilen per Drag &amp; Drop verschieben oder automatisch anordnen lassen. Fertige Übergänge bleiben dabei erhalten.</p><span class="acts"><a class="btn" href="#beatgrid"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 4 3.5 8l4 4"/></svg>Beatgrid</a><a class="btn pri" href="#mix">Weiter: Mix bauen<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a></span></div>
 <div class="lib"><div class="tools" style="margin-top:6px"><span class="sm mute">Anordnen:</span><button class="btn" data-ord="tempo">Nach Tempo (steigend)</button><button class="btn" data-ord="key">Nach Tonart (harmonisch)</button><button class="btn pri" data-ord="auto">Automatisch anordnen</button><span style="flex:1"></span><button class="btn" id="oAdd">Tracks hinzufügen</button></div>
 <div class="hint" id="oHint" style="margin-bottom:8px"></div>
 <div class="panel" style="border-top:1px solid var(--line);border-radius:var(--r)" id="oList"></div></div>
@@ -246,7 +257,7 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
 .menu .pop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:240px;background:var(--p1);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .tbar .menu .pop{left:0}
 details.fold{border-top:1px solid var(--line);margin-top:8px}details.fold>summary{cursor:pointer;padding:9px 2px;font-weight:600;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px}
-details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::before{content:"▸";color:var(--mute);transition:transform .15s}details.fold[open]>summary::before{transform:rotate(90deg)}
+details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::before{content:"";width:6px;height:6px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s;margin:0 4px 0 2px}details.fold[open]>summary::before{transform:rotate(45deg)}
 details.fold>summary small{color:var(--mute);font-weight:500}
 .ef{display:flex;flex-direction:column;gap:3px}.ef>span{font-size:11.5px;color:var(--mute);font-weight:600}
 .ef select{min-height:34px;padding:4px 8px;font-size:14px}
@@ -306,11 +317,11 @@ table.pl{width:100%;border-collapse:collapse;font-size:14px}
   <div class="mbar">
     <span class="wn" style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)">Schritt 4</span><h2>Mix bauen</h2>
     <select id="mSel" aria-label="Mix wählen"></select>
-    <details class="menu"><summary class="btn sm" title="Mix umbenennen, neu, löschen">⋯</summary><div class="pop"><label class="sm mute">Name</label><input type="text" id="mName" aria-label="Mix-Name"><div style="display:flex;gap:6px"><button class="btn sm" id="mNew">Neuer Mix</button><button class="btn sm" id="mDel">Mix löschen</button></div></div></details>
+    <details class="menu"><summary class="btn sm" title="Mix umbenennen, neu, löschen"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.2" fill="currentColor" stroke="none"/><circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none"/><circle cx="12.5" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg></summary><div class="pop"><label class="sm mute">Name</label><input type="text" id="mName" aria-label="Mix-Name"><div style="display:flex;gap:6px"><button class="btn sm" id="mNew">Neuer Mix</button><button class="btn sm" id="mDel">Mix löschen</button></div></div></details>
     <span class="sp" style="flex:1"></span>
     <div class="grp"><span>Tempo</span><select id="mTempo" aria-label="Tempo-Modus"><option value="track">folgt den Tracks</option><option value="fixed">fest</option></select><input type="number" id="mBpm" step="0.01" min="60" max="250" aria-label="Festes Tempo in BPM"></div>
     <label class="sw" title="Tonhöhe bleibt beim Tempo-Angleichen erhalten"><input type="checkbox" id="mKey">Keylock</label>
-    <button class="btn sm" id="undo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig">↶</button><button class="btn sm" id="redo" title="Wiederholen (Strg+Y)" aria-label="Wiederholen">↷</button><a class="btn sm" href="#reihenfolge">← Reihenfolge</a>
+    <button class="btn sm" id="undo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 3 6.5l3 3"/><path d="M3 6.5h6.5a3.5 3.5 0 0 1 0 7H7"/></svg></button><button class="btn sm" id="redo" title="Wiederholen (Strg+Y)" aria-label="Wiederholen"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3.5 3 3-3 3"/><path d="M13 6.5H6.5a3.5 3.5 0 0 0 0 7H9"/></svg></button><a class="btn sm" href="#reihenfolge"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 4 3.5 8l4 4"/></svg>Reihenfolge</a>
   </div>
   <div class="mini fig" id="miniW"><canvas id="miniCv"></canvas></div>
   <div class="studio">
@@ -319,11 +330,11 @@ table.pl{width:100%;border-collapse:collapse;font-size:14px}
   </div>
   <div class="tbar">
     <button class="btn sm" id="pAdd">+ Tracks</button>
-    <details class="menu"><summary class="btn sm">Automix ▾</summary><div class="pop"><span class="sm mute">Alle Übergänge auf ein Preset setzen</span><div style="display:flex;gap:6px"><select id="aPre" aria-label="Preset"></select><select id="aBars" aria-label="Takte"><option value="4">4 Takte</option><option value="8">8 Takte</option><option value="16" selected>16 Takte</option><option value="32">32 Takte</option></select></div><button class="btn sm pri" id="aGo">Auf alle Übergänge anwenden</button></div></details>
+    <details class="menu"><summary class="btn sm">Automix <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="pop"><span class="sm mute">Alle Übergänge auf ein Preset setzen</span><div style="display:flex;gap:6px"><select id="aPre" aria-label="Preset"></select><select id="aBars" aria-label="Takte"><option value="4">4 Takte</option><option value="8">8 Takte</option><option value="16" selected>16 Takte</option><option value="32">32 Takte</option></select></div><button class="btn sm pri" id="aGo">Auf alle Übergänge anwenden</button></div></details>
     <span class="sp"></span>
-    <button class="btn sm" id="prevT" title="Vorheriger Übergang">⏮</button>
+    <button class="btn sm" id="prevT" title="Vorheriger Übergang"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3.5v9M12.5 3.5 8 8l4.5 4.5"/></svg></button>
     <button class="btn pri" id="play" style="min-width:110px">Abspielen</button><button class="btn" id="stop">Stopp</button>
-    <button class="btn sm" id="nextT" title="Nächster Übergang">⏭</button>
+    <button class="btn sm" id="nextT" title="Nächster Übergang"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M12 3.5v9M3.5 3.5 8 8l-4.5 4.5"/></svg></button>
     <span class="pos" id="pos">0:00</span>
     <span class="sp"></span>
     <span class="mute sm" id="mInfo"></span>
@@ -430,7 +441,7 @@ async function showSettings() {
     </section>
     <section><h4>Beta-Funktionen</h4>
       <div class="row"><label class="sw"><input type="checkbox" id="sBeta" ${setv('beta') ? 'checked' : ''}>Beta-Funktionen aktivieren</label></div>
-      <div class="betaw">⚠ Beta-Funktionen sind noch ungetestet und können Fehler enthalten. Nutze sie nur, wenn du neue Funktionen vorab ausprobieren möchtest.</div>
+      <div class="betaw"><span style="display:inline-flex;vertical-align:-3px;margin-right:4px"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14.5 13.5h-13z"/><path d="M8 6.8v3M8 11.9v.1"/></svg></span>Beta-Funktionen sind noch ungetestet und können Fehler enthalten. Nutze sie nur, wenn du neue Funktionen vorab ausprobieren möchtest.</div>
       <div class="hint" style="margin-top:6px">${setv('beta') ? 'Derzeit sind keine Beta-Funktionen verfügbar – neue erscheinen hier, sobald es sie gibt.' : ''}</div>
     </section>
     <section class="sm mute" style="text-align:center">7evenMIX ${esc(ver)}${NATIVE ? ' für ' + (NATIVE.platform === 'linux' ? 'Linux' : 'Windows') : ''}<br>Entwickelt von <b style="color:#ddd">Digital7even</b> · Open Source unter der MIT-Lizenz<br><a href="#" data-ext-url="https://github.com/digital7even/7even-mix" style="color:#c9a7ff">github.com/digital7even/7even-mix</a></section>
@@ -473,7 +484,7 @@ async function readAudio(id) {
   const rec = await DB.get('blobs', id); if (!rec) throw new Error('Audiodatei fehlt');
   return rec.data.arrayBuffer();
 }
-const ANA_V = 3; // Stand der Analyse; ältere, unveränderte Ergebnisse werden einmal neu berechnet
+const ANA_V = 4; // Stand der Analyse; ältere, unveränderte Ergebnisse werden einmal neu berechnet
 const queue = []; let qRun = false; const partsOnly = new Set(), qDone = [];
 function enqueue(ids, only) { for (const id of ids) if (!queue.includes(id)) { queue.push(id); const t = trk(id); if (only) partsOnly.add(id); else { partsOnly.delete(id); if (t) t.status = 'wartet'; } } renderTable(); runQueue(); }
 async function runQueue() {
@@ -584,7 +595,7 @@ function visibleTracks() {
 }
 function renderFolders() {
   const cnt = id => S.tracks.filter(t => id === 'all' || (id === 'none' ? !t.folder : t.folder === id)).length;
-  const row = (id, n, del) => `<div class="fo${S.folder === id ? ' cur' : ''}" data-f="${id}"><span class="n">${esc(n)}</span><span class="c">${cnt(id)}</span>${del ? `<button class="btn sm" data-fdel="${id}" title="Playlist löschen" style="min-height:28px;padding:0 7px">×</button>` : ''}</div>`;
+  const row = (id, n, del) => `<div class="fo${S.folder === id ? ' cur' : ''}" data-f="${id}"><span class="n">${esc(n)}</span><span class="c">${cnt(id)}</span>${del ? `<button class="btn sm" data-fdel="${id}" title="Playlist löschen" style="min-height:28px;padding:0 7px"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button>` : ''}</div>`;
   $('#folders').innerHTML = `<div class="sm mute" style="padding:4px 10px 6px;font-weight:600">Playlists</div>` + S.folders.map(f => row(f.id, f.name, 1)).join('') +
     `<form class="fadd" id="fadd"><input type="text" id="fname" placeholder="Neue Playlist" aria-label="Neue Playlist"><button class="btn sm">+</button></form>` +
     `<div class="sm mute" style="padding:12px 10px 6px;font-weight:600">Bibliothek</div>` + row('all', 'Alle Tracks') + row('none', 'Ohne Playlist');
@@ -601,7 +612,7 @@ function renderSelBar() {
 }
 function renderTable() {
   renderWizLib(); renderSelBar();
-  $('#th').innerHTML = `<th style="width:28px"><input type="checkbox" id="pickAll" aria-label="Alle wählen" ${visibleTracks().length && visibleTracks().every(t => S.picks.has(t.id)) ? 'checked' : ''}></th>` + COLS.map(c => `<th class="${c.r ? 'r' : ''}" data-sort="${c.k}">${c.n}${S.sort.k === c.k ? (S.sort.d > 0 ? ' ↑' : ' ↓') : ''}</th>`).join('') + '<th></th>';
+  $('#th').innerHTML = `<th style="width:28px"><input type="checkbox" id="pickAll" aria-label="Alle wählen" ${visibleTracks().length && visibleTracks().every(t => S.picks.has(t.id)) ? 'checked' : ''}></th>` + COLS.map(c => `<th class="${c.r ? 'r' : ''}" data-sort="${c.k}">${c.n}${S.sort.k === c.k ? (S.sort.d > 0 ? ' <svg class="ic" style="width:12px;height:12px" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 9.5 8 6l3.5 3.5"/></svg>' : ' <svg class="ic" style="width:12px;height:12px" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg>') : ''}</th>`).join('') + '<th></th>';
   const rows = visibleTracks();
   if (!rows.length) {
     $('#tb').innerHTML = `<tr><td colspan="13"><div class="empty">${S.tracks.length ? 'Diese Playlist ist noch leer – zieh Audiodateien hierher.' : 'Noch keine Tracks. Zieh Audiodateien hierher – oder probier es mit drei synthetischen Demo-Tracks.'}<br><br>${S.tracks.length ? '' : '<button class="btn" id="demo">Demo-Tracks erzeugen</button>'}</div></td></tr>`;
@@ -621,7 +632,7 @@ function renderTable() {
     <td class="r">${t.peak != null ? t.peak.toFixed(1) + ' dB' : '–'}</td>
     <td class="r">${t.lufs != null ? (autoGain(t) >= 0 ? '+' : '') + autoGain(t).toFixed(1) + ' dB' : '–'}</td>
     <td>${'★'.repeat(t.rating || 0)}<span class="mute">${'★'.repeat(5 - (t.rating || 0))}</span></td>
-    <td data-st="${t.id}" class="${t.status === 'Fehler' ? 'warn' : 'mute'}">${esc(st)}${t.status === 'fertig' && needsCheck(t) ? ' <span class="chk" title="Abschnitte bitte in Schritt 2 prüfen">⚠ Abschnitte</span>' : ''}</td>
+    <td data-st="${t.id}" class="${t.status === 'Fehler' ? 'warn' : 'mute'}">${esc(st)}${t.status === 'fertig' && needsCheck(t) ? ' <span class="chk">Abschnitte</span>' : ''}</td>
     <td><button class="btn sm" data-tomix="${t.id}" ${t.bpm ? '' : 'disabled'}>+ Mix</button></td></tr>`;
   }).join('');
 }
@@ -630,12 +641,12 @@ function renderInsp() {
   if (!t) { el.innerHTML = ''; return; }
   const P = t.bpm ? 60 / t.bpm : 0;
   el.innerHTML = `<div class="insp" ${curView === 'parts' ? 'style="margin-top:0"' : ''}>
-  ${curView === 'parts' ? `<div class="ihead" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px"><span class="sm mute">Liegen die roten Linien (Taktanfang) und die weißen Linien genau am Anfang der Kicks?</span><button class="btn pri" id="iGridOk">${t.gridOk ? 'Geprüft ✓ – nächster Track' : 'Grid stimmt ✓ – nächster Track'}</button></div>` : ''}
+  ${curView === 'parts' ? `<div class="ihead" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px"><span class="sm mute">Liegen die roten Linien (Taktanfang) und die weißen Linien genau am Anfang der Kicks?</span><button class="btn pri" id="iGridOk">${t.gridOk ? 'Geprüft' : 'Grid stimmt'} <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg> – nächster Track</button></div>` : ''}
   <div class="ihead"><h3>${esc(t.title)} <span class="mute" style="font-weight:500">${esc(t.artist)}</span></h3>
     <button class="btn sm pri" id="iPlay">Vorhören</button><button class="btn sm" id="iCue">Ab Downbeat</button><span class="sm mute" id="iPos"></span></div>
   ${t.wave ? `<div class="fig" style="height:90px;background:#0b0b0b;border-radius:8px;cursor:pointer" id="iOvW"><canvas id="iOv"></canvas></div>
   <div class="fig" style="height:150px;background:#0b0b0b;border-radius:8px;margin-top:6px;touch-action:none" ><canvas id="iZm"></canvas></div>
-  <div class="ctl" style="margin:6px 0 0"><label>Zoom</label><button class="btn sm" data-zm="2">−</button><span class="sm" style="min-width:70px;text-align:center">${S.zSpan % 4 ? S.zSpan + ' Beats' : S.zSpan / 4 + (S.zSpan === 4 ? ' Takt' : ' Takte')}</span><button class="btn sm" data-zm="0.5">+</button><button class="btn sm" data-zs="-1">◀</button><button class="btn sm" data-zs="1">▶</button><button class="btn sm" data-zs="first">Takt 1</button>
+  <div class="ctl" style="margin:6px 0 0"><label>Zoom</label><button class="btn sm" data-zm="2">−</button><span class="sm" style="min-width:70px;text-align:center">${S.zSpan % 4 ? S.zSpan + ' Beats' : S.zSpan / 4 + (S.zSpan === 4 ? ' Takt' : ' Takte')}</span><button class="btn sm" data-zm="0.5">+</button><button class="btn sm" data-zs="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><button class="btn sm" data-zs="1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" data-zs="first">Takt 1</button>
     <span class="hint">Mausrad zoomt, Umschalt + Mausrad blättert. Eine Linie ziehen verschiebt das ganze Raster; mit gedrückter Umschalttaste entsteht ein Grid-Marker (Flex-Grid), Doppelklick entfernt ihn.</span></div>` : `<p class="mute">${t.status === 'Fehler' ? 'Analyse fehlgeschlagen: ' + esc(t.err || '') : 'Noch nicht analysiert.'}</p>`}
   <div class="stats">
     <div><b>${t.bpm ? t.bpm.toFixed(2) : '–'}</b><span>BPM${t.bpmA && Math.abs(t.bpmA - t.bpm) > 0.001 ? ' (Analyse ' + t.bpmA.toFixed(2) + ')' : ''}</span></div>
@@ -649,8 +660,8 @@ function renderInsp() {
   </div>
   ${t.gm ? `<div class="ctl"><label>Flex-Grid</label><span class="sm" style="color:#ffb547">${t.gm.length} Marker · ${(() => { const g = gridOf(t, 1), v = t.gm.slice(0, -1).map(mk => g.bpmAt(mk.b + 0.5)); return Math.min(...v).toFixed(2) + ' – ' + Math.max(...v).toFixed(2); })()} BPM</span><button class="btn sm" id="iFlexOff">Festes Grid</button></div>` : ''}
   ${t.bpm ? `<div class="ctl"><label>Tempo</label><input type="number" id="iBpm" step="0.01" value="${t.bpm.toFixed(2)}" aria-label="BPM"><button class="btn sm" data-ib="-0.01">−0,01</button><button class="btn sm" data-ib="0.01">+0,01</button><button class="btn sm" data-ib="half">÷2</button><button class="btn sm" data-ib="dbl">×2</button><button class="btn sm" data-ib="round">runden</button></div>
-  <div class="ctl"><label>Beatgrid</label><button class="btn sm" data-ig="-0.01">◀ 10 ms</button><button class="btn sm" data-ig="-0.001">◀ 1 ms</button><button class="btn sm" data-ig="0.001">1 ms ▶</button><button class="btn sm" data-ig="0.01">10 ms ▶</button><span class="hint">verschiebt das ganze Raster</span></div>
-  <div class="ctl"><label>Downbeat</label><button class="btn sm" data-id="-1">◀ 1 Beat</button><button class="btn sm" data-id="1">1 Beat ▶</button><span class="hint">wenn „1“ nicht auf dem Taktanfang liegt</span></div>` : ''}
+  <div class="ctl"><label>Beatgrid</label><button class="btn sm" data-ig="-0.01"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>10 ms</button><button class="btn sm" data-ig="-0.001"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>1 ms</button><button class="btn sm" data-ig="0.001">1 ms<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" data-ig="0.01">10 ms<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><span class="hint">verschiebt das ganze Raster</span></div>
+  <div class="ctl"><label>Downbeat</label><button class="btn sm" data-id="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>1 Beat</button><button class="btn sm" data-id="1">1 Beat<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><span class="hint">wenn „1“ nicht auf dem Taktanfang liegt</span></div>` : ''}
   <div class="ctl"><label>Gain-Korrektur</label><input type="number" id="iGain" step="0.5" value="${t.gain || 0}" aria-label="Gain dB"><span class="hint">dB zusätzlich zum Auto-Gain (${t.lufs != null ? (autoGain(t) >= 0 ? '+' : '') + autoGain(t).toFixed(1) + ' dB gesamt' : 'nach Analyse'})</span></div>
   <div class="ctl"><label>Bewertung</label><span class="stars">${[1, 2, 3, 4, 5].map(i => `<button data-star="${i}" class="${i <= (t.rating || 0) ? 'on' : ''}" aria-label="${i} Sterne">★</button>`).join('')}</span></div>
   <div class="ctl"><label>Playlist</label><select id="iFold"><option value="">Ohne Playlist</option>${S.folders.map(f => `<option value="${f.id}" ${t.folder === f.id ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</select>
@@ -1187,17 +1198,17 @@ function renderTrans(m, L) {
   const ec = tr.fx.echo, upre = (presetById(tr.preset) || {}).id;
   el.innerHTML = `
   <div class="thead"><h3>Übergang ${i + 1} / ${m.trans.length}</h3>
-    <span class="key" style="background:${keyCol(A)}">${camS(A)}</span><b style="color:${DECK[i % 2]};max-width:26ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(A.title)}</b> →
+    <span class="key" style="background:${keyCol(A)}">${camS(A)}</span><b style="color:${DECK[i % 2]};max-width:26ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(A.title)}</b> <svg class="ic" style="color:var(--mute)" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg>
     <span class="key" style="background:${keyCol(B)}">${camS(B)}</span><b style="color:${DECK[(i + 1) % 2]};max-width:26ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(B.title)}</b>
     <span class="sm" style="color:${compatCol(c)}">${compatTxt(c)}</span>
     <span class="sm mute">${L.fixed ? `fest ${L.Bm.toFixed(1)} BPM` : x.tA ? `${x.tA.toFixed(1)} → ${x.tB.toFixed(1)} BPM` : ''}</span>
-    <span style="margin-left:auto;display:flex;gap:6px"><button class="btn sm" data-nav="-1" ${i ? '' : 'disabled'} aria-label="Vorheriger Übergang">◀</button><button class="btn sm" data-nav="1" ${i < m.trans.length - 1 ? '' : 'disabled'} aria-label="Nächster Übergang">▶</button><button class="btn sm pri" id="eAud">Übergang vorhören</button></span></div>
+    <span style="margin-left:auto;display:flex;gap:6px"><button class="btn sm" data-nav="-1" ${i ? '' : 'disabled'} aria-label="Vorheriger Übergang"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><button class="btn sm" data-nav="1" ${i < m.trans.length - 1 ? '' : 'disabled'} aria-label="Nächster Übergang"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm pri" id="eAud">Übergang vorhören</button></span></div>
   ${x.warn ? `<div class="warn">${esc(x.warn)}</div>` : ''}
   <div class="erow" style="gap:14px;align-items:flex-end;margin-top:4px">
     <label class="ef"><span>Preset</span><select data-sel="pre">${allPresets().map(p => `<option value="${p.id}" ${tr.preset === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}${upre ? '' : '<option value="custom" selected>Eigene Kurven</option>'}</select></label>
     <label class="ef"><span>Länge</span><select data-sel="bars">${[1, 2, 4, 8, 16, 32, 64].map(b => `<option value="${b}" ${tr.bars === b ? 'selected' : ''}>${b} ${b === 1 ? 'Takt' : 'Takte'}</option>`).join('')}</select></label>
-    <div class="ef"><span>Start in Track A${tr.out == null ? ' (automatisch)' : ''}</span><div class="stp"><button class="btn sm" data-out="-4" title="1 Takt früher">◀</button><b>${x.out != null ? beatTxt(x.out) : '–'}</b><button class="btn sm" data-out="4" title="1 Takt später">▶</button>${tr.out != null ? '<button class="btn sm" data-out="auto" title="Zurück zur automatischen Position">auto</button>' : ''}</div></div>
-    <div class="ef"><span>Einstieg Track B</span><div class="stp"><button class="btn sm" data-in="-4" title="1 Takt früher">◀</button><b>${beatTxt(tr.in)}</b><button class="btn sm" data-in="4" title="1 Takt später">▶</button></div></div>
+    <div class="ef"><span>Start in Track A${tr.out == null ? ' (automatisch)' : ''}</span><div class="stp"><button class="btn sm" data-out="-4" title="1 Takt früher"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><b>${x.out != null ? beatTxt(x.out) : '–'}</b><button class="btn sm" data-out="4" title="1 Takt später"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>${tr.out != null ? '<button class="btn sm" data-out="auto" title="Zurück zur automatischen Position">auto</button>' : ''}</div></div>
+    <div class="ef"><span>Einstieg Track B</span><div class="stp"><button class="btn sm" data-in="-4" title="1 Takt früher"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><b>${beatTxt(tr.in)}</b><button class="btn sm" data-in="4" title="1 Takt später"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button></div></div>
     ${L.fixed ? '' : `<label class="ef"><span>Tempo-Wechsel</span><select data-sel="rpos">${[['before', 'Vor dem Übergang'], ['in', 'Im Übergang'], ['after', 'Nach dem Übergang']].map(([k, n]) => `<option value="${k}" ${tr.ramp.pos === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`}
     <div class="ef"><span>Echo-Out</span><label class="sw" style="min-height:34px"><input type="checkbox" id="eEcho" ${ec.on ? 'checked' : ''}>${ec.on ? 'an' : 'aus'}</label></div>
   </div>
@@ -1209,8 +1220,8 @@ function renderTrans(m, L) {
     <div class="hint">Auf der Wellenform: Punkte ziehen (rastet auf Beats, Umschalt = frei), Klick setzt einen Punkt, die Raute biegt die Kurve, Doppelklick löscht. Den lila Reiter ziehen verschiebt den Übergang, seine rechte Kante ändert die Länge. Oben im Lineal ziehen verschiebt die Abspielposition.</div>
   </details>
   <details class="fold" data-fold="fine" ${op('fine')}><summary>Feinabstimmung <small>Beat-genau, Phase, Tempo-Rampe, Echo</small></summary>
-    <div class="erow"><span class="lbl" style="margin-left:0">Start A</span><button class="btn sm" data-out="-1">◀ Beat</button><button class="btn sm" data-out="1">Beat ▶</button>
-      <span class="lbl">Einstieg B</span><button class="btn sm" data-in="-1">◀ Beat</button><button class="btn sm" data-in="1">Beat ▶</button>
+    <div class="erow"><span class="lbl" style="margin-left:0">Start A</span><button class="btn sm" data-out="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Beat</button><button class="btn sm" data-out="1">Beat<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+      <span class="lbl">Einstieg B</span><button class="btn sm" data-in="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Beat</button><button class="btn sm" data-in="1">Beat<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
       <span class="lbl">Phase B</span><button class="btn sm" data-nud="-10">−10</button><button class="btn sm" data-nud="-1">−1</button><span class="val" style="min-width:64px">${(tr.nudge || 0) >= 0 ? '+' : ''}${tr.nudge || 0} ms</span><button class="btn sm" data-nud="1">+1</button><button class="btn sm" data-nud="10">+10</button>
       <span class="lbl">Grid B</span><button class="btn sm" data-gb="-0.005">−5 ms</button><button class="btn sm" data-gb="0.005">+5 ms</button></div>
     ${L.fixed || tr.ramp.pos === 'in' ? '' : `<div class="erow"><span class="lbl" style="margin-left:0">Tempo-Rampe</span>${[4, 8, 16, 32].map(b => `<button class="btn sm ${tr.ramp.bars === b ? 'on' : ''}" data-rbars="${b}">${b}</button>`).join('')}<span class="sm mute">Takte</span></div>`}
@@ -1233,7 +1244,7 @@ function renderList(m, L) {
       <td class="r">${t.bpm ? (t.gm ? '~' : '') + (t.bpm * (it.mult || 1)).toFixed(2) : '–'}</td>
       <td><select data-mult="${i}" aria-label="Tempo-Faktor" style="min-height:30px;padding:2px 6px;font-size:13px">${[[.5, '½×'], [1, '1×'], [2, '2×']].map(([v, n]) => `<option value="${v}" ${(it.mult || 1) === v ? 'selected' : ''}>${n}</option>`).join('')}</select></td>
       <td class="r" style="color:${Math.abs(p) > 8 ? 'var(--bad)' : 'inherit'}" title="Abweichung vom Originaltempo im Mix">${Math.abs(p1 - p0) > 0.05 ? `${p0 >= 0 ? '+' : ''}${p0.toFixed(1)} … ${p1 >= 0 ? '+' : ''}${p1.toFixed(1)} %` : `${p >= 0 ? '+' : ''}${p.toFixed(1)} %`}</td>
-      <td><button class="x" data-rm="${i}" aria-label="Entfernen">×</button></td></tr>`; }).join('')}</tbody></table></div>`;
+      <td><button class="x" data-rm="${i}" aria-label="Entfernen"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></td></tr>`; }).join('')}</tbody></table></div>`;
 }
 
 /* Zeitleiste */
@@ -1522,7 +1533,7 @@ function normParts(a) { const o = []; a.slice().sort((x, y) => x.b - y.b).forEac
 function renderGrid() {
   const list = stepTracks();
   if (!list.find(t => t.id === S.sel)) { S.sel = (list.find(t => !t.gridOk) || list[0] || {}).id || null; S.zoomT = null; }
-  $('#pTracks').innerHTML = list.length ? list.map(t => `<div class="pi2 ${t.id === S.sel ? 'cur' : ''}" data-pt="${t.id}"><b style="color:${t.gridOk ? 'var(--ok)' : 'var(--mute)'};width:16px;text-align:center">${t.gridOk ? '✓' : '○'}</b><span class="t">${esc(t.title)}<span class="ar sm mute" style="display:block">${esc(t.artist || '')} · ${t.bpm ? (t.gm ? '~' : '') + t.bpm.toFixed(2) + ' BPM' : ''}</span></span></div>`).join('')
+  $('#pTracks').innerHTML = list.length ? list.map(t => `<div class="pi2 ${t.id === S.sel ? 'cur' : ''}" data-pt="${t.id}"><b style="color:${t.gridOk ? 'var(--ok)' : 'var(--mute)'};width:16px;text-align:center">${t.gridOk ? `<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>` : `<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/></svg>`}</b><span class="t">${esc(t.title)}<span class="ar sm mute" style="display:block">${esc(t.artist || '')} · ${t.bpm ? (t.gm ? '~' : '') + t.bpm.toFixed(2) + ' BPM' : ''}</span></span></div>`).join('')
     : '<div class="empty">Noch keine analysierten Tracks. Füge in Schritt 1 Tracks hinzu.</div>';
   const n = list.filter(t => t.gridOk).length;
   $('#gridSum').textContent = list.length ? `${n} von ${list.length} geprüft` : '';
@@ -1573,8 +1584,8 @@ function renderOrder() {
       <td class="r" style="color:${!pv ? 'inherit' : d < -0.5 ? 'var(--bad)' : d > 5 ? 'var(--mid)' : 'var(--ok)'}">${pv ? (d >= 0 ? '+' : '') + d.toFixed(1) : ''}</td>
       <td><span class="key" style="background:${keyCol(t)}">${camS(t)}</span> ${pv ? `<span class="dot" style="background:${compatCol(c)}" title="${compatTxt(c)} zum vorherigen Track"></span>` : ''}</td>
       <td>${t.energy ? `<span class="ebar"><i style="width:${t.energy * 10}%"></i></span>${t.energy.toFixed(1)}` : '–'}</td>
-      <td>${t.gridOk ? '<span class="sm" style="color:var(--ok)">Grid ✓</span>' : `<a class="sm" href="#beatgrid" data-opt="${t.id}" style="color:var(--mute)">Grid prüfen</a>`}</td>
-      <td><button class="x" data-orm="${i}" aria-label="Aus dem Mix entfernen">×</button></td></tr>`;
+      <td>${t.gridOk ? `<span class="sm" style="color:var(--ok);display:inline-flex;gap:4px;align-items:center">Grid <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>` : `<a class="sm" href="#beatgrid" data-opt="${t.id}" style="color:var(--mute)">Grid prüfen</a>`}</td>
+      <td><button class="x" data-orm="${i}" aria-label="Aus dem Mix entfernen"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></td></tr>`;
   }).join('');
   el.innerHTML = `<div class="scroll"><table class="pl"><thead><tr><th></th><th>Titel</th><th class="r">BPM</th><th class="r">Δ BPM</th><th>Key</th><th>Energie</th><th></th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
   const b0 = itBpm(m.items[0]), b1 = itBpm(m.items[m.items.length - 1]);
@@ -1601,7 +1612,7 @@ function renderUpd() {
   const show = !updHidden && ['available', 'downloading', 'installing', 'error'].includes(u.state) && (u.version || u.state === 'error');
   el.hidden = !show; if (!show) return;
   const notes = (S.rel || []).filter(r => S.ver && newerV(r.version, S.ver));
-  el.innerHTML = `<button class="x" id="updX" aria-label="Ausblenden" ${u.state === 'downloading' || u.state === 'installing' ? 'hidden' : ''}>×</button>
+  el.innerHTML = `<button class="x" id="updX" aria-label="Ausblenden" ${u.state === 'downloading' || u.state === 'installing' ? 'hidden' : ''}><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button>
     <h4>${u.state === 'error' ? 'Update fehlgeschlagen' : 'Update verfügbar: 7evenMIX ' + esc(u.version || '')}</h4>
     <div class="sm mute">${u.state === 'error' ? esc(u.error || '') : 'Installiert ist ' + esc(S.ver || '') + '. Deine Bibliothek, Mixe und Presets bleiben erhalten.'}</div>
     ${notes.length && u.state !== 'error' ? `<div class="rn">${notes.map(r => `<h4>${esc(r.version)}</h4>${mdHtml(relNotes(r.notes))}`).join('')}</div>` : '<div style="height:10px"></div>'}
