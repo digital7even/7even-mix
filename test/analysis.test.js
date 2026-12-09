@@ -2,7 +2,7 @@
 // Prüft die Analyse mit synthetischen Tracks: Tempo, Beatgrid, Downbeat und Tonart.
 const test = require('node:test');
 const assert = require('node:assert');
-const { analyze, stretch } = require('../src/ui/analysis.js');
+const { analyze, stretch, sections } = require('../src/ui/analysis.js');
 
 function synth(bpm, t0, bars, root, minor, sr = 44100) {
   const P = 60 / bpm, dur = t0 + bars * 4 * P + 2, n = Math.floor(dur * sr);
@@ -78,4 +78,28 @@ test('Festes Tempo bleibt festes Raster (kein Flex-Grid)', () => {
   const r = analyze(synth(155, 0.2, 96, 9, true), 44100, { bpmLo: 140, bpmHi: 220 });
   assert.strictEqual(r.gm, null);
   assert.ok(Array.isArray(r.sec) && r.sec.length >= 1);
+});
+
+test('Abschnitte: Intro, Break, Climax, Midintro, Break, Climax', () => {
+  // Merkmale je Takt (dB relativ, Flachheit der Mitten, Kick-Faltung, Melodie-Korrelation)
+  const K = { lo: -12, md: -4, rms: -7, flat: 0.3, kick: 3, mel: 0.6 }, B = { lo: -35, md: -8, rms: -13, flat: 0.04, kick: 1.1, mel: 0.8 }, C = { lo: 0, md: 0, rms: 0, flat: 0.3, kick: 1.2, mel: 0.8 };
+  const f = [].concat(Array(16).fill(K), Array(16).fill(B), Array(16).fill(C), Array(8).fill(K), Array(8).fill(B), Array(16).fill(C));
+  const r = sections(f.map(x => Object.assign({}, x)));
+  assert.deepStrictEqual(r.parts.map(p => p.type), ['intro', 'break', 'climax', 'midintro', 'break', 'climax']);
+  assert.deepStrictEqual(r.parts.map(p => p.b / 4), [0, 16, 32, 48, 56, 64]);
+  assert.strictEqual(r.check, false);
+});
+
+test('Abschnitte: ruhiger Kick-Teil am Ende wird Outro', () => {
+  const K = { lo: -12, md: -4, rms: -8, flat: 0.3, kick: 3, mel: 0.6 }, B = { lo: -35, md: -8, rms: -13, flat: 0.04, kick: 1.1, mel: 0.8 }, C = { lo: 0, md: 0, rms: 0, flat: 0.3, kick: 1.2, mel: 0.8 };
+  const r = sections([].concat(Array(16).fill(K), Array(16).fill(B), Array(24).fill(C), Array(16).fill(K)).map(x => Object.assign({}, x)));
+  assert.deepStrictEqual(r.parts.map(p => p.type), ['intro', 'break', 'climax', 'outro']);
+});
+
+test('Stille am Anfang: Takt 1 liegt auf dem ersten Kick', () => {
+  for (const t0 of [2.3, 5.05]) {
+    const r = analyze(synth(155, t0, 64, 9, true), 44100, { bpmLo: 140, bpmHi: 220 });
+    assert.ok(Math.abs(r.t0 - t0) < 0.01, `Takt 1 bei ${r.t0.toFixed(3)} s statt ${t0} s`);
+    assert.strictEqual(r.bpm, 155);
+  }
 });

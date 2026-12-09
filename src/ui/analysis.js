@@ -92,8 +92,9 @@ function refineGrid(mono, sr, bpm, t0) {
   const c0 = best.bpm; for (let b = c0 - 0.005; b <= c0 + 0.005; b += 0.0005) tryB(b);
   if (!(best.score > 0.08)) return { bpm, t0, refined: false, env, rate };
   // Produzierte Tracks laufen praktisch immer auf ganzen (oder halben) BPM
-  for (const c of [Math.round(best.bpm), Math.round(best.bpm * 2) / 2]) {
-    if (Math.abs(best.bpm - c) < 0.04) { const r = foldProfile(env, rate, c); if (r.score >= best.score * 0.9) { best = Object.assign(r, { bpm: c }); break; } }
+  // Glatte Tempi bevorzugen: ganze BPM bis ±0,15 (z. B. 157,99 → 158), halbe nur bei fast exakter Lage
+  for (const [c, tol, q] of [[Math.round(best.bpm), 0.15, 0.75], [Math.round(best.bpm * 2) / 2, 0.04, 0.9]]) {
+    if (Math.abs(best.bpm - c) < tol) { const r = foldProfile(env, rate, c); if (r.score >= best.score * q) { best = Object.assign(r, { bpm: c }); break; } }
   }
   // Anschlag = halbe Höhe des steilsten Sprungs
   const { sm, nb, at } = best, lo = sm[at], hi = sm[(at + 6) % nb];
@@ -187,6 +188,91 @@ function flexGrid(env, rate, bpm, t0, dur, gScore) {
   dp(0, pts.length - 1);
   return pts.filter((p, i) => keep[i]).map(p => ({ b: p.b, t: Math.round(p.t * 100000) / 100000 }));
 }
+// Beatgrid als Funktion Schlag → Zeit (fest oder Flex-Grid mit Markern {b, t})
+function beatTimeFn(g) {
+  const gm = g.gm && g.gm.length >= 2 ? g.gm : null, P = 60 / g.bpm;
+  return b => { if (!gm) return g.t0 + b * P; let i = 0; while (i < gm.length - 2 && b > gm[i + 1].b) i++; const a = gm[i], c = gm[i + 1]; return a.t + (b - a.b) * (c.t - a.t) / (c.b - a.b); };
+}
+function beatAtFn(g) {
+  const gm = g.gm && g.gm.length >= 2 ? g.gm : null, P = 60 / g.bpm;
+  return s => { if (!gm) return (s - g.t0) / P; let i = 0; while (i < gm.length - 2 && s > gm[i + 1].t) i++; const a = gm[i], c = gm[i + 1]; return a.b + (s - a.t) * (c.b - a.b) / (c.t - a.t); };
+}
+/* Abschnitte aus Takt-Merkmalen.
+   Klassen je Takt: C = voll (Kick + Bass + Lead, lautester Teil), B = Break (kein Kick/Tiefbass oder nur Flächen),
+   K = Kick-Part (Kick ohne volle Dichte). Danach Glättung auf 4-Takt-Phrasen und Benennung nach Position:
+   K am Anfang = Intro, K zwischen Climax/Breaks = Midintro, K am Ende = Outro (nur wenn deutlich ruhiger als der Climax). */
+const PART_TYPES = ['intro', 'midintro', 'break', 'climax', 'outro'];
+function sections(feat) {
+  const n = feat.length;
+  if (n < 8) return { parts: [{ b: 0, type: 'climax', u: true }], check: true };
+  const ok = feat.map(f => f || { lo: -120, md: -120, rms: -120, flat: 0.3, kick: 1, mel: 0 });
+  const pct = (a, q) => { const s = a.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(q * s.length))]; };
+  const rL = pct(ok.map(f => f.lo), 0.95), rM = pct(ok.map(f => f.md), 0.95), rA = pct(ok.map(f => f.rms), 0.95);
+  const F = ok.map(f => ({ lo: f.lo - rL, md: f.md - rM, rms: f.rms - rA, flat: f.flat, kick: f.kick, mel: f.mel }));
+  const cls = F.map(f => f.rms > -3.5 && f.lo > -6 ? 'C' : (f.lo < -18 || f.rms < -9.5 || f.flat < 0.1) ? 'B' : 'K');
+  // 4-Takt-Mehrheit
+  const lab = [];
+  for (let i = 0; i < n; i += 4) {
+    const g = cls.slice(i, i + 4), cnt = { C: 0, B: 0, K: 0 }; g.forEach(c => cnt[c]++);
+    let w = 'K'; for (const c of ['C', 'B', 'K']) if (cnt[c] > cnt[w]) w = c;
+    for (let j = 0; j < g.length; j++) lab.push(w);
+  }
+  let seg = [];
+  const rebuild = () => { const o = []; for (let i = 0; i < n; i++) { if (o.length && o[o.length - 1].c === lab[i]) o[o.length - 1].e = i + 1; else o.push({ s: i, e: i + 1, c: lab[i] }); } return o; };
+  seg = rebuild();
+  // kurze Inseln (< 8 Takte) zwischen gleichen Nachbarn auflösen, z. B. 4 Takte Dropout im Climax
+  const mean = (s, k) => { let v = 0; for (let i = s.s; i < s.e; i++) v += F[i][k]; return v / (s.e - s.s); };
+  // echte kurze Breaks (deutlich leiser) bleiben stehen, andere kurze Inseln gehen im Umfeld auf
+  const keep = s => s.c === 'B' && mean(s, 'rms') < -9;
+  for (let k = 1; k + 1 < seg.length; k++) if (seg[k].e - seg[k].s < 8 && seg[k - 1].c === seg[k + 1].c && !keep(seg[k])) for (let i = seg[k].s; i < seg[k].e; i++) lab[i] = seg[k - 1].c;
+  seg = rebuild();
+  for (let k = 1; k < seg.length - 1; k++) if (seg[k].e - seg[k].s < 8 && !keep(seg[k])) { const tgt = seg[k - 1].c; for (let i = seg[k].s; i < seg[k].e; i++) lab[i] = tgt; }
+  seg = rebuild();
+  const med = (s, k) => { const v = []; for (let i = s.s; i < s.e; i++) v.push(F[i][k]); v.sort((a, b) => a - b); return v[v.length >> 1]; };
+  const purity = s => { let c = 0; for (let i = s.s; i < s.e; i++) if (cls[i] === s.c) c++; return c / (s.e - s.s); };
+  // Ausklang (kurzer Break/Fade am Ende) dem letzten Teil zuschlagen
+  if (seg.length > 1 && seg[seg.length - 1].c === 'B' && seg[seg.length - 1].e - seg[seg.length - 1].s <= 8) { seg[seg.length - 2].e = n; seg.pop(); }
+  const cIdx = seg.map((s, i) => s.c === 'C' ? i : -1).filter(i => i >= 0);
+  let check = false;
+  if (!cIdx.length) { // kein Climax gefunden: lautesten Kick-Teil nehmen und prüfen lassen
+    let bi = -1, bv = -1e9; seg.forEach((s, i) => { if (s.c !== 'B') { const v = mean(s, 'rms') + mean(s, 'lo'); if (v > bv) { bv = v; bi = i; } } });
+    if (bi >= 0) { seg[bi].c = 'C'; cIdx.push(bi); }
+    check = true;
+  }
+  const firstC = cIdx[0], lastC = cIdx[cIdx.length - 1];
+  const cMel = cIdx.reduce((a, i) => a + mean(seg[i], 'mel'), 0) / Math.max(1, cIdx.length);
+  const cRms = cIdx.reduce((a, i) => a + mean(seg[i], 'rms'), 0) / Math.max(1, cIdx.length);
+  const cMd = cIdx.reduce((a, i) => a + mean(seg[i], 'md'), 0) / Math.max(1, cIdx.length);
+  const head = (s, k, m) => { let v = 0, c = 0; for (let i = s.s; i < Math.min(s.e, s.s + m); i++) { v += F[i][k]; c++; } return v / Math.max(1, c); };
+  const out = [];
+  seg.forEach((s, i) => {
+    let type, u = purity(i === seg.length - 1 ? { s: s.s, e: Math.max(s.s + 4, s.e - 8), c: s.c } : s) < 0.6;
+    const len = s.e - s.s, rms = mean(s, 'rms');
+    if (s.c === 'C') {
+      type = 'climax';
+      // Letzter Teil nach einem Climax: Kick-lastig, ohne Melodie und mit weniger Lead in den Mitten = Midintro
+      if (i === seg.length - 1 && i > firstC) {
+        const dMel = cMel - mean(s, 'mel'), dLead = cMd - mean(s, 'md');
+        if (dMel > 0.2 && dLead > 2) type = 'midintro';
+        else if ((dMel > 0.35 && dLead > 0) || (dLead > 4 && dMel > 0)) u = true; // nur ein Merkmal spricht deutlich für Midintro
+      }
+      if (med(s, 'rms') < -4.5) u = true;
+    } else if (s.c === 'B') {
+      type = i === 0 && head(s, 'kick', 8) > 1.4 ? 'intro' : 'break'; // leises Kick-Intro zählt als Intro
+    } else {
+      if (out.every(p => p.type === 'intro') && i < firstC) type = 'intro';
+      else if (i > lastC) { type = len >= 16 && rms < cRms - 4 ? 'outro' : 'midintro'; if (len >= 12 && Math.abs(rms - (cRms - 4)) < 1.5) u = true; }
+      else type = 'midintro';
+    }
+    if (out.length && out[out.length - 1].type === type) { out[out.length - 1].e = s.e; out[out.length - 1].u = out[out.length - 1].u || u; }
+    else out.push({ s: s.s, e: s.e, type, u });
+  });
+  const nC = out.filter(p => p.type === 'climax').length;
+  if (!nC || nC > 3) check = true;
+  if (out.some(p => p.u)) check = true;
+  return { parts: out.map(p => ({ b: p.s * 4, type: p.type, u: !!p.u })), check };
+}
+
 function analyze(chs, sr, opt, progress) {
   opt = opt || {}; progress = progress || (() => {});
   const lo = opt.bpmLo || 80, hi = opt.bpmHi || lo * 2;
@@ -207,18 +293,24 @@ function analyze(chs, sr, opt, progress) {
   const fluxA = new Float32Array(nf), fluxL = new Float32Array(nf);
   const eL = new Float32Array(nf), eM = new Float32Array(nf), eH = new Float32Array(nf), pk = new Float32Array(nf);
   const bL = Math.max(2, Math.round(150 * N / sr2)), bM = Math.round(2000 * N / sr2);
+  // Für die Abschnitts-Erkennung: Tiefbass (40–150 Hz), Mitten (250–4000 Hz) und deren spektrale Flachheit
+  const b40 = Math.max(1, Math.round(40 * N / sr2)), b250 = Math.round(250 * N / sr2), b4k = Math.min(N / 2 - 1, Math.round(4000 * N / sr2));
+  const eB = new Float32Array(nf), eMd = new Float32Array(nf), flt = new Float32Array(nf), eA = new Float32Array(nf);
   for (let t = 0; t < nf; t++) {
     const o = t * H;
     for (let i = 0; i < N; i++) { re[i] = x[o + i] * win[i]; im[i] = 0; }
     fft(re, im);
-    let fa = 0, fl = 0, l = 0, mi = 0, h = 0;
+    let fa = 0, fl = 0, l = 0, mi = 0, h = 0, bb = 0, md = 0, lg = 0;
     for (let k = 1; k < N / 2; k++) {
       const p = re[k] * re[k] + im[k] * im[k], lm = Math.log(1 + 100 * Math.sqrt(p));
       const d = lm - prev[k]; prev[k] = lm;
       if (d > 0) { fa += d; if (k < bL) fl += d; }
       if (k < bL) l += p; else if (k < bM) mi += p; else h += p;
+      if (k >= b40 && k < bL) bb += p;
+      if (k >= b250 && k < b4k) { md += p; lg += Math.log(p + 1e-12); }
     }
     fluxA[t] = fa; fluxL[t] = fl; eL[t] = l; eM[t] = mi; eH[t] = h;
+    eB[t] = bb; eMd[t] = md; eA[t] = l + mi + h; flt[t] = Math.exp(lg / (b4k - b250)) / (md / (b4k - b250) + 1e-12);
     // Peak im Original (für die Wellenform)
     let mx = 0; const s0 = o * f, s1 = Math.min(n, (o + H) * f);
     for (let i = s0; i < s1; i++) { const v = mono[i] < 0 ? -mono[i] : mono[i]; if (v > mx) mx = v; }
@@ -278,6 +370,7 @@ function analyze(chs, sr, opt, progress) {
   // Feinausrichtung am Anschlag der echten Kick (Bass-Energie je Schlag als Gewicht)
   const rf = refineGrid(mono, sr, fb, tb);
   fb = rf.bpm; tb = rf.t0;
+  if (!rf.refined && Math.abs(fb - Math.round(fb)) <= 0.15) fb = Math.round(fb); // ohne Feinanalyse: trotzdem glattes Tempo
   progress(0.78);
   const P = 60 / fb; Lf = fr * 60 / fb;
   tb = ((tb % P) + P) % P;
@@ -305,7 +398,18 @@ function analyze(chs, sr, opt, progress) {
     ds[b % 4] += d * d + acc;
   }
   let dp = 0; for (let p = 1; p < 4; p++) if (ds[p] > ds[dp]) dp = p;
-  let t0 = tb + dp * P; while (t0 - 4 * P >= -0.0005) t0 -= 4 * P;
+  let t0 = tb + dp * P; while (t0 - 4 * P >= -0.03) t0 -= 4 * P; // erster Kick direkt am Dateianfang zählt als Takt 1
+  // Beginnt der Track mit Stille, liegt Takt 1 auf dem ersten Kick (nicht irgendwo in der Stille)
+  {
+    let pkMax = 0; for (let i = 0; i < nf; i++) pkMax = Math.max(pkMax, pk[i]);
+    let fs = 0; while (fs < nf && pk[fs] < pkMax * 0.05) fs++;
+    const firstSound = fs * H / sr2;
+    if (firstSound > 0.15) {
+      const lowAt = tt => { const i0 = Math.max(0, Math.floor(tt * fr) - SH), i1 = Math.min(nf, i0 + Math.max(2, Math.round(0.12 * fr))); let v = 0; for (let i = i0; i < i1; i++) v += eL[i]; return v / Math.max(1, i1 - i0); };
+      const ref = []; for (let b = 0; b < nb; b++) ref.push(lowAt(tb + b * P)); ref.sort((a, b) => a - b); const thr = 0.25 * (ref[Math.floor(ref.length * 0.75)] || 0);
+      for (let b = 0; b < nb; b++) { const tt = tb + b * P; if (tt < firstSound - 0.06) continue; if (lowAt(tt) > thr) { t0 = tt; break; } if (tt > firstSound + 8 * P) break; }
+    }
+  }
   const bars = Math.floor((dur - t0) / (4 * P));
   // Beat-Tracking: Flex-Grid (nur bei echten Tempowechseln) und Abschnitte mit/ohne Kick
   let gm = null, kickBeat = null;
@@ -324,7 +428,7 @@ function analyze(chs, sr, opt, progress) {
   for (let k = 0; k < isK.length; k++) { if (!sec.length || sec[sec.length - 1].kick !== isK[k]) sec.push({ s: k, e: k + 1, kick: isK[k] }); else sec[sec.length - 1].e = k + 1; }
   progress(0.82);
   // Key: Chroma über große FFT
-  const N2 = 8192, H2 = 4096, chroma = new Float64Array(12);
+  const N2 = 8192, H2 = 4096, chroma = new Float64Array(12), chT = [], chF = [];
   const re2 = new Float32Array(N2), im2 = new Float32Array(N2), w2 = hann(N2);
   const pcOf = new Int8Array(N2 / 2).fill(-1);
   for (let k = 1; k < N2 / 2; k++) { const fq = k * sr2 / N2; if (fq < 90 || fq > 2200) continue; const mid = 12 * Math.log2(fq / 440) + 69; pcOf[k] = ((Math.round(mid) % 12) + 12) % 12; }
@@ -342,6 +446,7 @@ function analyze(chs, sr, opt, progress) {
     }
     let nrm = 0; for (const v of fc) nrm += v * v; nrm = Math.sqrt(nrm);
     if (nrm > 1e-3) for (let p = 0; p < 12; p++) chroma[p] += fc[p] / nrm;
+    chT.push((o + N2 / 2) / sr2); chF.push(Float32Array.from(fc));
   }
   const sc = [];
   for (let r = 0; r < 12; r++) {
@@ -365,10 +470,39 @@ function analyze(chs, sr, opt, progress) {
     fr, pk: q8(i => pk[i], mP),
     lo: q8(i => Math.sqrt(eL[Math.max(0, i - 4)]), mE), mi: q8(i => Math.sqrt(eM[Math.max(0, i - 4)]) * 1.6, mE), hi: q8(i => Math.sqrt(eH[Math.max(0, i - 4)]) * 3, mE)
   };
+  // Abschnitte (Intro, Midintro, Break, Climax, Outro) – Merkmale je Takt
+  const G = opt.grid || { bpm: fb, t0, gm };
+  const gbt = beatTimeFn(G);
+  const SHf = (N / 2) / sr2; // Spektralframes sind um N/2 vorausschauend
+  const fi = tt => Math.max(0, Math.min(nf, Math.round((tt - SHf) * fr)));
+  const feat = [];
+  const nBar = Math.floor(beatAtFn(G)(dur) / 4);
+  for (let b = 0; b < nBar; b++) {
+    const s0 = Math.max(0, gbt(b * 4)), s1 = gbt(b * 4 + 4); if (s1 <= 0) { feat.push(null); continue; }
+    const a0 = fi(s0), a1 = Math.max(a0 + 1, fi(s1)); let lo = 0, mdv = 0, al = 0; const fv = [];
+    for (let i = a0; i < a1 && i < nf; i++) { lo += eB[i]; mdv += eMd[i]; al += eA[i]; }
+    // Flachheit nur in der 2. Beathälfte (zwischen den Kicks), Kick-Faltung über Breitband-Onsets
+    const prof = new Float64Array(16), pc = new Float64Array(16);
+    for (let j = 0; j < 4; j++) {
+      const bs = gbt(b * 4 + j), be2 = gbt(b * 4 + j + 1), PP = be2 - bs;
+      for (let i = fi(bs - 0.05 * PP); i < fi(be2 - 0.05 * PP) && i < nf; i++) {
+        const ph = ((i / fr + SHf - bs) / PP + 1.03) % 1; const q = Math.min(15, Math.floor(ph * 16)); prof[q] += fluxA[i]; pc[q]++;
+        if (ph > 0.45) fv.push(flt[i]);
+      }
+    }
+    for (let q = 0; q < 16; q++) prof[q] /= Math.max(1, pc[q]);
+    const pm = Array.from(prof).sort((u, v) => u - v)[8] || 1e-9;
+    fv.sort((u, v) => u - v);
+    const c = new Float64Array(12);
+    for (let i = 0; i < chT.length; i++) if (chT[i] >= s0 && chT[i] < s1) for (let p = 0; p < 12; p++) c[p] += chF[i][p];
+    const n2 = Math.max(1, a1 - a0);
+    feat.push({ lo: 10 * Math.log10(lo / n2 + 1e-12), md: 10 * Math.log10(mdv / n2 + 1e-12), rms: 10 * Math.log10(al / n2 + 1e-12), flat: fv.length ? fv[fv.length >> 1] : 0.3, kick: Math.max(prof[0], prof[1], prof[15]) / pm, mel: corr(Array.from(c), Array.from(chroma)) || 0 });
+  }
+  const parts = sections(feat);
   progress(1);
   return {
     dur, bpm: Math.round(fb * 1000) / 1000, t0, key: ki % 12, minor: ki >= 12, keyConf: srt[0] - srt[1],
-    lufs: loud.lufs, peak: loud.peak, energy: Math.round(en * 10) / 10, bars, gm, sec, wave
+    lufs: loud.lufs, peak: loud.peak, energy: Math.round(en * 10) / 10, bars, gm, sec, wave, parts: parts.parts, partsCheck: parts.check
   };
 }
 
@@ -501,4 +635,5 @@ if (typeof self !== 'undefined' && typeof window === 'undefined' && typeof modul
     } catch (err) { self.postMessage({ id, error: String(err && err.message || err) }); }
   };
 }
-if (typeof module !== 'undefined') module.exports = { analyze, stretch, warp };
+if (typeof module !== 'undefined') module.exports = { analyze, stretch, warp, sections };
+
