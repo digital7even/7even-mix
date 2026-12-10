@@ -479,6 +479,10 @@ async function showSettings() {
       <div class="betaw"><span style="display:inline-flex;vertical-align:-3px;margin-right:4px"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14.5 13.5h-13z"/><path d="M8 6.8v3M8 11.9v.1"/></svg></span>Beta-Funktionen sind noch ungetestet und können Fehler enthalten. Nutze sie nur, wenn du neue Funktionen vorab ausprobieren möchtest.</div>
       <div class="hint" style="margin-top:6px">${setv('beta') ? 'Derzeit sind keine Beta-Funktionen verfügbar – neue erscheinen hier, sobald es sie gibt.' : ''}</div>
     </section>
+    <section><h4>Presets exportieren</h4>
+      <div class="row" style="display:flex;gap:10px;align-items:center"><button class="btn" id="sPreExp"${S.presets.length ? '' : ' disabled'}>Eigene Presets exportieren</button><span class="hint" style="margin:0">${S.presets.length ? `${S.presets.length} eigene${S.presets.length === 1 ? 's Preset' : ' Presets'}: ${S.presets.map(p => '„' + esc(p.name) + '“').join(', ')}` : 'Noch keine eigenen Presets – im Übergang unter „Feinabstimmung → Als Preset“ sichern.'}</span></div>
+      <div class="hint">Speichert alle eigenen Übergangs-Presets mit Kurven, Modi, Echo und Länge als JSON-Datei – zum Beispiel, um sie an den Entwickler zu schicken, damit sie als feste Vorgabe in 7evenMIX aufgenommen werden.</div>
+    </section>
     <section><h4>Fehlerbericht</h4>
       <textarea id="sRepTxt" rows="3" placeholder="Was ist passiert? Was hast du kurz davor gemacht? (optional)" style="width:100%;resize:vertical;font:inherit;padding:8px 10px;background:var(--p2);color:#fff;border:1px solid var(--line);border-radius:8px"></textarea>
       <label style="margin-top:10px;gap:8px;align-items:center;display:flex;cursor:pointer"><input type="checkbox" id="sRepOne"${lastFixed() || trk(S.sel) ? '' : ' disabled'}> Nur letzten Track protokollieren <span class="hint" style="margin:0">${lastFixed() ? `– zuletzt korrigiert: „${esc(lastFixed().title || lastFixed().file)}“` : trk(S.sel) ? `– noch keine Korrektur, es wird der ausgewählte Track „${esc(trk(S.sel).title || trk(S.sel).file)}“ verwendet` : '– noch kein Track korrigiert'}</span></label>
@@ -496,6 +500,7 @@ async function showSettings() {
   host.querySelectorAll('[name="sSave"]').forEach(r => r.onchange = async () => { S.set.saveMode = r.value; if (r.value === 'dir' && !setv('saveDir')) await pickDir(); saveMixes(); });
   host.querySelector('#sDirPick').onclick = pickDir;
   host.querySelector('#sPod').onchange = e => { S.set.podcast = e.target.checked; saveMixes(); if (!S.set.podcast && S.tab === 'pod') S.tab = 'trans'; podTabs(); if (curView === 'mix') renderMix(); };
+  host.querySelector('#sPreExp').onclick = () => exportPresets();
   host.querySelector('#sRep').onclick = async e => { const b = e.target; b.disabled = true; b.textContent = 'Wird erstellt …'; try { await exportReport(host.querySelector('#sRepTxt').value, host.querySelector('#sRepOne').checked); } catch (err) { console.error(err); toast('Fehlerbericht konnte nicht erstellt werden'); } b.disabled = false; b.textContent = 'Fehlerbericht exportieren'; };
   host.querySelector('#sBeta').onchange = e => { S.set.beta = e.target.checked; saveMixes(); document.documentElement.classList.toggle('beta', S.set.beta); showSettings(); };
   async function pickDir() { const d = await NATIVE.pickFolder(setv('saveDir')); if (d) { S.set.saveDir = d; S.set.saveMode = 'dir'; const t = host.querySelector('#sDirTxt'); if (t) t.textContent = d; const r = host.querySelector('[name="sSave"][value="dir"]'); if (r) r.checked = true; saveMixes(); } else if (!setv('saveDir')) { S.set.saveMode = 'ask'; const r = host.querySelector('[name="sSave"][value="ask"]'); if (r) r.checked = true; } }
@@ -573,10 +578,17 @@ async function exportReport(note, one) {
     return saveReport(`7evenMIX-Fehlerbericht-${safe}-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}.txt`, txt); }
   return exportFull(note);
 }
-async function saveReport(name, txt) {
+async function exportPresets() {
+  if (!S.presets.length) return toast('Noch keine eigenen Presets');
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const data = { app: '7evenMIX', type: 'presets', version: S.ver || '', exported: d.toISOString(), presets: S.presets.map(x => clone(x)) };
+  slog('Export', `${S.presets.length} Presets exportiert`);
+  await saveReport(`7evenMIX-Presets-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.json`, JSON.stringify(data, null, 2), 'application/json', 'Presets gespeichert');
+}
+async function saveReport(name, txt, mime = 'text/plain', msg = 'Fehlerbericht gespeichert') {
   const u8 = new TextEncoder().encode(txt);
-  if (NATIVE && NATIVE.saveFile) { const f = await NATIVE.saveFile(name, u8); if (f) { toast('Fehlerbericht gespeichert'); if (NATIVE.showInFolder) NATIVE.showInFolder(f); } return; }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([u8], { type: 'text/plain' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  if (NATIVE && NATIVE.saveFile) { const f = await NATIVE.saveFile(name, u8); if (f) { toast(msg); if (NATIVE.showInFolder) NATIVE.showInFolder(f); } return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([u8], { type: mime })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 async function exportFull(note) {
   slog('Bericht', 'Fehlerbericht wird erstellt'); const txt = await buildReport(note), d = new Date(), p = n => String(n).padStart(2, '0');

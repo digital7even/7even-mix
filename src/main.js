@@ -89,7 +89,8 @@ ipcMain.handle('show-in-folder', (_e, p) => { if (typeof p === 'string') shell.s
 const FILTERS = {
   mp3: [{ name: 'MP3-Audio', extensions: ['mp3'] }],
   wav: [{ name: 'WAV-Audio', extensions: ['wav'] }],
-  txt: [{ name: 'Textdatei', extensions: ['txt'] }]
+  txt: [{ name: 'Textdatei', extensions: ['txt'] }],
+  json: [{ name: 'JSON-Datei', extensions: ['json'] }]
 };
 const safeName = n => String(n || 'Datei').replace(/[<>:"/\\|?*\u0000-\u001f]/g, '').slice(0, 180);
 
