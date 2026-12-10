@@ -113,7 +113,9 @@ function refineGrid(mono, sr, bpm, t0) {
       const half = mean + 0.5 * (sm2[at2] - mean); let q = at2, st = 0; while (st < 20 && sm2[(q - 1 + n2) % n2] > half) { q--; st++; }
       const P = 60 / best.bpm, ph2 = ((q + n2) % n2) / n2 * P;
       let dd = ph2 - phase; dd -= Math.round(dd / P) * P;           // Abstand zum bisherigen Anschlag, auf ±½ Schlag gebracht
-      if (dd <= 0.01 && dd >= -0.12) phase = ((phase + dd) % P + P) % P; // nur übernehmen, wenn der Klick kurz vor dem Lautstärke-Anstieg liegt
+      // Nur übernehmen, wenn der Klick vor dem Lautstärke-Anstieg liegt (bis knapp ½ Schlag davor). Offbeat-Hi-Hats liegen
+      // ½ Schlag hinter der Kick und damit nie davor. Rollende Bässe nach der Kick verschieben den Anstieg sonst weit nach hinten.
+      if (dd <= 0.01 && dd >= -0.48 * P) phase = ((phase + dd) % P + P) % P;
     } }
   return { bpm: Math.round(best.bpm * 10000) / 10000, t0: phase, refined: true, score: best.score, env, rate };
 }
@@ -425,6 +427,7 @@ function analyze(chs, sr, opt, progress) {
       for (let b = 0; b < nb; b++) { const tt = tb + b * P; if (tt < firstSound - 0.06) continue; if (lowAt(tt) > thr) { t0 = tt; break; } if (tt > firstSound + 8 * P) break; }
     }
   }
+  if (t0 < 0 && t0 > -0.005) t0 = 0; // Kick direkt am Dateianfang: Takt 1 genau auf 0 statt minimal davor (sonst liegt er außerhalb der Anzeige)
   const bars = Math.floor((dur - t0) / (4 * P));
   // Beat-Tracking: Flex-Grid (nur bei echten Tempowechseln) und Abschnitte mit/ohne Kick
   let gm = null, kickBeat = null;

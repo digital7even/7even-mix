@@ -84,7 +84,7 @@ ipcMain.handle('read-file', async (_e, p) => {
   return fs.promises.readFile(p);
 });
 
-ipcMain.handle('show-in-folder', (_e, p) => { if (typeof p === 'string') shell.showItemInFolder(p); });
+ipcMain.handle('show-in-folder', (_e, p) => { if (typeof p !== 'string' || !fs.existsSync(p)) return false; shell.showItemInFolder(p); return true; });
 
 const FILTERS = {
   mp3: [{ name: 'MP3-Audio', extensions: ['mp3'] }],

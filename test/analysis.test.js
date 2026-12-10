@@ -126,3 +126,30 @@ test('Downbeat bei Kick, deren Körper erst nach dem Anschlag laut wird (stark l
   assert.ok(Math.abs(r.bpm - bpm) < 0.01, `BPM ${r.bpm}`);
   assert.ok(Math.abs(err) < 0.008, `Grid-Abweichung ${(err * 1000).toFixed(1)} ms`);
 });
+
+test('Downbeat bei rollendem Bass direkt nach der Kick (steiler Bass-Einsatz nach dem Anschlag)', () => {
+  const sr = 44100, bpm = 150, P = 60 / bpm, t0 = 0.226, beats = 400, n = Math.ceil((t0 + beats * P + 1) * sr), L = new Float32Array(n);
+  let seed = 9; const rnd = () => ((seed = seed * 16807 % 2147483647) / 2147483647) * 2 - 1;
+  for (let i = 0; i < n; i++) L[i] = 0.05 * rnd();
+  for (let b = 0; b < beats; b++) { const s = Math.floor((t0 + b * P) * sr);
+    for (let i = 0; i < 0.13 * sr && s + i < n; i++) { const x = i / sr; L[s + i] += Math.sin(2 * Math.PI * (55 * x + 160 * (1 - Math.exp(-x * 30)) / 30)) * Math.exp(-x * 14) * 0.7 + (i < 80 ? rnd() * 0.9 * (1 - i / 80) : 0); }
+    const bs = s + Math.floor(0.34 * P * sr); // lauter, rechteckiger Rollbass setzt hart nach der Kick ein
+    for (let i = 0; i < 0.62 * P * sr && bs + i < n; i++) L[bs + i] += (Math.sin(2 * Math.PI * 62 * i / sr) > 0 ? 1 : -1) * 0.9; }
+  for (let i = 0; i < n; i++) L[i] = Math.tanh(1.8 * L[i]) * 0.9;
+  const r = analyze([L, L], sr, { bpmLo: 140, bpmHi: 220 });
+  let err = ((r.t0 - t0) % P + P) % P; if (err > P / 2) err -= P;
+  assert.ok(Math.abs(r.bpm - bpm) < 0.01, `BPM ${r.bpm}`);
+  assert.ok(Math.abs(err) < 0.008, `Grid-Abweichung ${(err * 1000).toFixed(1)} ms`);
+});
+
+test('Laute Offbeat-Hi-Hats verschieben das Raster nicht auf den Offbeat', () => {
+  const sr = 44100, bpm = 160, P = 60 / bpm, t0 = 0.31, beats = 400, n = Math.ceil((t0 + beats * P + 1) * sr), L = new Float32Array(n);
+  let seed = 11; const rnd = () => ((seed = seed * 16807 % 2147483647) / 2147483647) * 2 - 1;
+  for (let b = 0; b < beats; b++) { const s = Math.floor((t0 + b * P) * sr);
+    for (let i = 0; i < 0.3 * sr && s + i < n; i++) { const x = i / sr; L[s + i] += Math.sin(2 * Math.PI * (50 * x + 130 * (1 - Math.exp(-x * 28)) / 28)) * Math.exp(-x * 6) * 0.9; }
+    const hs = s + Math.floor(P / 2 * sr); let prev = 0;
+    for (let i = 0; i < 0.05 * sr && hs + i < n; i++) { const w = rnd(); L[hs + i] += (w - prev) * 0.8 * Math.exp(-i / sr * 70); prev = w; } } // sehr helle, laute Hi-Hat
+  const r = analyze([L, L], sr, { bpmLo: 140, bpmHi: 220 });
+  let err = ((r.t0 - t0) % P + P) % P; if (err > P / 2) err -= P;
+  assert.ok(Math.abs(err) < 0.008, `Grid-Abweichung ${(err * 1000).toFixed(1)} ms`);
+});
