@@ -1,3 +1,5 @@
 ## Neu in dieser Version
 
-- **Kein Track-Ausfall mehr beim Starten im Übergang:** Wurde ein Mix mitten in einem Übergang gestartet, konnte der nächste Track in seltenen Fällen ausfallen („Track konnte nicht geladen werden“). Das ist behoben – und selbst wenn eine einzelne Kurve einmal nicht klappt, läuft der Track weiter.
+- **Einstieg von Track B auf der Timeline:** Zieh die Welle des einlaufenden Tracks waagrecht, um seinen Einstieg zu verschieben – taktweise, mit Umschalt beatweise. Das Feld „Einstieg Track B“ unter Ablauf entfällt dafür.
+- **Punkte per Doppelklick:** Ein einfacher Klick auf die Welle setzt keinen Punkt mehr. Doppelklick setzt einen Punkt, Doppelklick auf einen Punkt löscht ihn.
+- **Einstellungen schließen nicht mehr ungewollt:** Text im Fehlerbericht markieren und außerhalb loslassen schließt das Fenster nicht mehr. Ein angefangener Bericht bleibt erhalten.

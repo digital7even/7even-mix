@@ -547,7 +547,9 @@ async function showSettings() {
   </div><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn pri" id="sClose">Fertig</button></div></div></div>`;
   const close = () => { host.innerHTML = ''; saveMixes(); };
   host.querySelector('#sClose').onclick = close;
-  host.querySelector('.dlg').onclick = e => { if (e.target.classList.contains('dlg')) close(); };
+  // Nur schließen, wenn Drücken UND Loslassen auf dem dunklen Hintergrund passieren – sonst schließt z. B. Text markieren im Fehlerbericht das Fenster
+  { const d = host.querySelector('.dlg'); let downBg = false; d.onpointerdown = e => { downBg = e.target === d; }; d.onclick = e => { if (e.target === d && downBg) close(); downBg = false; }; }
+  { const ta = host.querySelector('#sRepTxt'); ta.value = S.repDraft || ''; ta.oninput = () => { S.repDraft = ta.value; }; }
   host.querySelector('#sDev').onchange = e => { S.set.outDev = e.target.value; applyAudioOut(); saveMixes(); toast('Ausgabegerät gespeichert'); };
   host.querySelector('#sHint').onchange = e => { S.set.latHint = e.target.value; stop(); if (PB.ctx) { try { PB.ctx.close(); } catch { } PB.ctx = null; } saveMixes(); };
   host.querySelector('#sLat').onchange = e => { S.set.latMs = clamp(Math.round(+e.target.value || 0), -300, 300); e.target.value = S.set.latMs; saveMixes(); };
@@ -555,7 +557,7 @@ async function showSettings() {
   host.querySelector('#sDirPick').onclick = pickDir;
   host.querySelector('#sPod').onchange = e => { S.set.podcast = e.target.checked; saveMixes(); if (!S.set.podcast && S.tab === 'pod') S.tab = 'trans'; podTabs(); if (curView === 'mix') renderMix(); };
   host.querySelector('#sPreExp').onclick = () => exportPresets();
-  host.querySelector('#sRep').onclick = async e => { const b = e.target; b.disabled = true; b.textContent = 'Wird erstellt …'; try { await exportReport(host.querySelector('#sRepTxt').value, host.querySelector('#sRepOne').checked); } catch (err) { console.error(err); toast('Fehlerbericht konnte nicht erstellt werden'); } b.disabled = false; b.textContent = 'Fehlerbericht exportieren'; };
+  host.querySelector('#sRep').onclick = async e => { const b = e.target; b.disabled = true; b.textContent = 'Wird erstellt …'; try { await exportReport(host.querySelector('#sRepTxt').value, host.querySelector('#sRepOne').checked); S.repDraft = ''; } catch (err) { console.error(err); toast('Fehlerbericht konnte nicht erstellt werden'); } b.disabled = false; b.textContent = 'Fehlerbericht exportieren'; };
   host.querySelector('#sAuto').onchange = e => { S.set.autoAna = e.target.checked; saveMixes(); slog('Einstellungen', 'Automatische Analyse ' + (e.target.checked ? 'an' : 'aus')); };
   host.querySelector('#sBeta').onchange = e => { S.set.beta = e.target.checked; saveMixes(); document.documentElement.classList.toggle('beta', S.set.beta); showSettings(); };
   async function pickDir() { const d = await NATIVE.pickFolder(setv('saveDir')); if (d) { S.set.saveDir = d; S.set.saveMode = 'dir'; const t = host.querySelector('#sDirTxt'); if (t) t.textContent = d; const r = host.querySelector('[name="sSave"][value="dir"]'); if (r) r.checked = true; saveMixes(); } else if (!setv('saveDir')) { S.set.saveMode = 'ask'; const r = host.querySelector('[name="sSave"][value="ask"]'); if (r) r.checked = true; } }
@@ -1653,7 +1655,6 @@ function renderTrans(m, L) {
     <div class="ef"><span>Preset</span><button type="button" class="btn psel" data-pmenu="trans"><span>${esc((presetById(tr.preset) || {}).name || 'Eigene Kurven')}</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div>
     <label class="ef"><span>Länge</span><select data-sel="bars">${[1, 2, 4, 8, 16, 32, 64].map(b => `<option value="${b}" ${tr.bars === b ? 'selected' : ''}>${b} ${b === 1 ? 'Takt' : 'Takte'}</option>`).join('')}</select></label>
     <div class="ef"><span>Start in Track A${tr.out == null ? ' (automatisch)' : ''}</span><div class="stp"><button class="btn sm" data-out="-4" title="1 Takt früher"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><b>${x.out != null ? beatTxt(x.out) : '–'}</b><button class="btn sm" data-out="4" title="1 Takt später"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>${tr.out != null ? '<button class="btn sm" data-out="auto" title="Zurück zur automatischen Position">auto</button>' : ''}</div></div>
-    <div class="ef"><span>Einstieg Track B</span><div class="stp"><button class="btn sm" data-in="-4" title="1 Takt früher"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><b>${beatTxt(tr.in)}</b><button class="btn sm" data-in="4" title="1 Takt später"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button></div></div>
     ${L.fixed ? '' : `<label class="ef"><span>Tempo-Wechsel</span><select data-sel="rpos">${[['before', 'Vor dem Übergang'], ['in', 'Im Übergang'], ['after', 'Nach dem Übergang']].map(([k, n]) => `<option value="${k}" ${tr.ramp.pos === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`}
     <div class="ef"><span>Echo-Out</span><label class="sw" style="min-height:34px"><input type="checkbox" id="eEcho" ${ec.on ? 'checked' : ''}>${ec.on ? 'an' : 'aus'}</label></div>
   </div>
@@ -1675,7 +1676,7 @@ function renderTrans(m, L) {
       return `<div class="ln ${S.lane === l.k ? 'act' : ''}" data-lane="${l.k}"><h4><i style="background:${l.c}"></i>${l.n}<small>${S.lane === l.k ? 'auf der Wellenform' : ''}</small></h4>
         <select data-sel="mode:${l.k}" aria-label="${l.n}">${MODES.map(o => `<option value="${o.m}" ${md.m === o.m ? 'selected' : ''}>${o.n}</option>`).join('')}</select>
         ${M.v != null ? `<input type="range" data-rng="${l.k}" min="${M.m.startsWith('swap') ? 1 : 5}" max="${M.m.startsWith('swap') ? 99 : 100}" value="${Math.round(v * 100)}" aria-label="${M.lbl}"><span class="sm mute" id="pc-${l.k}">${M.lbl} ${Math.round(v * 100)} %</span>` : ''}</div>`; }).join('')}</div>
-    <div class="hint">Punkte auf der Wellenform ziehen · Klick setzt einen Punkt · Raute biegt · Doppelklick löscht <span class="qhelp" title="Auf der Wellenform: Punkte ziehen (rastet auf Beats, Umschalt = frei), Klick setzt einen Punkt, die Raute biegt die Kurve, Doppelklick löscht. Den lila Reiter ziehen verschiebt den Übergang, seine rechte Kante ändert die Länge. Oben im Lineal ziehen verschiebt die Abspielposition.">?</span></div>
+    <div class="hint">Punkte ziehen · Doppelklick setzt oder löscht einen Punkt · Raute biegt · Welle von Track B ziehen verschiebt seinen Einstieg <span class="qhelp" title="Auf der Wellenform: Punkte ziehen (rastet auf Beats, Umschalt = frei), Doppelklick setzt einen Punkt, Doppelklick auf einen Punkt löscht ihn, die Raute biegt die Kurve. Den lila Reiter ziehen verschiebt den Übergang in Track A, die Welle von Track B waagrecht ziehen verschiebt dessen Einstieg (taktweise, Umschalt = beatweise), seine rechte Kante ändert die Länge. Oben im Lineal ziehen verschiebt die Abspielposition.">?</span></div>
   </div></div>`;
   { const sl = $('#amSlot'), am = $('#autoMenu'); if (sl && am) sl.appendChild(am); }
 }
@@ -1831,12 +1832,20 @@ function tlHit(ev) {
 function snapU(u, ev, lo, hi) { const n = TG.L.X[S.selT].len; return clamp(ev.shiftKey ? u : Math.round(u * n) / n, lo, hi); }
 function snapV(v, ev) { if (ev.shiftKey) return v; const d = laneOf(S.lane).d; for (const s of [0, 1, d]) if (Math.abs(v - s) < .035) return s; return v; }
 function markManual(tr) { tr.modes[S.lane] = MD('man'); tr.preset = 'custom'; }
+// Einstieg von Track B: auf die Welle von Track B (Deck des einlaufenden Tracks) drücken und waagrecht ziehen
+function bGrab(ev, h) {
+  if (!h || !['add', 'sel', 'empty'].includes(h.k) || !TG || !TG.L.ok) return false;
+  const i = S.selT, L = TG.L, G = TG.G, e = L.T[i + 1]; if (!L.X[i] || !e) return false;
+  const dB = (i + 1) % 2; return h.py >= G.LY[dB] && h.py <= G.LY[dB] + G.LH && h.T >= e.S && h.T <= e.E;
+}
+const bTxt = b => b < 0 ? `${-b} Beats vor Takt 1` : `Takt ${Math.floor(b / 4) + 1}${b % 4 ? '.' + (b % 4 + 1) : ''}`;
 function tlDown(ev) {
   const r0 = $('#tlCv').getBoundingClientRect();
   if (ev.clientY - r0.top < 22 && layout(curMix()).ok) { $('#tlCv').setPointerCapture(ev.pointerId); const was = PB.on; if (was) stop(); tdrag = { k: 'scrub', was }; tlMove(ev); return; }
   const h = tlHit(ev); if (!h) return;
   $('#tlCv').setPointerCapture(ev.pointerId);
   const m = curMix();
+  if (bGrab(ev, h)) { snap(); const L = layout(m); tdrag = { k: 'bin', h, i: S.selT, b0: L.bOfT(h.T), in0: m.trans[S.selT].in || 0, L, px: h.px, py: h.py, x0: h.px, moved: false }; return; }
   if (h.k === 'sel') { S.selT = h.i; renderMix(); return; }
   if (h.k === 'empty') { tdrag = { k: 'pan', x: ev.clientX, x0: VW.x0, moved: false, T: h.T }; return; }
   if (PB.on) stop();
@@ -1844,16 +1853,17 @@ function tlDown(ev) {
     if (h.i !== S.selT) { S.selT = h.i; renderTrans(m, layout(m)); }
     snap(); const L = layout(m); tdrag = { k: h.k, i: h.i, T: h.T, b0: L.bOfT(h.T), out: L.X[h.i].out, bars: m.trans[h.i].bars, bTs: L.X[h.i].bTs, L, px: h.px, py: h.py }; return;
   }
+  if (h.k === 'add') return; // Einfacher Klick neben einen Punkt bewirkt nichts – neue Punkte entstehen per Doppelklick
   snap(); const tr = m.trans[S.selT];
-  if (h.k === 'add') { const pts = tr.lanes[S.lane][h.side], u = snapU(h.u, ev, 1e-4, 1 - 1e-4); let n = pts.findIndex(p => p[0] > u); if (n < 0) n = pts.length - 1; pts.splice(n, 0, [u, snapV(h.v, ev), 0]); markManual(tr); tdrag = { k: 'pt', side: h.side, n, px: h.px, py: h.py }; tlMove(ev); return; }
   if (h.k === 'pt') { markManual(tr); tdrag = { k: 'pt', side: h.side, n: h.n, px: h.px, py: h.py }; return; }
   if (h.k === 'bend') { markManual(tr); const p = tr.lanes[S.lane][h.side][h.n]; tdrag = { k: 'bend', side: h.side, n: h.n, y: ev.clientY, c0: p[2] || 0, px: h.px, py: h.py }; }
 }
 function tlMove(ev) {
-  if (!tdrag) { const h = tlHit(ev), c = $('#tlCv'); if (c && ev.clientY - c.getBoundingClientRect().top < 22) { c.style.cursor = 'col-resize'; return; } if (c) c.style.cursor = !h ? 'default' : h.k === 'pt' || h.k === 'bend' ? 'grab' : h.k === 'len' ? 'ew-resize' : h.k === 'move' ? 'grab' : h.k === 'add' ? 'crosshair' : h.k === 'sel' ? 'pointer' : 'default'; return; }
+  if (!tdrag) { const h = tlHit(ev), c = $('#tlCv'); if (c && ev.clientY - c.getBoundingClientRect().top < 22) { c.style.cursor = 'col-resize'; return; } if (c && bGrab(ev, h)) { c.style.cursor = 'grab'; return; } if (c) c.style.cursor = !h ? 'default' : h.k === 'pt' || h.k === 'bend' ? 'grab' : h.k === 'len' ? 'ew-resize' : h.k === 'move' ? 'grab' : h.k === 'add' ? 'crosshair' : h.k === 'sel' ? 'pointer' : 'default'; return; }
   const m = curMix(), r = $('#tlCv').getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top, T = VW.x0 + px / VW.pps;
   if (tdrag.k === 'scrub') { const L2 = layout(m), a0 = podT0(m, L2); PB.cursor = clamp(T, a0, podEnd(m, L2)); PB.moved = true; $('#pos').textContent = fmtT(PB.cursor - a0); drawAll(); return; }
   if (tdrag.k === 'pan') { if (Math.abs(ev.clientX - tdrag.x) > 3) tdrag.moved = true; VW.x0 = tdrag.x0 - (ev.clientX - tdrag.x) / VW.pps; drawAll(); return; }
+  if (tdrag.k === 'bin') { if (!tdrag.moved && Math.abs(px - tdrag.x0) > 3) { tdrag.moved = true; if (PB.on) stop(); $('#tlCv').style.cursor = 'grabbing'; } if (!tdrag.moved) return; const step = ev.shiftKey ? 1 : 4, db = Math.round((tdrag.L.bOfT(T) - tdrag.b0) / step) * step, v = tdrag.in0 - db; m.trans[tdrag.i].in = v; tdrag.lbl = `Einstieg Track B: ${bTxt(v)}`; tdrag.px = px; tdrag.py = py; drawAll(); return; }
   if (tdrag.k === 'move') { const step = ev.shiftKey ? 1 : 4, db = Math.round((tdrag.L.bOfT(T) - tdrag.b0) / step) * step; m.trans[tdrag.i].out = tdrag.out + db; tdrag.lbl = `Position ${db >= 0 ? '+' : ''}${db} Beats`; tdrag.px = px; tdrag.py = 40; drawAll(); return; }
   if (tdrag.k === 'len') { const bars = Math.max(1, Math.round((tdrag.L.bOfT(T) - tdrag.bTs) / 4)); m.trans[tdrag.i].bars = Math.min(128, bars); tdrag.lbl = bars + ' Takte'; tdrag.px = px; tdrag.py = 40; drawAll(); return; }
   const tr = m.trans[S.selT], pts = tr.lanes[S.lane][tdrag.side], { G, L } = TG, x = L.X[S.selT], d = tdrag.side === 'A' ? S.selT % 2 : (S.selT + 1) % 2;
@@ -1868,10 +1878,14 @@ function tlMove(ev) {
 function tlUp() {
   if (!tdrag) return; const t = tdrag; tdrag = null;
   if (t.k === 'scrub') { if (t.was) play(PB.cursor); return; }
+  if (t.k === 'bin' && !t.moved) { hist.u.pop(); if (t.h.k === 'sel') { S.selT = t.h.i; renderMix(); return; } if (t.h.k !== 'empty') return; t.k = 'pan'; t.T = t.h.T; }
   if (t.k === 'pan') { if (!t.moved) { const a0 = TG.t0 || 0; PB.moved = true; PB.on ? play(t.T) : (PB.cursor = Math.max(a0, t.T), $('#pos').textContent = fmtT(PB.cursor - a0), drawAll()); } return; }
   saveMixes(); renderMix();
 }
-function tlDbl(ev) { const h = tlHit(ev); if (h && h.k === 'pt') { const pts = curMix().trans[S.selT].lanes[S.lane][h.side]; if (h.n > 0 && h.n < pts.length - 1) edit(m => { m.trans[S.selT].lanes[S.lane][h.side].splice(h.n, 1); markManual(m.trans[S.selT]); }); } }
+function tlDbl(ev) {
+  const h = tlHit(ev);
+  if (h && h.k === 'add') { edit(m => { const tr = m.trans[S.selT], pts = tr.lanes[S.lane][h.side], u = snapU(h.u, ev, 1e-4, 1 - 1e-4); let n = pts.findIndex(p => p[0] > u); if (n < 0) n = pts.length - 1; pts.splice(n, 0, [u, snapV(h.v, ev), 0]); markManual(tr); }); return; }
+  if (h && h.k === 'pt') { const pts = curMix().trans[S.selT].lanes[S.lane][h.side]; if (h.n > 0 && h.n < pts.length - 1) edit(m => { m.trans[S.selT].lanes[S.lane][h.side].splice(h.n, 1); markManual(m.trans[S.selT]); }); } }
 function selectTrans(i) { const m = curMix(); S.selT = clamp(i, 0, Math.max(0, m.trans.length - 1)); const L = layout(m), x = L.X[S.selT]; if (x) { const W = tlW(); if ((x.Ts - VW.x0) * VW.pps < 0 || (x.Te - VW.x0) * VW.pps > W) VW.x0 = x.Ts - (W / VW.pps - (x.Te - x.Ts)) / 2; } renderMix(); }
 
 /* ---------- Export ---------- */
@@ -1980,7 +1994,7 @@ function picker() {
   host.querySelector('#psQ').oninput = e => { q = e.target.value.toLowerCase(); draw(); };
   host.querySelector('.list').onchange = e => { const id = e.target.dataset.ps; if (id) { e.target.checked ? sel.add(id) : sel.delete(id); host.querySelector('#psN').textContent = sel.size + ' gewählt'; } };
   host.querySelector('#psX').onclick = () => host.innerHTML = '';
-  host.querySelector('.dlg').onclick = e => { if (e.target.classList.contains('dlg')) host.innerHTML = ''; };
+  { const d = host.querySelector('.dlg'); let downBg = false; d.onpointerdown = e => { downBg = e.target === d; }; d.onclick = e => { if (e.target === d && downBg) host.innerHTML = ''; downBg = false; }; }
   host.querySelector('#psOk').onclick = () => { const ids = ana.filter(t => sel.has(t.id)).map(t => t.id), at = host.querySelector('#psAt').value; host.innerHTML = ''; if (ids.length) { addToMix(ids, at === '' ? null : +at); if (curView === 'order') renderOrder(); } };
 }
 
@@ -2090,7 +2104,7 @@ function showReleases(gh = true) { // gh: Link zu GitHub nur in der vollständig
   host.innerHTML = `<div class="dlg"><div><h3 style="font-weight:500;font-size:18px">Versionshinweise</h3><div class="list rn" id="relList"><div class="empty">Lade Versionshinweise …</div></div>
     <div style="display:flex;gap:8px;justify-content:flex-end">${gh ? '<button class="btn" data-ext-url="https://github.com/digital7even/7even-mix/releases">Auf GitHub ansehen</button>' : ''}<button class="btn pri" id="relX">Schließen</button></div></div></div>`;
   host.querySelector('#relX').onclick = () => host.innerHTML = '';
-  host.querySelector('.dlg').onclick = e => { if (e.target.classList.contains('dlg')) host.innerHTML = ''; };
+  { const d = host.querySelector('.dlg'); let downBg = false; d.onpointerdown = e => { downBg = e.target === d; }; d.onclick = e => { if (e.target === d && downBg) host.innerHTML = ''; downBg = false; }; }
   loadReleases().then(rel => { const l = host.querySelector('#relList'); if (!l) return; l.innerHTML = rel && rel.length ? rel.map(r => `<div class="rel"><b style="font-size:15px">7evenMIX ${esc(r.version)}</b>${r.version === S.ver ? ' <span class="ptag" style="background:var(--ok)">installiert</span>' : newerV(r.version, S.ver) ? ' <span class="ptag" style="background:var(--mid)">neu</span>' : ''}<span class="sm mute"> · ${r.date ? new Date(r.date).toLocaleDateString('de-DE') : ''}</span>${mdHtml(relNotes(r.notes))}</div>`).join('') : '<div class="empty">Versionshinweise konnten nicht geladen werden. Bist du online?</div>'; });
 }
 function initUpdates() {
