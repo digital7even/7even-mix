@@ -190,11 +190,15 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
 .ibody .ctl{margin:5px 0;flex-wrap:nowrap}.ibody .icol:last-child .ctl{flex-wrap:wrap}.ibody .ctl label{min-width:86px}.ibody .ctl .hint{white-space:nowrap}.ibody input[type=number]{width:90px}.ibody #iCom{flex:1 1 auto;min-width:0}
 .iacts{margin:8px 0 0!important;padding-top:10px;border-top:1px solid var(--line)}
 .ihint{font-size:12px}.iclose{margin-left:auto}
-#insp.sheet{position:fixed;bottom:0;z-index:40;transform:translateY(105%);transition:transform .34s cubic-bezier(.2,.8,.2,1);max-height:min(58vh,600px);overflow:auto;
-  border-radius:16px 16px 0 0;box-shadow:0 -24px 60px rgba(0,0,0,.65),0 -1px 0 rgba(255,255,255,.08)}
-#insp.sheet.open{transform:translateY(0)}#insp.sheet .insp{margin:0;border-radius:16px 16px 0 0;border-bottom:0;padding-top:20px;position:relative}
-#insp.sheet .insp::before{content:"";position:absolute;top:7px;left:50%;width:44px;height:4px;margin-left:-22px;border-radius:2px;background:#3a3a3a}
-@media (prefers-reduced-motion:reduce){#insp.sheet{transition:none}}
+#insp.sheet .insp{margin-top:0;border-top-left-radius:0;border-top-right-radius:0;overflow:auto;animation:sheetIn .26s ease-out}
+@keyframes sheetIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#insp.sheet .insp{animation:none}}
+body.sheetOpen #wizLib,body.sheetOpen #v-lib .libhead,body.sheetOpen #drop{display:none}
+body.sheetOpen #v-lib .wiz{padding-top:10px;padding-bottom:10px;flex-wrap:nowrap}body.sheetOpen #v-lib .wiz h2{width:auto;margin:0;font-size:22px}
+body.sheetOpen #v-lib .lib{padding-bottom:0}body.sheetOpen #iOvW{height:46px!important}body.sheetOpen #iZm{}body.sheetOpen #insp .fig:has(#iZm){height:104px!important}
+body.sheetOpen #insp .insp{padding:10px 14px}body.sheetOpen #insp .ihead{margin-bottom:6px}body.sheetOpen #insp .ihead h3{font-size:17px}
+body.sheetOpen #insp .ctl{margin:3px 0}body.sheetOpen #insp .istats{margin:6px 0 2px!important}body.sheetOpen #insp .istats div{padding:4px 8px!important}
+body.sheetOpen #insp .iacts{margin-top:4px!important;padding-top:6px}.iacts.itop{margin:0 0 0 auto!important;padding:0!important;border:0!important;flex-wrap:nowrap;justify-content:flex-end}.iacts.itop .btn{padding:0 10px;font-size:13px}body.sheetOpen #insp .ihead{flex-wrap:nowrap}body.sheetOpen #insp .ihead h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.iacts.itop+.iclose{margin-left:6px}body.sheetOpen .tscroll tbody td{padding-top:5px;padding-bottom:5px}body.sheetOpen .tscroll{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .insp h3{font-weight:500;font-size:18px}
 .ihead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:10px 0}
@@ -647,9 +651,25 @@ async function readAudio(id) {
   const rec = await DB.get('blobs', id); if (!rec) throw new Error('Audiodatei fehlt');
   return rec.data.arrayBuffer();
 }
-const ANA_V = 7; // Stand der Analyse; ältere, unveränderte Ergebnisse werden einmal neu berechnet
+const ANA_V = 7; // Stand der Analyse; bei älteren Ergebnissen wird beim Start gefragt, ob neu analysiert werden soll
 const queue = []; let qRun = false; const partsOnly = new Set(), qDone = [];
 // Leiste beim Überfahren der Analyse-Anzeige: welcher Track gerade läuft und welche noch warten
+function askReanalyse(full, kept) {
+  const host = $('#dlgHost'), n = full.length + kept.length, tr = k => k === 1 ? '1 Track' : k + ' Tracks';
+  slog('Analyse', `Neue Analyse verfügbar: ${full.length} unverändert, ${kept.length} mit Korrekturen`);
+  host.innerHTML = `<div class="dlg"><div style="width:min(560px,100%)"><h3 style="font-weight:500;font-size:19px">Verbesserte Analyse verfügbar</h3>
+    <p style="margin:10px 0">Seit dem letzten Update wurde an der Analyse gearbeitet – Tempo, Beatgrid und Taktmarker werden jetzt genauer erkannt.</p>
+    <p style="margin:10px 0 6px;font-weight:600">Soll die neue Analyse auf deine bisherigen ${tr(n)} angewendet werden?</p>
+    <ul class="sm" style="margin:0 0 12px;padding-left:18px;color:#cfcfcf;line-height:1.6">
+      ${full.length ? `<li>${tr(full.length)} ohne eigene Änderungen ${full.length === 1 ? 'wird' : 'werden'} komplett neu analysiert.</li>` : ''}
+      ${kept.length ? `<li>${tr(kept.length)} mit deinen Korrekturen ${kept.length === 1 ? 'behält' : 'behalten'} Raster und Taktmarker – nur Wellenform und Abschnitte werden aktualisiert.</li>` : ''}
+      <li>Die Analyse läuft im Hintergrund, du kannst währenddessen weiterarbeiten.</li></ul>
+    <p class="hint" style="margin:0 0 14px">Bei „Erstmal nicht“ bleibt alles, wie es ist – du wirst beim nächsten Start erneut gefragt. Einzelne Tracks kannst du jederzeit über „Neu analysieren“ aktualisieren.</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="raLater">Erstmal nicht</button><button class="btn pri" id="raGo">Neu analysieren</button></div></div></div>`;
+  host.querySelector('#raLater').onclick = () => { host.innerHTML = ''; slog('Analyse', 'Neue Analyse: erstmal nicht'); };
+  host.querySelector('#raGo').onclick = () => { host.innerHTML = ''; slog('Analyse', 'Neue Analyse wird angewendet');
+    if (full.length) enqueue(full.map(t => t.id)); if (kept.length) enqueue(kept.map(t => t.id), true); toast(`${tr(n)} ${n === 1 ? 'wird' : 'werden'} neu analysiert`); };
+}
 function renderQPop() {
   const el = $('#qpop'); if (!el) return; if (!queue.length) { el.innerHTML = ''; return; }
   const nm = t => t ? esc(`${t.artist ? t.artist + ' – ' : ''}${t.title || t.file || ''}`) : '?';
@@ -837,28 +857,29 @@ function renderInsp() {
   </div>
   <div class="ctl iacts"><button class="btn sm" id="iRe">Neu analysieren</button>${t.t0A != null ? '<button class="btn sm" id="iRestore">Grid aus Analyse</button><button class="btn sm" id="iReset" title="Setzt den Track zurück, als wäre er frisch importiert und analysiert: Raster, „Grid geprüft“-Häkchen, Abschnitte, Gain, Bewertung und Kommentar">Zurücksetzen</button>' : ''}${NATIVE && t.path ? `<button class="btn sm" id="iShow" title="${esc(t.path)}">${NATIVE.platform === 'linux' ? 'Datei im Dateimanager anzeigen' : 'Datei im Explorer anzeigen'}</button>` : ''}<button class="btn sm" id="iMix" ${t.bpm ? '' : 'disabled'}>Zum Mix hinzufügen</button><button class="btn sm" id="iDel">${isPl(S.folder) && curView === 'lib' ? 'Aus Playlist entfernen' : 'Track löschen'}</button></div>
   </div>`;
+  if (curView === 'lib') { const a = el.querySelector('.iacts'), c = el.querySelector('#iClose'); if (a && c) { a.classList.add('itop'); c.before(a); const sh = { iMix: '+ Mix', iShow: NATIVE && NATIVE.platform === 'linux' ? 'Im Ordner' : 'Im Explorer', iDel: isPl(S.folder) ? 'Entfernen' : 'Löschen' }; for (const [id, tx] of Object.entries(sh)) { const b = a.querySelector('#' + id); if (b) { b.title = b.title || b.textContent; b.textContent = tx; } } } } // Aktionen in die Kopfzeile – spart eine Zeile
   drawInsp(); sheetState(true);
 }
 // In „Tracks“ erscheinen die Track-Details als Panel, das vom unteren Rand hochfährt und dort angeheftet bleibt
-// Panel genau so breit wie der Tracks-Bereich und bündig darunter
-function sheetPos() { const el = $('#insp'), col = $('#bibliothek .libgrid > div'); if (!el.classList.contains('sheet') || !col) return; const r = col.getBoundingClientRect(); el.style.left = r.left + 'px'; el.style.width = r.width + 'px'; }
-addEventListener('resize', () => { sheetPos(); if ($('#insp').classList.contains('open')) keepListVisible(); });
+// In „Tracks“ hängen die Track-Details direkt unter der Liste (verbunden). Alles passt auf eine Bildschirmseite:
+// Liste mit 5 Zeilen, darunter die Details – deren Höhe wird an den restlichen Platz angepasst (innen scrollbar).
+function fitSheet() {
+  const el = $('#insp'), box = el.querySelector('.insp'); if (!box || !el.classList.contains('sheet')) return;
+  const ts = document.querySelector('.tscroll'); box.style.maxHeight = ''; if (ts) ts.style.maxHeight = '';
+  // Kleiner Bildschirm: Liste notfalls bis auf 3 Zeilen kürzen, damit die Details ganz hineinpassen
+  if (ts) { const need = box.scrollHeight, avail = innerHeight - box.getBoundingClientRect().top - 14, row1 = ts.querySelector('tbody tr'), rh = row1 ? row1.offsetHeight : 56;
+    if (need > avail) ts.style.maxHeight = Math.max(44 + 3 * rh, ts.offsetHeight - (need - avail)) + 'px'; }
+  const top = box.getBoundingClientRect().top; box.style.maxHeight = Math.max(260, innerHeight - top - 14) + 'px';
+  const row = document.querySelector(`#tb tr[data-t="${S.sel}"]`);
+  if (ts && row) { const rb = row.getBoundingClientRect(), sb = ts.getBoundingClientRect(); if (rb.bottom > sb.bottom || rb.top < sb.top + 44) ts.scrollTop += rb.top - sb.top - 44; }
+}
+addEventListener('resize', () => fitSheet());
 function sheetState(on) {
-  const el = $('#insp'), sheet = curView === 'lib'; el.classList.toggle('sheet', sheet); if (sheet) sheetPos(); else { el.style.left = el.style.width = ''; }
-  if (!sheet) { el.classList.remove('open'); document.body.style.paddingBottom = ''; document.body.classList.remove('sheetOpen'); return; }
-  if (on && el.innerHTML) { document.body.classList.add('sheetOpen'); if (!el.classList.contains('open')) { void el.offsetHeight; requestAnimationFrame(() => { el.classList.add('open'); keepListVisible(); }); } else keepListVisible(); }
-  else { el.classList.remove('open'); document.body.classList.remove('sheetOpen'); const ts = document.querySelector('.tscroll'); if (ts) ts.style.maxHeight = ''; }
-  requestAnimationFrame(() => { document.body.style.paddingBottom = el.classList.contains('open') ? el.offsetHeight + 16 + 'px' : ''; });
+  const el = $('#insp'), sheet = curView === 'lib' && on && !!el.innerHTML;
+  el.classList.toggle('sheet', sheet); document.body.classList.toggle('sheetOpen', sheet);
+  if (sheet) { scrollTo(0, 0); requestAnimationFrame(fitSheet); }
 }
-// Bei offenem Panel zeigt die Liste nur 5 Zeilen und steht genau darüber – nichts überdeckt sich
-function keepListVisible() {
-  setTimeout(() => { const ts = document.querySelector('.tscroll'), el = $('#insp'); if (!ts || !el.classList.contains('open')) return;
-    const panelTop = innerHeight - el.offsetHeight, navH = 76; ts.style.maxHeight = '';
-    let r = ts.getBoundingClientRect(); const free = panelTop - 12 - navH; if (r.height > free) ts.style.maxHeight = Math.max(120, free) + 'px';
-    r = ts.getBoundingClientRect(); const dy = r.bottom - (panelTop - 12); if (Math.abs(dy) > 2) scrollTo(0, Math.max(0, scrollY + dy));
-    const row = document.querySelector(`#tb tr[data-t="${S.sel}"]`); if (row) { const rb = row.getBoundingClientRect(), sb = ts.getBoundingClientRect(); if (rb.bottom > sb.bottom || rb.top < sb.top + 44) ts.scrollTop += rb.top - sb.top - 44; } }, 60);
-}
-function closeSheet() { const el = $('#insp'); el.classList.remove('open'); document.body.style.paddingBottom = ''; document.body.classList.remove('sheetOpen'); const ts = document.querySelector('.tscroll'); if (ts) ts.style.maxHeight = ''; setTimeout(() => { if (!el.classList.contains('open')) { S.sel = null; el.innerHTML = ''; renderTable(); } }, 320); }
+function closeSheet() { S.sel = null; $('#insp').innerHTML = ''; sheetState(false); renderTable(); }
 function waveCol(lo, mi, hi, a) { const m = Math.max(lo, mi, hi, 1); return `rgba(${60 + 195 * lo / m | 0},${60 + 195 * mi / m | 0},${70 + 185 * hi / m | 0},${a})`; }
 function drawWave(g, t, x0, w, yc, hh, tauAt, alphaAt) {
   const W = t.wave; if (!W) return; const n = W.pk.length;
@@ -2076,7 +2097,7 @@ const VIEWS = { start: 'start', bibliothek: 'lib', beatgrid: 'parts', abschnitte
 function route() {
   const h = location.hash.slice(1), v = VIEWS[h] || 'start', was = curView;
   curView = v; for (const k of ['start', 'lib', 'parts', 'order', 'mix']) $('#v-' + k).hidden = v !== k;
-  if (v !== 'lib') { document.body.style.paddingBottom = ''; document.body.classList.remove('sheetOpen'); $('#insp').classList.remove('open', 'sheet'); }
+  if (v !== 'lib') { document.body.classList.remove('sheetOpen'); $('#insp').classList.remove('sheet'); }
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('cur', a.dataset.v === v));
   cancelAnimationFrame(heroRaf);
   if (v !== was) scrollTo(0, 0);
@@ -2480,7 +2501,7 @@ $('#rDl').onclick = () => { if (lastFile && lastFile.blob) saveFile(lastFile.nam
 $('#rShow').onclick = () => { if (lastFile && lastFile.path) NATIVE.showInFolder(lastFile.path); };
 $('#tlDl').onclick = () => { const t = tracklist(); if (!t) return toast('Mix ist leer'); saveFile(('7evenMIX - ' + curMix().name).replace(/[^\p{L}\p{N} ._-]/gu, '') + ' Tracklist.txt', t); };
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && $('#insp').classList.contains('open')) { closeSheet(); return; }
+  if (e.key === 'Escape' && $('#insp').classList.contains('sheet')) { closeSheet(); return; }
   if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
   else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
@@ -2513,7 +2534,8 @@ ro.observe(document.body);
   S.tracks.forEach((t, i) => { if (t.pos == null) t.pos = t.added || i; });
   const old = S.tracks.filter(t => t.bpm && t.status === 'fertig' && (t.av || 1) < ANA_V);
   const untouched = t => Math.abs(t.bpm - t.bpmA) < 1e-6 && Math.abs(t.t0 - t.t0A) < 1e-6 && !t.partsOk;
-  if (old.length) { enqueue(old.filter(untouched).map(t => t.id)); const kept = old.filter(t => !untouched(t)); if (kept.length) enqueue(kept.map(t => t.id), true); }
+  // Nach einem Update mit verbesserter Analyse nicht automatisch neu analysieren, sondern erst fragen
+  if (old.length) askReanalyse(old.filter(untouched), old.filter(t => !untouched(t)));
 })();
 }
 </script>
