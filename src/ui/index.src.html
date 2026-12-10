@@ -45,7 +45,7 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#333;border-radius:6px;border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #v-lib .wiz,#v-lib .lib{max-width:none;padding-left:max(1.6vw,12px);padding-right:max(1.6vw,12px)}
-.top .render{margin:0;padding:4px 6px 4px 12px;border-radius:12px;gap:8px;flex-wrap:nowrap;min-width:0}.top .render[hidden]{display:none}.top .render .rlab{font:600 12px var(--head);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.top .render{margin:0;padding:4px 6px 4px 12px;border-radius:12px;gap:8px;flex-wrap:nowrap;flex:0 0 auto;min-width:max-content}.top .render[hidden]{display:none}.top .render .rlab{font:600 12px var(--head);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 .top .render select{min-height:34px;padding:4px 8px}.top .render .btn{min-height:34px}.top .render .prog{flex:0 0 90px}.top .render #rStat{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top .render #rStat:empty{display:none}
 .qwrap+.render{margin-left:0}.top .gear{margin-left:0}
 .top .render>*{flex:0 0 auto}.top .render label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.btn{flex-shrink:0}
@@ -496,7 +496,7 @@ function partsOf(t, mult) {
 const needsCheck = () => false; // Abschnitte sind vorerst nur intern (Standard-Übergang am Ende des letzten Climax)
 const partsState = t => !t || !t.bpm ? 'none' : !t.parts ? 'missing' : needsCheck(t) ? 'check' : 'ok';
 /* ---------- Einstellungen ---------- */
-const SETD = { outDev: '', latHint: 'interactive', latMs: 0, saveMode: 'ask', saveDir: '', beta: false, podcast: false };
+const SETD = { autoAna: true, outDev: '', latHint: 'balanced', latMs: 0, saveMode: 'ask', saveDir: '', beta: false, podcast: false };
 const setv = k => S.set[k] ?? SETD[k];
 async function outDevices() {
   try { const l = await navigator.mediaDevices.enumerateDevices(); return l.filter(d => d.kind === 'audiooutput' && d.deviceId !== 'communications'); } catch { return []; }
@@ -510,6 +510,10 @@ async function showSettings() {
   const host = $('#dlgHost'), devs = await outDevices(), cur = setv('outDev');
   let ver = S.ver || ''; if (!ver && NATIVE) { try { ver = await NATIVE.version(); } catch { } }
   host.innerHTML = `<div class="dlg"><div class="sset"><h3 style="font-weight:500;font-size:20px;margin-bottom:6px">Einstellungen</h3><div class="list" style="margin:0">
+    <section><h4>Analyse</h4>
+      <div class="row"><label class="sw"><input type="checkbox" id="sAuto" ${setv('autoAna') ? 'checked' : ''}>Neue Tracks automatisch analysieren</label></div>
+      <p class="hint" style="margin:0 0 4px">Ausgeschaltet werden neue Tracks nur hinzugefügt. Die Analyse startest du dann selbst über „Playlist analysieren“ oder in den Track-Details.</p>
+    </section>
     <section><h4>Wiedergabe</h4>
       <div class="row"><label for="sDev">Ausgabegerät</label><select id="sDev" style="flex:1"><option value="">Systemstandard</option>${devs.filter(d => d.deviceId && d.deviceId !== 'default').map((d, i) => `<option value="${esc(d.deviceId)}" ${d.deviceId === cur ? 'selected' : ''}>${esc(d.label || 'Ausgabegerät ' + (i + 1))}</option>`).join('')}</select></div>
       <div class="row"><label for="sHint">Latenz / Puffer</label><select id="sHint">${[['interactive', 'Niedrig – schnelle Reaktion'], ['balanced', 'Ausgewogen'], ['playback', 'Hoch – stabil auf schwächeren PCs']].map(([v, n]) => `<option value="${v}" ${setv('latHint') === v ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
@@ -552,6 +556,7 @@ async function showSettings() {
   host.querySelector('#sPod').onchange = e => { S.set.podcast = e.target.checked; saveMixes(); if (!S.set.podcast && S.tab === 'pod') S.tab = 'trans'; podTabs(); if (curView === 'mix') renderMix(); };
   host.querySelector('#sPreExp').onclick = () => exportPresets();
   host.querySelector('#sRep').onclick = async e => { const b = e.target; b.disabled = true; b.textContent = 'Wird erstellt …'; try { await exportReport(host.querySelector('#sRepTxt').value, host.querySelector('#sRepOne').checked); } catch (err) { console.error(err); toast('Fehlerbericht konnte nicht erstellt werden'); } b.disabled = false; b.textContent = 'Fehlerbericht exportieren'; };
+  host.querySelector('#sAuto').onchange = e => { S.set.autoAna = e.target.checked; saveMixes(); slog('Einstellungen', 'Automatische Analyse ' + (e.target.checked ? 'an' : 'aus')); };
   host.querySelector('#sBeta').onchange = e => { S.set.beta = e.target.checked; saveMixes(); document.documentElement.classList.toggle('beta', S.set.beta); showSettings(); };
   async function pickDir() { const d = await NATIVE.pickFolder(setv('saveDir')); if (d) { S.set.saveDir = d; S.set.saveMode = 'dir'; const t = host.querySelector('#sDirTxt'); if (t) t.textContent = d; const r = host.querySelector('[name="sSave"][value="dir"]'); if (r) r.checked = true; saveMixes(); } else if (!setv('saveDir')) { S.set.saveMode = 'ask'; const r = host.querySelector('[name="sSave"][value="ask"]'); if (r) r.checked = true; } }
 }
@@ -770,8 +775,9 @@ async function importFiles(files) {
     await DB.put('tracks', t); S.tracks.push(t); ids.push(id);
   }
   if (!ids.length) { if (linked) { renderFolders(); renderTable(); toast(linked + (linked === 1 ? ' Track war schon in der Bibliothek und wurde hinzugefügt' : ' Tracks waren schon in der Bibliothek und wurden hinzugefügt')); } else toast('Keine unterstützten Audiodateien gefunden'); return; }
-  toast(ids.length + (ids.length === 1 ? ' Track hinzugefügt' : ' Tracks hinzugefügt'));
-  renderFolders(); enqueue(ids);
+  const auto = setv('autoAna');
+  toast(ids.length + (ids.length === 1 ? ' Track hinzugefügt' : ' Tracks hinzugefügt') + (auto ? '' : ' – noch nicht analysiert'));
+  renderFolders(); if (auto) enqueue(ids); else renderTable();
 }
 
 /* ---------- Bibliothek ---------- */
@@ -905,7 +911,12 @@ function sheetState(on) {
   if (sheet) { scrollTo(0, 0); requestAnimationFrame(fitSheet); }
 }
 function closeSheet() { S.sel = null; $('#insp').innerHTML = ''; sheetState(false); renderTable(); }
-function waveCol(lo, mi, hi, a) { const m = Math.max(lo, mi, hi, 1); return `rgba(${60 + 195 * lo / m | 0},${60 + 195 * mi / m | 0},${70 + 185 * hi / m | 0},${a})`; }
+// Farbe aus den Bändern – in 32 Stufen je Kanal zwischengespeichert, damit beim Zeichnen keine tausenden Farb-Texte pro Frame entstehen
+const WCOL = new Map();
+function waveCol(lo, mi, hi, a) {
+  const m = Math.max(lo, mi, hi, 1), r = lo / m * 31 + .5 | 0, gq = mi / m * 31 + .5 | 0, b = hi / m * 31 + .5 | 0, aq = a * 20 + .5 | 0, k = (((r << 5 | gq) << 5 | b) << 5) | aq;
+  let c = WCOL.get(k); if (!c) { c = `rgba(${60 + 195 * r / 31 | 0},${60 + 195 * gq / 31 | 0},${70 + 185 * b / 31 | 0},${aq / 20})`; WCOL.set(k, c); } return c;
+}
 function drawWave(g, t, x0, w, yc, hh, tauAt, alphaAt) {
   const W = t.wave; if (!W) return; const n = W.pk.length;
   if (!W.hp) { // ältere Analysen: grobe Hüllkurve (wird im Hintergrund neu berechnet)
@@ -935,14 +946,24 @@ function drawWave(g, t, x0, w, yc, hh, tauAt, alphaAt) {
     g.fillStyle = waveCol(l, m, h, al); g.fillRect(x0 + px, yc - yq, st, 2 * yq);
   }
 }
-function setupCv(cv) { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = Math.max(1, r.width * d | 0); cv.height = Math.max(1, r.height * d | 0); const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return { g, W: r.width, H: r.height }; }
+// Canvas nur bei geänderter Größe neu anlegen – sonst würde jeder Frame den Bildspeicher neu belegen (Ruckler, Speicher-Müll)
+function setupCv(cv) {
+  const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1, w = Math.max(1, r.width * d | 0), h = Math.max(1, r.height * d | 0);
+  if (cv.width !== w) cv.width = w; if (cv.height !== h) cv.height = h;
+  const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return { g, W: r.width, H: r.height };
+}
 // Vorhören in den Track-Details: Position flüssig hochrechnen, damit die Anzeige nicht ruckelt
-const IPB = { ct: -1, at: 0, raf: 0 };
+const IPB = { ct: -1, at: 0, raf: 0, est: 0, eAt: 0 };
+const OVC = { cv: null, key: '' };
 function audPos(a) {
   const now = performance.now();
   if (a.paused) { IPB.ct = a.currentTime; IPB.at = now; return a.currentTime; }
-  if (a.currentTime !== IPB.ct) { IPB.ct = a.currentTime; IPB.at = now; }
-  return IPB.ct + Math.min(0.25, (now - IPB.at) / 1000) * (a.playbackRate || 1);
+  // Eigene Uhr, die der Audio-Position sanft nachgeführt wird: läuft gleichmäßig weiter und springt nicht bei jeder groben Aktualisierung von currentTime
+  const rate = a.playbackRate || 1, ct = a.currentTime;
+  if (IPB.ct < 0) { IPB.ct = ct; IPB.est = ct; IPB.eAt = now; return ct; }
+  let est = IPB.est + (now - IPB.eAt) / 1000 * rate;
+  if (ct !== IPB.ct) { IPB.ct = ct; const err = ct - est; if (Math.abs(err) > 0.12) est = ct; else est += err * 0.08; }
+  IPB.est = est; IPB.eAt = now; return est;
 }
 const cueOf = t => S.cue && S.cue.id === t.id ? S.cue.T : null;
 function setCue(t, T) { S.cue = { id: t.id, T: clamp(T, 0, t.dur) }; const a = $('#aud'); if (a.dataset.t === t.id) { a.currentTime = S.cue.T; IPB.ct = -1; } drawInsp(); }
@@ -954,7 +975,10 @@ function drawInsp() {
   const ov = $('#iOv'), zm = $('#iZm'); if (!ov) return;
   const gr = gridOf(t, 1), P = 60 / t.bpm;
   { const { g, W, H } = setupCv(ov); g.clearRect(0, 0, W, H);
-    drawWave(g, t, 0, W, H / 2, H / 2 - 4, px => px / W * t.dur);
+    // Übersicht: Wellenform einmal vorzeichnen und danach nur noch kopieren
+    const d = devicePixelRatio || 1, key = `${t.id}|${ov.width}|${ov.height}|${t.wave.hp ? t.wave.hp.length : t.wave.pk.length}|${t.dur}`;
+    if (!OVC.cv || OVC.key !== key || OVC.w !== t.wave) { OVC.w = t.wave; OVC.cv = OVC.cv || document.createElement('canvas'); OVC.cv.width = ov.width; OVC.cv.height = ov.height; const og = OVC.cv.getContext('2d'); og.setTransform(d, 0, 0, d, 0, 0); og.clearRect(0, 0, W, H); drawWave(og, t, 0, W, H / 2, H / 2 - 4, px => px / W * t.dur); OVC.key = key; }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(OVC.cv, 0, 0); g.setTransform(d, 0, 0, d, 0, 0);
     if (t.gm) for (const mk of t.gm) { g.fillStyle = '#ffb547'; const x = mk.t / t.dur * W; g.beginPath(); g.moveTo(x - 4, 0); g.lineTo(x + 4, 0); g.lineTo(x, 7); g.fill(); }
     { const z0 = S.zoomT ?? zDef(t, gr); g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(z0 / t.dur * W, 0, Math.max(2, S.zSpan * P / t.dur * W), H); }
     { const c = cueOf(t); if (c != null) { g.fillStyle = '#2ee6d6'; g.fillRect(c / t.dur * W - 1, 0, 2, H); } }
@@ -964,7 +988,9 @@ function drawInsp() {
     const z0 = S.zoomT ?? zDef(t, gr), span = S.zSpan * 60 / gr.bpmAt(gr.bAt(z0)), dense = S.zSpan > 64;
     ZM = Object.assign(ZM || {}, { z0, span, W, gr });
     if (z0 < 0) { const xs = -z0 / span * W; g.fillStyle = 'rgba(255,255,255,.035)'; g.fillRect(0, 0, xs, H); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(xs - 0.5, 0, 1, H); g.fillStyle = 'rgba(255,255,255,.35)'; g.font = '11px Segoe UI, system-ui, sans-serif'; if (xs > 70) g.fillText('Dateianfang', xs - 66, H - 8); }
-    drawWave(g, t, 0, W, H / 2, H / 2 - 6, px => z0 + px / W * span);
+    // Wellenform an einem festen Zeitraster ausrichten und nur fein verschieben – so bleibt die Form beim Mitlaufen stabil statt zu flimmern
+    { const step = span / W / Math.min(2, devicePixelRatio || 1), za = Math.floor(z0 / step) * step, off = (z0 - za) / span * W;
+      g.save(); g.translate(-off, 0); drawWave(g, t, 0, W + 2, H / 2, H / 2 - 6, px => za + px / W * span); g.restore(); }
     const isMk = k => t.gm && t.gm.some(mk => mk.b === k);
     // Vorhör-Punkt (türkis) liegt unter dem Raster, damit er keinen Taktmarker verdeckt; nur das Dreieck unten bleibt sichtbar
     { const c = cueOf(t); if (c != null) { const x = (c - z0) / span * W; if (x >= -6 && x <= W + 6) { g.fillStyle = 'rgba(46,230,214,.55)'; g.fillRect(x - 1, 0, 2, H); g.fillStyle = '#2ee6d6'; g.beginPath(); g.moveTo(x - 7, H); g.lineTo(x + 7, H); g.lineTo(x, H - 10); g.fill(); } } }
@@ -1264,7 +1290,9 @@ async function warpBuf(e, kl, a, b, onp) {
         try {
           const sr = 44100;
           const out = await wcall({ type: 'warp', key: e.t.id, mapT, mapS, o0, o1, kl }, null, onp);
-          const nb = decodeCtx().createBuffer(out.length, out[0].length, sr); out.forEach((c, i) => nb.copyToChannel(c, i));
+          const nb = decodeCtx().createBuffer(out.length, out[0].length, sr);
+          // In Häppchen kopieren und zwischendurch Luft lassen – ein ganzer Track auf einmal blockiert sonst kurz die Anzeige
+          const CH = 1 << 20; for (let o = 0; o < out[0].length; o += CH) { out.forEach((c, i) => nb.copyToChannel(c.subarray(o, o + CH), i, o)); if (o + CH < out[0].length) await new Promise(r => setTimeout(r, 0)); }
           wCache.set(key, nb); while (wCache.size > 4) wCache.delete(wCache.keys().next().value);
           return { buf: nb, t0: a };
         } catch (err) { if (String(err.message) !== 'nosrc') throw err; const k = wsrc.indexOf(e.t.id); if (k >= 0) wsrc.splice(k, 1); }
@@ -1322,12 +1350,22 @@ function schedTrack(ctx, m, L, i, wb, a, b, toC, dest) {
 }
 
 /* ---------- Wiedergabe ---------- */
-const PB = { ctx: null, on: false, T0: 0, T1: 0, base: 0, srcs: [], done: new Set(), timer: 0, raf: 0, cursor: 0 };
-const pbPos = () => PB.on ? PB.T0 + (PB.ctx.currentTime - PB.base) - (PB.ctx.outputLatency || PB.ctx.baseLatency || 0) - setv('latMs') / 1000 : PB.cursor;
+const PB = { ctx: null, on: false, T0: 0, T1: 0, base: 0, srcs: [], done: new Set(), prep: new Map(), timer: 0, raf: 0, cursor: 0 };
+// Mix-Position: Zeitstempel der Ausgabe nutzen und mit der Bildschirm-Uhr hochrechnen – currentTime springt sonst in Blöcken (je nach Puffer 10–80 ms)
+function ctxNow() {
+  const c = PB.ctx;
+  const now = performance.now();
+  if (c.getOutputTimestamp) {
+    if (!PB.ts || PB.tsC !== c || now - PB.tsAt > 40) { const ts = c.getOutputTimestamp(); PB.ts = ts && ts.performanceTime > 0 && ts.contextTime > 0 ? { c: ts.contextTime, p: ts.performanceTime } : null; PB.tsAt = now; PB.tsC = c; }
+    if (PB.ts) return PB.ts.c + (now - PB.ts.p) / 1000;
+  }
+  return c.currentTime - (c.outputLatency || c.baseLatency || 0);
+}
+const pbPos = () => PB.on ? PB.T0 + (ctxNow() - PB.base) - setv('latMs') / 1000 : PB.cursor;
 async function play(T0, T1) {
   stop();
   const m = curMix(), L = layout(m); if (!L.ok) { toast('Mix ist leer oder noch nicht analysiert'); return; }
-  try { if (!PB.ctx) { PB.ctx = new AudioContext({ latencyHint: setv('latHint') }); await applyAudioOut(); } await PB.ctx.resume(); } catch { toast('Audio wird von diesem Browser blockiert'); return; }
+  try { if (!PB.ctx) { PB.ctx = new AudioContext({ latencyHint: setv('latHint') }); await applyAudioOut(); } clearTimeout(PB.sus); await PB.ctx.resume(); } catch { toast('Audio wird von diesem Browser blockiert'); return; }
   $('#aud').pause();
   const plan = podPlan(m, L); try { await podLoad(plan); } catch (err) { toast(err.message); }
   const t0 = plan ? plan.Tmin : 0, tEnd = plan ? plan.Tend : L.total;
@@ -1339,7 +1377,7 @@ async function play(T0, T1) {
   try { await Promise.all(first.map(async e => pre.set(e.i, await warpBuf(e, kl, Math.max(T0, e.S), Math.min(e.E, end), p => info.textContent = 'Bereite vor … ' + Math.round(p * 100) + ' %')))); }
   catch (err) { console.error(err); toast('Track konnte nicht geladen werden'); }
   info.textContent = was; $('#play').disabled = false;
-  Object.assign(PB, { on: true, T0, T1: end, base: PB.ctx.currentTime + 0.2, m: clone(m), L, srcs: [], done: new Set(), pre });
+  Object.assign(PB, { on: true, T0, T1: end, base: PB.ctx.currentTime + 0.2, m: clone(m), L, srcs: [], done: new Set(), pre, prep: new Map() });
   PB.master = PB.ctx.createGain(); PB.master.gain.value = Math.pow(10, +$('#rGain').value / 20); PB.master.connect(PB.ctx.destination);
   const toC = T => PB.base + (T - PB.T0); PB.plan = plan; PB.bus = podBus(PB.ctx, plan, toC, T0, end, PB.master); PB.srcs.push(...podVoices(PB.ctx, plan, toC, T0, end, PB.master));
   $('#play').textContent = 'Pause';
@@ -1351,12 +1389,19 @@ async function tick() {
   if (!PB.on) return; const now = pbPos();
   if (now >= PB.T1) { PB.cursor = PB.T1; stop(); return; }
   const kl = PB.m.keylock !== false;
+  // Vorbereiten: die nächsten zwei Tracks früh im Hintergrund berechnen (bis ~2 Min. vorher), damit am Übergang nichts mehr gerechnet werden muss
+  let ahead = 0;
+  for (const e of PB.L.T) {
+    if (PB.done.has(e.i) || e.E <= now || e.E <= PB.T0 || (PB.plan && e.S >= PB.plan.Mend) || e.S <= now + 25) continue;
+    if (ahead >= 2 || e.S > now + 120) break; ahead++;
+    if (!PB.prep.has(e.i)) { const a = Math.max(PB.T0, e.S), b = Math.min(e.E, PB.T1); const pr = warpBuf(e, kl, a, b); pr.catch(() => { }); PB.prep.set(e.i, pr); }
+  }
   for (const e of PB.L.T) {
     if (PB.done.has(e.i) || e.E <= now || e.S > now + 25 || e.E <= PB.T0 || (PB.plan && e.S >= PB.plan.Mend)) continue;
     PB.done.add(e.i);
     try {
       const a = Math.max(PB.T0, e.S), b = Math.min(e.E, PB.T1);
-      const wb = PB.pre && PB.pre.has(e.i) ? PB.pre.get(e.i) : await warpBuf(e, kl, a, b);
+      const wb = PB.pre && PB.pre.has(e.i) ? PB.pre.get(e.i) : PB.prep.has(e.i) ? await PB.prep.get(e.i) : await warpBuf(e, kl, a, b);
       if (!PB.on) return;
       const from = Math.max(a, pbPos() + 0.05);
       const s = schedTrack(PB.ctx, PB.m, PB.L, e.i, wb, from, b, T => PB.base + (T - PB.T0), PB.bus || PB.master); if (s) PB.srcs.push(s);
@@ -1368,7 +1413,9 @@ function stop() {
   PB.on = false; clearInterval(PB.timer); cancelAnimationFrame(PB.raf);
   for (const s of PB.srcs) try { s.stop(); } catch { }
   if (PB.master) try { PB.master.disconnect(); } catch { }
-  PB.srcs = []; PB.pre = null; PB.bus = null; const b = $('#play'); if (b) b.textContent = 'Abspielen';
+  PB.srcs = []; PB.pre = null; PB.prep = new Map(); PB.bus = null; const b = $('#play'); if (b) b.textContent = 'Abspielen';
+  // Audio-Ausgabe ruhen lassen, solange nichts spielt – sie läuft sonst im Hintergrund mit und kann das Vorhören stören
+  clearTimeout(PB.sus); PB.sus = setTimeout(() => { if (!PB.on && PB.ctx && PB.ctx.state === 'running') PB.ctx.suspend().catch(() => { }); }, 600);
   if (curView === 'mix') drawAll();
 }
 
@@ -2168,7 +2215,7 @@ function fitTop() {
   const top = document.querySelector('.top'), rb = $('#rBar'), logo = top && top.querySelector('.logo'); if (!top || !rb) return;
   const L = ['c1', 'c2', 'c3', 'c4']; top.classList.remove(...L); if (rb.hidden) return;
   const fits = () => { const ts = [...top.children].filter(c => c.offsetWidth).map(c => c.getBoundingClientRect().top); return Math.max(...ts) - Math.min(...ts) < 30; } ;
-  const fits2 = () => fits() && top.scrollWidth <= top.clientWidth + 1 && [...rb.querySelectorAll('.btn,select')].every(b => b.offsetParent === null || b.scrollWidth <= b.clientWidth + 2);
+  const fits2 = () => fits() && top.scrollWidth <= top.clientWidth + 1 && rb.scrollWidth <= rb.clientWidth + 1 && rb.getBoundingClientRect().right <= ($('#setBtn').getBoundingClientRect().left + 1 || 1e9) && [...rb.querySelectorAll('.btn,select')].every(b => b.offsetParent === null || b.scrollWidth <= b.clientWidth + 2);
   for (let i = 0; i < L.length && !fits2(); i++) top.classList.add(L[i]);
 }
 function fitMbar() {
@@ -2667,7 +2714,7 @@ ro.observe(document.body);
   if (NATIVE) { document.documentElement.classList.add('native'); try { S.ver = await NATIVE.version(); $('#ver').innerHTML = `7evenMIX ${esc(S.ver)} für ${NATIVE.platform === 'linux' ? 'Linux' : 'Windows'} · <a href="#" id="relNotes" style="color:#c9a7ff">Versionshinweise</a> · <a href="#" id="updChk" style="color:#c9a7ff">Nach Updates suchen</a>`; } catch { } initUpdates(); }
   else { const w = $('#rFmt option[value="wav"]'); if (w) w.textContent = 'WAV 16 Bit (ZIP)'; }
   renderFolders(); route();
-  const pend = S.tracks.filter(t => t.status === 'neu').map(t => t.id); if (pend.length) enqueue(pend);
+  const pend = S.tracks.filter(t => t.status === 'neu').map(t => t.id); if (pend.length && setv('autoAna')) enqueue(pend);
   S.tracks.forEach((t, i) => { if (t.pos == null) t.pos = t.added || i; });
   const old = S.tracks.filter(t => t.bpm && t.status === 'fertig' && (t.av || 1) < ANA_V);
   const untouched = t => Math.abs(t.bpm - t.bpmA) < 1e-6 && Math.abs(t.t0 - t.t0A) < 1e-6 && !t.partsOk;
