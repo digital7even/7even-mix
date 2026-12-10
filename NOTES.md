@@ -1,5 +1,9 @@
 ## Neu in dieser Version
 
-- **Übergang neu aufgeteilt:** Links stehen Preset, Länge, Start, Einstieg, Tempo-Wechsel und Echo, rechts sind die Kurven je Spur jetzt immer sichtbar – ohne erst aufklappen zu müssen.
-- **Mix rendern in der Kopfzeile:** Auf der Mix-Seite sitzen Format, Master-Pegel, Rendern und Tracklist jetzt oben neben den Einstellungen. Die Seite wird dadurch niedriger.
-- **Tracks-Seite nutzt die volle Breite:** Liste und Track-Details reichen bis an den Fensterrand. Die Buttons in den Track-Details werden nicht mehr abgeschnitten – bei schmalen Fenstern rücken die Aktionen in eine zweite Zeile.
+- **Neue Preset-Auswahl:** Presets wählst du jetzt in einem Menü mit „Vorgefertigt“ und „Eigene“, jeweils sortiert nach Genre (Standard, Hardstyle & Hardcore, Anderes EDM). Vorgefertigte Hardstyle- und EDM-Presets folgen in Kürze.
+- **Eigene Presets ordnen und löschen:** Beim Sichern wählst du das Genre gleich mit. Eigene Presets lassen sich über den Mülleimer löschen – nach einer Bestätigung.
+- **Mix-Seite aufgeräumt:** Abspielen, Stopp und Vor/Zurück sitzen oben mittig in der Mix-Zeile, Automix im Übergang und „+ Tracks“ in der Playlist. Übergang und Playlist rücken dadurch höher.
+- **Zum Mix hinzufügen mit Auswahl:** „+ Mix“ fragt, in welchen Mix der Track soll, und meldet sich, wenn er dort schon liegt – auch bei mehreren markierten Tracks.
+- **Übersichtlichere Playlists:** In Playlists zeigt ein Symbol, dass ein Track schon im Mix liegt. „+ Mix“ gibt es nur noch unter „Alle Tracks“. Fertig analysierte Tracks erkennst du am Haken.
+- **Sauber bei jeder Fenstergröße:** Buttons werden nicht mehr zusammengedrückt und Texte ragen nicht mehr heraus. Wird es eng, verdichtet sich die Kopfzeile automatisch.
+- **Startet maximiert:** 7evenMIX öffnet sich jetzt immer im maximierten Fenster.

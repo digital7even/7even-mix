@@ -38,7 +38,7 @@ function createWindow() {
       spellcheck: false
     }
   });
-  win.once('ready-to-show', () => win.show());
+  win.once('ready-to-show', () => { win.maximize(); win.show(); }); // immer maximiert starten
   // Links nach außen im Standardbrowser öffnen, nie im App-Fenster
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https:\/\//.test(url)) shell.openExternal(url);
