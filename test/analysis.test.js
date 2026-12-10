@@ -111,3 +111,18 @@ test('Tempo: bis 0,20 neben einer ganzen Zahl runden, sonst unverändert', () =>
     else { assert.ok(Math.abs(r.bpm - bpm) < 0.03, `${bpm} → ${r.bpm}`); assert.notStrictEqual(r.bpm, Math.round(r.bpm)); }
   }
 });
+
+test('Downbeat bei Kick, deren Körper erst nach dem Anschlag laut wird (stark limitiert)', () => {
+  // Kurzer Klick am Anschlag, danach schwillt der tiefe Körper über ~70 ms an; dazu ein durchgehender Teppich
+  const sr = 44100, bpm = 150, P = 60 / bpm, t0 = 0.44, beats = 400, n = Math.ceil((t0 + beats * P + 1) * sr), L = new Float32Array(n);
+  let seed = 5; const rnd = () => ((seed = seed * 16807 % 2147483647) / 2147483647) * 2 - 1;
+  for (let i = 0; i < n; i++) L[i] = 0.25 * Math.sin(2 * Math.PI * 61 * i / sr) + 0.15 * rnd();
+  for (let b = 0; b < beats; b++) { const s = Math.floor((t0 + b * P) * sr);
+    for (let i = 0; i < 0.35 * sr && s + i < n; i++) { const x = i / sr, body = Math.min(1, x / 0.075) * Math.exp(-Math.max(0, x - 0.09) * 6);
+      L[s + i] += Math.sin(2 * Math.PI * (48 * x + 140 * (1 - Math.exp(-x * 20)) / 20)) * body * 1.4 + (i < 90 ? rnd() * 1.2 * (1 - i / 90) : 0); } }
+  for (let i = 0; i < n; i++) L[i] = Math.tanh(2.5 * L[i]) * 0.9; // Limiter
+  const r = analyze([L, L], sr, { bpmLo: 140, bpmHi: 220 });
+  let err = ((r.t0 - t0) % P + P) % P; if (err > P / 2) err -= P;
+  assert.ok(Math.abs(r.bpm - bpm) < 0.01, `BPM ${r.bpm}`);
+  assert.ok(Math.abs(err) < 0.008, `Grid-Abweichung ${(err * 1000).toFixed(1)} ms`);
+});

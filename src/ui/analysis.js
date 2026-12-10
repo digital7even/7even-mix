@@ -75,7 +75,9 @@ function corr(a, b) {
 // die Grid-Linie liegt dann auf dem steilsten Anstieg – also dem Klick der Kick, nicht ihrem Körper.
 function foldProfile(env, rate, bpm) {
   const P = 60 / bpm * rate, nb = Math.max(8, Math.round(P)), f = new Float64Array(nb), c = new Float64Array(nb);
-  for (let j = 0; j < env.length; j++) { const k = Math.floor((j % P) / P * nb); f[k] += env[j]; c[k]++; }
+  // Rundungsfest einsortieren: bei glatten Perioden (z. B. 150 BPM = genau 800 Werte) fielen sonst einzelne Fächer leer
+  for (let j = 0; j < env.length; j++) { const k = Math.min(nb - 1, Math.floor((j % P) * nb / P + 1e-6)); f[k] += env[j]; c[k]++; }
+  for (let k = 0; k < nb; k++) if (!c[k]) { const a = (k + nb - 1) % nb, b = (k + 1) % nb; f[k] = (f[a] / (c[a] || 1) + f[b] / (c[b] || 1)) / 2; c[k] = 1; } // leere Fächer auffüllen statt als Einbruch zu werten
   let mean = 0; for (let k = 0; k < nb; k++) { f[k] /= c[k] || 1; mean += f[k]; } mean /= nb;
   const sm = new Float64Array(nb); for (let k = 0; k < nb; k++) sm[k] = (f[(k + nb - 1) % nb] + f[k] + f[(k + 1) % nb]) / 3;
   let best = -Infinity, at = 0;
@@ -99,7 +101,20 @@ function refineGrid(mono, sr, bpm, t0) {
   // Anschlag = halbe Höhe des steilsten Sprungs
   const { sm, nb, at } = best, lo = sm[at], hi = sm[(at + 6) % nb];
   let k = at, steps = 0; while (steps < 8 && sm[k % nb] < lo + 0.5 * (hi - lo)) { k++; steps++; }
-  const phase = (k % nb) / nb * (60 / best.bpm);
+  let phase = (k % nb) / nb * (60 / best.bpm);
+  // Kick-Anschlag über den Klick (Höhenanteil) bestimmen: Bei Kicks, deren Körper erst nach dem Anschlag
+  // laut wird (typisch bei stark limitierten Hardstyle-Mastern), liegt der Lautstärke-Anstieg sonst zu spät.
+  { const hf = new Float32Array(m); let px = 0;
+    for (let j = 0; j < m; j++) { let sum = 0; const s0 = Math.floor(j * h), s1 = Math.floor((j + 1) * h); for (let i = s0; i < s1; i++) { const d = mono[i] - px; sum += d < 0 ? -d : d; px = mono[i]; } hf[j] = sum / Math.max(1, s1 - s0); }
+    const fp = foldProfile(hf, rate, best.bpm), sm2 = fp.sm, n2 = fp.nb;
+    let at2 = 0; for (let q = 0; q < n2; q++) if (sm2[q] > sm2[at2]) at2 = q;
+    const srt = Array.from(sm2).sort((a, b) => a - b), med = srt[n2 >> 1], mean = srt.reduce((a, b) => a + b, 0) / n2;
+    if (sm2[at2] > 1.5 * med) {
+      const half = mean + 0.5 * (sm2[at2] - mean); let q = at2, st = 0; while (st < 20 && sm2[(q - 1 + n2) % n2] > half) { q--; st++; }
+      const P = 60 / best.bpm, ph2 = ((q + n2) % n2) / n2 * P;
+      let dd = ph2 - phase; dd -= Math.round(dd / P) * P;           // Abstand zum bisherigen Anschlag, auf ±½ Schlag gebracht
+      if (dd <= 0.01 && dd >= -0.12) phase = ((phase + dd) % P + P) % P; // nur übernehmen, wenn der Klick kurz vor dem Lautstärke-Anstieg liegt
+    } }
   return { bpm: Math.round(best.bpm * 10000) / 10000, t0: phase, refined: true, score: best.score, env, rate };
 }
 
