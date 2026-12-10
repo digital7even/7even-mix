@@ -14,7 +14,7 @@
 <p align="center"><b>Komplette DJ-Mixe und Podcasts planen, beatgenau überblenden und als MP3 oder WAV rendern.</b><br>
 Für Windows und Linux · läuft komplett auf deinem Rechner · keine Anmeldung, kein Abo · Open Source</p>
 
-<p align="center"><a href="../../releases/latest"><b>Neueste Version herunterladen</b></a> · <b>Deutsch</b> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="https://digital7even.github.io/7even-mix/"><b>Webseite</b></a> · <a href="../../releases/latest"><b>Neueste Version herunterladen</b></a> · <b>Deutsch</b> · <a href="README.en.md">English</a></p>
 
 ![Der Mix-Editor von 7evenMIX](docs/screens/mix.png)
 

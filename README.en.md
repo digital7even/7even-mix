@@ -14,7 +14,7 @@
 <p align="center"><b>Plan complete DJ mixes and podcasts, blend tracks beat-accurately and render them as MP3 or WAV.</b><br>
 For Windows and Linux · runs entirely on your computer · no account, no subscription · open source</p>
 
-<p align="center"><a href="../../releases/latest"><b>Download the latest version</b></a> · <a href="README.md">Deutsch</a> · <b>English</b></p>
+<p align="center"><a href="https://digital7even.github.io/7even-mix/"><b>Website (German)</b></a> · <a href="../../releases/latest"><b>Download the latest version</b></a> · <a href="README.md">Deutsch</a> · <b>English</b></p>
 
 ![The 7evenMIX mix editor](docs/screens/mix.png)
 
