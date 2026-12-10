@@ -1322,7 +1322,10 @@ function auto(p, map, f, a, b, segs, toC) {
   if (hold != null) p.setValueAtTime(hold, last + 0.002);
 }
 function schedTrack(ctx, m, L, i, wb, a, b, toC, dest) {
-  const e = L.T[i]; a = Math.max(a, e.S, wb.t0); b = Math.min(b, e.E, wb.t0 + wb.buf.duration); if (b - a < 0.01) return null;
+  const e = L.T[i]; a = Math.max(a, e.S, wb.t0); b = Math.min(b, e.E, wb.t0 + wb.buf.duration);
+  // Nie in die Vergangenheit planen: Web Audio würde vergangene Zeitpunkte auf „jetzt“ ziehen und dann mit den Kurven kollidieren (Track fiel dann aus)
+  if (!(ctx instanceof OfflineAudioContext)) { const lag = ctx.currentTime + 0.06 - toC(a); if (lag > 0) a += lag; }
+  if (b - a < 0.01) return null;
   // Puffer ist bereits zeitverzerrt (Tempo-Spur/Keylock) und läuft mit Rate 1
   const src = ctx.createBufferSource(); src.buffer = wb.buf;
   const mk = (type, f, q, gv) => { const n = ctx.createBiquadFilter(); n.type = type; n.frequency.value = f; if (q) n.Q.value = q; if (gv != null) n.gain.value = gv; return n; };
@@ -1331,10 +1334,12 @@ function schedTrack(ctx, m, L, i, wb, a, b, toC, dest) {
   src.connect(g); g.connect(bass); bass.connect(low); low.connect(mid); mid.connect(high); high.connect(hp); hp.connect(lp); lp.connect(vol); vol.connect(dest);
   const segs = []; if (i > 0) segs.push([L.X[i - 1].Ts, L.X[i - 1].Te]); if (L.X[i]) segs.push([L.X[i].Ts, L.X[i].Te]);
   const f = lane => T => laneVal(m, L, i, lane, T);
-  auto(vol.gain, v => v, f('vol'), a, b, segs, toC);
-  auto(bass.gain, dbOf, f('bass'), a, b, segs, toC); auto(low.gain, dbOf, f('low'), a, b, segs, toC);
-  auto(mid.gain, dbOf, f('mid'), a, b, segs, toC); auto(high.gain, dbOf, f('high'), a, b, segs, toC);
-  auto(hp.frequency, hpF, f('filter'), a, b, segs, toC); auto(lp.frequency, lpF, f('filter'), a, b, segs, toC);
+  // Jede Kurve einzeln absichern: scheitert eine, läuft der Track trotzdem (dann ohne diese eine Automation) statt ganz zu fehlen
+  const safe = (prm, map, fn) => { try { auto(prm, map, fn, a, b, segs, toC); } catch (err) { slog('Fehler', 'Automation übersprungen: ' + err.message); try { prm.cancelScheduledValues(0); prm.setValueAtTime(map(fn(a)), toC(a)); } catch { } } };
+  safe(vol.gain, v => v, f('vol'));
+  safe(bass.gain, dbOf, f('bass')); safe(low.gain, dbOf, f('low'));
+  safe(mid.gain, dbOf, f('mid')); safe(high.gain, dbOf, f('high'));
+  safe(hp.frequency, hpF, f('filter')); safe(lp.frequency, lpF, f('filter'));
   // Echo-Out: Signal nach dem Fader in ein Delay mit Rückkopplung – klingt nach, wenn der Track endet
   const x = L.X[i], ec = x && m.trans[i].fx && m.trans[i].fx.echo;
   if (ec && ec.on) {
@@ -1403,7 +1408,7 @@ async function tick() {
       const a = Math.max(PB.T0, e.S), b = Math.min(e.E, PB.T1);
       const wb = PB.pre && PB.pre.has(e.i) ? PB.pre.get(e.i) : PB.prep.has(e.i) ? await PB.prep.get(e.i) : await warpBuf(e, kl, a, b);
       if (!PB.on) return;
-      const from = Math.max(a, pbPos() + 0.05);
+      const from = Math.max(a, pbPos() + 0.05); // schedTrack schiebt zusätzlich auf „jetzt + 60 ms“ in Kontextzeit
       const s = schedTrack(PB.ctx, PB.m, PB.L, e.i, wb, from, b, T => PB.base + (T - PB.T0), PB.bus || PB.master); if (s) PB.srcs.push(s);
     } catch (err) { console.error(err); toast('Track konnte nicht geladen werden: ' + e.t.title); }
   }
