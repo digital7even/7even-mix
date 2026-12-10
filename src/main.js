@@ -168,7 +168,7 @@ function getUpdater() {
   updater.on('download-progress', p => send({ state: 'downloading', percent: Math.round(p.percent) }));
   updater.on('update-downloaded', () => { send({ state: 'installing' }); setTimeout(() => updater.quitAndInstall(true, true), 1200); });
   // Fehler nur melden, wenn gerade geladen/installiert wird – eine stille Prüfung soll nicht stören
-  updater.on('error', e => { if (upd.state === 'downloading' || upd.state === 'installing') send({ state: 'error', error: String(e && e.message || e).slice(0, 300) }); });
+  updater.on('error', e => { mlog('Update-Fehler', e && e.stack || e); if (upd.state === 'downloading' || upd.state === 'installing') send({ state: 'error', error: String(e && e.message || e).slice(0, 300) }); });
   return updater;
 }
 const ghHeaders = { 'User-Agent': '7evenMIX', Accept: 'application/vnd.github+json' };
@@ -212,5 +212,53 @@ ipcMain.handle('update-install', async () => {
     send({ state: 'downloading', percent: 0 });
     await u.checkForUpdates(); await u.downloadUpdate();
   } catch (e) { send({ state: 'error', error: String(e.message || e).slice(0, 300) }); }
+});
+/* ---------- Fehlerbericht: Systemdaten ----------
+   Sammelt Hardware, Betriebssystem, Grafik und Audio-Geräte für den exportierbaren Fehlerbericht. */
+const os = require('os');
+const { execFile } = require('child_process');
+const MLOG = [];
+function mlog(k, m) { MLOG.push({ t: new Date().toISOString(), k, m: String(m).slice(0, 2000) }); if (MLOG.length > 200) MLOG.shift(); }
+process.on('uncaughtException', e => mlog('Fehler (Hauptprozess)', e && e.stack || e));
+process.on('unhandledRejection', e => mlog('Fehler (Hauptprozess)', e && e.stack || e));
+app.on('render-process-gone', (_e, _w, d) => mlog('Oberfläche abgestürzt', JSON.stringify(d)));
+app.on('child-process-gone', (_e, d) => mlog('Unterprozess beendet', JSON.stringify(d)));
+const run = (cmd, args, ms = 5000) => new Promise(res => { try { execFile(cmd, args, { timeout: ms, windowsHide: true, maxBuffer: 1 << 20 }, (err, out) => res(err ? '' : String(out || '').trim())); } catch { res(''); } });
+async function sysAudio() {
+  if (process.platform === 'win32') {
+    const ps = "$ErrorActionPreference='SilentlyContinue';" +
+      "$s=Get-CimInstance Win32_SoundDevice|Select-Object Name,Manufacturer,Status;" +
+      "$d=Get-CimInstance Win32_PnPSignedDriver|Where-Object {$_.DeviceClass -eq 'MEDIA' -or $_.DeviceClass -eq 'AudioEndpoint'}|Select-Object DeviceName,DriverVersion,@{n='DriverDate';e={if($_.DriverDate){$_.DriverDate.ToString('yyyy-MM-dd')}}},DriverProviderName;" +
+      "$g=Get-CimInstance Win32_VideoController|Select-Object Name,DriverVersion,CurrentHorizontalResolution,CurrentVerticalResolution,CurrentRefreshRate;" +
+      "$c=Get-CimInstance Win32_ComputerSystem|Select-Object Manufacturer,Model;" +
+      "$b=Get-CimInstance Win32_BaseBoard|Select-Object Manufacturer,Product;" +
+      "$o=Get-CimInstance Win32_OperatingSystem|Select-Object Caption,Version,BuildNumber,OSArchitecture;" +
+      "@{sound=@($s);drivers=@($d);gpu=@($g);system=$c;board=$b;os=$o}|ConvertTo-Json -Depth 3 -Compress";
+    const out = await run('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', ps], 12000);
+    try { return JSON.parse(out); } catch { return { hinweis: 'Windows-Systemabfrage nicht möglich' }; }
+  }
+  const rd = f => fs.promises.readFile(f, 'utf8').then(x => x.trim()).catch(() => '');
+  const osr = await rd('/etc/os-release'), name = (osr.match(/PRETTY_NAME="?([^"\n]+)/) || [])[1] || '';
+  return {
+    distribution: name, desktop: process.env.XDG_CURRENT_DESKTOP || '', sitzung: process.env.XDG_SESSION_TYPE || '', appimage: !!process.env.APPIMAGE,
+    soundkarten: await rd('/proc/asound/cards'),
+    soundserver: (await run('pactl', ['info'])).split('\n').filter(l => /Server Name|Server Version|Default Sink|Default Sample/.test(l)).join('\n'),
+    pipewire: await run('pipewire', ['--version']),
+    geraet: [await rd('/sys/class/dmi/id/sys_vendor'), await rd('/sys/class/dmi/id/product_name')].filter(Boolean).join(' '),
+    grafik: (await run('lspci', [])).split('\n').filter(l => /VGA|3D|Audio/i.test(l)).join('\n')
+  };
+}
+ipcMain.handle('diag', async () => {
+  const cpus = os.cpus() || [];
+  let gpu = null; try { gpu = await app.getGPUInfo('basic'); } catch { }
+  let disp = []; try { const { screen } = require('electron'); disp = screen.getAllDisplays().map(d => ({ groesse: `${d.size.width}×${d.size.height}`, skalierung: d.scaleFactor, hz: d.displayFrequency, primaer: d.id === screen.getPrimaryDisplay().id })); } catch { }
+  const metrics = app.getAppMetrics().map(m => ({ typ: m.type, cpu: +(m.cpu.percentCPUUsage || 0).toFixed(1), speicherMB: Math.round((m.memory.workingSetSize || 0) / 1024) }));
+  return {
+    app: { version: app.getVersion(), paket: app.isPackaged, portable: !!PORTABLE, sprache: app.getLocale(), laufzeitMin: Math.round(process.uptime() / 60) },
+    laufzeit: { electron: process.versions.electron, chrome: process.versions.chrome, node: process.versions.node },
+    system: { plattform: process.platform, version: typeof os.version === 'function' ? os.version() : '', release: os.release(), arch: process.arch, cpu: cpus[0] ? cpus[0].model.trim() : '', kerne: cpus.length, mhz: cpus[0] ? cpus[0].speed : 0, ramGB: +(os.totalmem() / 1073741824).toFixed(1), ramFreiGB: +(os.freemem() / 1073741824).toFixed(1), betriebszeitStd: Math.round(os.uptime() / 3600) },
+    grafik: { status: app.getGPUFeatureStatus(), geraete: gpu && gpu.gpuDevice ? gpu.gpuDevice.map(g => ({ vendor: '0x' + (g.vendorId || 0).toString(16), device: '0x' + (g.deviceId || 0).toString(16), aktiv: g.active, treiber: g.driverVersion || '' })) : [] },
+    bildschirme: disp, prozesse: metrics, audioSystem: await sysAudio(), hauptprozessLog: MLOG, home: os.homedir()
+  };
 });
 ipcMain.handle('open-url', (_e, url) => { if (/^https:\/\//.test(String(url))) shell.openExternal(url); });

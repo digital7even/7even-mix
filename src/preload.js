@@ -24,5 +24,6 @@ contextBridge.exposeInMainWorld('native', {
     install: () => ipcRenderer.invoke('update-install'),
     onChange: fn => ipcRenderer.on('update', (_e, s) => fn(s))
   },
-  openUrl: url => ipcRenderer.invoke('open-url', url)
+  openUrl: url => ipcRenderer.invoke('open-url', url),
+  diag: () => ipcRenderer.invoke('diag')
 });

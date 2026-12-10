@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>7evenMIX</title>
-<meta name="claude:search" content="7evenMIX ist ein DJ-Mix-Planer im Browser: Tracks in eine Bibliothek mit Ordnern laden, Tempo, Beatgrid, Downbeat, Tonart, Lautheit und Energie analysieren lassen und daraus einen vollständigen Mix bauen. Jeder Übergang hat eigene Kurven für Lautstärke, Bass, Tiefen, Mitten, Höhen und Filter auf den Wellenformen, Presets für 8 bis 32 Takte, Kopieren und Einfügen. Dunkle DJ-Software-Optik mit RGB-Wellenformen; Export als MP3 oder WAV. Ähnlich einem DJ-Programm oder Set-Planer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -368,6 +367,26 @@ table.pl{width:100%;border-collapse:collapse;font-size:14px}
 {
 const $ = s => document.querySelector(s);
 const NATIVE = window.native || null; // Desktop-Brücke (Windows/Linux)
+/* ---------- Schritt-Protokoll für den Fehlerbericht ----------
+   Merkt sich die letzten Aktionen, Meldungen und Fehler (auch über einen Neustart hinweg, damit Abstürze nachvollziehbar bleiben). */
+const SLOG = (() => { try { return JSON.parse(localStorage.getItem('7m-log') || '[]'); } catch { return []; } })();
+let slogT = 0;
+function slog(k, m) {
+  SLOG.push({ t: new Date().toISOString(), k, m: String(m == null ? '' : m).replace(/\s+/g, ' ').trim().slice(0, 1500) }); if (SLOG.length > 400) SLOG.splice(0, SLOG.length - 400);
+  clearTimeout(slogT); slogT = setTimeout(() => { try { localStorage.setItem('7m-log', JSON.stringify(SLOG)); } catch { } }, k.startsWith('Fehler') ? 0 : 800);
+}
+slog('Start', 'App gestartet');
+window.addEventListener('error', e => slog('Fehler', (e.error && e.error.stack) || `${e.message} @ ${e.filename}:${e.lineno}`));
+window.addEventListener('unhandledrejection', e => slog('Fehler', (e.reason && e.reason.stack) || e.reason));
+for (const lv of ['error', 'warn']) { const o = console[lv].bind(console); console[lv] = (...a) => { slog(lv === 'error' ? 'Fehler (Konsole)' : 'Warnung', a.map(x => x && x.stack ? x.stack : typeof x === 'object' ? (() => { try { return JSON.stringify(x); } catch { return String(x); } })() : String(x)).join(' ')); o(...a); }; }
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('button,a,[data-f],[data-tab],[data-ser],tr[data-t],.fo,label'); if (!b) return;
+  const n = (b.getAttribute('aria-label') || b.title || b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  slog('Klick', (n || b.id || b.tagName.toLowerCase()) + (b.id ? ` #${b.id}` : '') + (b.matches('tr[data-t]') ? ' (Track-Zeile)' : ''));
+}, true);
+document.addEventListener('change', e => { const x = e.target; if (!x || !x.matches) return; const id = x.id || x.name || x.tagName.toLowerCase();
+  slog('Eingabe', x.type === 'file' ? `${id}: ${x.files ? x.files.length : 0} Datei(en)` : x.type === 'checkbox' || x.type === 'radio' ? `${id}: ${x.checked ? 'an' : 'aus'}${x.value && x.type === 'radio' ? ' ' + x.value : ''}` : x.tagName === 'SELECT' ? `${id}: ${x.selectedOptions[0] ? x.selectedOptions[0].textContent : x.value}` : x.type === 'text' || x.tagName === 'TEXTAREA' ? `${id} geändert` : `${id}: ${x.value}`); }, true);
+window.addEventListener('hashchange', () => slog('Ansicht', location.hash || '#start'));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -380,7 +399,7 @@ const fmtT = s => { if (!isFinite(s)) return '–'; s = Math.max(0, s); const h 
 const clone = o => JSON.parse(JSON.stringify(o));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let toastT = 0;
-function toast(m) { let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2800); }
+function toast(m) { slog('Meldung', m); let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2800); }
 
 /* ---------- Speicher (IndexedDB, mit Fallback im Arbeitsspeicher) ---------- */
 const MEM = { folders: new Map(), tracks: new Map(), blobs: new Map(), kv: new Map() };
@@ -460,6 +479,11 @@ async function showSettings() {
       <div class="betaw"><span style="display:inline-flex;vertical-align:-3px;margin-right:4px"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14.5 13.5h-13z"/><path d="M8 6.8v3M8 11.9v.1"/></svg></span>Beta-Funktionen sind noch ungetestet und können Fehler enthalten. Nutze sie nur, wenn du neue Funktionen vorab ausprobieren möchtest.</div>
       <div class="hint" style="margin-top:6px">${setv('beta') ? 'Derzeit sind keine Beta-Funktionen verfügbar – neue erscheinen hier, sobald es sie gibt.' : ''}</div>
     </section>
+    <section><h4>Fehlerbericht</h4>
+      <textarea id="sRepTxt" rows="3" placeholder="Was ist passiert? Was hast du kurz davor gemacht? (optional)" style="width:100%;resize:vertical;font:inherit;padding:8px 10px;background:var(--p2);color:#fff;border:1px solid var(--line);border-radius:8px"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn" id="sRep">Fehlerbericht exportieren</button></div>
+      <div class="hint">Speichert eine Textdatei mit Version, Computer, Grafik, Audio-Geräten und -Treibern, deiner Bibliothek (nur Namen und Werte, keine Audiodateien), dem aktuellen Mix und deinen letzten Schritten. Dein Benutzerordner wird dabei unkenntlich gemacht.</div>
+    </section>
     <section class="sm mute" style="text-align:center">7evenMIX ${esc(ver)}${NATIVE ? ' für ' + (NATIVE.platform === 'linux' ? 'Linux' : 'Windows') : ''}<br>Entwickelt von <b style="color:#ddd">Digital7even</b> · Open Source unter der MIT-Lizenz<br><a href="#" data-ext-url="https://github.com/digital7even/7even-mix" style="color:#c9a7ff">github.com/digital7even/7even-mix</a></section>
   </div><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn pri" id="sClose">Fertig</button></div></div></div>`;
   const close = () => { host.innerHTML = ''; saveMixes(); };
@@ -471,8 +495,57 @@ async function showSettings() {
   host.querySelectorAll('[name="sSave"]').forEach(r => r.onchange = async () => { S.set.saveMode = r.value; if (r.value === 'dir' && !setv('saveDir')) await pickDir(); saveMixes(); });
   host.querySelector('#sDirPick').onclick = pickDir;
   host.querySelector('#sPod').onchange = e => { S.set.podcast = e.target.checked; saveMixes(); if (!S.set.podcast && S.tab === 'pod') S.tab = 'trans'; podTabs(); if (curView === 'mix') renderMix(); };
+  host.querySelector('#sRep').onclick = async e => { const b = e.target; b.disabled = true; b.textContent = 'Wird erstellt …'; try { await exportReport(host.querySelector('#sRepTxt').value); } catch (err) { console.error(err); toast('Fehlerbericht konnte nicht erstellt werden'); } b.disabled = false; b.textContent = 'Fehlerbericht exportieren'; };
   host.querySelector('#sBeta').onchange = e => { S.set.beta = e.target.checked; saveMixes(); document.documentElement.classList.toggle('beta', S.set.beta); showSettings(); };
   async function pickDir() { const d = await NATIVE.pickFolder(setv('saveDir')); if (d) { S.set.saveDir = d; S.set.saveMode = 'dir'; const t = host.querySelector('#sDirTxt'); if (t) t.textContent = d; const r = host.querySelector('[name="sSave"][value="dir"]'); if (r) r.checked = true; saveMixes(); } else if (!setv('saveDir')) { S.set.saveMode = 'ask'; const r = host.querySelector('[name="sSave"][value="ask"]'); if (r) r.checked = true; } }
+}
+/* ---------- Fehlerbericht erstellen ---------- */
+async function buildReport(note) {
+  const lt = iso => { const d = new Date(iso), p = n => String(n).padStart(2, '0'); return `${p(d.getDate())}.${p(d.getMonth() + 1)}. ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
+  const L = [], h = t => L.push('', '=== ' + t + ' ' + '='.repeat(Math.max(3, 60 - t.length))), kv = (k, v) => L.push(`${(k + ':').padEnd(26)} ${v == null || v === '' ? '–' : typeof v === 'object' ? JSON.stringify(v) : v}`);
+  let D = {}; if (NATIVE && NATIVE.diag) { try { D = await NATIVE.diag(); } catch (e) { D = { fehler: String(e) }; } }
+  L.push('7evenMIX – Fehlerbericht', `Erstellt: ${new Date().toLocaleString('de-DE')} (${Intl.DateTimeFormat().resolvedOptions().timeZone})`);
+  h('Beschreibung'); L.push(note && note.trim() ? note.trim() : '(keine Beschreibung angegeben)');
+  h('App'); const A = D.app || {}; kv('Version', A.version || S.ver); kv('Variante', NATIVE ? (NATIVE.platform === 'linux' ? (D.audioSystem && D.audioSystem.appimage ? 'Linux AppImage' : 'Linux') : A.portable ? 'Windows portable' : 'Windows Installer') : 'Browser'); kv('Analyse-Stand', ANA_V); kv('Sprache', A.sprache || navigator.language); kv('Läuft seit', A.laufzeitMin != null ? A.laufzeitMin + ' min' : ''); kv('Ansicht', location.hash || '#start');
+  if (D.laufzeit) { kv('Electron', D.laufzeit.electron); kv('Chromium', D.laufzeit.chrome); kv('Node', D.laufzeit.node); }
+  h('Computer'); const Y = D.system || {}; kv('Betriebssystem', [Y.version, Y.release, Y.arch].filter(Boolean).join(' · ') || navigator.userAgent); kv('Prozessor', Y.cpu ? `${Y.cpu} · ${Y.kerne} Threads · ${Y.mhz} MHz` : navigator.hardwareConcurrency + ' Threads'); kv('Arbeitsspeicher', Y.ramGB ? `${Y.ramGB} GB (frei ${Y.ramFreiGB} GB)` : (navigator.deviceMemory || '?') + ' GB'); kv('System läuft seit', Y.betriebszeitStd != null ? Y.betriebszeitStd + ' h' : '');
+  const AS = D.audioSystem || {};
+  if (AS.system) kv('Gerät', `${AS.system.Manufacturer || ''} ${AS.system.Model || ''}`.trim()); if (AS.board) kv('Mainboard', `${AS.board.Manufacturer || ''} ${AS.board.Product || ''}`.trim()); if (AS.os) kv('Windows-Build', `${AS.os.Caption || ''} ${AS.os.Version || ''} (Build ${AS.os.BuildNumber || ''})`);
+  if (AS.distribution) kv('Distribution', AS.distribution); if (AS.geraet) kv('Gerät', AS.geraet); if (AS.desktop) kv('Desktop', `${AS.desktop} · ${AS.sitzung}`);
+  (D.bildschirme || []).forEach((d, i) => kv('Bildschirm ' + (i + 1), `${d.groesse} · Skalierung ${d.skalierung} · ${d.hz} Hz${d.primaer ? ' · Hauptbildschirm' : ''}`));
+  kv('Fenster', `${innerWidth}×${innerHeight} · Pixelverhältnis ${devicePixelRatio}`);
+  h('Grafik'); if (AS.gpu) [].concat(AS.gpu).forEach(g => kv('Grafikkarte', `${g.Name} · Treiber ${g.DriverVersion}${g.CurrentRefreshRate ? ' · ' + g.CurrentRefreshRate + ' Hz' : ''}`)); if (AS.grafik) L.push(AS.grafik);
+  if (D.grafik) { (D.grafik.geraete || []).forEach(g => kv('GPU', `${g.vendor}/${g.device}${g.aktiv ? ' aktiv' : ''}${g.treiber ? ' · Treiber ' + g.treiber : ''}`)); kv('Beschleunigung', Object.entries(D.grafik.status || {}).filter(([k]) => /gpu_compositing|webgl|video_decode|rasterization|canvas/.test(k)).map(([k, v]) => `${k}=${v}`).join(', ')); }
+  h('Audio');
+  let ctx = PB.ctx, tmp = false; if (!ctx) { try { ctx = new AudioContext({ latencyHint: setv('latHint') }); tmp = true; } catch { } }
+  if (ctx) { kv('Abtastrate', ctx.sampleRate + ' Hz'); kv('Basis-Latenz', ctx.baseLatency != null ? (ctx.baseLatency * 1000).toFixed(1) + ' ms' : ''); kv('Ausgabe-Latenz', ctx.outputLatency != null ? (ctx.outputLatency * 1000).toFixed(1) + ' ms' : ''); kv('Zustand', ctx.state + (tmp ? ' (Testkontext)' : '')); if (tmp) try { ctx.close(); } catch { } }
+  kv('Latenz-Einstellung', setv('latHint')); kv('Ausgleich', setv('latMs') + ' ms'); kv('Wiedergabe läuft', PB.on ? 'ja' : 'nein');
+  try { const dv = await outDevices(), cur = setv('outDev'); kv('Gewähltes Ausgabegerät', cur ? ((dv.find(d => d.deviceId === cur) || {}).label || 'nicht mehr verfügbar') : 'Systemstandard'); dv.forEach(d => L.push(`  · ${d.label || '(ohne Namen)'}${d.deviceId === 'default' ? ' [Standard]' : ''}`)); } catch (e) { kv('Ausgabegeräte', 'nicht abfragbar: ' + e); }
+  if (AS.sound) [].concat(AS.sound).forEach(d => kv('Soundgerät', `${d.Name} (${d.Manufacturer || '?'}) · ${d.Status || ''}`));
+  if (AS.drivers) [].concat(AS.drivers).forEach(d => kv('Audiotreiber', `${d.DeviceName} · ${d.DriverProviderName || ''} ${d.DriverVersion || ''}${d.DriverDate ? ' · ' + String(d.DriverDate).slice(0, 10) : ''}`));
+  if (AS.soundkarten) { L.push('Soundkarten:'); L.push(AS.soundkarten); } if (AS.soundserver) { L.push('Soundserver:'); L.push(AS.soundserver); } if (AS.pipewire) kv('PipeWire', AS.pipewire.split('\n').pop());
+  h('Bibliothek'); const an = S.tracks.filter(t => t.bpm), er = S.tracks.filter(t => t.status === 'Fehler');
+  kv('Tracks', `${S.tracks.length} (analysiert ${an.length}, Fehler ${er.length}, verknüpft ${S.tracks.filter(t => t.path).length})`);
+  kv('Ordner', ['dj', 'series', 'episode'].map(k => `${{ dj: 'Playlists', series: 'Serien', episode: 'Folgen' }[k]} ${S.folders.filter(f => (f.kind || 'dj') === k).length}`).join(', ')); kv('Mixe', S.mixes.length);
+  try { const e = await navigator.storage.estimate(); kv('Speicher belegt', (e.usage / 1048576).toFixed(0) + ' MB von ' + (e.quota / 1073741824).toFixed(0) + ' GB'); } catch { }
+  er.slice(0, 30).forEach(t => kv('Analysefehler', `${t.name || t.id} → ${t.err || ''}`));
+  h('Aktueller Mix'); const m = curMix();
+  if (m) { kv('Name', m.name); kv('Art', m.ep ? 'Podcast-Folge' : m.pl ? 'DJ Set' : 'frei'); kv('Tempo', JSON.stringify(m.tempo)); kv('Keylock', m.keylock ? 'an' : 'aus'); kv('Podcast', m.pod ? `Intro ${m.pod.intro ? 'ja' : 'nein'}, Outro ${m.pod.outro ? 'ja' : 'nein'}, Clips ${(m.pod.clips || []).length}` : '–');
+    m.items.forEach((it, i) => { const t = trk(it.tid); L.push(`  ${String(i + 1).padStart(2)}. ${t ? `${t.artist ? t.artist + ' – ' : ''}${t.title || t.name || ''} · ${t.bpm ? t.bpm.toFixed(2) : '?'} BPM · ${t.key || '?'} · ${t.dur ? fmtT(t.dur) : '?'}${t.bpmA != null && Math.abs(t.bpm - t.bpmA) > 1e-6 ? ` · BPM von Hand (Analyse ${t.bpmA.toFixed(2)})` : ''}${t.t0A != null && Math.abs(t.t0 - t.t0A) > 1e-4 ? ` · Downbeat ${((t.t0 - t.t0A) * 1000).toFixed(0)} ms verschoben` : ''}${t.gm && t.gm.length ? ` · ${t.gm.length} Grid-Marker` : ''}${t.status && t.status !== 'fertig' ? ' · ' + t.status : ''}` : '(Track fehlt)'}`); });
+    (m.trans || []).slice(0, 60).forEach((tr, i) => L.push(`  Übergang ${i + 1}: ${JSON.stringify(Object.fromEntries(Object.entries(tr).filter(([k]) => k !== 'key')))}`)); }
+  h('Einstellungen'); Object.keys(SETD).forEach(k => kv(k, setv(k)));
+  h('Letzte Schritte (neueste unten)'); SLOG.slice(-250).forEach(e => L.push(`${lt(e.t)}  ${e.k.padEnd(16)} ${e.m}`));
+  if ((D.hauptprozessLog || []).length) { h('Hauptprozess'); D.hauptprozessLog.forEach(e => L.push(`${lt(e.t)}  ${e.k}: ${e.m}`)); }
+  if (D.prozesse) { h('Prozesse'); D.prozesse.forEach(p => L.push(`  ${p.typ.padEnd(10)} CPU ${p.cpu} %  RAM ${p.speicherMB} MB`)); }
+  L.push('', 'Ende des Berichts.');
+  let out = L.join('\n'); if (D.home) out = out.split(D.home).join('~'); // eigenen Benutzerordner nicht preisgeben
+  return out;
+}
+async function exportReport(note) {
+  slog('Bericht', 'Fehlerbericht wird erstellt'); const txt = await buildReport(note), d = new Date(), p = n => String(n).padStart(2, '0');
+  const name = `7evenMIX-Fehlerbericht-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}.txt`, u8 = new TextEncoder().encode(txt);
+  if (NATIVE && NATIVE.saveFile) { const f = await NATIVE.saveFile(name, u8); if (f) { toast('Fehlerbericht gespeichert'); if (NATIVE.showInFolder) NATIVE.showInFolder(f); } return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([u8], { type: 'text/plain' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 const saveDir = () => setv('saveMode') === 'dir' && setv('saveDir') ? setv('saveDir') : '';
 const autoGain = t => (t.lufs != null ? clamp(S.set.lufs - t.lufs, -12, 9) : 0) + (t.gain || 0);
@@ -519,7 +592,7 @@ async function runQueue() {
       if (only) { Object.assign(t, { av: ANA_V, parts: r.parts, partsCheck: r.partsCheck, wave: r.wave }); if (alive) await DB.put('tracks', t); }
       else Object.assign(t, { av: ANA_V, parts: r.parts, partsCheck: r.partsCheck, partsOk: false, dur: r.dur, bpm: r.bpm, bpmA: r.bpm, t0: r.t0, t0A: r.t0, gm: r.gm || null, gmA: r.gm || null, sec: r.sec || null, key: r.key, minor: r.minor, keyConf: r.keyConf, lufs: r.lufs, peak: r.peak, energy: r.energy, wave: r.wave, sr: buf.sampleRate, ch: buf.numberOfChannels, status: 'fertig' });
       if (!only && alive) { await DB.put('tracks', t); qDone.push(id); }
-    } catch (e) { console.error(e); t.status = 'Fehler'; t.err = String(e.message || e); if (S.tracks.includes(t)) await DB.put('tracks', t); }
+    } catch (e) { console.error('Analyse fehlgeschlagen:', t.name || t.id, e); t.status = 'Fehler'; t.err = String(e.message || e); if (S.tracks.includes(t)) await DB.put('tracks', t); }
     queue.shift(); partsOnly.delete(id); delete S.prog[id]; renderTable(); if (S.sel === id) renderInsp(); if (curView === 'mix') renderMix(); if (curView === 'parts') renderGrid(); if (curView === 'order') renderOrder();
   }
   qRun = false; $('#qstat').textContent = '';
@@ -1626,11 +1699,8 @@ async function renderMixFile() {
   } catch (e) { console.error(e); stat('Fehler: ' + (e.message || e)); if (out) NATIVE.saveAbort(out.id); }
   rendering = false; $('#rGo').disabled = false;
 }
-let dl = null;
-(async () => { try { if (window.claude && window.claude.use) dl = await window.claude.use('downloads'); } catch { } })();
 async function saveFile(name, data) {
   if (NATIVE) { try { const pth = await NATIVE.saveFile(name, typeof data === 'string' ? new TextEncoder().encode(data) : new Uint8Array(await new Blob([data]).arrayBuffer()), saveDir()); if (pth) toast('Gespeichert: ' + pth.split(/[\\/]/).pop()); } catch (e) { toast('Speichern fehlgeschlagen'); } return; }
-  if (dl) { try { await dl.save({ filename: name, data }); toast('Gespeichert: ' + name); return; } catch (e) { if (e && e.code === 'declined') { toast('Download abgebrochen'); return; } if (e && e.code === 'rate_limited') { toast('Bitte kurz warten und erneut versuchen'); return; } } }
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); a.download = name; document.body.appendChild(a); a.click(); a.remove(); } catch { toast('Download wird hier nicht unterstützt'); }
 }
 function tracklist() {
@@ -1764,8 +1834,8 @@ const newerV = (a, b) => { const x = String(a).split('.').map(Number), y = Strin
 async function loadReleases() { try { S.rel = await NATIVE.update.releases(); } catch { S.rel = S.rel || null; } return S.rel; }
 function showReleases() {
   const host = $('#dlgHost');
-  host.innerHTML = `<div class="dlg"><div><h3 style="font-weight:500;font-size:18px">Versionshinweise</h3><div class="list rn" id="relList"><div class="empty">Lade von GitHub …</div></div>
-    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-ext-url="https://github.com/digital7even/7even-mix/releases">Auf GitHub ansehen</button><button class="btn pri" id="relX">Schließen</button></div></div></div>`;
+  host.innerHTML = `<div class="dlg"><div><h3 style="font-weight:500;font-size:18px">Versionshinweise</h3><div class="list rn" id="relList"><div class="empty">Lade Versionshinweise …</div></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn pri" id="relX">Schließen</button></div></div></div>`;
   host.querySelector('#relX').onclick = () => host.innerHTML = '';
   host.querySelector('.dlg').onclick = e => { if (e.target.classList.contains('dlg')) host.innerHTML = ''; };
   loadReleases().then(rel => { const l = host.querySelector('#relList'); if (!l) return; l.innerHTML = rel && rel.length ? rel.map(r => `<div class="rel"><b style="font-size:15px">7evenMIX ${esc(r.version)}</b>${r.version === S.ver ? ' <span class="ptag" style="background:var(--ok)">installiert</span>' : newerV(r.version, S.ver) ? ' <span class="ptag" style="background:var(--mid)">neu</span>' : ''}<span class="sm mute"> · ${r.date ? new Date(r.date).toLocaleDateString('de-DE') : ''}</span>${mdHtml(relNotes(r.notes))}</div>`).join('') : '<div class="empty">Versionshinweise konnten nicht geladen werden. Bist du online?</div>'; });
