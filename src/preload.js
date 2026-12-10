@@ -11,7 +11,7 @@ contextBridge.exposeInMainWorld('native', {
     return u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
   },
   saveOpen: (name, kind, dir) => ipcRenderer.invoke('save-open', name, kind, dir),
-  pickFolder: cur => ipcRenderer.invoke('pick-folder', cur),
+  pickFolder: (cur, title) => ipcRenderer.invoke('pick-folder', cur, title),
   saveWrite: (id, u8) => ipcRenderer.invoke('save-write', id, u8),
   saveClose: id => ipcRenderer.invoke('save-close', id),
   saveAbort: id => ipcRenderer.invoke('save-abort', id),
@@ -24,6 +24,12 @@ contextBridge.exposeInMainWorld('native', {
     install: () => ipcRenderer.invoke('update-install'),
     onChange: fn => ipcRenderer.on('update', (_e, s) => fn(s))
   },
+  sync: (op, dir, rel, data) => ipcRenderer.invoke('sync', op, dir, rel, data),
+  d7: (op, rel, data) => ipcRenderer.invoke('d7', op, rel, data),
+  audio: (op, mode, dir, rel, local, size) => ipcRenderer.invoke('audio', op, mode, dir, rel, local, size),
+  onAudioProg: fn => ipcRenderer.on('audio-prog', (_e, p) => fn(p)),
+  resetApp: () => ipcRenderer.invoke('reset-app'),
+  lic: { check: (key, fresh) => ipcRenderer.invoke('lic-check', key, !!fresh) },
   openUrl: url => ipcRenderer.invoke('open-url', url),
   diag: () => ipcRenderer.invoke('diag')
 });

@@ -70,6 +70,14 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .pi.soon{color:#5c5c5c;cursor:not-allowed}.pi.soon:hover{background:none}.pi.soon em{font-style:normal;font-size:12px;color:var(--mute);opacity:0;transition:opacity .12s}.pi.soon:hover em{opacity:1}
 .pi.own{cursor:pointer}.pi .pr{display:flex;align-items:center;gap:6px}.ptrash{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:7px;background:none;color:var(--mute);cursor:pointer}.ptrash svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ptrash:hover{color:var(--bad);background:rgba(255,80,80,.12)}
 .pi.ask{background:var(--p2);cursor:default;flex-wrap:wrap}.pi.ask .btn{min-height:30px}.btn.pdel{background:var(--bad);border-color:var(--bad);color:#fff}.pmgen small{color:var(--mute);font-weight:500;margin-left:2px}
+.lic{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--p2)}.lic label{font-size:13px;color:var(--mute)}.lic textarea{width:100%;resize:vertical;font:13px/1.4 ui-monospace,Consolas,monospace;word-break:break-all;min-height:52px}
+.lic-row{display:flex;gap:8px;align-items:center;justify-content:flex-end}.lic-err{margin-right:auto;font-size:13px;color:var(--bad)}.lic.ok{flex-direction:row;align-items:center;flex-wrap:wrap}.lic.ok .ic{color:var(--ok,#3ddc84);flex:0 0 auto}.lic.ok span{flex:1;min-width:200px;font-size:13.5px}
+.feat .keys{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.kcard{border:1px solid var(--line);border-radius:10px;background:var(--p2);padding:10px 12px}.kcard.bad{border-color:rgba(255,90,95,.45)}.kcard.bad .kt span{color:var(--bad)}.kh{display:flex;gap:10px;align-items:center}.kt{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13.5px}.kt span{color:var(--mute)}.kf{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{padding:2px 10px;border-radius:999px;background:rgba(155,92,255,.16);color:#d6bfff;font-size:12.5px;font-weight:600}
+.frow{margin:8px 0}.frow .hint{margin:2px 0 0 52px}.seg{display:inline-flex;background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;margin:2px 0 10px}.seg label{cursor:pointer}.seg input{position:absolute;opacity:0;pointer-events:none}.seg span{display:block;padding:6px 14px;border-radius:7px;font-weight:600;font-size:13.5px;color:var(--mute)}.seg input:checked+span{background:var(--p3);color:#fff}.seg input:focus-visible+span{outline:2px solid var(--acc)}
+.d7grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}.d7grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.d7grid input{min-height:34px}
+.btag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:rgba(155,92,255,.18);color:#c9a6ff;font-size:11px;font-weight:700;letter-spacing:.04em;vertical-align:2px;text-transform:uppercase}
+.sync .row{gap:8px;align-items:center;margin:6px 0}.sy-path{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px ui-monospace,Consolas,monospace;color:#cfcfcf;background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.sy-stat{flex:1;font-size:13.5px;color:var(--mute)}.sy-stat.bad{color:var(--bad)}.sy-h{margin:14px 0 4px;font-size:13px;font-weight:600;color:#ddd}
 </style>
 </head>
 <body>
@@ -465,8 +473,8 @@ function openDB() {
 }
 const tx = (st, mode, fn) => new Promise((res, rej) => { const t = idb.transaction(st, mode), q = fn(t.objectStore(st)); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); });
 const DB = {
-  async put(st, v) { MEM[st].set(v.id, v); if (idb) try { await tx(st, 'readwrite', s => s.put(v)); } catch (e) { console.warn(e); } },
-  async del(st, id) { MEM[st].delete(id); if (idb) try { await tx(st, 'readwrite', s => s.delete(id)); } catch { } },
+  async put(st, v, raw) { if (!raw && (st === 'tracks' || st === 'folders')) { v.mt = Date.now(); scheduleSync(); } if (st === 'kv' && (v.id === 'presets' || v.id === 'mixes')) scheduleSync(); MEM[st].set(v.id, v); if (idb) try { await tx(st, 'readwrite', s => s.put(v)); } catch (e) { console.warn(e); } },
+  async del(st, id) { if (st === 'tracks' || st === 'folders') scheduleSync(); MEM[st].delete(id); if (idb) try { await tx(st, 'readwrite', s => s.delete(id)); } catch { } },
   async get(st, id) { if (MEM[st].has(id)) return MEM[st].get(id); if (idb) try { return await tx(st, 'readonly', s => s.get(id)); } catch { } },
   async all(st) { if (idb) try { return await tx(st, 'readonly', s => s.getAll()); } catch { } return [...MEM[st].values()]; }
 };
@@ -496,7 +504,7 @@ function partsOf(t, mult) {
 const needsCheck = () => false; // Abschnitte sind vorerst nur intern (Standard-Übergang am Ende des letzten Climax)
 const partsState = t => !t || !t.bpm ? 'none' : !t.parts ? 'missing' : needsCheck(t) ? 'check' : 'ok';
 /* ---------- Einstellungen ---------- */
-const SETD = { autoAna: true, outDev: '', latHint: 'balanced', latMs: 0, saveMode: 'ask', saveDir: '', beta: false, podcast: false };
+const SETD = { syncAudio: true, audioDir: '', musicRoots: [], syncDir: '', syncMode: 'folder', d7On: false, d7User: '', featOff: {}, autoAna: true, outDev: '', latHint: 'balanced', latMs: 0, saveMode: 'ask', saveDir: '', beta: false, podcast: false };
 const setv = k => S.set[k] ?? SETD[k];
 async function outDevices() {
   try { const l = await navigator.mediaDevices.enumerateDevices(); return l.filter(d => d.kind === 'audiooutput' && d.deviceId !== 'communications'); } catch { return []; }
@@ -506,8 +514,244 @@ async function applyAudioOut() { // Wiedergabegerät für Mix (Web Audio) und Vo
   try { if (PB.ctx && PB.ctx.setSinkId) await PB.ctx.setSinkId(dev); } catch { }
   try { const a = $('#aud'); if (a.setSinkId) await a.setSinkId(dev); } catch { }
 }
+/* ---------- Sync-Ordner (freischaltbar) ----------
+   Stand der Bibliothek als JSON-Dateien in einem Ordner ablegen, den ein Cloud-Client (Dropbox, OneDrive, Google Drive,
+   Nextcloud, 7evenCloud …) zwischen Computern abgleicht. Abgleich pro Eintrag (Track, Playlist, Mix, Preset, Einstellungen):
+   nur hier geändert → hochschreiben, nur dort geändert → übernehmen, beide geändert → die neuere Änderung gewinnt.
+   Audiodateien werden nicht kopiert; Tracks werden auf jedem Computer über ihren Pfad bzw. die Musikordner gefunden. */
+const SYNC_FMT = 1;
+const SYNC_SET = ['lufs', 'bpmLo', 'bpmHi', 'aPre', 'aBars', 'autoAna', 'podcast', 'pastePos'];
+const SY = { busy: false, again: false, timer: 0, poll: 0, stat: null, host: '', at: 0, err: '', applying: false, edit: 0, n: 0 };
+const syncMode = () => featOn('cloud7') && S.set.syncMode === 'cloud7' ? 'cloud7' : 'folder';
+const syncOn = () => !!(featOn('sync') && NATIVE && (syncMode() === 'cloud7' ? (NATIVE.d7 && S.set.d7On) : (S.set.syncDir && NATIVE.sync)));
+const syncKey = () => syncMode() === 'cloud7' ? 'd7:' + (S.set.d7User || '') : S.set.syncDir;
+async function sio(op, rel, data) { const r = syncMode() === 'cloud7' ? await NATIVE.d7(op, rel, data) : await NATIVE.sync(op, S.set.syncDir, rel, data); if (r && r.error) throw new Error(r.error); return r; }
+function fnv(s) { let a = 0x811c9dc5, b = 0x1b873593; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b ^ c, 2246822519); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }
+const sFile = k => `data/${k[0]}-${k.slice(2)}.json`;
+const sPick = () => { const o = {}; SYNC_SET.forEach(k => { if (S.set[k] !== undefined) o[k] = S.set[k]; }); return o; };
+const tTok = t => 'm' + (t.mt || t.added || 0);
+function syncLocal() {
+  const L = new Map();
+  for (const t of S.tracks) if (t.status !== 'läuft' && t.status !== 'wartet') L.set('t:' + t.id, { kind: 't', id: t.id, tok: tTok(t), mt: t.mt || t.added || 0, rec: t });
+  for (const f of S.folders) L.set('f:' + f.id, { kind: 'f', id: f.id, tok: fnv(JSON.stringify(f)), rec: f });
+  for (const m of S.mixes) L.set('m:' + m.id, { kind: 'm', id: m.id, tok: fnv(JSON.stringify(m)), rec: m });
+  for (const p of S.presets) L.set('p:' + p.id, { kind: 'p', id: p.id, tok: fnv(JSON.stringify(p)), rec: p });
+  const st = sPick(); L.set('s:set', { kind: 's', id: 'set', tok: fnv(JSON.stringify(st)), rec: st });
+  return L;
+}
+function scheduleSync(ms) { if (SY.applying) return; SY.edit = Date.now(); if (!syncOn()) return; clearTimeout(SY.timer); SY.timer = setTimeout(() => syncNow(), ms || 6000); }
+const fpOf = t => `${t.file || ''}|${t.size || 0}`;
+function remapTrack(old, nw) { // gleiche Datei, auf zwei Computern unabhängig importiert → eine gemeinsame ID
+  const t = trk(old); if (!t || trk(nw)) return;
+  t.id = nw; MEM.tracks.delete(old); DB.del('tracks', old); DB.put('tracks', t, true);
+  for (const m of S.mixes) for (const it of m.items) if (it.tid === old) it.tid = nw;
+  if (S.sel === old) S.sel = nw; if (S.picks.has(old)) { S.picks.delete(old); S.picks.add(nw); }
+}
+async function syncApply(k, d) {
+  const kind = k[0], id = k.slice(2);
+  if (kind === 't') {
+    const ex = trk(id);
+    if (d === null) { if (ex) { S.tracks = S.tracks.filter(t => t.id !== id); await DB.del('tracks', id); if (S.sel === id) S.sel = null; } return; }
+    const t = Object.assign({}, d); delete t.opath;
+    if (ex && ex.path) t.path = ex.path;
+    else if (d.opath) { const r = await NATIVE.sync('resolve', null, [d.opath], setv('musicRoots') || []); t.path = (Array.isArray(r) && r[0]) || d.opath; }
+    if (ex) Object.keys(ex).forEach(x => delete ex[x]);
+    const obj = ex ? Object.assign(ex, t) : t; if (!ex) S.tracks.push(obj);
+    await DB.put('tracks', obj, true); return;
+  }
+  if (kind === 'f') {
+    const i = S.folders.findIndex(f => f.id === id);
+    if (d === null) { if (i >= 0) { S.folders.splice(i, 1); await DB.del('folders', id); if (S.folder === id) S.folder = 'all'; } return; }
+    if (i >= 0) S.folders[i] = d; else S.folders.push(d); await DB.put('folders', d, true); return;
+  }
+  if (kind === 'm') {
+    const i = S.mixes.findIndex(m => m.id === id);
+    if (d === null) { if (i >= 0) S.mixes.splice(i, 1); return; }
+    fixMix(d); syncTrans(d); if (i >= 0) S.mixes[i] = d; else S.mixes.push(d); return;
+  }
+  if (kind === 'p') { const i = S.presets.findIndex(p => p.id === id); if (d === null) { if (i >= 0) S.presets.splice(i, 1); } else if (i >= 0) S.presets[i] = d; else S.presets.push(d); return; }
+  if (kind === 's' && d) SYNC_SET.forEach(x => { if (d[x] !== undefined) S.set[x] = d[x]; });
+}
+function localTok(k) {
+  const kind = k[0], id = k.slice(2);
+  if (kind === 't') { const t = trk(id); return t ? tTok(t) : null; }
+  const r = kind === 'f' ? S.folders.find(f => f.id === id) : kind === 'm' ? S.mixes.find(m => m.id === id) : kind === 'p' ? S.presets.find(p => p.id === id) : sPick();
+  return r ? fnv(JSON.stringify(r)) : null;
+}
+async function syncSnapshot(tag) {
+  const d = new Date(), z = n => String(n).padStart(2, '0'), stamp = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}-${z(d.getMinutes())}-${z(d.getSeconds())}`;
+  const snap = { format: SYNC_FMT, at: d.getTime(), dev: SY.host, tag, app: S.ver || '', folders: S.folders, mixes: S.mixes, presets: S.presets, settings: sPick(), tracks: S.tracks.map(t => { const c = Object.assign({}, t); delete c.wave; return c; }) };
+  await sio('write', `snapshots/${stamp}_${String(SY.host || 'PC').replace(/[^\w-]+/g, '_')}.json`, JSON.stringify(snap));
+  const all = ((await sio('list', 'snapshots')) || []).filter(n => /\.json$/.test(n)).sort();
+  for (const n of all.slice(0, Math.max(0, all.length - 20))) await sio('del', 'snapshots/' + n);
+}
+async function syncNow(manual) {
+  if (!syncOn()) return;
+  if (SY.busy) { SY.again = true; return; }
+  if (PB.on && !manual) { scheduleSync(15000); return; } // während der Wiedergabe nichts unter den Füßen wegziehen
+  SY.busy = true; syncUi();
+  try {
+    if (syncMode() === 'cloud7') { if (!(await NATIVE.d7('resume'))) throw new Error('Nicht bei 7evenCloud angemeldet – bitte in den Einstellungen unter „Sync“ anmelden.'); }
+    else if (!(await NATIVE.sync('ok', S.set.syncDir))) throw new Error('Sync-Ordner nicht erreichbar – ist das Laufwerk verbunden?');
+    if (!SY.host) SY.host = (await NATIVE.sync('host')) || 'PC';
+    const txt = await sio('read', 'index.json'); let idx = { format: SYNC_FMT, recs: {} };
+    if (txt) { try { idx = JSON.parse(txt); } catch { throw new Error('Die Sync-Daten werden gerade vom Cloud-Dienst übertragen – nächster Versuch gleich.'); } }
+    if ((idx.format || 1) > SYNC_FMT) throw new Error('Dieser Sync-Ordner stammt von einer neueren 7evenMIX-Version. Bitte zuerst aktualisieren.');
+    idx.recs = idx.recs || {};
+    const bRec = await DB.get('kv', 'syncBase'); let base = bRec && bRec.v;
+    if (!base || base.dir !== syncKey()) base = { dir: syncKey(), recs: {} };
+    const first = !Object.keys(base.recs).length;
+    // Leerer Start-Mix einer frischen Installation soll nicht als zweiter „Mein Mix“ auftauchen
+    const drop = new Set(first && Object.keys(idx.recs).some(k => k[0] === 'm' && !idx.recs[k].del) ? S.mixes.filter(m => !m.items.length && !m.pl && !idx.recs['m:' + m.id]).map(m => 'm:' + m.id) : []);
+    if (first) { // Erster Abgleich: dieselbe Datei, unabhängig importiert → zusammenführen statt doppelt
+      const byFp = new Map(S.tracks.filter(t => !idx.recs['t:' + t.id]).map(t => [fpOf(t), t.id]));
+      for (const [k, r] of Object.entries(idx.recs)) if (k[0] === 't' && !r.del && r.fp && !trk(k.slice(2)) && byFp.has(r.fp)) { remapTrack(byFp.get(r.fp), k.slice(2)); byFp.delete(r.fp); }
+    }
+    const L = syncLocal(), keys = new Set([...L.keys(), ...Object.keys(idx.recs), ...Object.keys(base.recs)]), push = [], pull = [], now = Date.now();
+    for (const k of keys) {
+      if (drop.has(k)) continue;
+      const l = L.get(k), r = idx.recs[k], b = base.recs[k] || {};
+      if (!l && k[0] === 't' && trk(k.slice(2))) continue; // Track wird gerade analysiert – später
+      const lt = l ? l.tok : null, rt = r ? (r.del ? 'del:' + r.t : r.t) : null;
+      const lc = lt !== (b.l === undefined ? null : b.l), rc = rt !== (b.r === undefined ? null : b.r);
+      if (!lc && !rc) continue;
+      if (lc && !rc) { push.push(k); continue; }
+      if (!lc && rc) { pull.push(k); continue; }
+      if (!l && r && r.del) { base.recs[k] = { l: null, r: rt }; continue; }
+      if (l && r && !r.del && lt === r.t) { base.recs[k] = { l: lt, r: rt }; continue; }
+      if (k[0] === 't' && l && r && !r.del && !!l.rec.bpm !== !!r.a) { (r.a ? pull : push).push(k); continue; } // analysiert schlägt unanalysiert
+      const lTime = l && k[0] === 't' ? l.mt : (SY.edit || 0);
+      ((r && r.mt || 0) > lTime ? pull : push).push(k);
+    }
+    let changed = 0;
+    if (pull.length) {
+      if (!first || S.tracks.length || S.folders.length) await syncSnapshot(first ? 'vor-erstem-abgleich' : 'vor-abgleich'); // auch beim ersten Abgleich sichern, wenn hier schon eine Bibliothek existiert
+      const got = [];
+      for (const k of pull) { const r = idx.recs[k]; let d = null; if (!r.del) { const t = await sio('read', sFile(k)); if (t == null) continue; try { d = JSON.parse(t); } catch { continue; } } got.push([k, d, r]); }
+      SY.applying = true;
+      try {
+        for (const [k, d, r] of got) { await syncApply(k, d); base.recs[k] = { l: localTok(k), r: r.del ? 'del:' + r.t : r.t }; changed++; }
+        if (drop.size) S.mixes = S.mixes.filter(m => !drop.has('m:' + m.id));
+        if (!S.mixes.length) newMix('Mein Mix'); if (!S.mixes.some(m => m.id === S.set.mix)) S.set.mix = S.mixes[0].id;
+        await DB.put('kv', { id: 'mixes', v: S.mixes }); await DB.put('kv', { id: 'presets', v: S.presets }); await DB.put('kv', { id: 'settings', v: S.set });
+      } finally { SY.applying = false; }
+    }
+    for (const k of push) {
+      const l = L.get(k);
+      if (!l) { const old = idx.recs[k]; if (!old || old.del) { delete base.recs[k]; continue; } idx.recs[k] = { del: 1, t: old.t, mt: now, dev: SY.host }; await sio('del', sFile(k)); if (k[0] === 't') { try { await sio('del', 'audio/' + k.slice(2)); } catch { } } base.recs[k] = { l: null, r: 'del:' + old.t }; continue; }
+      const data = l.kind === 't' ? (() => { const c = Object.assign({}, l.rec); c.opath = c.path || ''; delete c.path; return c; })() : l.rec;
+      await sio('write', sFile(k), JSON.stringify(data));
+      idx.recs[k] = Object.assign({ t: l.tok, mt: l.kind === 't' ? l.mt : (SY.edit || now), dev: SY.host }, l.kind === 't' ? { fp: fpOf(l.rec), a: l.rec.bpm ? 1 : 0 } : {});
+      base.recs[k] = { l: l.tok, r: l.tok };
+    }
+    if (push.length) { Object.assign(idx, { format: SYNC_FMT, app: S.ver || '', at: now, dev: SY.host }); await sio('write', 'index.json', JSON.stringify(idx)); }
+    await DB.put('kv', { id: 'syncBase', v: base });
+    SY.stat = await sio('stat', 'index.json'); SY.at = Date.now(); SY.err = ''; SY.n = Object.values(idx.recs).filter(r => !r.del).length;
+    if (push.length || pull.length) slog('Sync', `Abgleich: ${push.length} hochgeschrieben, ${changed} übernommen`);
+    if (changed) { toast(`${changed === 1 ? '1 Änderung' : changed + ' Änderungen'} von einem anderen Computer übernommen`); renderFolders(); if (curView === 'mix') renderMix(); else if (curView === 'lib') { renderTable(); if (S.sel) renderInsp(); } }
+  } catch (e) { SY.err = e.message || String(e); slog('Sync', 'Fehler: ' + SY.err); if (manual) toast(SY.err); }
+  SY.busy = false; syncUi();
+  if (!SY.err) setTimeout(audioSync, 500);
+  if (SY.again) { SY.again = false; scheduleSync(1500); }
+}
+// Tracks, deren Datei hier unter einem anderen Pfad liegt, über die Musikordner neu verknüpfen (nur lokal, wird nicht synchronisiert)
+async function relinkTracks() {
+  if (!NATIVE || !NATIVE.sync) return 0; const ts = S.tracks.filter(t => t.path); if (!ts.length) return 0;
+  const r = await NATIVE.sync('resolve', null, ts.map(t => t.path), setv('musicRoots') || []); if (!Array.isArray(r)) return 0;
+  let n = 0; for (let i = 0; i < ts.length; i++) if (r[i] && r[i] !== ts[i].path) { ts[i].path = r[i]; await DB.put('tracks', ts[i], true); n++; }
+  return n;
+}
+/* Audiodateien abgleichen: eigene Tracks hochladen, fehlende vom anderen Computer herunterladen.
+   Der Track-Eintrag merkt sich in t.cloud, wo die Datei in der Cloud liegt (wird mit abgeglichen). */
+const AU = { busy: false, cur: null, pct: 0, err: '', up: 0, down: 0, stop: false };
+const audioOn = () => syncOn() && setv('syncAudio') && NATIVE && NATIVE.audio;
+const aExt = t => { const m = /\.[a-z0-9]{2,5}$/i.exec(t.file || t.path || ''); return m ? m[0].toLowerCase() : '.mp3'; };
+const aRemote = t => `audio/${t.id}/${(t.file || ((t.artist ? t.artist + ' - ' : '') + (t.title || 'Track') + aExt(t))).replace(/[\\/:*?"<>|\x00-\x1f]+/g, '_')}`;
+async function audioDir() { if (S.set.audioDir) return S.set.audioDir; const d = await NATIVE.audio('musicdir'); return d; }
+async function audioSync() {
+  if (!audioOn() || AU.busy) return; AU.busy = true; AU.err = ''; syncUi();
+  const mode = syncMode(), dir = S.set.syncDir;
+  try {
+    const ts = S.tracks.filter(t => t.status !== 'läuft' && t.status !== 'wartet');
+    const here = await NATIVE.sync('resolve', null, ts.map(t => t.path || ''), setv('musicRoots') || []);
+    // 1) Hochladen: Datei liegt hier, ist aber noch nicht (oder in anderer Fassung) in der Cloud
+    for (let i = 0; i < ts.length && audioOn(); i++) {
+      const t = ts[i], p = here[i]; if (!p || (t.cloud && t.cloud.fp === fpOf(t))) continue;
+      const rel = aRemote(t); AU.cur = { t: t.title, dir: 'up', rel }; AU.pct = 0; syncUi();
+      const r = await NATIVE.audio('up', mode, dir, rel, p);
+      if (r && r.error) { AU.err = r.error; slog('Sync', `Hochladen fehlgeschlagen (${t.title}): ${r.error}`); if (r.code === 415 || r.code === 416 || r.code === -1 || r.code === 119) break; continue; }
+      t.cloud = { rel, fp: fpOf(t), size: t.size || 0 }; await DB.put('tracks', t); AU.up++;
+    }
+    // 2) Herunterladen: Track kommt vom anderen Computer, Datei fehlt hier
+    const dest = await audioDir();
+    for (let i = 0; i < ts.length && audioOn(); i++) {
+      const t = ts[i]; if (here[i] || !t.cloud || !t.cloud.rel) continue;
+      AU.cur = { t: t.title, dir: 'down', rel: t.cloud.rel }; AU.pct = 0; syncUi();
+      const r = await NATIVE.audio('down', mode, dir, t.cloud.rel, dest, t.cloud.size || 0);
+      if (r && r.error) { AU.err = r.error; slog('Sync', `Herunterladen fehlgeschlagen (${t.title}): ${r.error}`); if (r.code === -1 || r.code === 119) break; continue; }
+      t.path = r; await DB.put('tracks', t, true); bufCache.delete(t.id); AU.down++;
+      if (S.sel === t.id && curView === 'lib') renderInsp();
+    }
+  } catch (e) { AU.err = e.message || String(e); }
+  AU.busy = false; AU.cur = null; syncUi();
+  if (AU.up || AU.down) { slog('Sync', `Audio: ${AU.up} hochgeladen, ${AU.down} heruntergeladen`); if (AU.down) toast(`${AU.down === 1 ? '1 Track' : AU.down + ' Tracks'} aus der Cloud geladen`); AU.up = AU.down = 0; if (curView === 'lib') renderTable(); }
+}
+if (NATIVE && NATIVE.onAudioProg) NATIVE.onAudioProg(p => { if (AU.cur && p.rel === AU.cur.rel) { AU.pct = p.total ? Math.round(p.done / p.total * 100) : 0; syncUi(); } });
+function syncStart() {
+  if (syncOn()) relinkTracks();
+  clearInterval(SY.poll); if (!syncOn()) { syncUi(); return; }
+  syncNow();
+  SY.poll = setInterval(async () => { // Änderungen von anderen Computern erkennen: Zeitstempel der Index-Datei
+    if (!syncOn() || SY.busy) return; try { const st = await sio('stat', 'index.json'); if (st !== SY.stat) syncNow(); } catch { }
+  }, 20000);
+}
+addEventListener('focus', () => { if (syncOn() && !SY.busy) syncNow(); });
+function syncUi() {
+  const el = document.getElementById('syStat'); if (!el) return;
+  const tm = SY.at ? new Date(SY.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '';
+  el.className = 'sy-stat' + (SY.err ? ' bad' : '');
+  const au = AU.cur ? ` · ${AU.cur.dir === 'up' ? 'lädt hoch' : 'lädt herunter'}: ${AU.cur.t} (${AU.pct} %)` : AU.err ? ` · Audio: ${AU.err}` : '';
+  el.textContent = (!syncOn() ? (syncMode() === 'cloud7' ? 'Nicht angemeldet.' : 'Kein Sync-Ordner gewählt.') : SY.busy ? 'Gleiche ab …' : SY.err ? SY.err : SY.at ? `Abgeglichen um ${tm} · ${SY.n} Einträge` : 'Noch nicht abgeglichen.') + (syncOn() ? au : '');
+}
+async function syncRestore(name) {
+  const txt = await sio('read', 'snapshots/' + name); if (!txt) return toast('Schnappschuss nicht gefunden');
+  const s = JSON.parse(txt); await syncSnapshot('vor-wiederherstellung');
+  S.folders.filter(f => !s.folders.some(x => x.id === f.id)).forEach(f => DB.del('folders', f.id));
+  S.folders = s.folders; for (const f of S.folders) await DB.put('folders', f);
+  S.mixes = s.mixes; S.mixes.forEach(m => { fixMix(m); syncTrans(m); }); S.presets = s.presets; Object.assign(S.set, s.settings || {});
+  for (const c of s.tracks) { const t = trk(c.id); if (!t) continue; const keep = { wave: t.wave, path: t.path }; Object.keys(t).forEach(x => delete t[x]); Object.assign(t, c, keep); await DB.put('tracks', t); }
+  if (!S.mixes.some(m => m.id === S.set.mix)) S.set.mix = S.mixes[0] && S.mixes[0].id;
+  await DB.put('kv', { id: 'presets', v: S.presets }); saveMixes(); renderFolders(); route();
+  slog('Sync', 'Schnappschuss wiederhergestellt: ' + name); toast('Schnappschuss wiederhergestellt'); scheduleSync(500);
+}
+/* ---------- Funktionen freischalten (Keys, geprüft im Hauptprozess, siehe main.js) ----------
+   Jeder Key schaltet einzelne Funktionen frei; mehrere Keys ergänzen sich. Freigeschaltete Funktionen kann der Nutzer
+   selbst ausschalten (S.set.featOff). Wird eine Funktion später allgemein verfügbar, hier einfach aus FEATS nehmen. */
+const FEATS = {
+  sync: { n: 'Sync-Ordner', d: 'Bibliothek, Mixe, Presets und Einstellungen über einen Cloud-Ordner auf mehreren Computern gleich halten.' },
+  cloud7: { n: '7evenCloud', d: 'Abgleich direkt über deine 7evenCloud – ohne Cloud-Programm auf dem Computer.', needs: 'sync' }
+};
+const featsOf = d => [...new Set(((d && d.f) || []).flatMap(x => x === 'beta' ? ['sync'] : [x]))].filter(x => FEATS[x]);
+const LICS = [];
+const featHas = f => LICS.some(l => l.ok && featsOf(l.data).includes(f));
+const featOn = f => !!(FEATS[f] && featHas(f) && !(S.set.featOff || {})[f] && (!FEATS[f].needs || featOn(FEATS[f].needs)));
+const fmtDate = d => { const [y, m, t] = String(d).split('-'); return `${t}.${m}.${y}`; };
+const licMsg = r => r.reason === 'expired' && r.data ? `Abgelaufen am ${fmtDate(r.data.x)}.` : r.reason === 'revoked' ? 'Dieser Key wurde gesperrt.' : r.reason === 'sig' ? 'Dieser Key ist ungültig.' : r.reason === 'native' ? 'Wird nur in der installierten App geprüft.' : 'Das ist kein gültiger 7evenMIX-Key. Bitte vollständig einfügen.';
+async function licLoad(fresh) {
+  if (S.set.licKey) { S.set.licKeys = [...new Set([...(S.set.licKeys || []), S.set.licKey])]; delete S.set.licKey; saveMixes(); } delete S.set.beta;
+  const had = new Set(Object.keys(FEATS).filter(featHas)), next = [];
+  for (const key of S.set.licKeys || []) {
+    if (!NATIVE || !NATIVE.lic) { next.push({ key, ok: false, reason: 'native' }); continue; }
+    try { const r = await NATIVE.lic.check(key, fresh); next.push({ key, ok: r.ok, data: r.data || null, reason: r.reason || null }); } catch { next.push({ key, ok: false, reason: 'err' }); }
+  }
+  LICS.length = 0; LICS.push(...next);
+  const lost = [...had].filter(f => !featHas(f)), bad = LICS.filter(l => !l.ok && (l.reason === 'expired' || l.reason === 'revoked'));
+  bad.forEach(l => slog('Freischaltung', `Key-Nr. ${l.data ? l.data.i : '?'}: ${l.reason}`));
+  if (lost.length) toast(`Nicht mehr freigeschaltet: ${lost.map(f => FEATS[f].n).join(', ')} – ein Key ist abgelaufen oder wurde gesperrt.`);
+}
 async function showSettings() {
   const host = $('#dlgHost'), devs = await outDevices(), cur = setv('outDev');
+  let d7s = null; if (featOn('cloud7') && NATIVE && NATIVE.d7) { try { d7s = await NATIVE.d7('status'); } catch { } }
   let ver = S.ver || ''; if (!ver && NATIVE) { try { ver = await NATIVE.version(); } catch { } }
   host.innerHTML = `<div class="dlg"><div class="sset"><h3 style="font-weight:500;font-size:20px;margin-bottom:6px">Einstellungen</h3><div class="list" style="margin:0">
     <section><h4>Analyse</h4>
@@ -528,11 +772,32 @@ async function showSettings() {
       <div class="row"><label class="sw"><input type="checkbox" id="sPod" ${setv('podcast') ? 'checked' : ''}>Podcast-Funktionen anzeigen</label></div>
       <div class="hint">Intro und Outro für jeden Mix sowie eine Sprachspur mit automatischem Absenken der Musik (Ducking). Im Mix-Editor erscheint dann der Reiter „Podcast“.</div>
     </section>
-    <section><h4>Beta-Funktionen</h4>
-      <div class="row"><label class="sw"><input type="checkbox" id="sBeta" ${setv('beta') ? 'checked' : ''}>Beta-Funktionen aktivieren</label></div>
-      <div class="betaw"><span style="display:inline-flex;vertical-align:-3px;margin-right:4px"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14.5 13.5h-13z"/><path d="M8 6.8v3M8 11.9v.1"/></svg></span>Beta-Funktionen sind noch ungetestet und können Fehler enthalten. Nutze sie nur, wenn du neue Funktionen vorab ausprobieren möchtest.</div>
-      <div class="hint" style="margin-top:6px">${setv('beta') ? 'Derzeit sind keine Beta-Funktionen verfügbar – neue erscheinen hier, sobald es sie gibt.' : ''}</div>
+    <section class="feat"><h4>Funktionen freischalten</h4>
+      <p class="hint" style="margin:0 0 8px">Mit einem Key schaltest du zusätzliche Funktionen frei. Freigeschaltete Funktionen kannst du jederzeit selbst ein- und ausschalten.</p>
+      ${LICS.length ? `<div class="keys">${LICS.map((l, i) => `<div class="kcard${l.ok ? '' : ' bad'}"><div class="kh"><div class="kt"><b>Key-Nr. ${esc(l.data ? l.data.i : '–')}</b><span>${l.ok ? `für ${esc(l.data.n || '–')} · ${l.data.x ? 'gültig bis ' + fmtDate(l.data.x) : 'unbegrenzt gültig'}` : esc(licMsg(l))}</span></div><button class="btn sm" data-kdel="${i}">Entfernen</button></div>${featsOf(l.data).length ? `<div class="kf">${featsOf(l.data).map(f => `<span class="chip">${esc(FEATS[f].n)}</span>`).join('')}</div>` : ''}</div>`).join('')}</div>` : ''}
+      <div class="lic"><label for="sLicKey">Key hinzufügen</label><textarea id="sLicKey" rows="2" spellcheck="false" placeholder="7MIX-…"></textarea><div class="lic-row"><span class="lic-err" id="sLicErr"></span><button class="btn pri" id="sLicGo">Freischalten</button></div></div>
+      ${Object.keys(FEATS).filter(featHas).length ? `<h5 class="sy-h">Freigeschaltete Funktionen</h5>${Object.keys(FEATS).filter(featHas).map(f => { const nd = FEATS[f].needs; return `<div class="frow"><label class="sw"><input type="checkbox" data-feat="${f}" ${(S.set.featOff || {})[f] ? '' : 'checked'}>${esc(FEATS[f].n)}</label><div class="hint">${esc(FEATS[f].d)}${nd && !featHas(nd) ? ` Braucht zusätzlich „${esc(FEATS[nd].n)}“.` : nd && !featOn(nd) ? ` Wirkt nur, wenn „${esc(FEATS[nd].n)}“ eingeschaltet ist.` : ''}</div></div>`; }).join('')}` : ''}
     </section>
+    ${featOn('sync') ? `<section class="sync"><h4>Sync</h4>
+      <p class="hint" style="margin:0 0 8px">Hält Tracks samt Analyse und Korrekturen, Playlists, Mixe, Presets und Einstellungen auf allen deinen Computern gleich${setv('syncAudio') ? ' – auf Wunsch auch die Audiodateien selbst' : '. Audiodateien werden nicht kopiert'}.</p>
+      ${featOn('cloud7') ? `<div class="seg" role="radiogroup"><label><input type="radio" name="syMode" value="folder" ${syncMode() === 'folder' ? 'checked' : ''}><span>Cloud-Ordner</span></label><label><input type="radio" name="syMode" value="cloud7" ${syncMode() === 'cloud7' ? 'checked' : ''}><span>7evenCloud</span></label></div>` : ''}
+      ${syncMode() === 'cloud7' ? (d7s && d7s.account && S.set.d7On ? `<div class="row sy-dir"><span class="sy-path">Angemeldet als <b>${esc(d7s.account)}</b> · Eigene Dateien › 7evenMix</span><button class="btn sm" id="d7Out">Abmelden</button></div>`
+        : `<div class="d7login"><p class="hint" style="margin:0 0 6px">Melde dich mit deinen 7evenCloud-Zugangsdaten an. 7evenMIX legt in „Eigene Dateien“ den Ordner „7evenMix“ an und gleicht darüber ab.</p>
+          <div class="d7grid"><label>Benutzername<input id="d7User" autocomplete="username" value="${esc((d7s && d7s.user) || S.set.d7User || '')}"></label><label>Passwort<input id="d7Pass" type="password" autocomplete="current-password"></label><label id="d7OtpL" hidden>2-Faktor-Code<input id="d7Otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label></div>
+          <div class="lic-row"><label class="sw" style="margin-right:auto"><input type="checkbox" id="d7Rem" checked>Angemeldet bleiben</label><span class="lic-err" id="d7Err"></span><button class="btn pri" id="d7Go">Anmelden</button></div></div>`)
+      : `<p class="hint" style="margin:0 0 6px">Wähle einen Ordner in deinem Cloud-Speicher, z. B. Dropbox, OneDrive, Google Drive oder Nextcloud. 7evenMIX legt dort „7evenMIX-Sync“ an, den Abgleich übernimmt dein Cloud-Programm.</p>
+      <div class="row sy-dir"><span class="sy-path" id="syDir" title="${esc(S.set.syncDir || '')}">${S.set.syncDir ? esc(S.set.syncDir) : 'Kein Ordner gewählt'}</span><button class="btn sm" id="syPick">${S.set.syncDir ? 'Ändern …' : 'Ordner wählen …'}</button>${S.set.syncDir ? '<button class="btn sm" id="syOff">Trennen</button>' : ''}</div>`}
+      ${syncOn() ? `<div class="row"><span class="sy-stat" id="syStat"></span><button class="btn sm" id="syNow">Jetzt abgleichen</button></div>` : ''}
+      <h5 class="sy-h">Audiodateien</h5>
+      <div class="row"><label class="sw"><input type="checkbox" id="syAudio" ${setv('syncAudio') ? 'checked' : ''}>Audiodateien mit abgleichen</label></div>
+      <p class="hint" style="margin:0 0 6px">Deine Tracks werden in die Cloud hochgeladen und auf anderen Computern automatisch heruntergeladen, wenn sie dort fehlen. Das braucht entsprechend Speicherplatz${syncMode() === 'cloud7' ? ' in 7evenCloud' : ' in deinem Cloud-Ordner'}.</p>
+      ${setv('syncAudio') ? `<div class="row sy-dir"><span class="sy-path" title="${esc(S.set.audioDir || '')}">Ablage hier: ${esc(S.set.audioDir || 'Musik › 7evenMIX')}</span><button class="btn sm" id="syAudioDir">Ändern …</button></div>` : ''}
+      <h5 class="sy-h">Musikordner auf diesem Computer</h5>
+      <p class="hint" style="margin:0 0 6px">Liegen deine Tracks hier unter einem anderen Laufwerk oder Pfad als auf dem anderen Computer, findet 7evenMIX sie in diesen Ordnern wieder.</p>
+      <div class="sy-roots">${(setv('musicRoots') || []).map((r, i) => `<div class="row"><span class="sy-path" title="${esc(r)}">${esc(r)}</span><button class="btn sm" data-syroot="${i}">Entfernen</button></div>`).join('') || '<div class="hint">Noch kein Musikordner eingetragen.</div>'}</div>
+      <div class="row"><button class="btn sm" id="syRootAdd">+ Musikordner</button></div>
+      ${syncOn() ? `<h5 class="sy-h">Schnappschüsse</h5><p class="hint" style="margin:0 0 6px">Vor jeder Übernahme von einem anderen Computer wird der bisherige Stand gesichert (die letzten 20).</p><div class="row"><select id="sySnap" style="flex:1;min-width:0"><option value="">Wird geladen …</option></select><button class="btn sm" id="syRestore" disabled>Wiederherstellen</button></div>` : ''}
+    </section>` : ''}
     <section><h4>Presets exportieren</h4>
       <div class="row" style="display:flex;gap:10px;align-items:center"><button class="btn" id="sPreExp"${S.presets.length ? '' : ' disabled'}>Eigene Presets exportieren</button><span class="hint" style="margin:0">${S.presets.length ? `${S.presets.length} eigene${S.presets.length === 1 ? 's Preset' : ' Presets'}: ${S.presets.map(p => '„' + esc(p.name) + '“').join(', ')}` : 'Noch keine eigenen Presets – im Übergang unter „Feinabstimmung → Als Preset“ sichern.'}</span></div>
       <div class="hint">Speichert alle eigenen Übergangs-Presets mit Kurven, Modi, Echo und Länge als JSON-Datei – zum Beispiel, um sie an den Entwickler zu schicken, damit sie als feste Vorgabe in 7evenMIX aufgenommen werden.</div>
@@ -542,6 +807,10 @@ async function showSettings() {
       <label style="margin-top:10px;gap:8px;align-items:center;display:flex;cursor:pointer"><input type="checkbox" id="sRepOne"${lastFixed() || trk(S.sel) ? '' : ' disabled'}> Nur letzten Track protokollieren <span class="hint" style="margin:0">${lastFixed() ? `– zuletzt korrigiert: „${esc(lastFixed().title || lastFixed().file)}“` : trk(S.sel) ? `– noch keine Korrektur, es wird der ausgewählte Track „${esc(trk(S.sel).title || trk(S.sel).file)}“ verwendet` : '– noch kein Track korrigiert'}</span></label>
       <div class="row" style="margin-top:8px"><button class="btn" id="sRep">Fehlerbericht exportieren</button></div>
       <div class="hint">Speichert eine Textdatei mit Version, Computer, Grafik, Audio-Geräten und -Treibern, deiner Bibliothek (nur Namen und Werte, keine Audiodateien), dem aktuellen Mix und deinen letzten Schritten. Dein Benutzerordner wird dabei unkenntlich gemacht. Mit dem Häkchen entsteht ein kurzer Bericht nur zum zuletzt korrigierten Track – mit Analyse- und korrigierten Werten. Hänge am besten die Audiodatei mit an.</div>
+    </section>
+    <section><h4>Anwendung zurücksetzen</h4>
+      <div class="hint" style="margin-bottom:8px">Setzt 7evenMIX auf den Stand einer frischen Installation zurück: Bibliothek mit allen Analysen, Playlists, Mixe, Presets, Keys, Einstellungen und die 7evenCloud-Anmeldung werden auf diesem Computer gelöscht. Deine Audiodateien, gespeicherte Mixe auf der Festplatte und die Daten im Sync-Ordner bzw. in 7evenCloud bleiben erhalten.</div>
+      <button class="btn" id="sReset">Anwendung zurücksetzen …</button>
     </section>
     <section class="sm mute" style="text-align:center">7evenMIX ${esc(ver)}${NATIVE ? ' für ' + (NATIVE.platform === 'linux' ? 'Linux' : 'Windows') : ''}<br>Entwickelt von <b style="color:#ddd">Digital7even</b> · Open Source unter der MIT-Lizenz<br><a href="#" data-ext-url="https://github.com/digital7even/7even-mix" style="color:#c9a7ff">github.com/digital7even/7even-mix</a></section>
   </div><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn pri" id="sClose">Fertig</button></div></div></div>`;
@@ -558,8 +827,70 @@ async function showSettings() {
   host.querySelector('#sPod').onchange = e => { S.set.podcast = e.target.checked; saveMixes(); if (!S.set.podcast && S.tab === 'pod') S.tab = 'trans'; podTabs(); if (curView === 'mix') renderMix(); };
   host.querySelector('#sPreExp').onclick = () => exportPresets();
   host.querySelector('#sRep').onclick = async e => { const b = e.target; b.disabled = true; b.textContent = 'Wird erstellt …'; try { await exportReport(host.querySelector('#sRepTxt').value, host.querySelector('#sRepOne').checked); S.repDraft = ''; } catch (err) { console.error(err); toast('Fehlerbericht konnte nicht erstellt werden'); } b.disabled = false; b.textContent = 'Fehlerbericht exportieren'; };
-  host.querySelector('#sAuto').onchange = e => { S.set.autoAna = e.target.checked; saveMixes(); slog('Einstellungen', 'Automatische Analyse ' + (e.target.checked ? 'an' : 'aus')); };
-  host.querySelector('#sBeta').onchange = e => { S.set.beta = e.target.checked; saveMixes(); document.documentElement.classList.toggle('beta', S.set.beta); showSettings(); };
+  /* Funktionen freischalten: Keys hinzufügen/entfernen, Funktionen ein/aus */
+  { const err = host.querySelector('#sLicErr'), ta = host.querySelector('#sLicKey');
+    ta.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); host.querySelector('#sLicGo').click(); } };
+    host.querySelector('#sLicGo').onclick = async () => {
+      const key = ta.value.replace(/\s+/g, ''); if (!key) { err.textContent = 'Bitte füge einen Key ein.'; return; }
+      if (!NATIVE || !NATIVE.lic) { err.textContent = 'Freischalten geht nur in der installierten App.'; return; }
+      if ((S.set.licKeys || []).includes(key)) { err.textContent = 'Dieser Key ist schon eingetragen.'; return; }
+      err.textContent = 'Wird geprüft …'; const r = await NATIVE.lic.check(key, true);
+      if (!r.ok) { err.textContent = licMsg(r); slog('Freischaltung', 'Key abgelehnt: ' + r.reason); return; }
+      const fs = featsOf(r.data); if (!fs.length) { err.textContent = 'Dieser Key schaltet in dieser Version noch nichts frei – bitte 7evenMIX aktualisieren.'; return; }
+      if (LICS.some(l => l.ok && l.data.i === r.data.i)) { err.textContent = 'Dieser Key ist schon eingetragen.'; return; }
+      S.set.licKeys = [...(S.set.licKeys || []), key]; LICS.push({ key, ok: true, data: r.data }); const off = S.set.featOff || {}; fs.forEach(f => delete off[f]); S.set.featOff = off; saveMixes();
+      slog('Freischaltung', `Key-Nr. ${r.data.i} hinzugefügt: ${fs.join(', ')}`); toast('Freigeschaltet: ' + fs.map(f => FEATS[f].n).join(', ')); showSettings(); syncStart();
+    };
+    host.querySelectorAll('[data-kdel]').forEach(b => b.onclick = () => {
+      if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Wirklich entfernen?'; return; }
+      const l = LICS[+b.dataset.kdel]; S.set.licKeys = (S.set.licKeys || []).filter(k => k !== l.key); LICS.splice(+b.dataset.kdel, 1); saveMixes();
+      slog('Freischaltung', `Key-Nr. ${l.data ? l.data.i : '?'} entfernt`); showSettings(); syncStart();
+    });
+    host.querySelectorAll('[data-feat]').forEach(c => c.onchange = () => { const off = S.set.featOff || {}; if (c.checked) delete off[c.dataset.feat]; else off[c.dataset.feat] = true; S.set.featOff = off; saveMixes(); slog('Freischaltung', `${FEATS[c.dataset.feat].n} ${c.checked ? 'eingeschaltet' : 'ausgeschaltet'}`); showSettings(); syncStart(); });
+  }
+  if (host.querySelector('section.sync')) {
+    syncUi();
+    host.querySelectorAll('[name="syMode"]').forEach(r => r.onchange = () => { S.set.syncMode = r.value; saveMixes(); slog('Sync', 'Variante: ' + r.value); showSettings(); syncStart(); });
+    const pick = host.querySelector('#syPick'); if (pick) pick.onclick = async () => { const d = await NATIVE.pickFolder(S.set.syncDir || '', 'Sync-Ordner wählen (z. B. in Dropbox oder OneDrive)'); if (!d) return; S.set.syncDir = d; saveMixes(); slog('Sync', 'Sync-Ordner gewählt'); showSettings(); syncStart(); };
+    const off = host.querySelector('#syOff'); if (off) off.onclick = () => { if (off.dataset.sure !== '1') { off.dataset.sure = '1'; off.textContent = 'Wirklich trennen?'; return; } S.set.syncDir = ''; saveMixes(); clearInterval(SY.poll); slog('Sync', 'Sync-Ordner getrennt'); showSettings(); };
+    const go = host.querySelector('#d7Go');
+    if (go) {
+      const err = host.querySelector('#d7Err'), otpL = host.querySelector('#d7OtpL');
+      host.querySelectorAll('.d7login input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go.click(); } });
+      go.onclick = async () => {
+        const account = host.querySelector('#d7User').value.trim(), password = host.querySelector('#d7Pass').value, otp = host.querySelector('#d7Otp').value.trim();
+        if (!account || !password) { err.textContent = 'Bitte Benutzername und Passwort eingeben.'; return; }
+        go.disabled = true; err.textContent = 'Melde an …';
+        const r = await NATIVE.d7('login', '', { account, password, otp, remember: host.querySelector('#d7Rem').checked }); go.disabled = false;
+        if (r && r.error) { err.textContent = r.error; if (r.code === 403 || r.code === 404) { otpL.hidden = false; host.querySelector('#d7Otp').focus(); } slog('7evenCloud', 'Anmeldung fehlgeschlagen: ' + r.code); return; }
+        S.set.d7On = true; S.set.d7User = account; saveMixes(); slog('7evenCloud', 'Angemeldet'); toast('Mit 7evenCloud verbunden'); showSettings(); syncStart();
+      };
+    }
+    const out = host.querySelector('#d7Out'); if (out) out.onclick = async () => { if (out.dataset.sure !== '1') { out.dataset.sure = '1'; out.textContent = 'Wirklich abmelden?'; return; } await NATIVE.d7('logout'); S.set.d7On = false; saveMixes(); clearInterval(SY.poll); slog('7evenCloud', 'Abgemeldet'); showSettings(); };
+    const now = host.querySelector('#syNow'); if (now) now.onclick = () => syncNow(true);
+    host.querySelector('#syAudio').onchange = e => { S.set.syncAudio = e.target.checked; saveMixes(); slog('Sync', 'Audiodateien ' + (e.target.checked ? 'an' : 'aus')); showSettings(); if (e.target.checked) audioSync(); };
+    const ad = host.querySelector('#syAudioDir'); if (ad) ad.onclick = async () => { const d = await NATIVE.pickFolder(S.set.audioDir || '', 'Ordner für heruntergeladene Tracks wählen'); if (!d) return; S.set.audioDir = d; saveMixes(); showSettings(); };
+    host.querySelector('#syRootAdd').onclick = async () => { const d = await NATIVE.pickFolder('', 'Musikordner auf diesem Computer wählen'); if (!d) return; const r = (setv('musicRoots') || []).slice(); if (!r.includes(d)) r.push(d); S.set.musicRoots = r; saveMixes(); showSettings(); const n = await relinkTracks(); if (n) toast(`${n === 1 ? '1 Track' : n + ' Tracks'} im Musikordner gefunden`); };
+    host.querySelectorAll('[data-syroot]').forEach(b => b.onclick = () => { const r = (setv('musicRoots') || []).slice(); r.splice(+b.dataset.syroot, 1); S.set.musicRoots = r; saveMixes(); showSettings(); });
+    const sel = host.querySelector('#sySnap');
+    if (sel) {
+      (async () => { let names = []; try { names = ((await sio('list', 'snapshots')) || []).filter(n => /\.json$/.test(n)).sort().reverse(); } catch { }
+        sel.innerHTML = names.length ? names.map(n => { const m = /^(\d{4})-(\d\d)-(\d\d)_(\d\d)-(\d\d)-\d\d_(.*)\.json$/.exec(n); return `<option value="${esc(n)}">${m ? `${m[3]}.${m[2]}.${m[1]} ${m[4]}:${m[5]} · ${esc(m[6])}` : esc(n)}</option>`; }).join('') : '<option value="">Noch keine Schnappschüsse</option>';
+        host.querySelector('#syRestore').disabled = !names.length; })();
+      const rb = host.querySelector('#syRestore');
+      rb.onclick = async () => { if (!sel.value) return; if (rb.dataset.sure !== '1') { rb.dataset.sure = '1'; rb.textContent = 'Wirklich wiederherstellen?'; return; } rb.disabled = true; try { await syncRestore(sel.value); } catch (e) { toast('Wiederherstellen fehlgeschlagen'); } showSettings(); };
+    }
+  }
+  { const b = host.querySelector('#sReset');
+    b.onclick = async () => {
+      if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Wirklich alles löschen und neu starten?'; b.classList.add('pdel'); return; }
+      b.disabled = true; b.textContent = 'Wird zurückgesetzt …'; slog('Einstellungen', 'Anwendung zurücksetzen'); try { stop(); } catch { } try { $('#aud').pause(); } catch { }
+      clearInterval(SY.poll); clearTimeout(SY.timer); SY.applying = true; clearTimeout(saveT);
+      if (NATIVE && NATIVE.resetApp) { await NATIVE.resetApp(); return; }
+      try { idb && idb.close(); } catch { } try { localStorage.clear(); } catch { }
+      await new Promise(r => { const q = indexedDB.deleteDatabase('7evenmix'); q.onsuccess = q.onerror = q.onblocked = () => r(); }); location.reload();
+    };
+  }
   async function pickDir() { const d = await NATIVE.pickFolder(setv('saveDir')); if (d) { S.set.saveDir = d; S.set.saveMode = 'dir'; const t = host.querySelector('#sDirTxt'); if (t) t.textContent = d; const r = host.querySelector('[name="sSave"][value="dir"]'); if (r) r.checked = true; saveMixes(); } else if (!setv('saveDir')) { S.set.saveMode = 'ask'; const r = host.querySelector('[name="sSave"][value="ask"]'); if (r) r.checked = true; } }
 }
 /* ---------- Fehlerbericht erstellen ---------- */
@@ -597,6 +928,8 @@ async function buildReport(note) {
     m.items.forEach((it, i) => { const t = trk(it.tid); L.push(`  ${String(i + 1).padStart(2)}. ${t ? `${t.artist ? t.artist + ' – ' : ''}${t.title || t.name || ''} · ${t.bpm ? t.bpm.toFixed(2) : '?'} BPM · ${t.key || '?'} · ${t.dur ? fmtT(t.dur) : '?'}${t.bpmA != null && Math.abs(t.bpm - t.bpmA) > 1e-6 ? ` · BPM von Hand (Analyse ${t.bpmA.toFixed(2)})` : ''}${t.t0A != null && Math.abs(gridShift(t)) > 1e-4 ? ` · Raster ${sgn(Math.round(gridShift(t) * 1000))} ms verschoben (Phase ${(t.t0A * 1000).toFixed(0)} → ${(t.t0 * 1000).toFixed(0)} ms)` : ''}${t.gm && t.gm.length ? ` · ${t.gm.length} Grid-Marker` : ''}${t.status && t.status !== 'fertig' ? ' · ' + t.status : ''}` : '(Track fehlt)'}`); });
     (m.trans || []).slice(0, 60).forEach((tr, i) => L.push(`  Übergang ${i + 1}: ${JSON.stringify(Object.fromEntries(Object.entries(tr).filter(([k]) => k !== 'key')))}`)); }
   h('Einstellungen'); Object.keys(SETD).forEach(k => kv(k, setv(k)));
+  kv('Freischaltung', LICS.length ? LICS.map(l => `Key-Nr. ${l.data ? l.data.i : '?'} ${l.ok ? '(' + featsOf(l.data).join(', ') + (l.data.x ? ', bis ' + l.data.x : '') + ')' : '– ' + l.reason}`).join(' · ') + ` · aktiv: ${Object.keys(FEATS).filter(featOn).join(', ') || 'nichts'}` : 'keine');
+  kv('Sync', syncOn() ? `${syncMode() === 'cloud7' ? '7evenCloud' : 'Cloud-Ordner'} · ${SY.err ? 'Fehler: ' + SY.err : SY.at ? 'zuletzt ' + new Date(SY.at).toLocaleTimeString('de-DE') : 'noch nicht abgeglichen'}` : 'aus');
   h('Letzte Schritte (neueste unten)'); SLOG.slice(-250).forEach(e => L.push(`${lt(e.t)}  ${e.k.padEnd(16)} ${e.m}`));
   if ((D.hauptprozessLog || []).length) { h('Hauptprozess'); D.hauptprozessLog.forEach(e => L.push(`${lt(e.t)}  ${e.k}: ${e.m}`)); }
   if (D.prozesse) { h('Prozesse'); D.prozesse.forEach(p => L.push(`  ${p.typ.padEnd(10)} CPU ${p.cpu} %  RAM ${p.speicherMB} MB`)); }
@@ -2732,6 +3065,8 @@ ro.observe(document.body);
   $('#bpmRange').value = S.set.bpmLo + '-' + S.set.bpmHi; if (!$('#bpmRange').value) $('#bpmRange').value = '140-220'; $('#tLufs').value = String(S.set.lufs);
   if (NATIVE) { document.documentElement.classList.add('native'); try { S.ver = await NATIVE.version(); $('#ver').innerHTML = `7evenMIX ${esc(S.ver)} für ${NATIVE.platform === 'linux' ? 'Linux' : 'Windows'} · <a href="#" id="relNotes" style="color:#c9a7ff">Versionshinweise</a> · <a href="#" id="updChk" style="color:#c9a7ff">Nach Updates suchen</a>`; } catch { } initUpdates(); }
   else { const w = $('#rFmt option[value="wav"]'); if (w) w.textContent = 'WAV 16 Bit (ZIP)'; }
+  await licLoad(false); setTimeout(() => licLoad(true).then(() => syncStart()), 5000); // Sperrliste nach dem Start frisch prüfen
+  syncStart();
   renderFolders(); route();
   const pend = S.tracks.filter(t => t.status === 'neu').map(t => t.id); if (pend.length && setv('autoAna')) enqueue(pend);
   S.tracks.forEach((t, i) => { if (t.pos == null) t.pos = t.added || i; });

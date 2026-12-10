@@ -57,7 +57,35 @@ app.on('second-instance', () => {
   if (win) { if (win.isMinimized()) win.restore(); win.focus(); }
 });
 
+
+/* ---------- Freischalt-Keys (Funktionen freischalten) ----------
+   Ein Key ist „7MIX-“ + Inhalt + „.“ + Signatur (Ed25519). Die App kennt nur den öffentlichen Schlüssel:
+   sie kann Keys prüfen, aber keine erzeugen. Gesperrte Key-Nummern stehen in docs/revoked.json im Repo. */
+const crypto = require('crypto');
+const LIC_PUB = crypto.createPublicKey({ key: Buffer.from('MCowBQYDK2VwAyEAMcY5lRn50hpr/Cv+bukKoOu0ptfOBAwZAYVITZJDuhY=', 'base64'), format: 'der', type: 'spki' });
+const REV_URL = 'https://raw.githubusercontent.com/digital7even/7even-mix/main/docs/revoked.json';
+const revFile = () => path.join(app.getPath('userData'), 'revoked.json');
+let REVOKED = null;
+function revLoad() { if (REVOKED) return REVOKED; try { REVOKED = new Set(JSON.parse(fs.readFileSync(revFile(), 'utf8')).revoked || []); } catch { REVOKED = new Set(); } return REVOKED; }
+async function revRefresh() {
+  try { const r = await net.fetch(REV_URL + '?t=' + Date.now(), { headers: { 'User-Agent': '7evenMIX' } }); if (!r.ok) return; const j = await r.json(); if (!Array.isArray(j.revoked)) return; REVOKED = new Set(j.revoked.map(String)); fs.writeFileSync(revFile(), JSON.stringify({ revoked: [...REVOKED] })); } catch { }
+}
+const b64u = s => Buffer.from(String(s).replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+function licCheck(key) {
+  const k = String(key || '').replace(/\s+/g, '');
+  const m = /^7MIX-([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(k); if (!m) return { ok: false, reason: 'format' };
+  const body = b64u(m[1]), sig = b64u(m[2]);
+  let good = false; try { good = sig.length === 64 && crypto.verify(null, body, LIC_PUB, sig); } catch { }
+  if (!good) return { ok: false, reason: 'sig' };
+  let d; try { d = JSON.parse(body.toString('utf8')); } catch { return { ok: false, reason: 'format' }; }
+  if (revLoad().has(String(d.i))) return { ok: false, reason: 'revoked', data: d };
+  if (d.x && new Date(d.x + 'T23:59:59') < new Date()) return { ok: false, reason: 'expired', data: d };
+  return { ok: true, data: d };
+}
+ipcMain.handle('lic-check', async (_e, key, fresh) => { if (fresh) await revRefresh(); return licCheck(key); });
+
 app.whenReady().then(() => {
+  revRefresh(); // Sperrliste still im Hintergrund aktualisieren
   Menu.setApplicationMenu(null);
   // Namen der Audio-Ausgabegeräte für die Einstellungen freigeben (kein Mikrofonzugriff)
   session.defaultSession.setPermissionCheckHandler((_wc, perm) => perm === 'media' || perm === 'speaker-selection');
@@ -104,8 +132,8 @@ function freePath(dir, name) {
   return p;
 }
 const okDir = d => typeof d === 'string' && d && fs.existsSync(d) && fs.statSync(d).isDirectory();
-ipcMain.handle('pick-folder', async (_e, cur) => {
-  const r = await dialog.showOpenDialog(win, { title: 'Speicherort für Mixe wählen', defaultPath: okDir(cur) ? cur : app.getPath('music'), properties: ['openDirectory', 'createDirectory'] });
+ipcMain.handle('pick-folder', async (_e, cur, title) => {
+  const r = await dialog.showOpenDialog(win, { title: typeof title === 'string' && title ? title : 'Speicherort für Mixe wählen', defaultPath: okDir(cur) ? cur : app.getPath('music'), properties: ['openDirectory', 'createDirectory'] });
   return r.canceled || !r.filePaths.length ? null : r.filePaths[0];
 });
 ipcMain.handle('save-open', async (_e, name, kind, dir) => {
@@ -217,6 +245,206 @@ ipcMain.handle('update-install', async () => {
 /* ---------- Fehlerbericht: Systemdaten ----------
    Sammelt Hardware, Betriebssystem, Grafik und Audio-Geräte für den exportierbaren Fehlerbericht. */
 const os = require('os');
+
+/* ---------- 7evenCloud (freischaltbar) ----------
+   Direkte Anbindung an die 7evenCloud (Synology File Station). Abgeglichen wird im Home-Ordner des angemeldeten
+   Nutzers („Eigene Dateien“) im Unterordner „7evenMix“. Zugangsdaten werden nur mit der Verschlüsselung des
+   Betriebssystems gespeichert (Windows: an das Benutzerkonto gebunden). */
+const { safeStorage } = require('electron');
+const D7 = { base: 'https://d7-cloud.de', entry: '/webapi/entry.cgi', root: '/home/7evenMix', sid: null, account: '', did: '', variant: 0, variantOk: false };
+const d7File = () => path.join(app.getPath('userData'), 'd7.json');
+function d7Load() { try { return JSON.parse(fs.readFileSync(d7File(), 'utf8')); } catch { return null; } }
+function d7Save(o) { try { if (o) fs.writeFileSync(d7File(), JSON.stringify(o)); else fs.rmSync(d7File(), { force: true }); } catch { } }
+function d7AuthMsg(c) {
+  return ({ 400: 'Benutzername oder Passwort falsch.', 401: 'Dieses Konto ist deaktiviert.', 402: 'Keine Berechtigung für dieses Konto – bitte den Administrator fragen.', 403: 'Bitte den 2-Faktor-Code eingeben.', 404: '2-Faktor-Code ist falsch.', 406: 'Die 2-Faktor-Anmeldung muss zuerst eingerichtet werden – bitte den Administrator fragen.', 407: 'Deine IP-Adresse wurde gesperrt (zu viele Fehlversuche).', 408: 'Passwort abgelaufen – bitte den Administrator fragen.', 409: 'Passwort abgelaufen – bitte den Administrator fragen.', 410: 'Passwort abgelaufen – bitte den Administrator fragen.' })[c] || d7ErrMsg(c);
+}
+function d7ErrMsg(c) {
+  return ({ 105: 'Keine Berechtigung in 7evenCloud.', 106: 'Sitzung abgelaufen.', 107: 'Sitzung wurde durch eine andere Anmeldung beendet.', 119: 'Sitzung ungültig.', 402: 'Der Server ist gerade ausgelastet.', 407: 'Keine Berechtigung für den Ordner „7evenMix“.', 408: 'Datei nicht gefunden.', 415: 'Dein Speicherkontingent in 7evenCloud ist aufgebraucht.', 416: 'In 7evenCloud ist kein Speicherplatz mehr frei.', 417: 'Lese- oder Schreibfehler in 7evenCloud.' })[c] || `Fehler in 7evenCloud (Code ${c}).`;
+}
+class D7Err extends Error { constructor(code, msg) { super(msg); this.code = code; } }
+const d7Expired = c => c === 106 || c === 107 || c === 119;
+async function d7Post(params, auth) {
+  const body = new URLSearchParams({ ...params, ...(D7.sid && !auth ? { _sid: D7.sid } : {}) }).toString();
+  let r; try { r = await net.fetch(D7.base + D7.entry, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': '7evenMIX' }, body }); }
+  catch (e) { throw new D7Err(-1, '7evenCloud ist nicht erreichbar – Internetverbindung prüfen.'); }
+  let j; try { j = await r.json(); } catch { throw new D7Err(-2, 'Unerwartete Antwort von 7evenCloud.'); }
+  if (j.success) return j.data || {};
+  let c = (j.error && j.error.code) || 100; const inner = j.error && j.error.errors; if (Array.isArray(inner) && inner[0] && inner[0].code) c = inner[0].code;
+  throw new D7Err(c, auth ? d7AuthMsg(c) : d7ErrMsg(c));
+}
+async function d7Login(account, password, otp) {
+  const p = { api: 'SYNO.API.Auth', version: '6', method: 'login', account, passwd: password, session: 'FileStation', format: 'sid' };
+  if (otp) Object.assign(p, { otp_code: otp, enable_device_token: 'yes', device_name: '7evenMIX' });
+  if (D7.did && account === D7.account) p.device_id = D7.did;
+  const d = await d7Post(p, true); if (!d.sid) throw new D7Err(-2, 'Anmeldung fehlgeschlagen.');
+  D7.sid = d.sid; D7.account = account; if (d.did) D7.did = d.did;
+  try { await d7Post({ api: 'SYNO.FileStation.CreateFolder', version: '2', method: 'create', folder_path: JSON.stringify(['/home']), name: JSON.stringify(['7evenMix']), force_parent: 'true' }); }
+  catch (e) { if (e.code !== 414 && e.code !== 1100) throw new D7Err(e.code, e.code === 408 || e.code === 407 ? 'Dein Home-Ordner („Eigene Dateien“) ist in 7evenCloud nicht verfügbar – bitte den Administrator fragen.' : e.message); }
+}
+async function d7Resume() { // gespeicherte Anmeldung wieder aufnehmen (z. B. nach Neustart oder abgelaufener Sitzung)
+  const s = d7Load(); if (!s || !s.pass || !safeStorage.isEncryptionAvailable()) return false;
+  D7.did = s.did || ''; D7.account = s.account;
+  try { await d7Login(s.account, safeStorage.decryptString(Buffer.from(s.pass, 'base64'))); return true; } catch (e) { mlog('7evenCloud', e.message); if (e.code === 400 || e.code === 401) d7Save({ account: s.account }); return false; }
+}
+async function d7Call(params) {
+  if (!D7.sid && !(await d7Resume())) throw new D7Err(119, 'Nicht bei 7evenCloud angemeldet.');
+  try { return await d7Post(params); }
+  catch (e) { if (!d7Expired(e.code)) throw e; D7.sid = null; if (!(await d7Resume())) throw new D7Err(119, 'Anmeldung bei 7evenCloud abgelaufen – bitte neu anmelden.'); return d7Post(params); }
+}
+function d7Path(rel) { const r = String(rel || ''); if (r.split('/').some(x => x === '..')) throw new D7Err(-3, 'Ungültiger Pfad'); return r ? D7.root + '/' + r : D7.root; }
+const d7Parent = p => p.slice(0, p.lastIndexOf('/'));
+async function d7Download(p) {
+  for (let i = 0; i < 3; i++) {
+    const v = (D7.variant + i) % 3, q = new URLSearchParams({ api: 'SYNO.FileStation.Download', version: '2', method: 'download', path: v < 2 ? JSON.stringify([p]) : p, mode: v === 0 ? JSON.stringify('open') : 'open', _sid: D7.sid || '' });
+    let r; try { r = await net.fetch(`${D7.base}${D7.entry}?${q}`, { headers: { 'User-Agent': '7evenMIX' } }); } catch { throw new D7Err(-1, '7evenCloud ist nicht erreichbar.'); }
+    const txt = await r.text(); let j = null; if (txt.startsWith('{"error"') || /^\{\s*"(error|success)"/.test(txt)) { try { j = JSON.parse(txt); } catch { } }
+    if (j && j.success === false) { let c = (j.error && j.error.code) || 100; const inner = j.error && j.error.errors; if (Array.isArray(inner) && inner[0] && inner[0].code) c = inner[0].code; if (d7Expired(c) || c === 408 || D7.variantOk) throw new D7Err(c, d7ErrMsg(c)); continue; } // anderes Parameter-Format probieren
+    if (!r.ok) throw new D7Err(-1, `7evenCloud antwortet mit HTTP ${r.status}.`);
+    D7.variant = v; D7.variantOk = true; return txt;
+  }
+  throw new D7Err(-2, 'Datei konnte nicht aus 7evenCloud geladen werden.');
+}
+async function d7Upload(p, text) {
+  const dir = d7Parent(p), name = p.slice(dir.length + 1), b = '----7evenMIX' + crypto.randomBytes(8).toString('hex');
+  const part = (k, v) => `--${b}\r\nContent-Disposition: form-data; name="${k}"\r\n\r\n${v}\r\n`;
+  const body = Buffer.concat([Buffer.from(part('path', dir) + part('create_parents', 'true') + part('overwrite', 'true') + `--${b}\r\nContent-Disposition: form-data; name="file"; filename="${name}"\r\nContent-Type: application/json\r\n\r\n`), Buffer.from(String(text), 'utf8'), Buffer.from(`\r\n--${b}--\r\n`)]);
+  const q = new URLSearchParams({ api: 'SYNO.FileStation.Upload', version: '2', method: 'upload', _sid: D7.sid || '' });
+  let r; try { r = await net.fetch(`${D7.base}${D7.entry}?${q}`, { method: 'POST', headers: { 'Content-Type': 'multipart/form-data; boundary=' + b, 'User-Agent': '7evenMIX' }, body }); } catch { throw new D7Err(-1, '7evenCloud ist nicht erreichbar.'); }
+  let j; try { j = await r.json(); } catch { throw new D7Err(-2, 'Unerwartete Antwort beim Hochladen.'); }
+  if (!j.success) { const c = (j.error && j.error.code) || 100; throw new D7Err(c, d7ErrMsg(c)); }
+}
+async function d7Retry(fn) { // Sitzung abgelaufen → einmal neu anmelden und wiederholen
+  if (!D7.sid && !(await d7Resume())) throw new D7Err(119, 'Nicht bei 7evenCloud angemeldet.');
+  try { return await fn(); } catch (e) { if (!d7Expired(e.code)) throw e; D7.sid = null; if (!(await d7Resume())) throw new D7Err(119, 'Anmeldung bei 7evenCloud abgelaufen – bitte neu anmelden.'); return fn(); }
+}
+ipcMain.handle('d7', async (_e, op, rel, data) => {
+  try {
+    if (op === 'status') { const s = d7Load(); return { account: D7.sid ? D7.account : (s && s.pass ? s.account : ''), online: !!D7.sid, saved: !!(s && s.pass), user: s ? s.account : '' }; }
+    if (op === 'login') {
+      const { account, password, otp, remember } = data || {}; await d7Login(String(account || '').trim(), String(password || ''), String(otp || '').trim());
+      const enc = remember && safeStorage.isEncryptionAvailable() ? safeStorage.encryptString(String(password)).toString('base64') : null;
+      d7Save({ account: D7.account, did: D7.did, ...(enc ? { pass: enc } : {}) }); return { ok: true, account: D7.account };
+    }
+    if (op === 'logout') { try { if (D7.sid) await d7Post({ api: 'SYNO.API.Auth', version: '6', method: 'logout', session: 'FileStation' }); } catch { } D7.sid = null; const s = d7Load(); d7Save(s ? { account: s.account } : null); return true; }
+    if (op === 'resume') return D7.sid ? true : await d7Resume();
+    const p = d7Path(rel);
+    if (op === 'read') { try { return await d7Retry(() => d7Download(p)); } catch (e) { if (e.code === 408) return null; throw e; } }
+    if (op === 'write') { await d7Retry(() => d7Upload(p, data)); return true; }
+    if (op === 'stat') { try { const d = await d7Call({ api: 'SYNO.FileStation.List', version: '2', method: 'getinfo', path: JSON.stringify([p]), additional: JSON.stringify(['time', 'size']) }); const f = d.files && d.files[0]; if (!f || f.code) return null; const a = f.additional || {}; return `${a.time ? a.time.mtime : ''}:${a.size}`; } catch (e) { if (e.code === 408) return null; throw e; } }
+    if (op === 'list') { try { const d = await d7Call({ api: 'SYNO.FileStation.List', version: '2', method: 'list', folder_path: p, limit: '2000' }); return (d.files || []).map(f => f.name); } catch (e) { if (e.code === 408) return []; throw e; } }
+    if (op === 'del') {
+      const st = await d7Call({ api: 'SYNO.FileStation.Delete', version: '2', method: 'start', path: JSON.stringify([p]), recursive: 'true' });
+      for (let i = 0; st.taskid && i < 40; i++) { await new Promise(r => setTimeout(r, 300)); const s = await d7Call({ api: 'SYNO.FileStation.Delete', version: '2', method: 'status', taskid: JSON.stringify(st.taskid) }); if (s.finished) break; }
+      return true;
+    }
+  } catch (e) { mlog('7evenCloud', `${op} ${rel || ''}: ${e.message}`); return { error: e.message || String(e), code: e.code }; }
+  return null;
+});
+
+/* ---------- Audiodateien abgleichen (Sync-Ordner und 7evenCloud) ----------
+   Dateien werden direkt von der Platte gestreamt – nie komplett in den Speicher geladen. Fortschritt geht als 'audio-prog' ans Fenster. */
+const https = require('https'), http = require('http');
+const aProg = (rel, done, total) => { if (win && !win.isDestroyed()) win.webContents.send('audio-prog', { rel, done, total }); };
+const trackName = n => String(n || 'Track').replace(/[\\/:*?"<>|\x00-\x1f]+/g, '_').replace(/^\.+/, '').slice(0, 180) || 'Track';
+async function uniqueDest(dir, name, size) { // vorhandene gleiche Datei wiederverwenden, sonst „Name (2).mp3“
+  await fs.promises.mkdir(dir, { recursive: true });
+  const ext = path.extname(name), base = name.slice(0, name.length - ext.length);
+  for (let i = 1; i < 1000; i++) { const p = path.join(dir, i === 1 ? name : `${base} (${i})${ext}`); try { const st = await fs.promises.stat(p); if (size && st.size === size) return { p, have: true }; } catch { return { p, have: false }; } }
+  return { p: path.join(dir, `${base} (${Date.now()})${ext}`), have: false };
+}
+function d7UploadFile(remote, local, rel) {
+  return new Promise(async (res, rej) => {
+    let size; try { size = (await fs.promises.stat(local)).size; } catch { return rej(new D7Err(-4, 'Datei auf diesem Computer nicht gefunden.')); }
+    const dir = d7Parent(remote), name = remote.slice(dir.length + 1), b = '----7evenMIX' + crypto.randomBytes(8).toString('hex');
+    const part = (k, v) => `--${b}\r\nContent-Disposition: form-data; name="${k}"\r\n\r\n${v}\r\n`;
+    const pre = Buffer.from(part('path', dir) + part('create_parents', 'true') + part('overwrite', 'true') + `--${b}\r\nContent-Disposition: form-data; name="file"; filename="${name}"\r\nContent-Type: application/octet-stream\r\n\r\n`, 'utf8'), post = Buffer.from(`\r\n--${b}--\r\n`);
+    const u = new URL(`${D7.base}${D7.entry}?${new URLSearchParams({ api: 'SYNO.FileStation.Upload', version: '2', method: 'upload', _sid: D7.sid || '' })}`);
+    const req = (u.protocol === 'https:' ? https : http).request(u, { method: 'POST', headers: { 'Content-Type': 'multipart/form-data; boundary=' + b, 'Content-Length': pre.length + size + post.length, 'User-Agent': '7evenMIX' } }, r => {
+      let d = ''; r.setEncoding('utf8'); r.on('data', c => d += c);
+      r.on('end', () => { let j; try { j = JSON.parse(d); } catch { return rej(new D7Err(-2, 'Unerwartete Antwort beim Hochladen.')); } if (j.success) return res(size); const c = (j.error && j.error.code) || 100; rej(new D7Err(c, d7ErrMsg(c))); });
+    });
+    req.on('error', () => rej(new D7Err(-1, '7evenCloud ist nicht erreichbar.')));
+    req.write(pre); const rs = fs.createReadStream(local); let sent = 0, last = 0;
+    rs.on('data', c => { sent += c.length; const now = Date.now(); if (now - last > 250) { last = now; aProg(rel, sent, size); } if (!req.write(c)) { rs.pause(); req.once('drain', () => rs.resume()); } });
+    rs.on('end', () => { aProg(rel, size, size); req.end(post); });
+    rs.on('error', () => { req.destroy(); rej(new D7Err(-4, 'Datei konnte nicht gelesen werden.')); });
+  });
+}
+function d7DownloadFile(remote, tmp, rel) {
+  const tryV = v => new Promise((res, rej) => {
+    const u = new URL(`${D7.base}${D7.entry}?${new URLSearchParams({ api: 'SYNO.FileStation.Download', version: '2', method: 'download', path: v < 2 ? JSON.stringify([remote]) : remote, mode: v === 0 ? JSON.stringify('download') : 'download', _sid: D7.sid || '' })}`);
+    (u.protocol === 'https:' ? https : http).get(u, { headers: { 'User-Agent': '7evenMIX' } }, r => {
+      const total = +r.headers['content-length'] || 0, ct = String(r.headers['content-type'] || '');
+      if (/json/.test(ct) || r.statusCode !== 200) { let d = ''; r.setEncoding('utf8'); r.on('data', c => { if (d.length < 8192) d += c; }); r.on('end', () => { let c = -2; try { const j = JSON.parse(d); c = (j.error && ((j.error.errors && j.error.errors[0] && j.error.errors[0].code) || j.error.code)) || 100; } catch { } rej(new D7Err(c, r.statusCode !== 200 ? `7evenCloud antwortet mit HTTP ${r.statusCode}.` : d7ErrMsg(c))); }); return; }
+      const ws = fs.createWriteStream(tmp); let got = 0, last = 0;
+      r.on('data', c => { got += c.length; const now = Date.now(); if (now - last > 250) { last = now; aProg(rel, got, total); } });
+      r.pipe(ws); ws.on('finish', () => { aProg(rel, got, total || got); res(got); }); ws.on('error', () => rej(new D7Err(-4, 'Datei konnte auf diesem Computer nicht gespeichert werden.'))); r.on('error', () => rej(new D7Err(-1, 'Download abgebrochen.')));
+    }).on('error', () => rej(new D7Err(-1, '7evenCloud ist nicht erreichbar.')));
+  });
+  return (async () => { let last; for (let i = 0; i < 3; i++) { const v = (D7.variant + i) % 3; try { const n = await tryV(v); D7.variant = v; D7.variantOk = true; return n; } catch (e) { last = e; if (d7Expired(e.code) || e.code === 408 || e.code === -1 || e.code === -4 || D7.variantOk) throw e; } } throw last; })();
+}
+ipcMain.handle('audio', async (_e, op, mode, dir, rel, local, size) => {
+  try {
+    if (op === 'musicdir') return path.join(app.getPath('music'), '7evenMIX');
+    if (op === 'up') {
+      if (mode === 'cloud7') { await d7Retry(() => d7UploadFile(d7Path(rel), local, rel)); return true; }
+      const p = syncPath(dir, rel); await fs.promises.mkdir(path.dirname(p), { recursive: true }); const tmp = p + '.' + process.pid + '.tmp';
+      await fs.promises.copyFile(local, tmp); await fs.promises.rename(tmp, p); return true;
+    }
+    if (op === 'down') { // local = Zielordner, rel = Pfad in der Cloud; Rückgabe = Pfad der Datei auf diesem Computer
+      const { p, have } = await uniqueDest(local, trackName(rel.split('/').pop()), size); if (have) return p;
+      const tmp = p + '.7mix-download';
+      try { if (mode === 'cloud7') await d7Retry(() => d7DownloadFile(d7Path(rel), tmp, rel)); else { const src = syncPath(dir, rel); if (!fs.existsSync(src)) throw new D7Err(408, 'Datei ist im Sync-Ordner noch nicht angekommen.'); await fs.promises.copyFile(src, tmp); } await fs.promises.rename(tmp, p); }
+      catch (e) { try { fs.rmSync(tmp, { force: true }); } catch { } throw e; }
+      return p;
+    }
+  } catch (e) { mlog('Audio', `${op} ${rel || ''}: ${e.message}`); return { error: e.message || String(e), code: e.code }; }
+  return null;
+});
+
+/* ---------- Anwendung zurücksetzen: alle Daten und Einstellungen löschen und neu starten ---------- */
+ipcMain.handle('reset-app', async () => {
+  try { await session.defaultSession.clearStorageData(); await session.defaultSession.clearCache(); } catch (e) { mlog('Zurücksetzen', e.message); }
+  for (const f of ['revoked.json', 'd7.json']) { try { fs.rmSync(path.join(app.getPath('userData'), f), { force: true }); } catch { } }
+  D7.sid = null; app.relaunch(); app.exit(0); return true;
+});
+
+/* ---------- Sync-Ordner ----------
+   7evenMIX legt im gewählten Ordner einen Unterordner „7evenMIX-Sync“ an und schreibt dort seinen Stand als JSON-Dateien.
+   Den Abgleich zwischen den Computern übernimmt der Cloud-Client (Dropbox, OneDrive, Google Drive, Nextcloud …). */
+const SYNC_SUB = '7evenMIX-Sync';
+function syncPath(dir, rel) {
+  if (typeof dir !== 'string' || !path.isAbsolute(dir)) throw new Error('Ungültiger Sync-Ordner');
+  const base = path.join(dir, SYNC_SUB), p = path.resolve(base, String(rel || '.'));
+  if (p !== base && !p.startsWith(base + path.sep)) throw new Error('Pfad außerhalb des Sync-Ordners');
+  return p;
+}
+ipcMain.handle('sync', async (_e, op, dir, rel, data) => {
+  try {
+    if (op === 'host') return os.hostname();
+    if (op === 'ok') return typeof dir === 'string' && fs.existsSync(dir) && fs.statSync(dir).isDirectory();
+    if (op === 'resolve') return syncResolve(rel || [], data || []);
+    const p = syncPath(dir, rel);
+    if (op === 'read') return fs.existsSync(p) ? await fs.promises.readFile(p, 'utf8') : null;
+    if (op === 'stat') { try { return (await fs.promises.stat(p)).mtimeMs; } catch { return null; } }
+    if (op === 'list') { try { return await fs.promises.readdir(p); } catch { return []; } }
+    if (op === 'del') { try { await fs.promises.rm(p, { recursive: true, force: true }); } catch { } return true; }
+    if (op === 'write') { // erst in eine Temp-Datei, dann umbenennen – der Cloud-Client sieht nie eine halbe Datei
+      await fs.promises.mkdir(path.dirname(p), { recursive: true });
+      const tmp = p + '.' + process.pid + '.tmp'; await fs.promises.writeFile(tmp, String(data)); await fs.promises.rename(tmp, p); return true;
+    }
+  } catch (e) { mlog('Sync', e && e.message || e); return { error: String(e && e.message || e) }; }
+  return null;
+});
+// Audiodatei auf diesem Computer finden: gleicher Pfad, sonst unter einem der Musikordner mit möglichst langem gleichem Pfad-Ende
+function syncResolve(paths, roots) {
+  return paths.map(p => {
+    if (!p) return null; if (fs.existsSync(p)) return p;
+    const seg = String(p).split(/[\\/]+/).filter(Boolean);
+    for (const r of roots) for (let k = seg.length - 1; k >= 1; k--) { const c = path.join(r, ...seg.slice(-k)); if (fs.existsSync(c)) return c; }
+    return null;
+  });
+}
 const { execFile } = require('child_process');
 const MLOG = [];
 function mlog(k, m) { MLOG.push({ t: new Date().toISOString(), k, m: String(m).slice(0, 2000) }); if (MLOG.length > 200) MLOG.shift(); }
