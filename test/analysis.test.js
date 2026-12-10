@@ -167,3 +167,38 @@ test('Lauter Bass genau auf dem Offbeat: Raster bleibt auf der Kick', () => {
   let err = ((r.t0 - t0) % P + P) % P; if (err > P / 2) err -= P;
   assert.ok(Math.abs(err) < 0.01, `Grid-Abweichung ${(err * 1000).toFixed(1)} ms`);
 });
+
+test('Flex-Grid: Sprung 150 → 160 BPM nach Break und zurück (mit Versatz) wird erkannt', () => {
+  // 150 BPM, 16 Takte Break ohne Kick, dann 160 BPM mit neuer Phase, wieder Break, zurück auf 150
+  const sr = 44100, beats = []; let t = 0.25;
+  const plan = [[150, 256, true], [150, 32, false], [160, 128, true], [160, 32, false], [150, 192, true]];
+  for (const [bpm, n, kick] of plan) { for (let i = 0; i < n; i++) { if (kick) beats.push(t); t += 60 / bpm; } if (!kick) t += 0.11; }
+  const n = Math.ceil((t + 2) * sr), L = new Float32Array(n);
+  for (const bt of beats) { const s = Math.floor(bt * sr); for (let i = 0; i < 0.3 * sr && s + i < n; i++) { const x = i / sr; L[s + i] += Math.sin(2 * Math.PI * (50 * x + 120 * (1 - Math.exp(-x * 25)) / 25)) * Math.exp(-x * 8) * 0.8; } }
+  let seed = 5; const rnd = () => ((seed = seed * 16807 % 2147483647) / 2147483647) * 2 - 1;
+  for (let i = 0; i < n; i++) L[i] += rnd() * 0.01;
+  const r = analyze([L, L], sr, { bpmLo: 140, bpmHi: 220 });
+  assert.ok(r.gm && r.gm.length >= 2, 'kein Flex-Grid erkannt');
+  const g = r.gm, bt = b => { let i = 0; while (i < g.length - 2 && b > g[i + 1].b) i++; const a = g[i], c = g[i + 1]; return a.t + (b - a.b) * (c.t - a.t) / (c.b - a.b); };
+  // jede echte Kick muss auf einer Schlaglinie liegen
+  const ba = s => { let i = 0; while (i < g.length - 2 && s > g[i + 1].t) i++; const a = g[i], c = g[i + 1]; return a.b + (s - a.t) * (c.b - a.b) / (c.t - a.t); };
+  let mx = 0; for (const k of beats) { const b = Math.round(ba(k)); mx = Math.max(mx, Math.abs(bt(b) - k)); }
+  assert.ok(mx < 0.006, `max. Abweichung ${(mx * 1000).toFixed(1)} ms`);
+});
+
+test('Flex-Grid: gleiches Tempo, Kick nach dem Break 25 ms später – Versatz wird im Break ausgeglichen', () => {
+  const sr = 44100, P = 60 / 150, beats = []; let t = 0.3;
+  for (let i = 0; i < 192; i++) { beats.push(t); t += P; }
+  t += 32 * P + 0.025; // 8 Takte Break ohne Kick, danach versetzt
+  for (let i = 0; i < 256; i++) { beats.push(t); t += P; }
+  const n = Math.ceil((t + 2) * sr), L = new Float32Array(n);
+  for (const bt of beats) { const s = Math.floor(bt * sr); for (let i = 0; i < 0.3 * sr && s + i < n; i++) { const x = i / sr; L[s + i] += Math.sin(2 * Math.PI * (50 * x + 120 * (1 - Math.exp(-x * 25)) / 25)) * Math.exp(-x * 8) * 0.8; } }
+  let seed = 7; const rnd = () => ((seed = seed * 16807 % 2147483647) / 2147483647) * 2 - 1;
+  for (let i = 0; i < n; i++) L[i] += rnd() * 0.01;
+  const r = analyze([L, L], sr, { bpmLo: 140, bpmHi: 220 });
+  assert.ok(r.gm && r.gm.length >= 2, 'Versatz nicht erkannt');
+  const g = r.gm, bt = b => { let i = 0; while (i < g.length - 2 && b > g[i + 1].b) i++; const a = g[i], c = g[i + 1]; return a.t + (b - a.b) * (c.t - a.t) / (c.b - a.b); };
+  const ba = s => { let i = 0; while (i < g.length - 2 && s > g[i + 1].t) i++; const a = g[i], c = g[i + 1]; return a.b + (s - a.t) * (c.b - a.b) / (c.t - a.t); };
+  let mx = 0; for (const k of beats) mx = Math.max(mx, Math.abs(bt(Math.round(ba(k))) - k));
+  assert.ok(mx < 0.006, `max. Abweichung ${(mx * 1000).toFixed(1)} ms`);
+});

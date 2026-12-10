@@ -78,6 +78,7 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .btag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:rgba(155,92,255,.18);color:#c9a6ff;font-size:11px;font-weight:700;letter-spacing:.04em;vertical-align:2px;text-transform:uppercase}
 .sync .row{gap:8px;align-items:center;margin:6px 0}.sy-path{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px ui-monospace,Consolas,monospace;color:#cfcfcf;background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .sy-stat{flex:1;font-size:13.5px;color:var(--mute)}.sy-stat.bad{color:var(--bad)}.sy-h{margin:14px 0 4px;font-size:13px;font-weight:600;color:#ddd}
+.plist{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}.pg{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:8px 0 2px}.prow{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}.prow .pn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -101,7 +102,11 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .btn .ic{vertical-align:-3px}.btn:has(.ic){display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .gear{margin-left:8px;background:var(--p2);border:1px solid var(--line);border-radius:10px;width:40px;height:40px;display:grid;place-items:center;color:#ddd;cursor:pointer;flex:none}
 .gear:hover{border-color:var(--acc);color:#fff}
-.sset{width:min(640px,100%)!important}.sset section{border-top:1px solid var(--line);padding:12px 0}.sset section:first-of-type{border-top:0}
+.sset{width:min(900px,100%)!important;height:min(780px,calc(100vh - 40px));max-height:none!important;display:flex;flex-direction:column}.sgrid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;min-height:0;flex:1 1 0}.sgrid .spane{max-height:none!important;min-height:0}.snav{display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line);padding-right:12px}.snav button{text-align:left;background:none;border:0;border-radius:8px;padding:9px 12px;color:var(--mute);font:600 14px var(--body,inherit);cursor:pointer}.snav button:hover{background:var(--p2);color:#ddd}.snav button.on{background:var(--p2);color:#fff;box-shadow:inset 3px 0 0 var(--acc)}.spane{overflow:auto;padding-right:6px}.sset section[hidden]{display:none!important}.sset section.pfirst{border-top:0;padding-top:0}.dg-i b{color:#fff}.dg-i.warn,.dg-i.fail{color:inherit}
+.dg-prog{display:flex;flex-direction:column;gap:6px;margin-top:10px}.dg-prog .bar{height:6px;border-radius:3px;background:var(--p2);overflow:hidden}.dg-prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff3ea5,#7b5cff,#3aa8ff);transition:width .3s}.dg-prog span{font-size:13px;color:var(--mute)}
+.dg-sum{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;font-weight:600}.dg-sum span{font-weight:400;font-size:12.5px;color:var(--mute)}.dg-sum.ok{background:rgba(61,220,132,.12);color:#7ff0b0}.dg-sum.warn{background:rgba(255,181,71,.12);color:#ffd08a}.dg-sum.fail{background:rgba(255,90,95,.12);color:#ff9a9d}
+.dg-g{margin:12px 0 4px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}.dg-i{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.dg-i div{display:flex;flex-direction:column;font-size:13.5px;min-width:0}.dg-i span{color:#cfcfcf}.dg-i em{font-style:normal;font-size:12.5px;color:var(--mute);margin-top:2px}.dg-b{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}.dg-i.ok .dg-b{background:rgba(61,220,132,.18);color:#3ddc84}.dg-i.warn .dg-b{background:rgba(255,181,71,.18);color:#ffb547}.dg-i.fail .dg-b{background:rgba(255,90,95,.18);color:#ff5a5f}.dg-i.info .dg-b{background:var(--p2);color:var(--mute)}
+@media(max-width:760px){.sgrid{grid-template-columns:1fr;height:auto}.snav{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:0 0 8px}}.sset section{border-top:1px solid var(--line);padding:12px 0}.sset section:first-of-type{border-top:0}
 .sset h4{margin:0 0 8px;font:600 15px var(--head)}.sset .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.sset .row>label:first-child{min-width:130px;color:var(--mute);font-size:13px}
 .sset select,.sset input[type=number]{min-height:36px}.betaw{background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.4);color:#ffd08a;border-radius:8px;padding:8px 10px;font-size:13px}
 .nav a i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--p3);font-size:12px;margin-right:6px;color:#ddd}
@@ -112,6 +117,8 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .wiz p{margin:0;color:var(--mute);font-size:14px;flex:1 1 300px}
 .wiz .acts{display:flex;gap:8px;margin-left:auto}
 .wiz.mxw{max-width:none;padding:12px max(1.6vw,12px) 0}
+.fxbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;min-width:0;padding:9px 12px;border:1px solid #ffb547;border-radius:10px;background:rgba(255,181,71,.09)}.fxbox .fxh{font-weight:800;color:#ffb547;letter-spacing:.02em;margin-right:4px}.fxbox .fxc{border:1px solid rgba(255,181,71,.55);background:rgba(255,181,71,.14);color:#ffd59a;border-radius:6px;padding:2px 8px;font:inherit;font-size:12px;cursor:pointer}.fxbox .fxc:hover{background:rgba(255,181,71,.28)}.fxbox .btn{margin-left:auto}.fxt{color:#ffb547;font-weight:800}
+.rrng{display:inline-flex;align-items:center;gap:6px;border:1px solid #2ee6d6;color:#2ee6d6;background:rgba(46,230,214,.1);border-radius:6px;padding:2px 4px 2px 8px;font-size:12px;font-weight:700;white-space:nowrap}.rrng[hidden]{display:none}.rrng button{background:none;border:0;color:#2ee6d6;cursor:pointer;font-size:12px;padding:0 4px;line-height:1}.rrng button:hover{color:#fff}
 .ptag{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;color:#111;white-space:nowrap}
 .chk{color:var(--mid);font-weight:700}
 </style>
@@ -123,7 +130,7 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
       <b class="rlab">Mix rendern</b>
       <select id="rFmt" aria-label="Format"><option value="mp3-320">MP3 320 kbit/s</option><option value="mp3-256">MP3 256 kbit/s</option><option value="mp3-192">MP3 192 kbit/s</option><option value="wav">WAV 16 Bit</option></select>
       <label class="sm mute">Master <select id="rGain" title="Master-Pegel"><option value="0">0 dB</option><option value="-1">−1 dB</option><option value="-2" selected>−2 dB</option><option value="-3">−3 dB</option></select></label>
-      <button class="btn pri sm" id="rGo">Rendern</button>
+      <span class="rrng" id="rRng" hidden><span id="rRngT"></span><button id="rRngX" title="Bereich aufheben – dann wird der ganze Mix gerendert" aria-label="Bereich aufheben">✕</button></span><button class="btn pri sm" id="rGo">Rendern</button>
       <div class="prog"><i id="rProg"></i></div><span class="sm mute" id="rStat"></span>
       <button class="btn sm" id="rDl" hidden>Herunterladen</button><button class="btn sm" id="rShow" hidden>Im Ordner zeigen</button><button class="btn sm" id="tlDl" title="Tracklist als .txt speichern">Tracklist</button>
     </div>
@@ -428,6 +435,9 @@ const NATIVE = window.native || null; // Desktop-Brücke (Windows/Linux)
 /* ---------- Schritt-Protokoll für den Fehlerbericht ----------
    Merkt sich die letzten Aktionen, Meldungen und Fehler (auch über einen Neustart hinweg, damit Abstürze nachvollziehbar bleiben). */
 const SLOG = (() => { try { return JSON.parse(localStorage.getItem('7m-log') || '[]'); } catch { return []; } })();
+// Ältere Versionen haben eingegebene Passwörter mitgeschrieben – solche Einträge beim Start unkenntlich machen
+for (const e of SLOG) if (e && typeof e.m === 'string' && /^(d7Pass|d7Otp|sLicKey|[\w-]*pass[\w-]*|[\w-]*otp[\w-]*): /i.test(e.m)) e.m = e.m.replace(/: .*/, ' geändert');
+try { localStorage.setItem('7m-log', JSON.stringify(SLOG)); } catch { }
 let slogT = 0;
 function slog(k, m) {
   SLOG.push({ t: new Date().toISOString(), k, m: String(m == null ? '' : m).replace(/\s+/g, ' ').trim().slice(0, 1500) }); if (SLOG.length > 400) SLOG.splice(0, SLOG.length - 400);
@@ -443,6 +453,7 @@ document.addEventListener('click', e => {
   slog('Klick', (n || b.id || b.tagName.toLowerCase()) + (b.id ? ` #${b.id}` : '') + (b.matches('tr[data-t]') ? ' (Track-Zeile)' : ''));
 }, true);
 document.addEventListener('change', e => { const x = e.target; if (!x || !x.matches) return; const id = x.id || x.name || x.tagName.toLowerCase();
+  if (x.type === 'password' || /pass|otp|key/i.test(id)) { slog('Eingabe', `${id} geändert`); return; } // Passwörter, Codes und Keys niemals protokollieren
   slog('Eingabe', x.type === 'file' ? `${id}: ${x.files ? x.files.length : 0} Datei(en)` : x.type === 'checkbox' || x.type === 'radio' ? `${id}: ${x.checked ? 'an' : 'aus'}${x.value && x.type === 'radio' ? ' ' + x.value : ''}` : x.tagName === 'SELECT' ? `${id}: ${x.selectedOptions[0] ? x.selectedOptions[0].textContent : x.value}` : x.type === 'text' || x.tagName === 'TEXTAREA' ? `${id} geändert` : `${id}: ${x.value}`); }, true);
 window.addEventListener('hashchange', () => slog('Ansicht', location.hash || '#start'));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -591,7 +602,7 @@ async function syncNow(manual) {
   if (PB.on && !manual) { scheduleSync(15000); return; } // während der Wiedergabe nichts unter den Füßen wegziehen
   SY.busy = true; syncUi();
   try {
-    if (syncMode() === 'cloud7') { if (!(await NATIVE.d7('resume'))) throw new Error('Nicht bei 7evenCloud angemeldet – bitte in den Einstellungen unter „Sync“ anmelden.'); }
+    if (syncMode() === 'cloud7') { if (!(await NATIVE.d7('resume'))) throw new Error('Nicht bei 7evenCloud angemeldet – bitte in den Einstellungen unter „Cloud Backup“ anmelden.'); }
     else if (!(await NATIVE.sync('ok', S.set.syncDir))) throw new Error('Sync-Ordner nicht erreichbar – ist das Laufwerk verbunden?');
     if (!SY.host) SY.host = (await NATIVE.sync('host')) || 'PC';
     const txt = await sio('read', 'index.json'); let idx = { format: SYNC_FMT, recs: {} };
@@ -724,6 +735,141 @@ async function syncRestore(name) {
   await DB.put('kv', { id: 'presets', v: S.presets }); saveMixes(); renderFolders(); route();
   slog('Sync', 'Schnappschuss wiederhergestellt: ' + name); toast('Schnappschuss wiederhergestellt'); scheduleSync(500);
 }
+/* ---------- Diagnosetest: Selbsttest von Computer, Audio und Wiedergabe-Leistung ----------
+   Misst, statt nur Daten zu sammeln: Echtzeit-Faktoren von Dekodierung, Analyse, Keylock und Mix-Berechnung,
+   Gleichmäßigkeit des Audio-Takts unter Last und Bildaufbau. Ergebnis als Liste mit Bewertung und exportierbarem Bericht. */
+const DG = { run: false, res: null, step: '', pct: 0 };
+const dgSleep = ms => new Promise(r => setTimeout(r, ms));
+const pctl = (a, q) => { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(s.length * q))]; };
+function dgSignal(sec, sr) { // synthetischer Hardstyle-Loop mit 150 BPM: Kick, Offbeat-Hihat, Bass
+  const n = Math.round(sec * sr), L = new Float32Array(n), R = new Float32Array(n), P = 60 / 150;
+  for (let b = 0; b * P < sec; b++) {
+    const k0 = Math.round(b * P * sr);
+    for (let i = 0; i < 0.22 * sr && k0 + i < n; i++) { const t = i / sr, f = 50 + 180 * Math.exp(-t * 28), v = Math.sin(2 * Math.PI * f * t) * Math.exp(-t * 9) * 0.9 + (i < 60 ? (Math.random() * 2 - 1) * 0.5 : 0); L[k0 + i] += v; R[k0 + i] += v; }
+    const h0 = Math.round((b + 0.5) * P * sr);
+    for (let i = 0; i < 0.04 * sr && h0 + i < n; i++) { const v = (Math.random() * 2 - 1) * Math.exp(-i / sr * 90) * 0.25; L[h0 + i] += v; R[h0 + i] += v * 0.8; }
+    for (let i = Math.round(0.25 * P * sr); i < P * sr && k0 + i < n; i++) { const t = i / sr, v = Math.sin(2 * Math.PI * 55 * t) * 0.25 * Math.min(1, (P - t) * 20); L[k0 + i] += v; R[k0 + i] += v; }
+  }
+  return [L, R];
+}
+function dgWav(chs, sr) { // 16-Bit-WAV für den Dekodiertest
+  const n = chs[0].length, b = new ArrayBuffer(44 + n * 4), v = new DataView(b), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 4, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 4, true);
+  for (let i = 0, o = 44; i < n; i++, o += 4) { v.setInt16(o, Math.max(-1, Math.min(1, chs[0][i] * 0.7)) * 32767, true); v.setInt16(o + 2, Math.max(-1, Math.min(1, chs[1][i] * 0.7)) * 32767, true); }
+  return b;
+}
+// Audio-Takt beobachten: läuft die Zeit der Audioausgabe gleichmäßig mit? Stockt sie, fehlen Daten → hörbares Knacksen.
+async function dgClock(ctx, ms) {
+  const st = []; let lc = ctx.currentTime, lp = performance.now(); const t0 = lp;
+  while (performance.now() - t0 < ms) { await dgSleep(100); const c = ctx.currentTime, p = performance.now(); const exp = (p - lp) / 1000; if (exp > 0.05) st.push((c - lc) / exp); lc = c; lp = p; }
+  const stalls = st.filter(r => r < 0.6).length; return { stalls, n: st.length, min: st.length ? Math.min(...st) : 1 };
+}
+function dgFrames(ms, draw) { return new Promise(res => { const d = []; let last = performance.now(); const t0 = last; const f = () => { const now = performance.now(); d.push(now - last); last = now; if (draw) draw(); if (now - t0 < ms) requestAnimationFrame(f); else res(d.slice(1)); }; requestAnimationFrame(f); }); }
+async function runDiag(onStep) {
+  const items = [], add = (g, n, st, v, h) => items.push({ g, n, st, v, h: h || '' }), step = (s, p) => { DG.step = s; DG.pct = p; onStep && onStep(); };
+  const t0 = performance.now(); try { stop(); } catch { } try { $('#aud').pause(); } catch { }
+  // 1) Computer
+  step('Computer prüfen …', 0.03); let di = null; if (NATIVE && NATIVE.diag) { try { di = await NATIVE.diag(); } catch { } }
+  const cores = (di && di.system && di.system.kerne) || navigator.hardwareConcurrency || 0;
+  add('Computer', 'Prozessor', cores >= 4 ? 'ok' : 'warn', `${di && di.system ? di.system.cpu + ' · ' : ''}${cores} Threads`, cores >= 4 ? '' : 'Wenige Rechenkerne: Analyse und Keylock laufen langsamer, während der Wiedergabe lieber nichts analysieren.');
+  if (di && di.system) { const fr = di.system.ramFreiGB, tot = di.system.ramGB; add('Computer', 'Arbeitsspeicher', fr >= 1.5 ? 'ok' : fr >= 0.7 ? 'warn' : 'fail', `${tot} GB, frei ${fr} GB`, fr >= 1.5 ? '' : 'Wenig freier Arbeitsspeicher – andere Programme schließen, sonst kann die Wiedergabe stocken.'); add('Computer', 'System', 'info', `${di.system.version || di.system.plattform} · läuft seit ${di.system.betriebszeitStd} h`); }
+  if (di && di.grafik) { const hw = /gpu_compositing=enabled/.test(JSON.stringify(di.grafik.status)) || (di.grafik.status && di.grafik.status.gpu_compositing === 'enabled'); add('Computer', 'Grafikbeschleunigung', hw ? 'ok' : 'warn', hw ? 'aktiv' : 'aus', hw ? '' : 'Ohne Grafikbeschleunigung zeichnet der Prozessor die Wellenformen – Grafiktreiber aktualisieren.'); }
+  // 2) Speicher
+  step('Speicher prüfen …', 0.08);
+  try { const big = 'x'.repeat(200000), a = performance.now(); await DB.put('kv', { id: 'diagtest', v: big }); const r = await DB.get('kv', 'diagtest'); await DB.del('kv', 'diagtest'); const ms = performance.now() - a;
+    add('Speicher', 'Datenbank lesen/schreiben', r && r.v === big ? (ms < 400 ? 'ok' : 'warn') : 'fail', r && r.v === big ? `${Math.round(ms)} ms für 200 KB` : 'Daten kamen nicht unverändert zurück', ms < 400 ? '' : 'Datenträger reagiert langsam.'); }
+  catch (e) { add('Speicher', 'Datenbank lesen/schreiben', 'fail', e.message || String(e), 'Die Bibliothek kann nicht gespeichert werden.'); }
+  try { const e = await navigator.storage.estimate(); const p = e.quota ? e.usage / e.quota : 0; add('Speicher', 'Belegung', p < 0.8 ? 'ok' : 'warn', `${(e.usage / 1048576).toFixed(0)} MB von ${(e.quota / 1073741824).toFixed(0)} GB`, p < 0.8 ? '' : 'Der Speicher für 7evenMIX ist fast voll.'); } catch { }
+  // 3) Bibliothek
+  step('Bibliothek prüfen …', 0.13);
+  const ana = S.tracks.filter(t => t.bpm).length, err = S.tracks.filter(t => t.status === 'Fehler');
+  add('Bibliothek', 'Tracks', err.length ? 'warn' : 'ok', `${S.tracks.length} Tracks, ${ana} analysiert${err.length ? `, ${err.length} mit Fehler` : ''}`, err.length ? 'Fehlerhafte Tracks: ' + err.slice(0, 5).map(t => t.title).join(', ') : '');
+  if (NATIVE && NATIVE.sync) { const ts = S.tracks.filter(t => t.path); try { const r = await NATIVE.sync('resolve', null, ts.map(t => t.path), []); const miss = ts.filter((t, i) => !r[i]);
+    add('Bibliothek', 'Audiodateien erreichbar', miss.length ? 'warn' : 'ok', `${ts.length - miss.length} von ${ts.length}`, miss.length ? `Nicht gefunden: ${miss.slice(0, 6).map(t => t.title).join(', ')}${miss.length > 6 ? ' …' : ''}. Laufwerk verbunden? Sonst Musikordner unter „Cloud Backup“ eintragen.` : ''); } catch { } }
+  // 4) Audio-Ausgabe
+  step('Audio-Ausgabe prüfen …', 0.2);
+  let actx = null;
+  try {
+    const devs = await outDevices(), cur = setv('outDev'), found = !cur || devs.some(d => d.deviceId === cur);
+    add('Audio', 'Ausgabegerät', found ? 'ok' : 'warn', found ? (cur ? (devs.find(d => d.deviceId === cur) || {}).label || 'gewählt' : 'Systemstandard') : 'gewähltes Gerät nicht angeschlossen', found ? '' : 'Es wird der Systemstandard benutzt. Gerät anschließen oder in „Sound & Wiedergabe“ neu wählen.');
+    actx = new AudioContext({ latencyHint: setv('latHint') }); if (cur && found && actx.setSinkId) { try { await actx.setSinkId(cur); } catch { } }
+    const g = actx.createGain(); g.gain.value = 0; const o = actx.createOscillator(); o.connect(g).connect(actx.destination); o.start(); await actx.resume(); await dgSleep(400);
+    add('Audio', 'Audio-Ausgabe', actx.state === 'running' ? 'ok' : 'fail', `${actx.sampleRate} Hz · Puffer ${(actx.baseLatency * 1000).toFixed(0)} ms · Ausgabe ${((actx.outputLatency || 0) * 1000).toFixed(0)} ms`, actx.state === 'running' ? '' : 'Die Audioausgabe startet nicht – ist ein anderes Programm im Exklusivmodus?');
+    if (actx.sampleRate !== 44100 && actx.sampleRate !== 48000) add('Audio', 'Abtastrate', 'warn', actx.sampleRate + ' Hz', 'Ungewöhnliche Abtastrate – in den Windows-Soundeinstellungen 44,1 oder 48 kHz wählen.');
+    step('Audio-Takt im Ruhezustand messen …', 0.26); const c = await dgClock(actx, 2500);
+    add('Audio', 'Audio-Takt (Ruhe)', c.stalls ? 'warn' : 'ok', c.stalls ? `${c.stalls} Stocker in 2,5 s` : 'gleichmäßig', c.stalls ? 'Die Audioausgabe stockt schon ohne Last – Treiber des Audiogeräts prüfen oder „Latenz / Puffer“ auf „Hoch – stabil“ stellen.' : '');
+  } catch (e) { add('Audio', 'Audio-Ausgabe', 'fail', e.message || String(e)); }
+  // 5) Dekodierung
+  step('Testsignal erzeugen …', 0.32); const sr = 44100, sig = dgSignal(30, sr);
+  step('Dekodierung messen …', 0.36);
+  try { const a = performance.now(); const b = await decodeCtx().decodeAudioData(dgWav(sig, sr)); const s = (performance.now() - a) / 1000, rt = b.duration / Math.max(s, 0.001);
+    add('Leistung', 'Audio dekodieren', rt > 40 ? 'ok' : rt > 10 ? 'warn' : 'fail', `${rt.toFixed(0)}× Echtzeit`, rt > 40 ? '' : 'Dekodieren ist langsam – große WAV/FLAC-Dateien brauchen beim Laden länger.'); } catch (e) { add('Leistung', 'Audio dekodieren', 'fail', e.message || String(e)); }
+  // 6) Analyse
+  step('Analyse messen …', 0.42); let wave = null;
+  try { const a = performance.now(); const r = await wcall({ chs: sig.map(c => c.slice()), sr, opt: { bpmLo: setv('bpmLo'), bpmHi: setv('bpmHi') } }); const s = (performance.now() - a) / 1000, rt = 30 / s; wave = r.wave;
+    const okB = r.bpm && Math.abs(r.bpm - 150) < 0.6;
+    add('Leistung', 'Analyse', okB ? (rt > 3 ? 'ok' : 'warn') : 'fail', `${rt.toFixed(1)}× Echtzeit · erkannt ${r.bpm ? r.bpm.toFixed(2) : '–'} BPM (erwartet 150)`, !okB ? 'Das Tempo des Testsignals wurde falsch erkannt – bitte Bericht schicken.' : rt > 3 ? '' : 'Analyse langsam – große Bibliotheken brauchen entsprechend Zeit.'); }
+  catch (e) { add('Leistung', 'Analyse', 'fail', e.message || String(e)); }
+  // 7) Keylock / Zeitdehnung
+  step('Keylock messen …', 0.52); let klRt = 0;
+  try { const a = performance.now(); await wcall({ type: 'stretch', chs: sig.map(c => c.subarray(0, sr * 20).slice()), rate: 1.034 }); const s = (performance.now() - a) / 1000; klRt = 20 / s;
+    add('Leistung', 'Keylock (Tempo ohne Tonhöhe)', klRt > 6 ? 'ok' : klRt > 2 ? 'warn' : 'fail', `${klRt.toFixed(1)}× Echtzeit`, klRt > 6 ? '' : klRt > 2 ? 'Knapp: Bei vielen schnellen Übergängen kann der nächste Track spät fertig werden.' : 'Zu langsam für flüssige Wiedergabe mit Keylock – Keylock ausschalten oder Tempo „pro Track“ nutzen.'); }
+  catch (e) { add('Leistung', 'Keylock', 'fail', e.message || String(e)); }
+  // 8) Mix-Berechnung mit EQ, Filtern, Automation und Echo
+  step('Mix-Berechnung messen …', 0.6);
+  try {
+    const oc = new OfflineAudioContext(2, sr * 30, sr), buf = oc.createBuffer(2, sig[0].length, sr); buf.copyToChannel(sig[0], 0); buf.copyToChannel(sig[1], 1);
+    for (let k = 0; k < 2; k++) { const s = oc.createBufferSource(); s.buffer = buf; let node = s;
+      for (const [type, f] of [['lowshelf', 120], ['peaking', 300], ['peaking', 1500], ['highshelf', 6000], ['highpass', 30], ['lowpass', 18000]]) { const bq = oc.createBiquadFilter(); bq.type = type; bq.frequency.value = f; bq.gain.setValueAtTime(0, 0); bq.gain.linearRampToValueAtTime(k ? -12 : 0, 30); node.connect(bq); node = bq; }
+      const gn = oc.createGain(); gn.gain.setValueCurveAtTime(new Float32Array([k ? 0 : 1, 0.5, k ? 1 : 0]), 0, 30); node.connect(gn); const d = oc.createDelay(1); d.delayTime.value = 0.2; const fb = oc.createGain(); fb.gain.value = 0.4; gn.connect(d); d.connect(fb).connect(d); d.connect(oc.destination); gn.connect(oc.destination); s.start(); }
+    const a = performance.now(); await oc.startRendering(); const s2 = (performance.now() - a) / 1000, rt = 30 / s2;
+    add('Leistung', 'Mix-Berechnung (EQ, Filter, Echo)', rt > 15 ? 'ok' : rt > 5 ? 'warn' : 'fail', `${rt.toFixed(0)}× Echtzeit`, rt > 15 ? '' : 'Der Rechner hat wenig Reserve für Übergänge mit vielen Effekten.');
+  } catch (e) { add('Leistung', 'Mix-Berechnung', 'fail', e.message || String(e)); }
+  // 9) Bildaufbau
+  step('Bildaufbau messen …', 0.68);
+  const cv = document.createElement('canvas'); cv.width = Math.min(2400, innerWidth * (devicePixelRatio || 1)); cv.height = 320; const g2 = cv.getContext('2d');
+  const fake = wave ? { id: 'diag', wave, dur: 30 } : null; let ph = 0;
+  const draw = () => { if (!fake) return; g2.clearRect(0, 0, cv.width, cv.height); ph += 0.02; const W = cv.width; for (let k = 0; k < 2; k++) drawWave(g2, fake, 0, W, 80 + k * 160, 70, px => (ph + px / W * 10) % 30); g2.getImageData(0, 0, 1, 1); };
+  const fr = await dgFrames(2500, draw), p95 = pctl(fr, 0.95), long = fr.filter(x => x > 50).length;
+  add('Leistung', 'Bildaufbau (Wellenform)', p95 < 25 && long < 2 ? 'ok' : p95 < 40 ? 'warn' : 'fail', `${(1000 / pctl(fr, 0.5)).toFixed(0)} Bilder/s · 95 % der Bilder unter ${p95.toFixed(0)} ms · ${long} Hänger`, p95 < 25 && long < 2 ? '' : 'Die Anzeige ruckelt – andere Programme schließen, Grafiktreiber aktualisieren.');
+  // 10) Stresstest: Wiedergabe + Bildaufbau + Keylock gleichzeitig
+  step('Stresstest: Wiedergabe unter Last …', 0.76);
+  if (actx && actx.state === 'running') {
+    try {
+      const b = actx.createBuffer(2, sig[0].length, sr); b.copyToChannel(sig[0], 0); b.copyToChannel(sig[1], 1);
+      const mute = actx.createGain(); mute.gain.value = 0; mute.connect(actx.destination);
+      for (let k = 0; k < 2; k++) { const s = actx.createBufferSource(); s.buffer = b; s.loop = true; let node = s; for (const f of [120, 500, 2500, 8000]) { const bq = actx.createBiquadFilter(); bq.type = 'peaking'; bq.frequency.value = f; bq.gain.value = 3; node.connect(bq); node = bq; } node.connect(mute); s.start(); }
+      const job = wcall({ type: 'stretch', chs: sig.map(c => c.subarray(0, sr * 12).slice()), rate: 1.02 }).catch(() => { });
+      const [c, f2] = await Promise.all([dgClock(actx, 4000), dgFrames(4000, draw)]); await job;
+      const p95s = pctl(f2, 0.95);
+      add('Stresstest', 'Audio-Takt unter Last', c.stalls === 0 ? 'ok' : c.stalls <= 1 ? 'warn' : 'fail', c.stalls ? `${c.stalls} Stocker in 4 s` : 'gleichmäßig, keine Stocker', c.stalls === 0 ? '' : '„Latenz / Puffer“ auf „Hoch – stabil“ stellen; während der Wiedergabe nicht analysieren lassen.');
+      add('Stresstest', 'Bildaufbau unter Last', p95s < 33 ? 'ok' : p95s < 60 ? 'warn' : 'fail', `95 % der Bilder unter ${p95s.toFixed(0)} ms`, p95s < 33 ? '' : 'Unter Last ruckelt die Anzeige – der Ton ist davon nicht betroffen, solange der Audio-Takt gleichmäßig bleibt.');
+    } catch (e) { add('Stresstest', 'Wiedergabe unter Last', 'fail', e.message || String(e)); }
+  } else add('Stresstest', 'Wiedergabe unter Last', 'fail', 'übersprungen – Audioausgabe läuft nicht');
+  try { actx && actx.close(); } catch { }
+  // 11) Cloud
+  if (syncOn()) { step('Cloud-Verbindung messen …', 0.9);
+    try { const ms = []; for (let i = 0; i < 3; i++) { const a = performance.now(); await sio('stat', 'index.json'); ms.push(performance.now() - a); } const m = ms.reduce((a, b) => a + b, 0) / ms.length;
+      add('Cloud Backup', syncMode() === 'cloud7' ? '7evenCloud erreichbar' : 'Sync-Ordner erreichbar', m < 1500 ? 'ok' : 'warn', `Antwortzeit ${Math.round(m)} ms${SY.at ? ' · zuletzt abgeglichen ' + new Date(SY.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : ''}`, m < 1500 ? '' : 'Langsame Verbindung – der Abgleich dauert länger.'); }
+    catch (e) { add('Cloud Backup', syncMode() === 'cloud7' ? '7evenCloud erreichbar' : 'Sync-Ordner erreichbar', 'fail', e.message || String(e)); } }
+  // 12) Fehler in letzter Zeit
+  const day = Date.now() - 864e5, errs = SLOG.filter(e => /Fehler/.test(e.k) && Date.parse(e.t) > day);
+  add('Protokoll', 'Fehler in den letzten 24 h', errs.length ? 'warn' : 'ok', errs.length ? `${errs.length}` : 'keine', errs.length ? 'Zuletzt: ' + errs.slice(-2).map(e => e.m.slice(0, 120)).join(' | ') : '');
+  step('Fertig', 1);
+  const res = { at: new Date(), dur: (performance.now() - t0) / 1000, items, ver: S.ver || (di && di.app && di.app.version) || '', di };
+  slog('Diagnose', `Diagnosetest: ${items.filter(i => i.st === 'fail').length} Fehler, ${items.filter(i => i.st === 'warn').length} Hinweise`);
+  return res;
+}
+function diagText(r) {
+  const L = [], sym = { ok: '[ OK ]', warn: '[ !! ]', fail: '[FEHL]', info: '[INFO]' }, d = r.at, z = n => String(n).padStart(2, '0');
+  const f = r.items.filter(i => i.st === 'fail').length, w = r.items.filter(i => i.st === 'warn').length;
+  L.push('7evenMIX – Diagnosebericht', `Erstellt: ${d.toLocaleString('de-DE')} · Dauer ${r.dur.toFixed(0)} s · Version ${r.ver || '–'}${NATIVE ? ' · ' + (NATIVE.platform === 'linux' ? 'Linux' : 'Windows') : ''}`, '');
+  L.push('Ergebnis: ' + (f ? `${f} Problem(e), ${w} Hinweis(e)` : w ? `${w} Hinweis(e), sonst alles in Ordnung` : 'Alles in Ordnung'), '');
+  let g = ''; for (const i of r.items) { if (i.g !== g) { g = i.g; L.push('', `=== ${g} ${'='.repeat(Math.max(3, 60 - g.length))}`); } L.push(`${sym[i.st]} ${i.n}: ${i.v}`); if (i.h) L.push(`       → ${i.h}`); }
+  const tips = [...new Set(r.items.filter(i => i.h && i.st !== 'ok').map(i => i.h))]; if (tips.length) { L.push('', '=== Empfehlungen ' + '='.repeat(44)); tips.forEach((t, k) => L.push(`${k + 1}. ${t}`)); }
+  L.push('', '=== Einstellungen ' + '='.repeat(43)); ['latHint', 'latMs', 'outDev', 'autoAna'].forEach(k => L.push(`${k}: ${JSON.stringify(setv(k))}`));
+  L.push('', 'Ende des Berichts.'); return L.join('\r\n');
+}
 /* ---------- Funktionen freischalten (Keys, geprüft im Hauptprozess, siehe main.js) ----------
    Jeder Key schaltet einzelne Funktionen frei; mehrere Keys ergänzen sich. Freigeschaltete Funktionen kann der Nutzer
    selbst ausschalten (S.set.featOff). Wird eine Funktion später allgemein verfügbar, hier einfach aus FEATS nehmen. */
@@ -749,36 +895,39 @@ async function licLoad(fresh) {
   bad.forEach(l => slog('Freischaltung', `Key-Nr. ${l.data ? l.data.i : '?'}: ${l.reason}`));
   if (lost.length) toast(`Nicht mehr freigeschaltet: ${lost.map(f => FEATS[f].n).join(', ')} – ein Key ist abgelaufen oder wurde gesperrt.`);
 }
+let SPG = 'gen'; const SPANE_Y = {};
 async function showSettings() {
   const host = $('#dlgHost'), devs = await outDevices(), cur = setv('outDev');
   let d7s = null; if (featOn('cloud7') && NATIVE && NATIVE.d7) { try { d7s = await NATIVE.d7('status'); } catch { } }
   let ver = S.ver || ''; if (!ver && NATIVE) { try { ver = await NATIVE.version(); } catch { } }
-  host.innerHTML = `<div class="dlg"><div class="sset"><h3 style="font-weight:500;font-size:20px;margin-bottom:6px">Einstellungen</h3><div class="list" style="margin:0">
-    <section><h4>Analyse</h4>
+  const pages = [['gen', 'Allgemeines'], ['snd', 'Sound & Wiedergabe'], ['pre', 'Eigene Presets'], ...(featOn('sync') ? [['sync', 'Cloud Backup']] : []), ['sys', 'System & Diagnose']];
+  if (!pages.some(p => p[0] === SPG)) SPG = 'gen';
+  host.innerHTML = `<div class="dlg"><div class="sset"><h3 style="font-weight:500;font-size:20px;margin-bottom:10px">Einstellungen</h3><div class="sgrid"><nav class="snav" role="tablist" aria-label="Bereiche">${pages.map(([k, n]) => `<button type="button" role="tab" data-spg="${k}" class="${k === SPG ? 'on' : ''}" aria-selected="${k === SPG}">${esc(n)}</button>`).join('')}</nav><div class="list spane" style="margin:0">
+    <section data-pg="gen"><h4>Analyse</h4>
       <div class="row"><label class="sw"><input type="checkbox" id="sAuto" ${setv('autoAna') ? 'checked' : ''}>Neue Tracks automatisch analysieren</label></div>
       <p class="hint" style="margin:0 0 4px">Ausgeschaltet werden neue Tracks nur hinzugefügt. Die Analyse startest du dann selbst über „Playlist analysieren“ oder in den Track-Details.</p>
     </section>
-    <section><h4>Wiedergabe</h4>
+    <section data-pg="snd"><h4>Wiedergabe</h4>
       <div class="row"><label for="sDev">Ausgabegerät</label><select id="sDev" style="flex:1"><option value="">Systemstandard</option>${devs.filter(d => d.deviceId && d.deviceId !== 'default').map((d, i) => `<option value="${esc(d.deviceId)}" ${d.deviceId === cur ? 'selected' : ''}>${esc(d.label || 'Ausgabegerät ' + (i + 1))}</option>`).join('')}</select></div>
       <div class="row"><label for="sHint">Latenz / Puffer</label><select id="sHint">${[['interactive', 'Niedrig – schnelle Reaktion'], ['balanced', 'Ausgewogen'], ['playback', 'Hoch – stabil auf schwächeren PCs']].map(([v, n]) => `<option value="${v}" ${setv('latHint') === v ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
       <div class="row"><label for="sLat">Ausgleich</label><input type="number" id="sLat" step="5" min="-300" max="300" value="${setv('latMs')}" style="width:100px"><span class="hint">ms – verschiebt die Abspielposition auf der Zeitleiste, falls sie dem Ton voraus- oder hinterherläuft (z. B. bei Bluetooth).</span></div>
     </section>
-    <section><h4>Speicherort für Mixe</h4>
+    <section data-pg="gen"><h4>Speicherort für Mixe</h4>
       <div class="row"><label><input type="radio" name="sSave" value="ask" ${setv('saveMode') === 'ask' ? 'checked' : ''}> Jedes Mal fragen</label></div>
       <div class="row"><label><input type="radio" name="sSave" value="dir" ${setv('saveMode') === 'dir' ? 'checked' : ''}> Immer in diesen Ordner</label><span class="sm" id="sDirTxt" style="overflow-wrap:anywhere;flex:1">${esc(setv('saveDir') || 'noch kein Ordner gewählt')}</span><button class="btn sm" id="sDirPick" ${NATIVE && NATIVE.pickFolder ? '' : 'disabled'}>Ordner wählen …</button></div>
       <div class="hint">Gilt für gerenderte Mixe und Tracklisten. Vorhandene Dateien werden nie überschrieben – es wird dann „(2)“ angehängt.</div>
     </section>
-    <section><h4>Podcast</h4>
+    <section data-pg="gen"><h4>Podcast</h4>
       <div class="row"><label class="sw"><input type="checkbox" id="sPod" ${setv('podcast') ? 'checked' : ''}>Podcast-Funktionen anzeigen</label></div>
       <div class="hint">Intro und Outro für jeden Mix sowie eine Sprachspur mit automatischem Absenken der Musik (Ducking). Im Mix-Editor erscheint dann der Reiter „Podcast“.</div>
     </section>
-    <section class="feat"><h4>Funktionen freischalten</h4>
+    <section class="feat" data-pg="gen"><h4>Funktionen freischalten</h4>
       <p class="hint" style="margin:0 0 8px">Mit einem Key schaltest du zusätzliche Funktionen frei. Freigeschaltete Funktionen kannst du jederzeit selbst ein- und ausschalten.</p>
       ${LICS.length ? `<div class="keys">${LICS.map((l, i) => `<div class="kcard${l.ok ? '' : ' bad'}"><div class="kh"><div class="kt"><b>Key-Nr. ${esc(l.data ? l.data.i : '–')}</b><span>${l.ok ? `für ${esc(l.data.n || '–')} · ${l.data.x ? 'gültig bis ' + fmtDate(l.data.x) : 'unbegrenzt gültig'}` : esc(licMsg(l))}</span></div><button class="btn sm" data-kdel="${i}">Entfernen</button></div>${featsOf(l.data).length ? `<div class="kf">${featsOf(l.data).map(f => `<span class="chip">${esc(FEATS[f].n)}</span>`).join('')}</div>` : ''}</div>`).join('')}</div>` : ''}
       <div class="lic"><label for="sLicKey">Key hinzufügen</label><textarea id="sLicKey" rows="2" spellcheck="false" placeholder="7MIX-…"></textarea><div class="lic-row"><span class="lic-err" id="sLicErr"></span><button class="btn pri" id="sLicGo">Freischalten</button></div></div>
       ${Object.keys(FEATS).filter(featHas).length ? `<h5 class="sy-h">Freigeschaltete Funktionen</h5>${Object.keys(FEATS).filter(featHas).map(f => { const nd = FEATS[f].needs; return `<div class="frow"><label class="sw"><input type="checkbox" data-feat="${f}" ${(S.set.featOff || {})[f] ? '' : 'checked'}>${esc(FEATS[f].n)}</label><div class="hint">${esc(FEATS[f].d)}${nd && !featHas(nd) ? ` Braucht zusätzlich „${esc(FEATS[nd].n)}“.` : nd && !featOn(nd) ? ` Wirkt nur, wenn „${esc(FEATS[nd].n)}“ eingeschaltet ist.` : ''}</div></div>`; }).join('')}` : ''}
     </section>
-    ${featOn('sync') ? `<section class="sync"><h4>Sync</h4>
+    ${featOn('sync') ? `<section class="sync" data-pg="sync"><h4>Cloud Backup</h4>
       <p class="hint" style="margin:0 0 8px">Hält Tracks samt Analyse und Korrekturen, Playlists, Mixe, Presets und Einstellungen auf allen deinen Computern gleich${setv('syncAudio') ? ' – auf Wunsch auch die Audiodateien selbst' : '. Audiodateien werden nicht kopiert'}.</p>
       ${featOn('cloud7') ? `<div class="seg" role="radiogroup"><label><input type="radio" name="syMode" value="folder" ${syncMode() === 'folder' ? 'checked' : ''}><span>Cloud-Ordner</span></label><label><input type="radio" name="syMode" value="cloud7" ${syncMode() === 'cloud7' ? 'checked' : ''}><span>7evenCloud</span></label></div>` : ''}
       ${syncMode() === 'cloud7' ? (d7s && d7s.account && S.set.d7On ? `<div class="row sy-dir"><span class="sy-path">Angemeldet als <b>${esc(d7s.account)}</b> · Eigene Dateien › 7evenMix</span><button class="btn sm" id="d7Out">Abmelden</button></div>`
@@ -798,22 +947,45 @@ async function showSettings() {
       <div class="row"><button class="btn sm" id="syRootAdd">+ Musikordner</button></div>
       ${syncOn() ? `<h5 class="sy-h">Schnappschüsse</h5><p class="hint" style="margin:0 0 6px">Vor jeder Übernahme von einem anderen Computer wird der bisherige Stand gesichert (die letzten 20).</p><div class="row"><select id="sySnap" style="flex:1;min-width:0"><option value="">Wird geladen …</option></select><button class="btn sm" id="syRestore" disabled>Wiederherstellen</button></div>` : ''}
     </section>` : ''}
-    <section><h4>Presets exportieren</h4>
-      <div class="row" style="display:flex;gap:10px;align-items:center"><button class="btn" id="sPreExp"${S.presets.length ? '' : ' disabled'}>Eigene Presets exportieren</button><span class="hint" style="margin:0">${S.presets.length ? `${S.presets.length} eigene${S.presets.length === 1 ? 's Preset' : ' Presets'}: ${S.presets.map(p => '„' + esc(p.name) + '“').join(', ')}` : 'Noch keine eigenen Presets – im Übergang unter „Feinabstimmung → Als Preset“ sichern.'}</span></div>
-      <div class="hint">Speichert alle eigenen Übergangs-Presets mit Kurven, Modi, Echo und Länge als JSON-Datei – zum Beispiel, um sie an den Entwickler zu schicken, damit sie als feste Vorgabe in 7evenMIX aufgenommen werden.</div>
+    <section class="pres" data-pg="pre"><h4>Eigene Presets</h4>
+      ${S.presets.length ? `<div class="plist">${GENRES.map(g => { const ps = S.presets.filter(p => pGenre(p) === g.k); return ps.length ? `<div class="pg">${esc(g.n)}</div>${ps.map(p => `<div class="prow"><span class="pn">${esc(p.name)}</span><span class="hint" style="margin:0">${p.bars ? p.bars + ' Takte' : ''}</span><button class="btn sm" data-pexp="${p.id}">Exportieren</button><button class="btn sm" data-pdel2="${p.id}" title="Preset löschen">Löschen</button></div>`).join('')}` : ''; }).join('')}</div>` : '<div class="hint">Noch keine eigenen Presets. Stell einen Übergang ein und sichere ihn unter „Feinabstimmung → Als Preset“.</div>'}
+      <div class="row" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="sPreImp">Importieren …</button><button class="btn" id="sPreExp"${S.presets.length ? '' : ' disabled'}>Alle exportieren</button><input type="file" id="sPreFile" accept=".json,application/json" multiple hidden></div>
+      <div class="hint">Presets werden als JSON-Datei mit Kurven, Modi, Echo, Länge und Genre gespeichert – zum Weitergeben, Sichern oder um sie an den Entwickler zu schicken. Beim Importieren werden bereits vorhandene Presets übersprungen.</div>
     </section>
-    <section><h4>Fehlerbericht</h4>
+    <section data-pg="sys" class="diag"><h4>Diagnosetest</h4>
+      <div class="hint" style="margin-bottom:8px">Prüft deinen Computer und misst in etwa 15 Sekunden, wie viel Reserve er für 7evenMIX hat: Audio-Ausgabe, Dekodierung, Analyse, Keylock, Mix-Berechnung, Bildaufbau und ein kurzer Stresstest der Wiedergabe unter Last. Dabei ist nichts zu hören.</div>
+      <div class="row"><button class="btn pri" id="dgGo">Diagnosetest starten</button><button class="btn" id="dgExp" ${DG.res ? '' : 'disabled'}>Bericht exportieren</button></div>
+      <div id="dgOut"></div>
+    </section>
+    <section data-pg="sys"><h4>Fehlerbericht</h4>
       <textarea id="sRepTxt" rows="3" placeholder="Was ist passiert? Was hast du kurz davor gemacht? (optional)" style="width:100%;resize:vertical;font:inherit;padding:8px 10px;background:var(--p2);color:#fff;border:1px solid var(--line);border-radius:8px"></textarea>
       <label style="margin-top:10px;gap:8px;align-items:center;display:flex;cursor:pointer"><input type="checkbox" id="sRepOne"${lastFixed() || trk(S.sel) ? '' : ' disabled'}> Nur letzten Track protokollieren <span class="hint" style="margin:0">${lastFixed() ? `– zuletzt korrigiert: „${esc(lastFixed().title || lastFixed().file)}“` : trk(S.sel) ? `– noch keine Korrektur, es wird der ausgewählte Track „${esc(trk(S.sel).title || trk(S.sel).file)}“ verwendet` : '– noch kein Track korrigiert'}</span></label>
       <div class="row" style="margin-top:8px"><button class="btn" id="sRep">Fehlerbericht exportieren</button></div>
       <div class="hint">Speichert eine Textdatei mit Version, Computer, Grafik, Audio-Geräten und -Treibern, deiner Bibliothek (nur Namen und Werte, keine Audiodateien), dem aktuellen Mix und deinen letzten Schritten. Dein Benutzerordner wird dabei unkenntlich gemacht. Mit dem Häkchen entsteht ein kurzer Bericht nur zum zuletzt korrigierten Track – mit Analyse- und korrigierten Werten. Hänge am besten die Audiodatei mit an.</div>
     </section>
-    <section><h4>Anwendung zurücksetzen</h4>
+    <section data-pg="sys"><h4>Anwendung zurücksetzen</h4>
       <div class="hint" style="margin-bottom:8px">Setzt 7evenMIX auf den Stand einer frischen Installation zurück: Bibliothek mit allen Analysen, Playlists, Mixe, Presets, Keys, Einstellungen und die 7evenCloud-Anmeldung werden auf diesem Computer gelöscht. Deine Audiodateien, gespeicherte Mixe auf der Festplatte und die Daten im Sync-Ordner bzw. in 7evenCloud bleiben erhalten.</div>
       <button class="btn" id="sReset">Anwendung zurücksetzen …</button>
     </section>
-    <section class="sm mute" style="text-align:center">7evenMIX ${esc(ver)}${NATIVE ? ' für ' + (NATIVE.platform === 'linux' ? 'Linux' : 'Windows') : ''}<br>Entwickelt von <b style="color:#ddd">Digital7even</b> · Open Source unter der MIT-Lizenz<br><a href="#" data-ext-url="https://github.com/digital7even/7even-mix" style="color:#c9a7ff">github.com/digital7even/7even-mix</a></section>
-  </div><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn pri" id="sClose">Fertig</button></div></div></div>`;
+    <section data-pg="sys" class="sm mute" style="text-align:center">7evenMIX ${esc(ver)}${NATIVE ? ' für ' + (NATIVE.platform === 'linux' ? 'Linux' : 'Windows') : ''}<br>Entwickelt von <b style="color:#ddd">Digital7even</b> · Open Source unter der MIT-Lizenz<br><a href="#" data-ext-url="https://github.com/digital7even/7even-mix" style="color:#c9a7ff">github.com/digital7even/7even-mix</a></section>
+  </div></div><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn pri" id="sClose">Fertig</button></div></div></div>`;
+  { const show = () => { let first = true; host.querySelectorAll('.spane > section').forEach(x => { x.hidden = x.dataset.pg !== SPG; x.classList.toggle('pfirst', !x.hidden && first); if (!x.hidden) first = false; }); host.querySelectorAll('[data-spg]').forEach(b => { b.classList.toggle('on', b.dataset.spg === SPG); b.setAttribute('aria-selected', b.dataset.spg === SPG); }); const pn = host.querySelector('.spane'); if (pn) pn.scrollTop = 0; };
+    host.querySelectorAll('[data-spg]').forEach(b => b.onclick = () => { SPG = b.dataset.spg; show(); }); show();
+    const pn = host.querySelector('.spane'); if (pn && SPANE_Y[SPG]) pn.scrollTop = SPANE_Y[SPG]; if (pn) pn.onscroll = () => { SPANE_Y[SPG] = pn.scrollTop; }; }
+  { const out = host.querySelector('#dgOut'), go = host.querySelector('#dgGo'), ex = host.querySelector('#dgExp');
+    const paint = () => { if (!out.isConnected) return;
+      if (DG.run) { out.innerHTML = `<div class="dg-prog"><div class="bar"><i style="width:${Math.round(DG.pct * 100)}%"></i></div><span>${esc(DG.step)}</span></div>`; return; }
+      if (!DG.res) { out.innerHTML = ''; return; }
+      const it = DG.res.items, f = it.filter(i => i.st === 'fail').length, w = it.filter(i => i.st === 'warn').length; let g = '';
+      out.innerHTML = `<div class="dg-sum ${f ? 'fail' : w ? 'warn' : 'ok'}">${f ? `${f} Problem${f > 1 ? 'e' : ''} gefunden` : w ? `${w} Hinweis${w > 1 ? 'e' : ''} – sonst alles in Ordnung` : 'Alles in Ordnung'}<span>${DG.res.at.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · ${DG.res.dur.toFixed(0)} s</span></div>
+        <div class="dg-list">${it.map(i => { const h = i.g !== g ? `<div class="dg-g">${esc(i.g)}</div>` : ''; g = i.g; return h + `<div class="dg-i ${i.st}"><span class="dg-b">${i.st === 'ok' ? '✓' : i.st === 'warn' ? '!' : i.st === 'fail' ? '✕' : 'i'}</span><div><b>${esc(i.n)}</b><span>${esc(i.v)}</span>${i.h ? `<em>${esc(i.h)}</em>` : ''}</div></div>`; }).join('')}</div>`; };
+    paint();
+    go.onclick = async () => { if (DG.run) return; DG.run = true; go.disabled = true; ex.disabled = true; go.textContent = 'Läuft …'; paint();
+      try { DG.res = await runDiag(paint); } catch (e) { toast('Diagnosetest abgebrochen: ' + (e.message || e)); }
+      DG.run = false; if (go.isConnected) { go.disabled = false; go.textContent = 'Erneut testen'; ex.disabled = !DG.res; } paint(); };
+    ex.onclick = () => { if (!DG.res) return; const d = DG.res.at, z = n => String(n).padStart(2, '0'); saveReport(`7evenMIX-Diagnose-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}-${z(d.getMinutes())}.txt`, diagText(DG.res), 'text/plain', 'Diagnosebericht gespeichert'); };
+    if (DG.run) { go.disabled = true; ex.disabled = true; go.textContent = 'Läuft …'; }
+  }
   const close = () => { host.innerHTML = ''; saveMixes(); };
   host.querySelector('#sClose').onclick = close;
   // Nur schließen, wenn Drücken UND Loslassen auf dem dunklen Hintergrund passieren – sonst schließt z. B. Text markieren im Fehlerbericht das Fenster
@@ -826,6 +998,10 @@ async function showSettings() {
   host.querySelector('#sDirPick').onclick = pickDir;
   host.querySelector('#sPod').onchange = e => { S.set.podcast = e.target.checked; saveMixes(); if (!S.set.podcast && S.tab === 'pod') S.tab = 'trans'; podTabs(); if (curView === 'mix') renderMix(); };
   host.querySelector('#sPreExp').onclick = () => exportPresets();
+  host.querySelectorAll('[data-pexp]').forEach(b => b.onclick = () => exportPresets([presetById(b.dataset.pexp)]));
+  host.querySelectorAll('[data-pdel2]').forEach(b => b.onclick = () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Wirklich löschen?'; return; } delPreset(b.dataset.pdel2); showSettings(); });
+  host.querySelector('#sPreImp').onclick = () => host.querySelector('#sPreFile').click();
+  host.querySelector('#sPreFile').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) { await importPresets(fs); showSettings(); } };
   host.querySelector('#sRep').onclick = async e => { const b = e.target; b.disabled = true; b.textContent = 'Wird erstellt …'; try { await exportReport(host.querySelector('#sRepTxt').value, host.querySelector('#sRepOne').checked); S.repDraft = ''; } catch (err) { console.error(err); toast('Fehlerbericht konnte nicht erstellt werden'); } b.disabled = false; b.textContent = 'Fehlerbericht exportieren'; };
   /* Funktionen freischalten: Keys hinzufügen/entfernen, Funktionen ein/aus */
   { const err = host.querySelector('#sLicErr'), ta = host.querySelector('#sLicKey');
@@ -968,12 +1144,33 @@ async function exportReport(note, one) {
     return saveReport(`7evenMIX-Fehlerbericht-${safe}-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}.txt`, txt); }
   return exportFull(note);
 }
-async function exportPresets() {
-  if (!S.presets.length) return toast('Noch keine eigenen Presets');
-  const d = new Date(), p = n => String(n).padStart(2, '0');
-  const data = { app: '7evenMIX', type: 'presets', version: S.ver || '', exported: d.toISOString(), presets: S.presets.map(x => clone(x)) };
-  slog('Export', `${S.presets.length} Presets exportiert`);
-  await saveReport(`7evenMIX-Presets-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.json`, JSON.stringify(data, null, 2), 'application/json', 'Presets gespeichert');
+async function exportPresets(list) {
+  list = (list || S.presets).filter(Boolean); if (!list.length) return toast('Noch keine eigenen Presets');
+  const d = new Date(), p = n => String(n).padStart(2, '0'), one = list.length === 1 && list !== S.presets;
+  const data = { app: '7evenMIX', type: 'presets', version: S.ver || '', exported: d.toISOString(), presets: list.map(x => { const c = clone(x); c.genre = pGenre(x); return c; }) };
+  const name = one ? `7evenMIX-Preset-${list[0].name.replace(/[\\/:*?"<>|]+/g, '_').slice(0, 60)}.json` : `7evenMIX-Presets-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.json`;
+  slog('Export', one ? `Preset „${list[0].name}“ exportiert` : `${list.length} Presets exportiert`);
+  await saveReport(name, JSON.stringify(data, null, 2), 'application/json', one ? `Preset „${list[0].name}“ gespeichert` : 'Presets gespeichert');
+}
+// Presets aus JSON-Dateien übernehmen (eigene Exporte, einzelne Presets oder Listen). Gleiche Presets werden übersprungen.
+async function importPresets(files) {
+  const sig = p => JSON.stringify([p.modes, p.lanes, p.fx || null, p.bars || null]);
+  const have = new Set(S.presets.map(sig)); let add = 0, dup = 0, bad = 0;
+  for (const f of files) {
+    let j; try { j = JSON.parse(await f.text()); } catch { bad++; continue; }
+    const list = Array.isArray(j) ? j : Array.isArray(j.presets) ? j.presets : j.preset ? [j.preset] : j.lanes ? [j] : [];
+    if (!list.length) { bad++; continue; }
+    for (const x of list) {
+      if (!x || typeof x !== 'object' || !x.lanes || !x.modes || !x.name) { bad++; continue; }
+      const p = { id: 'u-' + uid(), name: String(x.name).slice(0, 60), genre: GENRES.some(g => g.k === x.genre) ? x.genre : 'std', modes: clone(x.modes), lanes: clone(x.lanes), fx: clone(x.fx || {}), bars: x.bars };
+      if (have.has(sig(p))) { dup++; continue; }
+      let n = p.name, k = 2; while (S.presets.some(q => q.name === n)) n = `${p.name} (${k++})`; p.name = n;
+      S.presets.push(p); have.add(sig(p)); add++;
+    }
+  }
+  if (add) { DB.put('kv', { id: 'presets', v: S.presets }); renderMix(); }
+  slog('Import', `Presets: ${add} übernommen, ${dup} schon vorhanden, ${bad} ungültig`);
+  toast(add || dup ? `${add === 1 ? '1 Preset' : add + ' Presets'} importiert${dup ? ` · ${dup} schon vorhanden` : ''}${bad ? ` · ${bad} ungültig` : ''}` : 'In dieser Datei wurden keine Presets gefunden.');
 }
 async function saveReport(name, txt, mime = 'text/plain', msg = 'Fehlerbericht gespeichert') {
   const u8 = new TextEncoder().encode(txt);
@@ -1013,7 +1210,7 @@ async function readAudio(id) {
   const rec = await DB.get('blobs', id); if (!rec) throw new Error('Audiodatei fehlt');
   return rec.data.arrayBuffer();
 }
-const ANA_V = 7; // Stand der Analyse; bei älteren Ergebnissen wird beim Start gefragt, ob neu analysiert werden soll
+const ANA_V = 8; // Stand der Analyse; bei älteren Ergebnissen wird beim Start gefragt, ob neu analysiert werden soll
 const queue = []; let qRun = false; const partsOnly = new Set(), qDone = [];
 // Leiste beim Überfahren der Analyse-Anzeige: welcher Track gerade läuft und welche noch warten
 function askReanalyse(full, kept) {
@@ -1171,7 +1368,7 @@ function renderTable() {
     <td><input type="checkbox" data-pick="${t.id}" ${S.picks.has(t.id) ? 'checked' : ''} aria-label="wählen"></td>
     <td class="r mute" style="cursor:grab" title="Ziehen, um die Reihenfolge zu ändern">${rows.indexOf(t) + 1}</td>
     <td class="ti">${esc(t.title)}<span class="ar">${esc(t.artist || t.file)}</span></td>
-    <td class="r" ${t.gm ? 'title="Flex-Grid: Tempo ändert sich im Track"' : ''}>${t.bpm ? (t.gm ? '~' : '') + t.bpm.toFixed(2) : '–'}</td>
+    <td class="r" ${t.gm ? 'title="Flex-Grid: Tempo ändert sich im Track"' : ''}>${t.bpm ? (t.gm ? '<span class="fxt">~</span>' : '') + t.bpm.toFixed(2) : '–'}</td>
     <td class="r">${t.key != null ? `<span class="key" style="background:${keyCol(t)}" title="${esc(keyName(t))} · Open Key ${openKey(t)}">${camS(t)}</span>` : '–'}</td>
     <td class="r">${t.dur ? fmtT(t.dur) : '–'}</td>
     <td>${t.energy ? `<span class="ebar"><i style="width:${t.energy * 10}%"></i></span>${t.energy.toFixed(1)}` : '–'}</td>
@@ -1198,18 +1395,18 @@ function renderInsp() {
   <div class="stats istats">
     <div><b>${t.bpm ? t.bpm.toFixed(2) : '–'}</b><span>BPM${t.bpmA && Math.abs(t.bpmA - t.bpm) > 0.001 ? ' (Analyse ' + t.bpmA.toFixed(2) + ')' : ''}</span></div>
     <div><b>${camS(t)}</b><span>${esc(keyName(t))} · ${openKey(t)}</span></div>
-    <div><b>${t.dur ? fmtT(t.dur) : '–'}</b><span>Länge${t.dur && P ? ' · ' + Math.floor((t.dur - t.t0) / P / 4) + ' Takte' : ''}</span></div>
+    <div><b>${t.dur ? fmtT(t.dur) : '–'}</b><span>Länge${t.dur && P ? ' · ' + Math.floor(gridOf(t, 1).bAt(t.dur) / 4) + ' Takte' : ''}</span></div>
     <div><b>${t.lufs != null ? t.lufs.toFixed(1) : '–'}</b><span>LUFS integriert</span></div>
     <div><b>${t.peak != null ? t.peak.toFixed(1) : '–'}</b><span>Peak dBFS</span></div>
     <div><b>${t.energy ? t.energy.toFixed(1) : '–'}</b><span>Energie (Schätzung)</span></div>
     <div><b>${t.t0 != null ? (t.t0 * 1000).toFixed(0) + ' ms' : '–'}</b><span>erster Taktmarker</span></div>
     <div><b>${t.keyConf != null ? Math.round(clamp(t.keyConf * 400, 5, 99)) + ' %' : '–'}</b><span>Key-Sicherheit</span></div>
   </div>
+  ${fxBox(t)}
   <div class="ibody">
   <div class="icol">
-  ${t.gm ? `<div class="ctl"><label>Flex-Grid</label><span class="sm" style="color:#ffb547">${t.gm.length} Marker · ${(() => { const g = gridOf(t, 1), v = t.gm.slice(0, -1).map(mk => g.bpmAt(mk.b + 0.5)); return Math.min(...v).toFixed(2) + ' – ' + Math.max(...v).toFixed(2); })()} BPM</span><button class="btn sm" id="iFlexOff">Festes Grid</button></div>` : ''}
   ${t.bpm ? `<div class="ctl"><label>Tempo</label><input type="number" id="iBpm" step="0.01" value="${t.bpm.toFixed(2)}" aria-label="BPM"><button class="btn sm" data-ib="-0.01">−0,01</button><button class="btn sm" data-ib="0.01">+0,01</button><button class="btn sm" data-ib="half">÷2</button><button class="btn sm" data-ib="dbl">×2</button><button class="btn sm" data-ib="round">runden</button></div>
-  <div class="ctl"><label title="Verschiebt das ganze Raster">Beatgrid</label><button class="btn sm" data-ig="-0.01"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>10 ms</button><button class="btn sm" data-ig="-0.001"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>1 ms</button><button class="btn sm" data-ig="0.001">1 ms<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" data-ig="0.01">10 ms<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button></div>
+  <div class="ctl"><label title="Verschiebt das ganze Raster">Beatgrid</label><button class="btn sm" data-ig="-0.01"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>10 ms</button><button class="btn sm" data-ig="-0.001"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>1 ms</button><button class="btn sm" data-ig="0.001">1 ms<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" data-ig="0.01">10 ms<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" id="iAlign" title="Für Tracks, bei denen das Raster ab einer Stelle (meist nach einem Break) nicht mehr passt: im Zoom genau auf die erste Kick klicken, die falsch liegt, dann hier drücken. Der Schlag daneben springt auf diese Stelle, alles danach rückt mit, der Versatz wird im Abschnitt davor ausgeglichen. Davor bleibt das Raster unverändert.">Ab hier ausrichten</button></div>
   <div class="ctl"><label title="Wenn die „1“ nicht auf dem Taktanfang liegt">Taktmarker</label><button class="btn sm" data-id="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>1 Beat</button><button class="btn sm" data-id="1">1 Beat<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button></div>` : ''}
   </div>
   <div class="icol">
@@ -1314,6 +1511,9 @@ function drawInsp() {
     const d = devicePixelRatio || 1, key = `${t.id}|${ov.width}|${ov.height}|${t.wave.hp ? t.wave.hp.length : t.wave.pk.length}|${t.dur}`;
     if (!OVC.cv || OVC.key !== key || OVC.w !== t.wave) { OVC.w = t.wave; OVC.cv = OVC.cv || document.createElement('canvas'); OVC.cv.width = ov.width; OVC.cv.height = ov.height; const og = OVC.cv.getContext('2d'); og.setTransform(d, 0, 0, d, 0, 0); og.clearRect(0, 0, W, H); drawWave(og, t, 0, W, H / 2, H / 2 - 4, px => px / W * t.dur); OVC.key = key; }
     g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(OVC.cv, 0, 0); g.setTransform(d, 0, 0, d, 0, 0);
+    { const fi = flexInfo(t); if (fi) { g.font = '700 11px Segoe UI, system-ui, sans-serif';
+      for (const r of fi.regs) { const x0 = r.t0 / t.dur * W, x1 = r.t1 / t.dur * W; g.fillStyle = 'rgba(255,181,71,.22)'; g.fillRect(x0, 0, x1 - x0, H); g.fillStyle = '#ffb547'; g.fillRect(x0 - 1, 0, 2, H); if (r.t1 < t.dur - 2) g.fillRect(x1 - 1, 0, 2, H); const lb = fxBpm(r.bpm) + ' BPM'; if (x1 - x0 > g.measureText(lb).width + 8) { g.fillStyle = '#111'; g.fillRect(x0 + 3, H - 17, g.measureText(lb).width + 6, 14); g.fillStyle = '#ffb547'; g.fillText(lb, x0 + 6, H - 6); } }
+      for (const s of fi.shifts) { const x = s.t / t.dur * W; g.fillStyle = '#ffb547'; g.fillRect(x - 1, 0, 2, H); } } }
     if (t.gm) for (const mk of t.gm) { g.fillStyle = '#ffb547'; const x = mk.t / t.dur * W; g.beginPath(); g.moveTo(x - 4, 0); g.lineTo(x + 4, 0); g.lineTo(x, 7); g.fill(); }
     { const z0 = S.zoomT ?? zDef(t, gr); g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(z0 / t.dur * W, 0, Math.max(2, S.zSpan * P / t.dur * W), H); }
     { const c = cueOf(t); if (c != null) { g.fillStyle = '#2ee6d6'; g.fillRect(c / t.dur * W - 1, 0, 2, H); } }
@@ -1326,6 +1526,7 @@ function drawInsp() {
     // Wellenform an einem festen Zeitraster ausrichten und nur fein verschieben – so bleibt die Form beim Mitlaufen stabil statt zu flimmern
     { const step = span / W / Math.min(2, devicePixelRatio || 1), za = Math.floor(z0 / step) * step, off = (z0 - za) / span * W;
       g.save(); g.translate(-off, 0); drawWave(g, t, 0, W + 2, H / 2, H / 2 - 6, px => za + px / W * span); g.restore(); }
+    { const fi = flexInfo(t); if (fi) for (const r of fi.regs) { const x0 = (r.t0 - z0) / span * W, x1 = (r.t1 - z0) / span * W; if (x1 < 0 || x0 > W) continue; g.fillStyle = 'rgba(255,181,71,.08)'; g.fillRect(x0, 0, x1 - x0, H); g.fillStyle = '#ffb547'; g.fillRect(Math.max(0, x0), H - 4, Math.min(W, x1) - Math.max(0, x0), 4); } }
     const isMk = k => t.gm && t.gm.some(mk => mk.b === k);
     // Vorhör-Punkt (türkis) liegt unter dem Raster, damit er keinen Taktmarker verdeckt; nur das Dreieck unten bleibt sichtbar
     { const c = cueOf(t); if (c != null) { const x = (c - z0) / span * W; if (x >= -6 && x <= W + 6) { g.fillStyle = 'rgba(46,230,214,.55)'; g.fillRect(x - 1, 0, 2, H); g.fillStyle = '#2ee6d6'; g.beginPath(); g.moveTo(x - 7, H); g.lineTo(x + 7, H); g.lineTo(x, H - 10); g.fill(); } } }
@@ -1361,6 +1562,53 @@ function removeMarker(t, b) {
   if (!t.gm) return; const P = 60 / t.bpm;
   t.gm = t.gm.filter(m => m.b !== b);
   if (t.gm.length <= 1) { if (t.gm.length) t.t0 = t.gm[0].t - t.gm[0].b * P; t.gm = null; }
+}
+// Flex-Grid lesbar machen: Bereiche mit anderem Tempo (auch Rampen) und reine Versatz-Stellen aus den Markern
+function flexInfo(t) {
+  const gm = t.gm && t.gm.length >= 2 ? t.gm : null; if (!gm) return null;
+  const base = t.bpm, P = 60 / base, regs = [], shifts = [];
+  for (let i = 0; i + 1 < gm.length; i++) {
+    const a = gm[i], c = gm[i + 1], n = c.b - a.b, bpm = 60 * n / (c.t - a.t);
+    if (Math.abs(bpm - base) <= 0.6) continue;
+    const l = regs[regs.length - 1], s = { b0: a.b, b1: c.b, t0: a.t, t1: c.t, bpm };
+    if (l && l.b1 === a.b) { l.b1 = c.b; l.t1 = c.t; l.parts.push(s); } else regs.push(Object.assign({}, s, { parts: [s] }));
+  }
+  const out = [];
+  for (const r of regs) {
+    const main = r.parts.reduce((x, y) => (y.b1 - y.b0 > x.b1 - x.b0 ? y : x)), dev = Math.abs(main.bpm - base) / base;
+    // kurzes Stück (bis 8 Takte) oder kaum anderes Tempo zwischen Grundtempo = nur Versatz (z. B. nach einem Break)
+    if (r.b1 - r.b0 <= 32 || (dev < 0.03 && r.b1 - r.b0 <= 64)) { shifts.push({ b: r.b1, t: r.t1, ms: Math.round(((r.t1 - r.t0) - (r.b1 - r.b0) * P) * 1000) }); continue; }
+    out.push({ b0: r.b0, b1: r.b1, t0: r.t0, t1: r.t1, bpm: main.bpm, ramp: r.parts.length > 1 });
+  }
+  return { base, regs: out, shifts, auto: !!t.gmA && JSON.stringify(t.gm) === JSON.stringify(t.gmA) };
+}
+const fxBpm = v => (Math.abs(v - Math.round(v)) < 0.05 ? Math.round(v) : v.toFixed(1));
+function fxBox(t) {
+  const fi = flexInfo(t); if (!fi) return '';
+  const tk = b => Math.floor(b / 4) + 1, ch = [];
+  fi.regs.forEach(r => {
+    ch.push(`<button class="fxc" data-fxgo="${r.t0.toFixed(3)}" title="Zur Stelle springen">${fxBpm(fi.base)} → ${fxBpm(r.bpm)} BPM · ${fmtT(r.t0)} (Takt ${tk(r.b0)})</button>`);
+    if (r.t1 < t.dur - 2) ch.push(`<button class="fxc" data-fxgo="${r.t1.toFixed(3)}" title="Zur Stelle springen">zurück auf ${fxBpm(fi.base)} · ${fmtT(r.t1)} (Takt ${tk(r.b1)})</button>`);
+  });
+  fi.shifts.forEach(s => ch.push(`<button class="fxc" data-fxgo="${s.t.toFixed(3)}" title="Zur Stelle springen">Versatz ${s.ms > 0 ? '+' : ''}${s.ms} ms · ${fmtT(s.t)} (Takt ${tk(s.b)})</button>`));
+  return `<div class="fxbox"><span class="fxh">${fi.auto ? 'Flex-Grid erkannt' : 'Flex-Grid (angepasst)'}</span>${ch.join('') || '<span class="hint">Raster mit Markern</span>'}<button class="btn sm" id="iFlexOff" title="Alle Marker entfernen und ein festes Raster mit dem Grundtempo verwenden">Festes Grid</button></div>`;
+}
+// Von Hand: ab dem Vorhörpunkt neu ausrichten. Der nächste Schlag springt auf den Punkt, alles danach rückt mit;
+// der Ausgleich passiert im Abschnitt davor (meist dem Break), davor bleibt das Raster unverändert.
+function alignFrom(t, T) {
+  const g = gridOf(t, 1), k = Math.round(g.bAt(T)), d = T - g.bt(k);
+  if (k < 1 || Math.abs(d) < 0.0005) return false;
+  const starts = (t.parts || []).map(p => p.b).filter(b => b < k - 3 && b > 0);
+  let an = starts.length ? starts[starts.length - 1] : k - 16; if (k - an > 128 || an < 0) an = Math.max(0, k - 16);
+  const end = Math.floor(g.bAt(t.dur));
+  const gm = t.gm && t.gm.length >= 2 ? t.gm : [{ b: 0, t: g.bt(0) }, { b: end, t: g.bt(end) }];
+  const out = gm.filter(m => m.b <= an).map(m => ({ b: m.b, t: m.t }));
+  if (!out.some(m => m.b === an)) out.push({ b: an, t: g.bt(an) });
+  out.push({ b: k, t: T });
+  const after = gm.filter(m => m.b > k).map(m => ({ b: m.b, t: m.t + d }));
+  if (!after.length) after.push({ b: Math.max(k + 1, end), t: g.bt(Math.max(k + 1, end)) + d });
+  t.gm = out.concat(after).sort((x, y) => x.b - y.b).map(m => ({ b: m.b, t: Math.round(m.t * 100000) / 100000 }));
+  return { k, ms: Math.round(d * 1000), an };
 }
 // Merkt sich den zuletzt von Hand korrigierten Track (Tempo, Taktmarker, Grid-Marker) für den Fehlerbericht
 const gridSig = t => `${t.bpm}|${(t.t0 || 0).toFixed(4)}|${t.gm ? t.gm.map(m => m.b + ':' + m.t.toFixed(4)).join(',') : ''}`;
@@ -1813,6 +2061,15 @@ function podPlan(m, L) {
 }
 const podT0 = (m, L) => { const p = podPlan(m, L); return p ? p.Tmin : 0; };
 const podEnd = (m, L) => { const p = podPlan(m, L); return p ? p.Tend : L.total; };
+// Render-Bereich (im Zeitlineal gezogen, je Mix gespeichert): ist einer gesetzt, wird nur dieser Teil gerendert
+const rngOf = (m, L) => { const r = m && m.rng; if (!r || !L || !L.ok) return null; const a0 = podT0(m, L), e0 = podEnd(m, L), a = clamp(Math.min(r.a, r.b), a0, e0), b = clamp(Math.max(r.a, r.b), a0, e0); return b - a >= 1 ? { a, b } : null; };
+const rngSnap = (L, T, ev) => ev.shiftKey ? T : L.tOfB(Math.round(L.bOfT(T) / 4) * 4);
+function updRng(m, L) {
+  const el = $('#rRng'); if (!el) return; const r = L && L.ok ? rngOf(m, L) : null, a0 = r ? podT0(m, L) : 0;
+  const tx = r ? `Bereich ${fmtT(r.a - a0)} – ${fmtT(r.b - a0)} · ${fmtT(r.b - r.a)}` : '';
+  if (el.hidden !== !r) el.hidden = !r; if ($('#rRngT').textContent !== tx) $('#rRngT').textContent = tx;
+  const bt = $('#rGo'), lb = r ? 'Bereich rendern' : 'Rendern'; if (bt.textContent !== lb) bt.textContent = lb;
+}
 function envAt(pts, T, def, geo) {
   if (!pts.length) return def; if (T <= pts[0][0]) return pts[0][1]; if (T >= pts[pts.length - 1][0]) return pts[pts.length - 1][1];
   let i = 0; while (pts[i + 1][0] < T) i++; const [a, va] = pts[i], [b, vb] = pts[i + 1], f = (T - a) / Math.max(1e-6, b - a);
@@ -2009,7 +2266,7 @@ function renderTrans(m, L) {
       return `<div class="ln ${S.lane === l.k ? 'act' : ''}" data-lane="${l.k}"><h4><i style="background:${l.c}"></i>${l.n}<small>${S.lane === l.k ? 'auf der Wellenform' : ''}</small></h4>
         <select data-sel="mode:${l.k}" aria-label="${l.n}">${MODES.map(o => `<option value="${o.m}" ${md.m === o.m ? 'selected' : ''}>${o.n}</option>`).join('')}</select>
         ${M.v != null ? `<input type="range" data-rng="${l.k}" min="${M.m.startsWith('swap') ? 1 : 5}" max="${M.m.startsWith('swap') ? 99 : 100}" value="${Math.round(v * 100)}" aria-label="${M.lbl}"><span class="sm mute" id="pc-${l.k}">${M.lbl} ${Math.round(v * 100)} %</span>` : ''}</div>`; }).join('')}</div>
-    <div class="hint">Punkte ziehen · Doppelklick setzt oder löscht einen Punkt · Raute biegt · Welle von Track B ziehen verschiebt seinen Einstieg <span class="qhelp" title="Auf der Wellenform: Punkte ziehen (rastet auf Beats, Umschalt = frei), Doppelklick setzt einen Punkt, Doppelklick auf einen Punkt löscht ihn, die Raute biegt die Kurve. Den lila Reiter ziehen verschiebt den Übergang in Track A, die Welle von Track B waagrecht ziehen verschiebt dessen Einstieg (taktweise, Umschalt = beatweise), seine rechte Kante ändert die Länge. Oben im Lineal ziehen verschiebt die Abspielposition.">?</span></div>
+    <div class="hint">Punkte ziehen · Doppelklick setzt oder löscht einen Punkt · Raute biegt · Welle von Track B ziehen verschiebt seinen Einstieg · im Zeitlineal ziehen wählt einen Bereich zum Rendern <span class="qhelp" title="Auf der Wellenform: Punkte ziehen (rastet auf Beats, Umschalt = frei), Doppelklick setzt einen Punkt, Doppelklick auf einen Punkt löscht ihn, die Raute biegt die Kurve. Den lila Reiter ziehen verschiebt den Übergang in Track A, die Welle von Track B waagrecht ziehen verschiebt dessen Einstieg (taktweise, Umschalt = beatweise), seine rechte Kante ändert die Länge. Oben im Lineal ziehen verschiebt die Abspielposition.">?</span></div>
   </div></div>`;
   { const sl = $('#amSlot'), am = $('#autoMenu'); if (sl && am) sl.appendChild(am); }
 }
@@ -2023,7 +2280,7 @@ function renderList(m, L) {
       <td>${tr ? `<span class="tsum" data-tj="${i}">${esc(presetName(tr))} · ${esc(transSum(tr))}</span>` : ''}</td><td class="r">${tr ? tr.bars : ''}</td>
       <td class="r">${t.dur ? fmtT(t.dur) : '–'}</td><td><span class="key" style="background:${keyCol(t)}">${camS(t)}</span></td>
       <td>${c > -2 ? `<span class="dot" style="background:${compatCol(c)}" title="${compatTxt(c)}"></span>` : ''}</td>
-      <td class="r">${t.bpm ? (t.gm ? '~' : '') + (t.bpm * (it.mult || 1)).toFixed(2) : '–'}</td>
+      <td class="r">${t.bpm ? (t.gm ? '<span class="fxt">~</span>' : '') + (t.bpm * (it.mult || 1)).toFixed(2) : '–'}</td>
       <td><select data-mult="${i}" aria-label="Tempo-Faktor" style="min-height:30px;padding:2px 6px;font-size:13px">${[[.5, '½×'], [1, '1×'], [2, '2×']].map(([v, n]) => `<option value="${v}" ${(it.mult || 1) === v ? 'selected' : ''}>${n}</option>`).join('')}</select></td>
       <td class="r" style="color:${Math.abs(p) > 8 ? 'var(--bad)' : 'inherit'}" title="Abweichung vom Originaltempo im Mix">${Math.abs(p1 - p0) > 0.05 ? `${p0 >= 0 ? '+' : ''}${p0.toFixed(1)} … ${p1 >= 0 ? '+' : ''}${p1.toFixed(1)} %` : `${p >= 0 ? '+' : ''}${p.toFixed(1)} %`}</td>
       <td><button class="x" data-rm="${i}" aria-label="Entfernen"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></td></tr>`; }).join('')}</tbody></table></div>`;
@@ -2126,6 +2383,13 @@ function drawTL() {
   // Echo-Out-Markierung
   L.X.forEach((x, i) => { const ec = m.trans[i].fx && m.trans[i].fx.echo; if (!ec || !ec.on) return; const T = x.Ts + ec.at * (x.Te - x.Ts), px = X(T); if (px < 0 || px > W) return; const y = G.LY[i % 2]; g.fillStyle = '#c77dff'; g.fillRect(px - 1, y + G.CH, 2, G.LH - G.CH); g.font = '700 10px Segoe UI, system-ui, sans-serif'; g.fillText('ECHO', px + 4, y + G.CH + 26); });
   if (tdrag && tdrag.lbl) { g.font = '600 12px Segoe UI, system-ui, sans-serif'; const tw = g.measureText(tdrag.lbl).width, lx = clamp(tdrag.px + 12, 4, W - tw - 12), ly = Math.max(16, tdrag.py - 14); g.fillStyle = 'rgba(14,14,14,.9)'; g.fillRect(lx - 5, ly - 14, tw + 10, 20); g.fillStyle = '#fff'; g.fillText(tdrag.lbl, lx, ly); }
+  { const r = rngOf(m, L); TG.rng = r; updRng(m, L);
+    if (r) { const a = X(r.a), b = X(r.b);
+      g.fillStyle = 'rgba(0,0,0,.45)'; if (a > 0) g.fillRect(0, G.RUL, Math.min(W, a), H - G.RUL); if (b < W) g.fillRect(Math.max(0, b), G.RUL, W - Math.max(0, b), H - G.RUL);
+      g.fillStyle = 'rgba(46,230,214,.3)'; g.fillRect(a, 0, b - a, G.RUL);
+      g.fillStyle = '#2ee6d6'; g.fillRect(a - 1, 0, 2, H); g.fillRect(b - 1, 0, 2, H); g.fillRect(a, 0, b - a, 2);
+      if (b - a > 60) { g.font = '700 11px Segoe UI, system-ui, sans-serif'; g.fillStyle = '#0b0b0b'; g.fillRect(b - 18, 3, 15, 15); g.fillStyle = '#2ee6d6'; g.fillText('✕', b - 15, 15);
+        const lb = 'Render-Bereich ' + fmtT(r.b - r.a); if (b - a > g.measureText(lb).width + 40) { g.fillStyle = '#0b0b0b'; g.fillRect(a + 3, 3, g.measureText(lb).width + 8, 15); g.fillStyle = '#2ee6d6'; g.fillText(lb, a + 7, 14); } } } }
   const p = X(pbPos()); if (p >= 0 && p <= W) { g.fillStyle = '#fff'; g.fillRect(p - 1, 0, 2, H); g.beginPath(); g.moveTo(p - 6, 0); g.lineTo(p + 6, 0); g.lineTo(p, 8); g.fill(); }
 }
 function drawMini() {
@@ -2139,6 +2403,7 @@ function drawMini() {
     // Titel in den Balken schreiben (abgeschnitten, wenn er nicht passt)
     const name = (e.t && (e.t.title || e.t.file)) || ''; if (w > 24 && name) { g.save(); g.beginPath(); g.rect(x0 + 2, y, w - 4, rh - 2); g.clip(); g.fillStyle = 'rgba(255,255,255,.92)'; g.fillText(`${i + 1} ${name}`, x0 + 5, y + (rh - 2) / 2 + 0.5); g.restore(); } });
   L.X.forEach((x, i) => { g.fillStyle = i === S.selT ? '#c77dff' : 'rgba(155,44,255,.7)'; g.fillRect(x.Ts * k, 0, Math.max(2, (x.Te - x.Ts) * k), 3); });
+  { const rg = rngOf(m, L); if (rg) { g.fillStyle = 'rgba(46,230,214,.35)'; g.fillRect(rg.a * k, 0, Math.max(2, (rg.b - rg.a) * k), H); g.fillStyle = '#2ee6d6'; g.fillRect(rg.a * k, 0, Math.max(2, (rg.b - rg.a) * k), 3); } }
   const W2 = tlW(), v0 = VW.x0 * k, vw = W2 / VW.pps * k;
   g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.strokeRect(Math.max(0, v0) + .5, 1, Math.min(W, vw), H - 2);
   g.fillStyle = '#fff'; g.fillRect(pbPos() * k, 0, 1.5, H);
@@ -2174,7 +2439,14 @@ function bGrab(ev, h) {
 const bTxt = b => b < 0 ? `${-b} Beats vor Takt 1` : `Takt ${Math.floor(b / 4) + 1}${b % 4 ? '.' + (b % 4 + 1) : ''}`;
 function tlDown(ev) {
   const r0 = $('#tlCv').getBoundingClientRect();
-  if (ev.clientY - r0.top < 22 && layout(curMix()).ok) { $('#tlCv').setPointerCapture(ev.pointerId); const was = PB.on; if (was) stop(); tdrag = { k: 'scrub', was }; tlMove(ev); return; }
+  if (ev.clientY - r0.top < 22 && layout(curMix()).ok) {
+    // Zeitlineal: Abspielkopf greifen = scrubben, Rand des Bereichs ziehen, ✕ hebt ihn auf, sonst ziehen = neuen Render-Bereich wählen, Klick = dorthin springen
+    $('#tlCv').setPointerCapture(ev.pointerId); const px = ev.clientX - r0.left, T = VW.x0 + px / VW.pps, X = T2 => (T2 - VW.x0) * VW.pps, rg = TG && TG.rng, m = curMix();
+    if (rg) { const a = X(rg.a), b = X(rg.b);
+      if (b - a > 60 && px >= b - 19 && px <= b - 2) { delete m.rng; saveMixes(); drawAll(); tdrag = { k: 'none' }; return; }
+      if (Math.abs(px - a) <= 6 || Math.abs(px - b) <= 6) { tdrag = { k: 'redge', fix: Math.abs(px - a) <= 6 ? rg.b : rg.a, L: layout(m) }; return; } }
+    if (Math.abs(px - X(pbPos())) <= 6) { const was = PB.on; if (was) stop(); tdrag = { k: 'scrub', was }; tlMove(ev); return; }
+    tdrag = { k: 'rsel', T0: T, x0: px, moved: false, L: layout(m) }; return; }
   const h = tlHit(ev); if (!h) return;
   $('#tlCv').setPointerCapture(ev.pointerId);
   const m = curMix();
@@ -2192,8 +2464,13 @@ function tlDown(ev) {
   if (h.k === 'bend') { markManual(tr); const p = tr.lanes[S.lane][h.side][h.n]; tdrag = { k: 'bend', side: h.side, n: h.n, y: ev.clientY, c0: p[2] || 0, px: h.px, py: h.py }; }
 }
 function tlMove(ev) {
-  if (!tdrag) { const h = tlHit(ev), c = $('#tlCv'); if (c && ev.clientY - c.getBoundingClientRect().top < 22) { c.style.cursor = 'col-resize'; return; } if (c && bGrab(ev, h)) { c.style.cursor = 'grab'; return; } if (c) c.style.cursor = !h ? 'default' : h.k === 'pt' || h.k === 'bend' ? 'grab' : h.k === 'len' ? 'ew-resize' : h.k === 'move' ? 'grab' : h.k === 'add' ? 'crosshair' : h.k === 'sel' ? 'pointer' : 'default'; return; }
+  if (!tdrag) { const h = tlHit(ev), c = $('#tlCv'); if (c && ev.clientY - c.getBoundingClientRect().top < 22) { const px = ev.clientX - c.getBoundingClientRect().left, X = T2 => (T2 - VW.x0) * VW.pps, rg = TG && TG.rng; c.style.cursor = Math.abs(px - X(pbPos())) <= 6 || (rg && (Math.abs(px - X(rg.a)) <= 6 || Math.abs(px - X(rg.b)) <= 6)) ? 'col-resize' : rg && X(rg.b) - X(rg.a) > 60 && px >= X(rg.b) - 19 && px <= X(rg.b) - 2 ? 'pointer' : 'crosshair'; return; } if (c && bGrab(ev, h)) { c.style.cursor = 'grab'; return; } if (c) c.style.cursor = !h ? 'default' : h.k === 'pt' || h.k === 'bend' ? 'grab' : h.k === 'len' ? 'ew-resize' : h.k === 'move' ? 'grab' : h.k === 'add' ? 'crosshair' : h.k === 'sel' ? 'pointer' : 'default'; return; }
   const m = curMix(), r = $('#tlCv').getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top, T = VW.x0 + px / VW.pps;
+  if (tdrag.k === 'none') return;
+  if (tdrag.k === 'rsel' || tdrag.k === 'redge') {
+    if (tdrag.k === 'rsel' && !tdrag.moved) { if (Math.abs(px - tdrag.x0) <= 4) return; tdrag.moved = true; }
+    const L2 = tdrag.L, a = tdrag.k === 'rsel' ? rngSnap(L2, tdrag.T0, ev) : tdrag.fix, b = rngSnap(L2, T, ev);
+    m.rng = { a: Math.min(a, b), b: Math.max(a, b) }; const r = rngOf(m, L2); tdrag.lbl = r ? `Render-Bereich ${fmtT(r.b - r.a)}` : ''; tdrag.px = px; tdrag.py = 30; drawAll(); return; }
   if (tdrag.k === 'scrub') { const L2 = layout(m), a0 = podT0(m, L2); PB.cursor = clamp(T, a0, podEnd(m, L2)); PB.moved = true; $('#pos').textContent = fmtT(PB.cursor - a0); drawAll(); return; }
   if (tdrag.k === 'pan') { if (Math.abs(ev.clientX - tdrag.x) > 3) tdrag.moved = true; VW.x0 = tdrag.x0 - (ev.clientX - tdrag.x) / VW.pps; drawAll(); return; }
   if (tdrag.k === 'bin') { if (!tdrag.moved && Math.abs(px - tdrag.x0) > 3) { tdrag.moved = true; if (PB.on) stop(); $('#tlCv').style.cursor = 'grabbing'; } if (!tdrag.moved) return; const step = ev.shiftKey ? 1 : 4, db = Math.round((tdrag.L.bOfT(T) - tdrag.b0) / step) * step, v = tdrag.in0 - db; m.trans[tdrag.i].in = v; tdrag.lbl = `Einstieg Track B: ${bTxt(v)}`; tdrag.px = px; tdrag.py = py; drawAll(); return; }
@@ -2210,7 +2487,10 @@ function tlMove(ev) {
 }
 function tlUp() {
   if (!tdrag) return; const t = tdrag; tdrag = null;
+  if (t.k === 'none') return;
   if (t.k === 'scrub') { if (t.was) play(PB.cursor); return; }
+  if (t.k === 'rsel' && !t.moved) { const a0 = TG.t0 || 0; PB.moved = true; PB.on ? play(t.T0) : (PB.cursor = Math.max(a0, t.T0), $('#pos').textContent = fmtT(PB.cursor - a0), drawAll()); return; }
+  if (t.k === 'rsel' || t.k === 'redge') { const m = curMix(); if (!rngOf(m, layout(m))) delete m.rng; saveMixes(); drawAll(); return; }
   if (t.k === 'bin' && !t.moved) { hist.u.pop(); if (t.h.k === 'sel') { S.selT = t.h.i; renderMix(); return; } if (t.h.k !== 'empty') return; t.k = 'pan'; t.T = t.h.T; }
   if (t.k === 'pan') { if (!t.moved) { const a0 = TG.t0 || 0; PB.moved = true; PB.on ? play(t.T) : (PB.cursor = Math.max(a0, t.T), $('#pos').textContent = fmtT(PB.cursor - a0), drawAll()); } return; }
   saveMixes(); renderMix();
@@ -2237,10 +2517,11 @@ async function renderMixFile() {
   if (rendering) return; stop();
   const m = clone(curMix()), L = layout(m); if (!L.ok) { toast('Mix ist leer oder noch nicht analysiert'); return; }
   const plan = podPlan(m, L); try { await podLoad(plan); } catch (err) { toast(err.message); return; }
-  const tA = plan ? plan.Tmin : 0, tB = plan ? plan.Tend : L.total;
+  const rg = rngOf(m, L), a0 = plan ? plan.Tmin : 0, tA = rg ? rg.a : a0, tB = rg ? rg.b : plan ? plan.Tend : L.total;
+  const mmss = v => `${Math.floor(v / 60)}m${String(Math.floor(v % 60)).padStart(2, '0')}s`;
   const fmt = $('#rFmt').value, sr = 44100, total = tB - tA, N = Math.ceil(total * sr), CH = 30, PRE = 1;
   const gain = Math.pow(10, +$('#rGain').value / 20);
-  const base = ('7evenMIX - ' + m.name).replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || '7evenMIX';
+  const base = (('7evenMIX - ' + m.name).replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || '7evenMIX') + (rg ? ` - Ausschnitt ${mmss(tA - a0)}-${mmss(tB - a0)}` : '');
   // Desktop: direkt in die gewählte Datei schreiben (kein ZIP, kein Arbeitsspeicher-Stau)
   let out = null;
   if (NATIVE) { out = await NATIVE.saveOpen(base + (fmt === 'wav' ? '.wav' : '.mp3'), fmt === 'wav' ? 'wav' : 'mp3', saveDir()); if (!out) return; }
@@ -2390,7 +2671,7 @@ function renderOrder() {
     const t = trk(it.tid) || { title: '(fehlt)' }, pv = i ? m.items[i - 1] : null, d = pv ? itBpm(it) - itBpm(pv) : 0, c = pv ? compat(trk(pv.tid), t) : -2;
     if (c === 0) clash++; if (d < -0.5) drop++;
     return `<tr draggable="true" data-oi="${i}"><td class="mute">${i + 1}</td><td class="ttl">${esc(t.title)}<span class="ar sm mute" style="display:block">${esc(t.artist || '')}</span></td>
-      <td class="r">${t.bpm ? (t.gm ? '~' : '') + itBpm(it).toFixed(1) : '–'}</td>
+      <td class="r">${t.bpm ? (t.gm ? '<span class="fxt">~</span>' : '') + itBpm(it).toFixed(1) : '–'}</td>
       <td class="r" style="color:${!pv ? 'inherit' : d < -0.5 ? 'var(--bad)' : d > 5 ? 'var(--mid)' : 'var(--ok)'}">${pv ? (d >= 0 ? '+' : '') + d.toFixed(1) : ''}</td>
       <td><span class="key" style="background:${keyCol(t)}">${camS(t)}</span> ${pv ? `<span class="dot" style="background:${compatCol(c)}" title="${compatTxt(c)} zum vorherigen Track"></span>` : ''}</td>
       <td>${t.energy ? `<span class="ebar"><i style="width:${t.energy * 10}%"></i></span>${t.energy.toFixed(1)}` : '–'}</td>
@@ -2715,6 +2996,12 @@ $('#insp').addEventListener('click', async e => {
   if (d.zs) { const gr = gridOf(t, 1), z0 = S.zoomT ?? zDef(t, gr); S.zoomT = d.zs === 'first' ? zDef(t, gr) : clamp(z0 + +d.zs * S.zSpan * 0.75 * 60 / t.bpm, zMin(t), t.dur - 1); drawInsp(); return; }
   if (d.star) { t.rating = t.rating === +d.star ? 0 : +d.star; return saveTrack(t); }
   if (e.target.id === 'iRe') { enqueue([t.id]); return; }
+  if (d.fxgo) { const T = +d.fxgo, sp = S.zSpan * 60 / t.bpm; S.zoomT = clamp(T - sp * 0.4, zMin(t), Math.max(0, t.dur - sp)); setCue(t, T); return; }
+  if (e.target.id === 'iAlign') {
+    if (!S.cue || S.cue.id !== t.id) { toast('Erst im Zoom genau auf die Kick klicken, die auf dem Schlag liegen soll'); return; }
+    const r = alignFrom(t, S.cue.T); if (!r) { toast('Der Schlag liegt dort schon richtig'); return; }
+    slog('Korrektur', `${t.artist ? t.artist + ' – ' : ''}${t.title || t.file}: ab Takt ${Math.floor(r.k / 4) + 1} um ${r.ms > 0 ? '+' : ''}${r.ms} ms ausgerichtet (Ausgleich ab Takt ${Math.floor(r.an / 4) + 1})`);
+    toast(`Ab Takt ${Math.floor(r.k / 4) + 1} neu ausgerichtet (${r.ms > 0 ? '+' : ''}${r.ms} ms)`); return saveTrack(t); }
   if (e.target.id === 'iFlexOff') { const g = gridOf(t, 1); t.t0 = g.bt(0); t.gm = null; return saveTrack(t); }
   if (e.target.closest('#iClose')) { closeSheet(); return; }
   if (e.target.id === 'iReset') {
@@ -2914,7 +3201,7 @@ function openPMenu(btn, cur, pick) {
   const draw = () => {
     const own = S.presets, g = GENRES.find(x => x.k === PM.genre) || GENRES[0], og = PM.own, mine = own.filter(x => pGenre(x) === og);
     const ownItem = x => ask === x.id ? `<div class="pi ask"><span>„${esc(x.name)}“ löschen?</span><span style="display:flex;gap:6px"><button type="button" class="btn sm" data-pmno>Abbrechen</button><button type="button" class="btn sm pdel" data-pmyes="${x.id}">Löschen</button></span></div>`
-      : `<div class="pi own${x.id === cur ? ' on' : ''}" data-pid="${x.id}"><span>${esc(x.name)}</span><span class="pr">${x.id === cur ? '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>' : ''}<button type="button" class="ptrash" data-pmdel="${x.id}" title="Preset löschen" aria-label="Preset löschen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M7 7v4M9 7v4"/></svg></button></span></div>`;
+      : `<div class="pi own${x.id === cur ? ' on' : ''}" data-pid="${x.id}"><span>${esc(x.name)}</span><span class="pr">${x.id === cur ? '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>' : ''}<button type="button" class="ptrash" data-pmexp="${x.id}" title="Preset exportieren" aria-label="Preset exportieren"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M3 12.5v1h10v-1"/></svg></button><button type="button" class="ptrash" data-pmdel="${x.id}" title="Preset löschen" aria-label="Preset löschen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M7 7v4M9 7v4"/></svg></button></span></div>`;
     el.innerHTML = `<div class="pmtabs"><button type="button" data-pmtab="pre" class="${PM.tab === 'pre' ? 'on' : ''}">Vorgefertigt</button><button type="button" data-pmtab="own" class="${PM.tab === 'own' ? 'on' : ''}">Eigene${own.length ? ` <small>${own.length}</small>` : ''}</button></div>
       ${PM.tab === 'pre' ? `<div class="pmgen">${GENRES.map(x => `<button type="button" data-pmgen="${x.k}" class="${x.k === g.k ? 'on' : ''}">${x.n}</button>`).join('')}</div>
         <div class="pmlist">${g.soon ? [1, 2, 3].map(n => `<div class="pi soon" title="Folgt in Kürze" aria-disabled="true"><span>Preset ${n}</span><em>Folgt in Kürze</em></div>`).join('') : BUILTIN.map(item).join('')}</div>`
@@ -2927,6 +3214,7 @@ function openPMenu(btn, cur, pick) {
   };
   el.addEventListener('click', e => {
     const t = e.target.closest('[data-pmtab]'), gg = e.target.closest('[data-pmgen]'), it = e.target.closest('[data-pid]'), og = e.target.closest('[data-pmown]'), dl = e.target.closest('[data-pmdel]'), yes = e.target.closest('[data-pmyes]');
+    const ex = e.target.closest('[data-pmexp]'); if (ex) { exportPresets([presetById(ex.dataset.pmexp)]); return; }
     if (dl) { ask = dl.dataset.pmdel; draw(); return; }
     if (e.target.closest('[data-pmno]')) { ask = null; draw(); return; }
     if (yes) { ask = null; delPreset(yes.dataset.pmyes); if (btn.dataset.pmenu === 'auto') $('#aPreBtn span').textContent = (presetById(S.set.aPre) || BUILTIN[0]).name; draw(); return; }
@@ -3033,6 +3321,7 @@ $('#pList').addEventListener('dragover', e => { if (dragI != null) e.preventDefa
 $('#pList').addEventListener('drop', e => { e.preventDefault(); const p = e.target.closest('[data-pi]'); if (dragI == null || !p) return; const to = +p.dataset.pi, from = dragI; dragI = null; if (to === from) return renderMix(); stop(); edit(m => { const [it] = m.items.splice(from, 1); m.items.splice(to, 0, it); syncTrans(m); }); });
 $('#pList').addEventListener('dragend', () => { dragI = null; document.querySelectorAll('.pl tr.dragging').forEach(x => x.classList.remove('dragging')); });
 $('#rGo').onclick = renderMixFile;
+$('#rRngX').onclick = () => { delete curMix().rng; saveMixes(); drawAll(); };
 $('#rDl').onclick = () => { if (lastFile && lastFile.blob) saveFile(lastFile.name, lastFile.blob); };
 $('#rShow').onclick = () => { if (lastFile && lastFile.path) NATIVE.showInFolder(lastFile.path); };
 $('#tlDl').onclick = () => { const t = tracklist(); if (!t) return toast('Mix ist leer'); saveFile(('7evenMIX - ' + curMix().name).replace(/[^\p{L}\p{N} ._-]/gu, '') + ' Tracklist.txt', t); };
@@ -3042,6 +3331,7 @@ document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
   else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
   else if (e.key === ' ' && curView === 'mix') { e.preventDefault(); $('#play').click(); }
+  else if (e.key === 'Escape' && curView === 'mix' && curMix().rng) { delete curMix().rng; saveMixes(); drawAll(); }
   else if (e.key === ' ' && (curView === 'parts' || curView === 'lib') && $('#iPlay')) { e.preventDefault(); $('#iPlay').click(); }
 });
 document.addEventListener('pointerdown', e => { if (e.target.closest('#pmenu')) return; document.querySelectorAll('details.menu[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }); });

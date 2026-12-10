@@ -170,44 +170,238 @@ function segFold(env, rate, a, b, bpm) {
   let k = at, st = 0; while (st < 8 && sm[k % nb] < lo + 0.5 * (hi - lo)) { k++; st++; }
   return { bpm: best.bpm, score: best.score, phase: (k % nb) / nb * (60 / best.bpm) };
 }
-function flexGrid(env, rate, bpm, t0, dur, gScore) {
-  const P = 60 / bpm, segs = [];
-  for (let st = t0; st + 64 * P < dur; st += 64 * P) {
-    const f = segFold(env, rate, Math.round(st * rate), Math.round((st + 64 * P) * rate), bpm);
-    segs.push(Object.assign(f, { st, ok: f.score >= gScore * 1.1 }));
+/* Flex-Grid: Tempowechsel und Versatz nach Breaks.
+   1) Tiefton-Onsets (Kick, < 120 Hz) mit 400 Hz Auflösung.
+   2) Tempo-Verlauf: je 8-s-Fenster (Schritt 2 s) Faltungs-Kontrast für Tempi ±15 % ums Grundtempo,
+      dann Viterbi-Pfad mit Strafe für Wechsel – einzelne unklare Fenster (Breaks, Leads) springen nicht.
+   3) Abschnitte mit abweichendem Tempo werden über ihre ganze Länge fein vermessen und nur behalten,
+      wenn sie dort deutlich besser falten als im Grundtempo.
+   4) Je Abschnitt Phase messen (wie bei der Grundanalyse); an den Übergängen das Ende des alten und den Anfang des neuen Rasters
+      per Beat-Tracking verbinden (Rampen, Versatz im Break); Ziel-Periode aus dem gemessenen Tempo im Übergang. */
+function kickOnsets(mono, sr) {
+  const R = 400, h = sr / R, m = Math.floor(mono.length / h), on = new Float32Array(m), k = 1 - Math.exp(-2 * Math.PI * 120 / sr);
+  let y1 = 0, y2 = 0, pe = 0, j = 0, s = 0, c = 0, nx = h;
+  for (let i = 0; i < mono.length && j < m; i++) {
+    y1 += k * (mono[i] - y1); y2 += k * (y1 - y2); s += y2 * y2; c++;
+    if (i + 1 >= nx) { const e = Math.sqrt(s / c); on[j] = Math.max(0, e - pe); pe = e; j++; s = 0; c = 0; nx = (j + 1) * h; }
   }
-  let flex = false;
-  // Es braucht zwei Gruppen aus je mindestens zwei klar messbaren, untereinander gleichen Abschnitten,
-  // deren Tempi sich um mehr als 0,3 BPM unterscheiden – einzelne Ausreißer (Breakdowns, Leads) zählen nicht.
-  const groups = [];
-  for (let i = 0; i + 1 < segs.length; i++) {
-    const a = segs[i], b = segs[i + 1];
-    if (a.ok && b.ok && Math.abs(a.bpm - b.bpm) < 0.05) groups.push((a.bpm + b.bpm) / 2);
-  }
-  for (let i = 0; i < groups.length; i++) for (let j = i + 1; j < groups.length; j++) if (Math.abs(groups[i] - groups[j]) > 0.3) flex = true;
-  if (!flex) return null;
-  // Wechsel erkannt: Anker feiner setzen (alle 16 Schläge), fortlaufend durchnummeriert
-  const pts = []; let prev = null;
-  for (let st = t0; st + 16 * P < dur; ) {
-    const f = segFold(env, rate, Math.round(st * rate), Math.round((st + 16 * P) * rate), prev ? 60 / prev.P : bpm);
-    const Pl = 60 / f.bpm;
-    if (f.score >= gScore * 0.7) {
-      const tA = st + f.phase;
-      const n = prev ? prev.b + Math.round((tA - prev.t) / ((Pl + prev.P) / 2)) : Math.round((tA - t0) / P);
-      if (!prev || n > prev.b) { pts.push({ b: n, t: tA, P: Pl }); prev = { b: n, t: tA, P: Pl }; }
+  return { on, R };
+}
+function foldContrast(on, R, s, e, T) {
+  const P = R * 60 / T, B = 40, hb = new Float64Array(B); let tot = 0;
+  s = Math.max(0, s); e = Math.min(on.length, e);
+  for (let i = s; i < e; i++) { hb[Math.floor(((i - s) / P) % 1 * B)] += on[i]; tot += on[i]; }
+  let mx = 0; for (let b = 0; b < B; b++) if (hb[b] > mx) mx = hb[b];
+  return mx / (tot / B || 1);
+}
+function tempoPath(on, R, bpm) {
+  const W = 8 * R, S = 2 * R, Ts = [], st = 0.25, nd = Math.floor(bpm * 0.15 / st);
+  for (let d = -nd; d <= nd; d++) Ts.push(bpm + d * st);
+  const K = Ts.length, v = [];
+  for (let s = 0; s + W <= on.length; s += S) { const r = new Float32Array(K); for (let k = 0; k < K; k++) r[k] = Math.log(foldContrast(on, R, s, s + W, Ts[k])); v.push(r); }
+  const N = v.length; if (N < 8) return null;
+  const LB = 1.5, LS = 0.3, bp = []; let sc = Float64Array.from(v[0]);
+  for (let w = 1; w < N; w++) {
+    let bi = 0; for (let k = 1; k < K; k++) if (sc[k] > sc[bi]) bi = k;
+    const ns = new Float64Array(K), b = new Int16Array(K);
+    for (let k = 0; k < K; k++) {
+      let best = sc[bi] - (k === nd ? LB / 3 : LB), bk = bi; // zurück ins Grundtempo ist wahrscheinlicher als hinaus
+      for (let d = -2; d <= 2; d++) { const q = k + d; if (q < 0 || q >= K) continue; const x = sc[q] - LS * Math.abs(d); if (x > best) { best = x; bk = q; } }
+      ns[k] = best + v[w][k]; b[k] = bk;
     }
-    st += 16 * (prev ? prev.P : P);
+    sc = ns; bp.push(b);
   }
-  if (prev) pts.push({ b: prev.b + 16, t: prev.t + 16 * prev.P, P: prev.P });
-  if (pts.length < 2) return null;
-  const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1;
-  const dp = (i, j) => {
-    let mx = 0, mi = -1;
-    for (let k = i + 1; k < j; k++) { const t = pts[i].t + (pts[k].b - pts[i].b) * (pts[j].t - pts[i].t) / (pts[j].b - pts[i].b); const d = Math.abs(t - pts[k].t); if (d > mx) { mx = d; mi = k; } }
-    if (mx > 0.002 && mi > 0) { keep[mi] = 1; dp(i, mi); dp(mi, j); }
+  let k = 0; for (let i = 1; i < K; i++) if (sc[i] > sc[k]) k = i;
+  const path = new Array(N); path[N - 1] = Ts[k];
+  for (let w = N - 1; w > 0; w--) { k = bp[w - 1][k]; path[w - 1] = Ts[k]; }
+  // dazu je Fenster das beste Tempo ohne Glättung und wie deutlich es heraussticht (für Rampen in Übergängen)
+  const raw = v.map(r => { let bi = 0; for (let q = 1; q < K; q++) if (r[q] > r[bi]) bi = q; const srt = Array.from(r).sort((x, y) => x - y); return { T: Ts[bi], m: r[bi] - srt[K >> 1] }; });
+  return { path, raw, t: path.map((_, i) => (i * S + W / 2) / R) };
+}
+/* Anschlags-Hüllkurve (1 kHz): Anstieg der Log-Energie im Kick-Band (< 150 Hz, doppelt gewichtet) plus Höhen (> 2 kHz),
+   je Band auf das 99. Perzentil normiert. Der Gipfel liegt am Anschlag – unabhängig davon, wie laut der Master ist. */
+function bqAtk(sr, fc, hp) {
+  const w = 2 * Math.PI * fc / sr, al = Math.sin(w) / (2 * 0.707), c = Math.cos(w), a0 = 1 + al;
+  const b0 = (hp ? 1 + c : 1 - c) / 2 / a0, b1 = (hp ? -(1 + c) : 1 - c) / a0, b2 = b0, a1 = -2 * c / a0, a2 = (1 - al) / a0; let z1 = 0, z2 = 0;
+  return x => { const y = b0 * x + z1; z1 = b1 * x - a1 * y + z2; z2 = b2 * x - a2 * y; return y; };
+}
+function attackEnv(mono, sr) {
+  const l1 = bqAtk(sr, 150), l2 = bqAtk(sr, 150), h1 = bqAtk(sr, 2000, true), R = 1000, st = sr / R, n = Math.floor(mono.length / st);
+  const lo = new Float64Array(n), hi = new Float64Array(n); let al = 0, ah = 0, c = 0, j = 0, nx = st;
+  for (let i = 0; i < mono.length && j < n; i++) { const v = mono[i], l = l2(l1(v)), h = h1(v); al += l * l; ah += h * h; c++; if (i + 1 >= nx) { lo[j] = al / c; hi[j] = ah / c; al = ah = c = 0; j++; nx += st; } }
+  const der = e => {
+    const d = new Float32Array(e.length); for (let i = 2; i < e.length; i++) { const v = Math.log(1e-10 + e[i]) - Math.log(1e-10 + e[i - 2]); if (v > 0) d[i] = v; }
+    const q = []; for (let i = 0; i < d.length; i += 3) q.push(d[i]); q.sort((a, b) => a - b); const p = q[Math.floor(0.99 * (q.length - 1))] || 1;
+    for (let i = 0; i < d.length; i++) d[i] = Math.min(d[i] / p, 3); return d;
   };
-  dp(0, pts.length - 1);
-  return pts.filter((p, i) => keep[i]).map(p => ({ b: p.b, t: Math.round(p.t * 100000) / 100000 }));
+  const dl = der(lo), dh = der(hi), env = new Float32Array(n); for (let i = 0; i < n; i++) env[i] = 2 * dl[i] + dh[i];
+  return { env, lo, R };
+}
+// Wo liegen die Anschläge relativ zu den Schlägen? Faltung ±45 ms, Gipfel mit Feinanteil; sh = Schärfe (Gipfel / Mittel)
+function alignOff(A, beats) {
+  const w = 45, prof = new Float64Array(2 * w + 1); let used = 0;
+  for (const b of beats) { const c = Math.round(b * A.R); if (c - w < 0 || c + w >= A.env.length) continue; for (let o = -w; o <= w; o++) prof[o + w] += A.env[c + o]; used++; }
+  if (used < 8) return { off: 0, sh: 0 };
+  const sm = prof.map((_, i) => (prof[Math.max(0, i - 1)] + prof[i] + prof[Math.min(2 * w, i + 1)]) / 3);
+  let bi = 0, mean = 0; sm.forEach((v, i) => { mean += v; if (v > sm[bi]) bi = i; }); mean /= sm.length;
+  let pos = bi - w; if (bi > 0 && bi < 2 * w) { const l = sm[bi - 1], c = sm[bi], r = sm[bi + 1], den = l - 2 * c + r; if (den < 0) pos += Math.max(-0.5, Math.min(0.5, 0.5 * (l - r) / den)); }
+  let z = 0; for (let o = -3; o <= 3; o++) z = Math.max(z, sm[w + o]); // wie stark ist es genau auf der Linie?
+  return { off: pos / A.R, sh: sm[bi] / (mean || 1), at0: z / (sm[bi] || 1) };
+}
+// Je 16 Schläge: 1, wenn die Anschläge klar und höchstens 15 ms neben den Schlaglinien liegen, sonst 0
+function gridHits(A, bt, nb) {
+  const v = [];
+  for (let b = 0; b + 16 <= nb; b += 16) { const bs = []; for (let k = b; k < b + 16; k++) bs.push(bt(k)); const r = alignOff(A, bs); v.push(r.sh >= 1.5 && Math.abs(r.off) <= 0.015 ? 1 : 0); }
+  return v;
+}
+// Robuster Versatz aus den 16-Schlag-Fenstern mit klaren Anschlägen (Ausreißer wie Clap-Gipfel zählen nicht)
+function robustOff(A, bs) {
+  const o = [];
+  for (let i = 0; i + 16 <= bs.length; i += 16) { const r = alignOff(A, bs.slice(i, i + 16)); if (r.sh >= 1.5) o.push(r.off); }
+  if (o.length < 3) return null;
+  // größte Gruppe innerhalb von 6 ms; sie muss mindestens die Hälfte der klaren Fenster stellen
+  o.sort((x, y) => x - y); let bi = 0, bn = 0;
+  for (let i = 0, j = 0; i < o.length; i++) { while (o[i] - o[j] > 0.006) j++; if (i - j + 1 > bn) { bn = i - j + 1; bi = j; } }
+  return bn >= 3 && bn >= o.length / 2 ? o[bi + (bn >> 1)] : null;
+}
+function flexGrid(mono, sr, env, rate, bpm, t0, dur) {
+  const P = 60 / bpm, AE = attackEnv(mono, sr);
+  // Wie gut trifft das feste Raster die Anschläge? Passt es fast überall (≥ 90 % der Fenster), bleibt es fest.
+  const nbF = Math.floor((dur - t0) / P), hitsF = gridHits(AE, b => t0 + b * P, nbF);
+  const { on, R } = kickOnsets(mono, sr);
+  const tp = tempoPath(on, R, bpm); if (!tp) return null;
+  // Abschnitte gleichen Tempos (innerhalb 1,5 % des Grundtempos zählt als Grundtempo)
+  let segs = [];
+  tp.path.forEach((T, i) => {
+    const g = Math.abs(T - bpm) / bpm <= 0.015 ? bpm : T, l = segs[segs.length - 1];
+    if (l && Math.abs(l.T - g) < 0.6) l.e = i; else segs.push({ s: i, e: i, T: g });
+  });
+  const span = sg => [sg.s === 0 ? 0 : tp.t[sg.s], sg.e === tp.path.length - 1 ? dur : tp.t[sg.e]];
+  const merge = () => { const o = []; for (const sg of segs) { const l = o[o.length - 1]; if (l && Math.abs(l.T - sg.T) < 0.6) l.e = sg.e; else o.push(Object.assign({}, sg)); } segs = o; };
+  // Abweichende Abschnitte prüfen und fein vermessen
+  for (const sg of segs) {
+    if (sg.T === bpm) continue;
+    const [a, b] = span(sg), s = Math.round((a + 2) * R), e = Math.round((b - 2) * R);
+    if (b - a < 16) { sg.T = bpm; continue; }
+    let bT = sg.T, bc = 0;
+    for (let T = sg.T - 1; T <= sg.T + 1; T += 0.01) { const c = foldContrast(on, R, s, e, T); if (c > bc) { bc = c; bT = T; } }
+    if (Math.abs(bT - Math.round(bT)) <= 0.15) bT = Math.round(bT); else if (Math.abs(bT * 2 - Math.round(bT * 2)) <= 0.1) bT = Math.round(bT * 2) / 2;
+    const cB = foldContrast(on, R, s, e, bpm), cT = foldContrast(on, R, s, e, bT);
+    sg.T = cT >= cB * 1.12 && cT >= 1.35 ? bT : bpm;
+  }
+  merge();
+  // kurze Reste (< 12 s) gehen im längeren Nachbarn auf
+  for (let pass = 0; pass < 3; pass++) {
+    for (let i = 0; i < segs.length; i++) { const [a, b] = span(segs[i]); if (b - a >= 12 || segs.length < 2) continue; const L = segs[i - 1], Rr = segs[i + 1]; const ln = x => { if (!x) return -1; const q = span(x); return q[1] - q[0]; }; segs[i].T = (ln(L) >= ln(Rr) ? L : Rr).T; }
+    merge();
+  }
+  // Phase je Abschnitt (Kick-Onsets); systematischen Versatz zur Grundanalyse am ersten Grundtempo-Abschnitt ausgleichen
+  // Phase wie bei der Grundanalyse: Faltung der Breitband-Hüllkurve, Anstiegspunkt der Kick
+  const risePh = (a, b, T) => {
+    const s0 = Math.max(0, Math.round(a * rate)), sub = env.subarray(s0, Math.min(env.length, Math.round(b * rate)));
+    const { sm, nb, at } = foldProfile(sub, rate, T), lo = sm[at], hi = sm[(at + 6) % nb];
+    let k = at, st = 0; while (st < 8 && sm[k % nb] < lo + 0.5 * (hi - lo)) { k++; st++; }
+    return s0 / rate + (k % nb) / nb * 60 / T;
+  };
+  // Kern je Abschnitt: von den Rändern her nur Fenster, deren eigenes Tempo wirklich passt (Rampen und Breaks fallen in den Übergang)
+  const fits = (w, T) => Math.abs(tp.raw[w].T - T) <= 0.2;
+  const grids = segs.map((sg, i) => {
+    let s0 = sg.s, e0 = sg.e;
+    if (i > 0) while (s0 < e0 && !fits(s0, sg.T)) s0++;
+    if (i < segs.length - 1) while (e0 > s0 && !fits(e0, sg.T)) e0--;
+    const a = i > 0 ? tp.t[s0] - 2 : 0, b = i < segs.length - 1 ? tp.t[e0] + 2 : dur;
+    const [pa, pb] = b - a >= 10 ? [a, b] : span(sg);
+    return { a: pa, b: pb, T: sg.T, Pk: 60 / sg.T, ph: risePh(pa + 1, pb - 1, sg.T) };
+  });
+  const g0 = grids.find(g => g.T === bpm);
+  let dl = 0; if (g0) { const k = Math.round((t0 - g0.ph) / P); dl = t0 - (g0.ph + k * P); }
+  grids.forEach(g => { g.ph += dl; });
+  const beatsIn = (g, a, b) => { const out = []; let k = Math.ceil((a - g.ph) / g.Pk - 1e-9); for (let t = g.ph + k * g.Pk; t <= b + 1e-9; t = g.ph + (++k) * g.Pk) out.push(t); return out; };
+  // Feinausrichtung auf den Anschlag (nur bei klarer, in beiden Hälften gleicher Messung); das Grundraster ab t0 bleibt unangetastet
+  const measure = bs => bs.length < 48 ? null : robustOff(AE, bs);
+  for (const g of grids) {
+    if (g === g0) continue;
+    for (let it = 0; it < 3; it++) { const o = measure(beatsIn(g, g.a, g.b)); if (o === null || Math.abs(o) < 0.001) break; g.ph += o; }
+  }
+  // Versatz bei gleichem Tempo: Kick-Abschnitte (getrennt durch ≥ 8 Schläge ohne Kick) einzeln vermessen
+  const pieces = [];
+  for (const g of grids) {
+    const bs = beatsIn(g, g.a, g.b), ks = bs.map(t => { let m = 0; for (let i = Math.max(0, Math.round(t * AE.R)); i <= Math.min(AE.lo.length - 1, Math.round((t + 0.06) * AE.R)); i++) m += AE.lo[i]; return m; });
+    const srt = ks.slice().sort((x, y) => x - y), thr = 0.1 * (srt[Math.floor(srt.length * 0.8)] || 0); // Kick = Tiefbass-Energie direkt nach dem Schlag
+    const secs = []; let cur = null, gap = 0;
+    ks.forEach((v, k) => { if (v > thr) { if (cur && gap < 8) cur.e = k; else secs.push(cur = { s: k, e: k }); gap = 0; } else gap++; });
+    const ps = [];
+    for (const sc of secs) {
+      if (sc.e - sc.s < 48) continue;
+      let o = measure(bs.slice(sc.s, sc.e + 1));
+      // liegt auch genau auf der Linie ein kräftiger Anschlag (Klick vorn, Körper der Kick später), ist das kein Versatz
+      if (o !== null && alignOff(AE, bs.slice(sc.s, sc.e + 1)).at0 >= 0.5) o = null;
+      ps.push({ a: bs[sc.s] - 0.05, b: bs[sc.e] + 0.05, sh: o !== null && Math.abs(o) >= 0.010 ? o : 0 });
+    }
+    // gleiche Phase zusammenfassen; ohne echten Versatz bleibt der Abschnitt ein Stück
+    const mg = []; for (const q of ps) { const l = mg[mg.length - 1]; if (l && Math.abs(l.sh - q.sh) < 0.004) l.b = q.b; else mg.push(Object.assign({}, q)); }
+    if (mg.length < 2 && !(mg.length === 1 && mg[0].sh)) { pieces.push(g); continue; }
+    mg[0].a = g.a; mg[mg.length - 1].b = g.b;
+    mg.forEach(q => pieces.push({ a: q.a, b: q.b, T: g.T, Pk: g.Pk, ph: g.ph + q.sh }));
+  }
+  grids.length = 0; grids.push(...pieces);
+  if (grids.length < 2) return null;
+  // Übergänge: zwischen sicherem Ende des alten und sicherem Anfang des neuen Rasters Schläge per DP verfolgen
+  // (Ziel-Periode gleitet vom alten zum neuen Tempo; so passen auch Rampen und Versatz in Breaks)
+  let pk = []; for (let i = 0; i < on.length; i += 7) pk.push(on[i]); pk.sort((x, y) => x - y);
+  const oRef = pk[Math.floor(pk.length * 0.97)] || 1; pk = null;
+  const marks = [];
+  const tStart = beatsIn(grids[0], t0 - grids[0].Pk / 2, dur)[0]; // Takt 1 bleibt beim Schlag der Grundanalyse (ggf. um den gemessenen Versatz korrigiert)
+  marks.push({ b: 0, t: tStart });
+  let bCur = 0, tCur = tStart;
+  for (let i = 0; i + 1 < grids.length; i++) {
+    const A = grids[i], B = grids[i + 1];
+    const ga = Math.max(tCur + A.Pk, A.b - 2), gb = Math.min(dur - 1, B.a + 2);
+    const tS = beatsIn(A, ga, dur)[0], tE = beatsIn(B, Math.max(tS + 2 * B.Pk, gb), dur)[0];
+    if (tS === undefined || tE === undefined || tE >= dur) return null;
+    const i0 = Math.round(tS * R), i1 = Math.round(tE * R), Nn = i1 - i0 + 1;
+    const sc = new Float64Array(Nn).fill(-1e9), from = new Int32Array(Nn).fill(-1); sc[0] = 0;
+    // Ziel-Periode: gemessenes Tempo der Fenster im Übergang (nur deutliche), dazwischen linear
+    const kn = [{ t: tS, P: A.Pk }];
+    tp.t.forEach((tc, w) => { const q = tp.raw[w]; if (tc > tS + 2 && tc < tE - 2 && q.m > 0.25 && q.T >= Math.min(A.T, B.T) - 1.5 && q.T <= Math.max(A.T, B.T) + 1.5) kn.push({ t: tc, P: 60 / q.T }); });
+    kn.push({ t: tE, P: B.Pk });
+    const PtAt = t => { let k = 0; while (k < kn.length - 2 && t > kn[k + 1].t) k++; const a = kn[k], c = kn[k + 1]; return a.P + (c.P - a.P) * Math.max(0, Math.min(1, (t - a.t) / (c.t - a.t || 1))); };
+    for (let x = 1; x < Nn; x++) {
+      const Pt = R * PtAt((i0 + x) / R);
+      const j0 = Math.max(0, Math.floor(x - 1.3 * Pt)), j1 = Math.ceil(x - 0.75 * Pt);
+      let best = -1e9, bj = -1;
+      for (let j = j0; j <= j1; j++) { if (sc[j] <= -1e8) continue; const lr = Math.log((x - j) / Pt), v = sc[j] - 200 * lr * lr; if (v > best) { best = v; bj = j; } }
+      if (bj >= 0) { sc[x] = best + Math.min(1.5, (on[i0 + x] || 0) / oRef); from[x] = bj; }
+    }
+    if (from[Nn - 1] < 0) return null;
+    const raw = [tS]; { const tmp = []; for (let x = Nn - 1; x > 0; x = from[x]) tmp.unshift((i0 + x) / R); raw.push(...tmp); }
+    // glätten: lokale Gerade über ±4 Schläge (einzelne Off-Beat-Bässe ziehen nicht am Raster)
+    const bt = raw.slice(1).map((_, q) => { const c = q + 1; if (c === raw.length - 1) return raw[c]; const lo = Math.max(0, c - 4), hi = Math.min(raw.length - 1, c + 4); let sx = 0, sy = 0, sxx = 0, sxy = 0, nn = 0; for (let k = lo; k <= hi; k++) { sx += k; sy += raw[k]; sxx += k * k; sxy += k * raw[k]; nn++; } const sl = (nn * sxy - sx * sy) / (nn * sxx - sx * sx); return (sy - sl * sx) / nn + sl * c; });
+    const bS = bCur + Math.round((tS - tCur) / A.Pk);
+    marks.push({ b: bS, t: tS });
+    bt.forEach((t, k) => marks.push({ b: bS + k + 1, t, dp: k < bt.length - 1 }));
+    bCur = bS + bt.length; tCur = tE; marks[marks.length - 1].t = tE;
+  }
+  const L = grids[grids.length - 1], nEnd = Math.floor((dur - tCur) / L.Pk);
+  if (nEnd > 0) marks.push({ b: bCur + nEnd, t: tCur + nEnd * L.Pk });
+  // Vereinfachen: nur Marken behalten, ohne die das Raster spürbar abweichen würde (Douglas-Peucker, 3 ms)
+  const keep = new Uint8Array(marks.length); keep[0] = keep[marks.length - 1] = 1;
+  marks.forEach((m, i) => { if (!m.dp) keep[i] = 1; });
+  const dpS = (i, j) => {
+    let mx = 0, mi = -1;
+    for (let k = i + 1; k < j; k++) { const t = marks[i].t + (marks[k].b - marks[i].b) * (marks[j].t - marks[i].t) / (marks[j].b - marks[i].b); const d = Math.abs(t - marks[k].t); if (d > mx) { mx = d; mi = k; } }
+    if (mx > 0.003 && mi > 0) { keep[mi] = 1; dpS(i, mi); dpS(mi, j); }
+  };
+  let last = 0; for (let i = 1; i < marks.length; i++) if (keep[i]) { dpS(last, i); last = i; }
+  const out = marks.filter((m, i) => keep[i]);
+  if (out.length < 2) return null;
+  const gm = out.map(p => ({ b: p.b, t: Math.round(p.t * 100000) / 100000 })), fb = beatTimeFn({ bpm, t0, gm });
+  // Treffer je 16 Schläge des festen Rasters mit denselben Zeitfenstern im Flex-Grid vergleichen
+  const fa = beatAtFn({ bpm, t0, gm }), hitsX = [];
+  for (let w = 0; w < hitsF.length; w++) { const b0 = Math.round(fa(t0 + w * 16 * P)); hitsX.push(gridHits(AE, k => fb(b0 + k), 16)[0] || 0); }
+  let gain = 0; for (let w = 0; w < hitsF.length; w++) gain += hitsX[w] - hitsF[w];
+  // Tempowechsel sind über das Tempo selbst belegt; ein reiner Versatz bei gleichem Tempo muss die Anschläge klar besser treffen
+  return grids.some(g => g.T !== bpm) || gain >= 2 ? gm : null;
 }
 // Beatgrid als Funktion Schlag → Zeit (fest oder Flex-Grid mit Markern {b, t})
 function beatTimeFn(g) {
@@ -432,14 +626,14 @@ function analyze(chs, sr, opt, progress) {
     }
   }
   if (t0 < 0 && t0 > -0.005) t0 = 0; // Kick direkt am Dateianfang: Takt 1 genau auf 0 statt minimal davor (sonst liegt er außerhalb der Anzeige)
-  const bars = Math.floor((dur - t0) / (4 * P));
-  // Beat-Tracking: Flex-Grid (nur bei echten Tempowechseln) und Abschnitte mit/ohne Kick
+  // Beat-Tracking: Flex-Grid (nur bei echten Tempowechseln oder Versatz) und Abschnitte mit/ohne Kick
   let gm = null, kickBeat = null;
   if (rf.env) {
     const obs = trackBeats(rf.env, rf.rate, fb, t0, dur);
-    if (rf.refined) gm = flexGrid(rf.env, rf.rate, fb, t0, dur, rf.score || 1);
+    if (rf.refined && opt.flex !== false) gm = flexGrid(mono, sr, rf.env, rf.rate, fb, t0, dur);
     kickBeat = obs.map(o => !!o);
   }
+  const bars = gm ? Math.floor(beatAtFn({ bpm: fb, t0, gm })(dur) / 4) : Math.floor((dur - t0) / (4 * P));
   const isK = [];
   for (let k = 0; k < bars; k++) {
     if (kickBeat) { let c = 0; for (let j = 0; j < 4; j++) if (kickBeat[k * 4 + j]) c++; isK.push(c >= 2); }
@@ -668,5 +862,5 @@ if (typeof self !== 'undefined' && typeof window === 'undefined' && typeof modul
     } catch (err) { self.postMessage({ id, error: String(err && err.message || err) }); }
   };
 }
-if (typeof module !== 'undefined') module.exports = { analyze, stretch, warp, sections };
+if (typeof module !== 'undefined') module.exports = { analyze, stretch, warp, sections, beatTimeFn, beatAtFn };
 

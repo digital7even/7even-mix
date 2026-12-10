@@ -299,6 +299,7 @@ async function d7Download(p) {
     let r; try { r = await net.fetch(`${D7.base}${D7.entry}?${q}`, { headers: { 'User-Agent': '7evenMIX' } }); } catch { throw new D7Err(-1, '7evenCloud ist nicht erreichbar.'); }
     const txt = await r.text(); let j = null; if (txt.startsWith('{"error"') || /^\{\s*"(error|success)"/.test(txt)) { try { j = JSON.parse(txt); } catch { } }
     if (j && j.success === false) { let c = (j.error && j.error.code) || 100; const inner = j.error && j.error.errors; if (Array.isArray(inner) && inner[0] && inner[0].code) c = inner[0].code; if (d7Expired(c) || c === 408 || D7.variantOk) throw new D7Err(c, d7ErrMsg(c)); continue; } // anderes Parameter-Format probieren
+    if (r.status === 404) throw new D7Err(408, d7ErrMsg(408)); // nicht vorhandene Dateien beantwortet DSM mit HTTP 404
     if (!r.ok) throw new D7Err(-1, `7evenCloud antwortet mit HTTP ${r.status}.`);
     D7.variant = v; D7.variantOk = true; return txt;
   }
@@ -375,7 +376,7 @@ function d7DownloadFile(remote, tmp, rel) {
     const u = new URL(`${D7.base}${D7.entry}?${new URLSearchParams({ api: 'SYNO.FileStation.Download', version: '2', method: 'download', path: v < 2 ? JSON.stringify([remote]) : remote, mode: v === 0 ? JSON.stringify('download') : 'download', _sid: D7.sid || '' })}`);
     (u.protocol === 'https:' ? https : http).get(u, { headers: { 'User-Agent': '7evenMIX' } }, r => {
       const total = +r.headers['content-length'] || 0, ct = String(r.headers['content-type'] || '');
-      if (/json/.test(ct) || r.statusCode !== 200) { let d = ''; r.setEncoding('utf8'); r.on('data', c => { if (d.length < 8192) d += c; }); r.on('end', () => { let c = -2; try { const j = JSON.parse(d); c = (j.error && ((j.error.errors && j.error.errors[0] && j.error.errors[0].code) || j.error.code)) || 100; } catch { } rej(new D7Err(c, r.statusCode !== 200 ? `7evenCloud antwortet mit HTTP ${r.statusCode}.` : d7ErrMsg(c))); }); return; }
+      if (/json/.test(ct) || r.statusCode !== 200) { let d = ''; r.setEncoding('utf8'); r.on('data', c => { if (d.length < 8192) d += c; }); r.on('end', () => { let c = -2; try { const j = JSON.parse(d); c = (j.error && ((j.error.errors && j.error.errors[0] && j.error.errors[0].code) || j.error.code)) || 100; } catch { } rej(r.statusCode === 404 ? new D7Err(408, d7ErrMsg(408)) : new D7Err(c, r.statusCode !== 200 ? `7evenCloud antwortet mit HTTP ${r.statusCode}.` : d7ErrMsg(c))); }); return; }
       const ws = fs.createWriteStream(tmp); let got = 0, last = 0;
       r.on('data', c => { got += c.length; const now = Date.now(); if (now - last > 250) { last = now; aProg(rel, got, total); } });
       r.pipe(ws); ws.on('finish', () => { aProg(rel, got, total || got); res(got); }); ws.on('error', () => rej(new D7Err(-4, 'Datei konnte auf diesem Computer nicht gespeichert werden.'))); r.on('error', () => rej(new D7Err(-1, 'Download abgebrochen.')));

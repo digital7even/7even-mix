@@ -1,7 +1,11 @@
 ## Neu in dieser Version
 
-- **Funktionen freischalten:** In den Einstellungen kannst du mit einem Key zusätzliche Funktionen freischalten. Mehrere Keys lassen sich eintragen – zu jedem siehst du, was er freischaltet. Freigeschaltete Funktionen kannst du jederzeit selbst ein- und ausschalten.
-- **Sync zwischen mehreren Computern:** Tracks samt Analyse und Korrekturen, Playlists, Mixe, Presets und Einstellungen bleiben auf allen deinen Computern gleich – über einen Ordner in Dropbox, OneDrive, Google Drive oder Nextcloud. Auf Wunsch werden auch die Audiodateien hoch- und auf anderen Computern wieder heruntergeladen. Vor jeder Übernahme wird ein Schnappschuss gesichert, den du wiederherstellen kannst.
-- **7evenCloud:** Mit dem passenden Key gleichst du direkt über 7evenCloud ab – einfach anmelden, 7evenMIX legt in „Eigene Dateien“ den Ordner „7evenMix“ an.
-- **Musikordner pro Computer:** Liegen deine Tracks auf einem anderen Laufwerk, findet 7evenMIX sie über die eingetragenen Musikordner wieder.
-- **Anwendung zurücksetzen:** Setzt 7evenMIX auf den Stand einer frischen Installation zurück. Deine Audiodateien und gespeicherten Mixe bleiben erhalten.
+- **Flex-Grid für Tempowechsel:** Tracks, deren Tempo sich ändert (z. B. ein schnellerer Teil nach dem Break oder eine Tempo-Rampe), werden automatisch erkannt und bekommen ein passendes Raster. Im Beatgrid steht dann „Flex-Grid erkannt“ mit jeder Stelle zum Anspringen; der Bereich ist in der Wellenform markiert.
+- **Versatz nach dem Break:** Setzt die Kick nach einem Break versetzt ein, wird das erkannt und im Break ausgeglichen. Mit „Ab hier ausrichten“ kannst du das auch von Hand korrigieren.
+- **Genaueres Beatgrid:** Abschnitte mit Tempowechsel werden genau auf den Anschlag der Kick ausgerichtet. Nach dem Update fragt 7evenMIX, ob deine Tracks neu analysiert werden sollen.
+- **Bereich rendern:** Im Mix im Zeitlineal einen Bereich ziehen – dann wird nur dieser Teil gerendert, ideal zum schnellen Testen von Übergängen.
+- **Presets exportieren und importieren:** Eigene Presets einzeln oder alle zusammen als Datei speichern und auf einem anderen Computer wieder einlesen.
+- **Einstellungen neu geordnet:** Seitenmenü mit Allgemeines, Sound & Wiedergabe, Eigene Presets, Cloud Backup und System & Diagnose.
+- **Diagnosetest:** Prüft Computer, Speicher, Bibliothek, Audioausgabe und Wiedergabe-Leistung und erstellt einen Bericht zum Exportieren.
+- **7evenCloud:** Der erste Abgleich bricht nicht mehr mit „HTTP 404“ ab.
+- **Datenschutz:** Passwörter und Codes landen nicht mehr im Protokoll für Fehlerberichte; ältere Einträge werden beim Start bereinigt.
