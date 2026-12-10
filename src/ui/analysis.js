@@ -115,7 +115,11 @@ function refineGrid(mono, sr, bpm, t0) {
       let dd = ph2 - phase; dd -= Math.round(dd / P) * P;           // Abstand zum bisherigen Anschlag, auf ±½ Schlag gebracht
       // Nur übernehmen, wenn der Klick vor dem Lautstärke-Anstieg liegt (bis knapp ½ Schlag davor). Offbeat-Hi-Hats liegen
       // ½ Schlag hinter der Kick und damit nie davor. Rollende Bässe nach der Kick verschieben den Anstieg sonst weit nach hinten.
-      if (dd <= 0.01 && dd >= -0.48 * P) phase = ((phase + dd) % P + P) % P;
+      // Liegt der Klick genau „gegenüber“ (etwa ½ Schlag), entscheidet die grobe Onset-Phase aus der Tempo-Erkennung,
+      // welcher der beiden Kandidaten die Kick ist (lauter Bass auf dem Offbeat vs. helle Offbeat-Hi-Hat).
+      const cd = (a, b) => { let d = Math.abs(a - b) % P; return Math.min(d, P - d); }, t0c = ((t0 % P) + P) % P;
+      const nearer = isFinite(t0) && cd(ph2, t0c) + 0.02 < cd(phase, t0c);
+      if ((dd <= 0.01 && dd >= -0.48 * P) || nearer) phase = ((phase + dd) % P + P) % P;
     } }
   return { bpm: Math.round(best.bpm * 10000) / 10000, t0: phase, refined: true, score: best.score, env, rate };
 }
@@ -416,12 +420,12 @@ function analyze(chs, sr, opt, progress) {
   }
   let dp = 0; for (let p = 1; p < 4; p++) if (ds[p] > ds[dp]) dp = p;
   let t0 = tb + dp * P; while (t0 - 4 * P >= -0.03) t0 -= 4 * P; // erster Kick direkt am Dateianfang zählt als Takt 1
-  // Beginnt der Track mit Stille, liegt Takt 1 auf dem ersten Kick (nicht irgendwo in der Stille)
+  // Takt 1 liegt auf dem ersten Kick nach dem Anfang bzw. nach anfänglicher Stille (nicht irgendwo in der Stille)
   {
     let pkMax = 0; for (let i = 0; i < nf; i++) pkMax = Math.max(pkMax, pk[i]);
     let fs = 0; while (fs < nf && pk[fs] < pkMax * 0.05) fs++;
     const firstSound = fs * H / sr2;
-    if (firstSound > 0.15) {
+    if (firstSound > 0.05) { // auch bei kurzer Stille (z. B. 0,1 s): Takt 1 auf der ersten Kick danach
       const lowAt = tt => { const i0 = Math.max(0, Math.floor(tt * fr) - SH), i1 = Math.min(nf, i0 + Math.max(2, Math.round(0.12 * fr))); let v = 0; for (let i = i0; i < i1; i++) v += eL[i]; return v / Math.max(1, i1 - i0); };
       const ref = []; for (let b = 0; b < nb; b++) ref.push(lowAt(tb + b * P)); ref.sort((a, b) => a - b); const thr = 0.25 * (ref[Math.floor(ref.length * 0.75)] || 0);
       for (let b = 0; b < nb; b++) { const tt = tb + b * P; if (tt < firstSound - 0.06) continue; if (lowAt(tt) > thr) { t0 = tt; break; } if (tt > firstSound + 8 * P) break; }

@@ -97,7 +97,7 @@ test('Abschnitte: ruhiger Kick-Teil am Ende wird Outro', () => {
 });
 
 test('Stille am Anfang: Takt 1 liegt auf dem ersten Kick', () => {
-  for (const t0 of [2.3, 5.05]) {
+  for (const t0 of [0.11, 0.3, 2.3, 5.05]) {
     const r = analyze(synth(155, t0, 64, 9, true), 44100, { bpmLo: 140, bpmHi: 220 });
     assert.ok(Math.abs(r.t0 - t0) < 0.01, `Takt 1 bei ${r.t0.toFixed(3)} s statt ${t0} s`);
     assert.strictEqual(r.bpm, 155);
@@ -152,4 +152,18 @@ test('Laute Offbeat-Hi-Hats verschieben das Raster nicht auf den Offbeat', () =>
   const r = analyze([L, L], sr, { bpmLo: 140, bpmHi: 220 });
   let err = ((r.t0 - t0) % P + P) % P; if (err > P / 2) err -= P;
   assert.ok(Math.abs(err) < 0.008, `Grid-Abweichung ${(err * 1000).toFixed(1)} ms`);
+});
+
+test('Lauter Bass genau auf dem Offbeat: Raster bleibt auf der Kick', () => {
+  const sr = 44100, bpm = 150, P = 60 / bpm, t0 = 0.12, beats = 400, n = Math.ceil((t0 + beats * P + 1) * sr), L = new Float32Array(n);
+  let seed = 13; const rnd = () => ((seed = seed * 16807 % 2147483647) / 2147483647) * 2 - 1;
+  for (let b = 0; b < beats; b++) { const s = Math.floor((t0 + b * P) * sr);
+    // Kick mit hellem, verzerrtem Anschlag und schnell fallender Tonhöhe
+    for (let i = 0; i < 0.18 * sr && s + i < n; i++) { const x = i / sr; L[s + i] += Math.tanh(4 * Math.sin(2 * Math.PI * (60 * x + 1500 * (1 - Math.exp(-x * 40)) / 40))) * Math.exp(-x * 9) * 0.6 + (i < 120 ? rnd() * 0.8 * (1 - i / 120) : 0); }
+    const bs = s + Math.floor(0.5 * P * sr); // lauter Bass setzt hart auf dem Offbeat ein
+    for (let i = 0; i < 0.46 * P * sr && bs + i < n; i++) L[bs + i] += Math.sin(2 * Math.PI * 55 * i / sr) * 1.1; }
+  for (let i = 0; i < n; i++) L[i] = Math.tanh(1.6 * L[i]) * 0.9;
+  const r = analyze([L, L], sr, { bpmLo: 140, bpmHi: 220 });
+  let err = ((r.t0 - t0) % P + P) % P; if (err > P / 2) err -= P;
+  assert.ok(Math.abs(err) < 0.01, `Grid-Abweichung ${(err * 1000).toFixed(1)} ms`);
 });
