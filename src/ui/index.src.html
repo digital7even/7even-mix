@@ -44,6 +44,18 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .scroll{overflow-x:auto}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#333;border-radius:6px;border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#v-lib .wiz,#v-lib .lib{max-width:none;padding-left:max(1.6vw,12px);padding-right:max(1.6vw,12px)}
+.top .render{margin:0;padding:4px 6px 4px 12px;border-radius:12px;gap:8px;flex-wrap:nowrap;min-width:0}.top .render[hidden]{display:none}.top .render .rlab{font:600 12px var(--head);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.top .render select{min-height:34px;padding:4px 8px}.top .render .btn{min-height:34px}.top .render .prog{flex:0 0 90px}.top .render #rStat{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top .render #rStat:empty{display:none}
+.qwrap+.render{margin-left:0}.top .gear{margin-left:0}
+@media(max-width:1660px){.top .render .rlab{display:none}.top .render .prog{flex-basis:60px}}@media(max-width:1560px){.top:has(.render:not([hidden])){gap:12px}.top .render label{font-size:0}.top .render label select{font-size:13px}.top .render .prog{display:none}.top .render select,.top .render .btn{font-size:13px}.top .render{padding:4px;gap:6px}.top .render #rStat{max-width:130px}}
+.tsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:6px;border-top:1px solid var(--line)}
+.tsL{padding:10px 20px 4px 0;border-right:1px solid var(--line)}.tsR{padding:10px 0 4px 20px}
+.tsh{margin:0 0 8px;font:600 12px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:baseline}.tsh small{text-transform:none;letter-spacing:0;font:500 12px var(--body,inherit);color:var(--mute)}
+.tset{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px!important;align-items:end}.tset .ef select{width:100%}
+.tsL details.fold{margin-top:10px}.tsR .lanes6{grid-template-columns:repeat(3,minmax(0,1fr))}.tsR .hint{margin-top:4px}
+@media(max-width:1100px){.tsplit{grid-template-columns:minmax(0,1fr)}.tsL{border-right:0;padding-right:0}.tsR{padding-left:0;border-top:1px solid var(--line)}}
+.qhelp{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);font-size:11px;font-weight:700;cursor:help;margin-left:4px;vertical-align:1px}
 </style>
 </head>
 <body>
@@ -85,6 +97,14 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
   <a class="logo" href="#start" aria-label="7evenMIX Start"><img src="/*ICON*/" alt=""><span class="wm"><b>7even</b>MIX</span></a>
   <nav class="nav"><a href="#start" data-v="start">Start</a><a href="#bibliothek" data-v="lib"><i>1</i>Tracks</a><a href="#beatgrid" data-v="parts"><i>2</i>Beatgrid</a><a href="#reihenfolge" data-v="order"><i>3</i>Reihenfolge</a><a href="#mix" data-v="mix"><i>4</i>Mix</a></nav>
   <span class="qwrap"><span class="qstat" id="qstat"></span><div class="qpop" id="qpop" role="tooltip"></div></span>
+  <div class="render" id="rBar" hidden>
+      <b class="rlab">Mix rendern</b>
+      <select id="rFmt" aria-label="Format"><option value="mp3-320">MP3 320 kbit/s</option><option value="mp3-256">MP3 256 kbit/s</option><option value="mp3-192">MP3 192 kbit/s</option><option value="wav">WAV 16 Bit</option></select>
+      <label class="sm mute">Master <select id="rGain" title="Master-Pegel"><option value="0">0 dB</option><option value="-1">−1 dB</option><option value="-2" selected>−2 dB</option><option value="-3">−3 dB</option></select></label>
+      <button class="btn pri sm" id="rGo">Rendern</button>
+      <div class="prog"><i id="rProg"></i></div><span class="sm mute" id="rStat"></span>
+      <button class="btn sm" id="rDl" hidden>Herunterladen</button><button class="btn sm" id="rShow" hidden>Im Ordner zeigen</button><button class="btn sm" id="tlDl" title="Tracklist als .txt speichern">Tracklist</button>
+    </div>
   <button class="gear" id="setBtn" title="Einstellungen" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
@@ -198,7 +218,7 @@ body.sheetOpen #v-lib .wiz{padding-top:10px;padding-bottom:10px;flex-wrap:nowrap
 body.sheetOpen #v-lib .lib{padding-bottom:0}body.sheetOpen #iOvW{height:46px!important}body.sheetOpen #iZm{}body.sheetOpen #insp .fig:has(#iZm){height:104px!important}
 body.sheetOpen #insp .insp{padding:10px 14px}body.sheetOpen #insp .ihead{margin-bottom:6px}body.sheetOpen #insp .ihead h3{font-size:17px}
 body.sheetOpen #insp .ctl{margin:3px 0}body.sheetOpen #insp .istats{margin:6px 0 2px!important}body.sheetOpen #insp .istats div{padding:4px 8px!important}
-body.sheetOpen #insp .iacts{margin-top:4px!important;padding-top:6px}.iacts.itop{margin:0 0 0 auto!important;padding:0!important;border:0!important;flex-wrap:nowrap;justify-content:flex-end}.iacts.itop .btn{padding:0 10px;font-size:13px}body.sheetOpen #insp .ihead{flex-wrap:nowrap}body.sheetOpen #insp .ihead h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.iacts.itop+.iclose{margin-left:6px}body.sheetOpen .tscroll tbody td{padding-top:5px;padding-bottom:5px}body.sheetOpen .tscroll{border-bottom-left-radius:0;border-bottom-right-radius:0}
+body.sheetOpen #insp .iacts{margin-top:4px!important;padding-top:6px}.iacts.itop{margin:0 0 0 auto!important;padding:0!important;border:0!important;flex-wrap:nowrap;justify-content:flex-end}.iacts.itop .btn{padding:0 10px;font-size:13px}body.sheetOpen #insp .ihead{flex-wrap:wrap;row-gap:6px}body.sheetOpen #insp .ihead h3{flex:1 1 180px}.iacts.itop{flex-wrap:wrap;gap:6px}.iacts.itop .btn{flex:0 0 auto}#iClose{flex:0 0 auto}#insp .ihead.two #iClose{order:1}#insp .ihead.two .iacts.itop{order:2;flex:1 1 100%;justify-content:flex-start;margin-left:0!important}body.sheetOpen #insp .ihead h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.iacts.itop+.iclose{margin-left:6px}body.sheetOpen .tscroll tbody td{padding-top:5px;padding-bottom:5px}body.sheetOpen .tscroll{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .insp h3{font-weight:500;font-size:18px}
 .ihead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:10px 0}
@@ -377,14 +397,6 @@ table.pl{width:100%;border-collapse:collapse;font-size:14px}
   <section class="panel" id="pList" hidden></section>
   <section class="panel" id="pPod" hidden></section>
   <input type="file" id="podFile" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aif,.aiff" hidden>
-  <div class="render">
-    <h3>Mix rendern</h3>
-    <select id="rFmt" aria-label="Format"><option value="mp3-320">MP3 320 kbit/s</option><option value="mp3-256">MP3 256 kbit/s</option><option value="mp3-192">MP3 192 kbit/s</option><option value="wav">WAV 16 Bit</option></select>
-    <label class="sm mute">Master <select id="rGain"><option value="0">0 dB</option><option value="-1">−1 dB</option><option value="-2" selected>−2 dB</option><option value="-3">−3 dB</option></select></label>
-    <button class="btn pri" id="rGo">Rendern</button>
-    <div class="prog"><i id="rProg"></i></div><span class="sm mute" id="rStat"></span>
-    <button class="btn" id="rDl" hidden>Herunterladen</button><button class="btn" id="rShow" hidden>Im Ordner zeigen</button><button class="btn" id="tlDl">Tracklist (.txt)</button>
-  </div>
 </div>
 </main>
 <div id="dlgHost"></div>
@@ -864,6 +876,8 @@ function renderInsp() {
 // In „Tracks“ hängen die Track-Details direkt unter der Liste (verbunden). Alles passt auf eine Bildschirmseite:
 // Liste mit 5 Zeilen, darunter die Details – deren Höhe wird an den restlichen Platz angepasst (innen scrollbar).
 function fitSheet() {
+  const hd = document.querySelector('#insp .ihead'), ac = hd && hd.querySelector('.iacts.itop');
+  if (hd && ac) { hd.classList.remove('two'); if (ac.offsetTop > hd.querySelector('h3').offsetTop + 8) hd.classList.add('two'); } // passt nicht in eine Zeile: ✕ nach oben, Aktionen darunter
   const el = $('#insp'), box = el.querySelector('.insp'); if (!box || !el.classList.contains('sheet')) return;
   const ts = document.querySelector('.tscroll'); box.style.maxHeight = ''; if (ts) ts.style.maxHeight = '';
   // Kleiner Bildschirm: Liste notfalls bis auf 3 Zeilen kürzen, damit die Details ganz hineinpassen
@@ -1532,7 +1546,8 @@ function renderTrans(m, L) {
     <span class="eclip" style="margin-left:auto;display:flex;gap:6px;align-items:center" title="Übergang kopieren und auf einen anderen legen"><button class="btn sm" id="eCopy">Kopieren</button><button class="btn sm" id="ePaste" ${S.clip ? '' : 'disabled'}>Einfügen</button><label class="sm"><input type="checkbox" id="ePastePos" ${S.set.pastePos ? 'checked' : ''}> mit Länge &amp; Position</label></span>
     <span style="margin-left:28px;display:flex;gap:6px"><button class="btn sm" data-nav="-1" ${i ? '' : 'disabled'} aria-label="Vorheriger Übergang"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><button class="btn sm" data-nav="1" ${i < m.trans.length - 1 ? '' : 'disabled'} aria-label="Nächster Übergang"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm pri" id="eAud">Übergang vorhören</button></span></div>
   ${x.warn ? `<div class="warn">${esc(x.warn)}</div>` : ''}
-  <div class="erow" style="gap:14px;align-items:flex-end;margin-top:4px">
+  <div class="tsplit"><div class="tsL"><h5 class="tsh">Ablauf</h5>
+  <div class="erow tset">
     <label class="ef"><span>Preset</span><select data-sel="pre">${allPresets().map(p => `<option value="${p.id}" ${tr.preset === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}${upre ? '' : '<option value="custom" selected>Eigene Kurven</option>'}</select></label>
     <label class="ef"><span>Länge</span><select data-sel="bars">${[1, 2, 4, 8, 16, 32, 64].map(b => `<option value="${b}" ${tr.bars === b ? 'selected' : ''}>${b} ${b === 1 ? 'Takt' : 'Takte'}</option>`).join('')}</select></label>
     <div class="ef"><span>Start in Track A${tr.out == null ? ' (automatisch)' : ''}</span><div class="stp"><button class="btn sm" data-out="-4" title="1 Takt früher"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><b>${x.out != null ? beatTxt(x.out) : '–'}</b><button class="btn sm" data-out="4" title="1 Takt später"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>${tr.out != null ? '<button class="btn sm" data-out="auto" title="Zurück zur automatischen Position">auto</button>' : ''}</div></div>
@@ -1540,13 +1555,6 @@ function renderTrans(m, L) {
     ${L.fixed ? '' : `<label class="ef"><span>Tempo-Wechsel</span><select data-sel="rpos">${[['before', 'Vor dem Übergang'], ['in', 'Im Übergang'], ['after', 'Nach dem Übergang']].map(([k, n]) => `<option value="${k}" ${tr.ramp.pos === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`}
     <div class="ef"><span>Echo-Out</span><label class="sw" style="min-height:34px"><input type="checkbox" id="eEcho" ${ec.on ? 'checked' : ''}>${ec.on ? 'an' : 'aus'}</label></div>
   </div>
-  <details class="fold" data-fold="lanes" ${op('lanes')}><summary>Kurven je Spur <small>${esc(transSum(tr))}</small></summary>
-    <div class="lanes6">${LANES.map(l => { const md = tr.modes[l.k] || { m: 'none' }, M = modeOf(md.m), v = md.v ?? M.v;
-      return `<div class="ln ${S.lane === l.k ? 'act' : ''}" data-lane="${l.k}"><h4><i style="background:${l.c}"></i>${l.n}<small>${S.lane === l.k ? 'auf der Wellenform' : ''}</small></h4>
-        <select data-sel="mode:${l.k}" aria-label="${l.n}">${MODES.map(o => `<option value="${o.m}" ${md.m === o.m ? 'selected' : ''}>${o.n}</option>`).join('')}</select>
-        ${M.v != null ? `<input type="range" data-rng="${l.k}" min="${M.m.startsWith('swap') ? 1 : 5}" max="${M.m.startsWith('swap') ? 99 : 100}" value="${Math.round(v * 100)}" aria-label="${M.lbl}"><span class="sm mute" id="pc-${l.k}">${M.lbl} ${Math.round(v * 100)} %</span>` : ''}</div>`; }).join('')}</div>
-    <div class="hint">Auf der Wellenform: Punkte ziehen (rastet auf Beats, Umschalt = frei), Klick setzt einen Punkt, die Raute biegt die Kurve, Doppelklick löscht. Den lila Reiter ziehen verschiebt den Übergang, seine rechte Kante ändert die Länge. Oben im Lineal ziehen verschiebt die Abspielposition.</div>
-  </details>
   <details class="fold" data-fold="fine" ${op('fine')}><summary>Feinabstimmung <small>Beat-genau, Phase, Tempo-Rampe, Echo</small></summary>
     <div class="erow"><span class="lbl" style="margin-left:0">Start A</span><button class="btn sm" data-out="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Beat</button><button class="btn sm" data-out="1">Beat<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
       <span class="lbl">Einstieg B</span><button class="btn sm" data-in="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Beat</button><button class="btn sm" data-in="1">Beat<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
@@ -1558,7 +1566,15 @@ function renderTrans(m, L) {
       <span class="lbl">Feedback</span><input type="range" id="eEchoFb" min="10" max="80" value="${Math.round(ec.fb * 100)}" style="width:110px;accent-color:var(--acc)"><span class="sm" id="eEchoFbV">${Math.round(ec.fb * 100)} %</span></div>` : ''}
     <div class="erow"><button class="btn sm" id="eAll">Auf alle Übergänge</button>
       <span class="lbl">Als Preset</span><input type="text" id="pName" placeholder="Name" style="min-height:32px;width:150px;font-size:13px"><button class="btn sm" id="pSave">Sichern</button>${String(tr.preset).startsWith('u-') ? `<button class="btn sm" data-pdel="${tr.preset}">Preset löschen</button>` : ''}</div>
-  </details>`;
+  </details>
+  </div>
+  <div class="tsR"><h5 class="tsh">Kurven je Spur <small>${esc(transSum(tr))}</small></h5>
+    <div class="lanes6">${LANES.map(l => { const md = tr.modes[l.k] || { m: 'none' }, M = modeOf(md.m), v = md.v ?? M.v;
+      return `<div class="ln ${S.lane === l.k ? 'act' : ''}" data-lane="${l.k}"><h4><i style="background:${l.c}"></i>${l.n}<small>${S.lane === l.k ? 'auf der Wellenform' : ''}</small></h4>
+        <select data-sel="mode:${l.k}" aria-label="${l.n}">${MODES.map(o => `<option value="${o.m}" ${md.m === o.m ? 'selected' : ''}>${o.n}</option>`).join('')}</select>
+        ${M.v != null ? `<input type="range" data-rng="${l.k}" min="${M.m.startsWith('swap') ? 1 : 5}" max="${M.m.startsWith('swap') ? 99 : 100}" value="${Math.round(v * 100)}" aria-label="${M.lbl}"><span class="sm mute" id="pc-${l.k}">${M.lbl} ${Math.round(v * 100)} %</span>` : ''}</div>`; }).join('')}</div>
+    <div class="hint">Punkte auf der Wellenform ziehen · Klick setzt einen Punkt · Raute biegt · Doppelklick löscht <span class="qhelp" title="Auf der Wellenform: Punkte ziehen (rastet auf Beats, Umschalt = frei), Klick setzt einen Punkt, die Raute biegt die Kurve, Doppelklick löscht. Den lila Reiter ziehen verschiebt den Übergang, seine rechte Kante ändert die Länge. Oben im Lineal ziehen verschiebt die Abspielposition.">?</span></div>
+  </div></div>`;
 }
 function renderList(m, L) {
   const el = $('#pList');
@@ -2097,6 +2113,7 @@ const VIEWS = { start: 'start', bibliothek: 'lib', beatgrid: 'parts', abschnitte
 function route() {
   const h = location.hash.slice(1), v = VIEWS[h] || 'start', was = curView;
   curView = v; for (const k of ['start', 'lib', 'parts', 'order', 'mix']) $('#v-' + k).hidden = v !== k;
+  $('#rBar').hidden = v !== 'mix'; // Rendern nur auf der Mix-Seite im Kopf
   if (v !== 'lib') { document.body.classList.remove('sheetOpen'); $('#insp').classList.remove('sheet'); }
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('cur', a.dataset.v === v));
   cancelAnimationFrame(heroRaf);
