@@ -1391,7 +1391,7 @@ function renderInsp() {
   ${t.wave ? `<div class="fig" style="height:56px;background:#0b0b0b;border-radius:8px;cursor:pointer" id="iOvW"><canvas id="iOv"></canvas></div>
   <div class="fig" style="height:120px;background:#0b0b0b;border-radius:8px;margin-top:6px;touch-action:none" ><canvas id="iZm"></canvas></div>
   <div class="ctl" style="margin:6px 0 0"><label>Zoom</label><button class="btn sm" data-zm="2">−</button><span class="sm" style="min-width:70px;text-align:center">${S.zSpan % 4 ? S.zSpan + ' Beats' : S.zSpan / 4 + (S.zSpan === 4 ? ' Takt' : ' Takte')}</span><button class="btn sm" data-zm="0.5">+</button><button class="btn sm" data-zs="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><button class="btn sm" data-zs="1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" data-zs="first">Takt 1</button>
-    <span class="hint ihint" title="Mausrad zoomt, Umschalt + Mausrad blättert. Mit gedrückter Umschalttaste entsteht beim Ziehen ein Grid-Marker (Flex-Grid), Doppelklick entfernt ihn.">Klick: Vorhör-Punkt · Linie ziehen: Raster verschieben · Mausrad: Zoom</span></div>` : `<p class="mute">${t.status === 'Fehler' ? 'Analyse fehlgeschlagen: ' + esc(t.err || '') : 'Noch nicht analysiert.'}</p>`}
+    <span class="hint ihint" title="Mausrad zoomt, Umschalt + Mausrad blättert. Mit gedrückter Umschalttaste entsteht beim Ziehen ein Grid-Marker (Flex-Grid), Doppelklick entfernt ihn. Orangen Marker ziehen verschiebt den Abschnitt ab dort, der Startmarker vorn bleibt (mit Umschalt nur diesen Marker).">Klick: Vorhör-Punkt · Linie ziehen: Raster verschieben · Mausrad: Zoom</span></div>` : `<p class="mute">${t.status === 'Fehler' ? 'Analyse fehlgeschlagen: ' + esc(t.err || '') : 'Noch nicht analysiert.'}</p>`}
   <div class="stats istats">
     <div><b>${t.bpm ? t.bpm.toFixed(2) : '–'}</b><span>BPM${t.bpmA && Math.abs(t.bpmA - t.bpm) > 0.001 ? ' (Analyse ' + t.bpmA.toFixed(2) + ')' : ''}</span></div>
     <div><b>${camS(t)}</b><span>${esc(keyName(t))} · ${openKey(t)}</span></div>
@@ -1406,7 +1406,7 @@ function renderInsp() {
   <div class="ibody">
   <div class="icol">
   ${t.bpm ? `<div class="ctl"><label>Tempo</label><input type="number" id="iBpm" step="0.01" value="${t.bpm.toFixed(2)}" aria-label="BPM"><button class="btn sm" data-ib="-0.01">−0,01</button><button class="btn sm" data-ib="0.01">+0,01</button><button class="btn sm" data-ib="half">÷2</button><button class="btn sm" data-ib="dbl">×2</button><button class="btn sm" data-ib="round">runden</button></div>
-  <div class="ctl"><label title="Verschiebt das ganze Raster">Beatgrid</label><button class="btn sm" data-ig="-0.01"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>10 ms</button><button class="btn sm" data-ig="-0.001"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>1 ms</button><button class="btn sm" data-ig="0.001">1 ms<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" data-ig="0.01">10 ms<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" id="iAlign" title="Für Tracks, bei denen das Raster ab einer Stelle (meist nach einem Break) nicht mehr passt: im Zoom genau auf die erste Kick klicken, die falsch liegt, dann hier drücken. Der Schlag daneben springt auf diese Stelle, alles danach rückt mit, der Versatz wird im Abschnitt davor ausgeglichen. Davor bleibt das Raster unverändert.">Ab hier ausrichten</button></div>
+  <div class="ctl"><label title="Verschiebt das ganze Raster">Beatgrid</label><button class="btn sm" data-ig="-0.01"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>10 ms</button><button class="btn sm" data-ig="-0.001"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>1 ms</button><button class="btn sm" data-ig="0.001">1 ms<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" data-ig="0.01">10 ms<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" id="iAlign" title="Für Tracks, bei denen das Raster ab einer Stelle (meist nach einem Break) nicht mehr passt: im Zoom genau auf die erste Kick klicken, die falsch liegt, dann hier drücken. Der Schlag daneben springt auf diese Stelle, alles danach rückt mit, der Versatz wird im Abschnitt davor ausgeglichen. Davor bleibt das Raster unverändert. Danach lässt sich der Abschnitt feinjustieren: seinen orangen Marker ziehen verschiebt alles ab dort, der Startmarker vorn bleibt; mit Umschalt nur diesen einen Marker.">Ab hier ausrichten</button></div>
   <div class="ctl"><label title="Wenn die „1“ nicht auf dem Taktanfang liegt">Taktmarker</label><button class="btn sm" data-id="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>1 Beat</button><button class="btn sm" data-id="1">1 Beat<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button></div>` : ''}
   </div>
   <div class="icol">
@@ -1463,7 +1463,7 @@ function drawWave(g, t, x0, w, yc, hh, tauAt, alphaAt) {
     return;
   }
   // Hochaufgelöst: 1-ms-Spitzen und Effektivwerte, Farben aus den Frequenzbändern (interpoliert)
-  const HR = W.hr, nh = W.hp.length, st = 1 / Math.min(2, devicePixelRatio || 1);
+  const dp = devicePixelRatio || 1, HR = W.hr, nh = W.hp.length, st = Math.ceil(dp / 2) / dp; // eine Spalte = ganze Gerätepixel, sonst überlappen halbtransparente Spalten unterschiedlich stark (Flackern)
   const lerp = (arr, x) => { const i = Math.floor(x); if (i < 0) return arr[0]; if (i >= arr.length - 1) return arr[arr.length - 1]; const f = x - i; return arr[i] * (1 - f) + arr[i + 1] * f; };
   for (let px = 0; px < w; px += st) {
     const a = tauAt(px), b = tauAt(px + st); if (a == null || b == null) continue;
@@ -1524,8 +1524,9 @@ function drawInsp() {
     ZM = Object.assign(ZM || {}, { z0, span, W, gr });
     if (z0 < 0) { const xs = -z0 / span * W; g.fillStyle = 'rgba(255,255,255,.035)'; g.fillRect(0, 0, xs, H); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(xs - 0.5, 0, 1, H); g.fillStyle = 'rgba(255,255,255,.35)'; g.font = '11px Segoe UI, system-ui, sans-serif'; if (xs > 70) g.fillText('Dateianfang', xs - 66, H - 8); }
     // Wellenform an einem festen Zeitraster ausrichten und nur fein verschieben – so bleibt die Form beim Mitlaufen stabil statt zu flimmern
-    { const step = span / W / Math.min(2, devicePixelRatio || 1), za = Math.floor(z0 / step) * step, off = (z0 - za) / span * W;
-      g.save(); g.translate(-off, 0); drawWave(g, t, 0, W + 2, H / 2, H / 2 - 6, px => za + px / W * span); g.restore(); }
+    // Startzeit auf ganze Gerätepixel runden: jede Spalte liegt so immer exakt auf dem Pixelraster und zeigt beim Mitlaufen denselben Inhalt
+    { const step = span / (W * (devicePixelRatio || 1)), za = Math.round(z0 / step) * step;
+      drawWave(g, t, 0, W, H / 2, H / 2 - 6, px => za + px / W * span); }
     { const fi = flexInfo(t); if (fi) for (const r of fi.regs) { const x0 = (r.t0 - z0) / span * W, x1 = (r.t1 - z0) / span * W; if (x1 < 0 || x0 > W) continue; g.fillStyle = 'rgba(255,181,71,.08)'; g.fillRect(x0, 0, x1 - x0, H); g.fillStyle = '#ffb547'; g.fillRect(Math.max(0, x0), H - 4, Math.min(W, x1) - Math.max(0, x0), 4); } }
     const isMk = k => t.gm && t.gm.some(mk => mk.b === k);
     // Vorhör-Punkt (türkis) liegt unter dem Raster, damit er keinen Taktmarker verdeckt; nur das Dreieck unten bleibt sichtbar
@@ -2304,6 +2305,7 @@ function drawTL() {
   if (!(VW.pps > 0.05) || !isFinite(VW.pps)) VW.pps = 10; if (!isFinite(VW.x0)) VW.x0 = 0;
   const plan = podPlan(m, L), t0 = plan ? plan.Tmin : 0, tEnd = plan ? plan.Tend : L.total; TG.t0 = t0;
   VW.x0 = clamp(VW.x0, t0 - W / VW.pps * .2, Math.max(t0, tEnd - W / VW.pps * .8));
+  { const q = VW.pps * (devicePixelRatio || 1); VW.x0 = Math.round(VW.x0 * q) / q; } // Ausschnitt auf ganze Gerätepixel: Wellen flackern beim Mitlaufen nicht
   const X = T => (T - VW.x0) * VW.pps, Pm = L.Pm, vEnd = VW.x0 + W / VW.pps;
   for (let d = 0; d < 2; d++) { g.fillStyle = `rgba(${DECKRGB[d]},.035)`; g.fillRect(0, G.LY[d], W, G.LH); }
   // Raster in Master-Schlägen (folgt der Tempo-Spur)
@@ -2327,7 +2329,7 @@ function drawTL() {
     g.fillStyle = `rgba(${DECKRGB[d]},.07)`; g.fillRect(a, y, b - a, G.LH);
     g.fillStyle = `rgba(${DECKRGB[d]},.38)`; g.fillRect(a, y, b - a, G.CH);
     g.fillStyle = DECK[d]; g.fillRect(a, y, 2, G.LH);
-    const v0 = Math.max(0, a), vw = Math.min(W, b) - v0;
+    const dpx = devicePixelRatio || 1, v0 = Math.round(Math.max(0, a) * dpx) / dpx, vw = Math.min(W, b) - v0; // Wellen auf ganze Gerätepixel
     drawWave(g, e.t, v0, vw, (G.cy0[d] + G.cy1[d]) / 2, (G.cy1[d] - G.cy0[d]) / 2, px => { const T = VW.x0 + (v0 + px) / VW.pps; return T < e.S || T > e.E ? null : e.tauAt(T); });
     // Taktnummern des Tracks (in seinen eigenen Schlägen)
     const barPx = 4 * Pm * VW.pps, every = [1, 2, 4, 8, 16, 32, 64].find(k => k * barPx > 34) || 128;
@@ -3029,8 +3031,12 @@ $('#insp').addEventListener('pointerdown', e => {
   const r = e.target.getBoundingClientRect(), x = e.clientX - r.left, T = ZM.z0 + x / ZM.W * ZM.span;
   let k = Math.round(ZM.gr.bAt(T)), xk = (ZM.gr.bt(k) - ZM.z0) / ZM.span * ZM.W;
   { const kb = Math.round(ZM.gr.bAt(T) / 4) * 4, xb = Math.max(1, (ZM.gr.bt(kb) - ZM.z0) / ZM.span * ZM.W); if (Math.abs(xb - x) <= 10) { k = kb; xk = xb; } } // Taktmarker hat Vorrang
+  if (t.gm) for (const mk of t.gm) { const xm = (mk.t - ZM.z0) / ZM.span * ZM.W; if (Math.abs(xm - x) <= 8 && Math.abs(xm - x) <= Math.abs(xk - x)) { k = mk.b; xk = xm; } } // Grid-Marker hat Vorrang
   if (Math.abs(xk - x) > 8) { ZM.pan = { x: e.clientX, z0: ZM.z0, T, moved: false }; e.target.setPointerCapture(e.pointerId); return; }
-  ZM.drag = { k, x0: e.clientX, t0: ZM.gr.bt(k), whole: !e.shiftKey && !t.gm, tt0: t.t0, lbl: '', T, moved: false }; e.target.setPointerCapture(e.pointerId);
+  // Marker eines Abschnitts ziehen verschiebt den ganzen Abschnitt ab dort (alle späteren Marker mit), davor wird ausgeglichen;
+  // der Startmarker vorn bleibt. Mit Umschalt nur diesen einen Marker.
+  const blk = !!t.gm && !e.shiftKey && t.gm.some(mk => mk.b === k) && k > t.gm[0].b;
+  ZM.drag = { k, x0: e.clientX, t0: ZM.gr.bt(k), whole: !e.shiftKey && !t.gm, blk, gm0: blk ? t.gm.map(mk => ({ b: mk.b, t: mk.t })) : null, tt0: t.t0, lbl: '', T, moved: false }; e.target.setPointerCapture(e.pointerId);
 });
 $('#insp').addEventListener('pointermove', e => {
   if (OVD && e.target.id === 'iOv') { const t = trk(S.sel); if (t) ovSet(e, t); return; }
@@ -3039,9 +3045,12 @@ $('#insp').addEventListener('pointermove', e => {
   if (!ZM.drag) { const r = e.target.getBoundingClientRect(), x = e.clientX - r.left, T = ZM.z0 + x / ZM.W * ZM.span, k = Math.round(ZM.gr.bAt(T)); e.target.style.cursor = Math.abs((ZM.gr.bt(k) - ZM.z0) / ZM.span * ZM.W - x) <= 8 ? 'ew-resize' : 'grab'; return; }
   if (!ZM.drag.moved && Math.abs(e.clientX - ZM.drag.x0) < 3) return; ZM.drag.moved = true;
   const dt = (e.clientX - ZM.drag.x0) / ZM.W * ZM.span;
-  if (ZM.drag.whole) t.t0 = ZM.drag.tt0 + dt; else setMarker(t, ZM.drag.k, ZM.drag.t0 + dt);
+  if (ZM.drag.whole) t.t0 = ZM.drag.tt0 + dt;
+  else if (ZM.drag.blk) { const g0 = ZM.drag.gm0, k = ZM.drag.k, prev = g0.filter(mk => mk.b < k).pop(), cur = g0.find(mk => mk.b === k);
+    const d = Math.max(dt, prev.t + 0.05 - cur.t); t.gm = g0.map(mk => ({ b: mk.b, t: mk.b >= k ? mk.t + d : mk.t })); }
+  else setMarker(t, ZM.drag.k, ZM.drag.t0 + dt);
   ZM.gr = gridOf(t, 1);
-  ZM.drag.lbl = ZM.drag.whole ? `Raster: ${dt >= 0 ? '+' : ''}${(dt * 1000).toFixed(1)} ms` : `Schlag ${ZM.drag.k + 1}: ${dt >= 0 ? '+' : ''}${(dt * 1000).toFixed(1)} ms`; drawInsp();
+  ZM.drag.lbl = ZM.drag.whole ? `Raster: ${dt >= 0 ? '+' : ''}${(dt * 1000).toFixed(1)} ms` : ZM.drag.blk ? `Ab Takt ${Math.floor(ZM.drag.k / 4) + 1}: ${dt >= 0 ? '+' : ''}${(dt * 1000).toFixed(1)} ms` : `Schlag ${ZM.drag.k + 1}: ${dt >= 0 ? '+' : ''}${(dt * 1000).toFixed(1)} ms`; drawInsp();
 });
 function zoomInsp(f, ax) { // ax: Anteil der Breite, um den gezoomt wird
   const t = trk(S.sel); if (!t || !t.bpm) return; const gr = gridOf(t, 1), z0 = S.zoomT ?? zDef(t, gr), sp0 = S.zSpan * 60 / t.bpm;
