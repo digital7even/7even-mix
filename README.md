@@ -252,7 +252,7 @@ In der Zeitleiste erscheinen Sprachteile als lila Blöcke. Für DJ-Sets lassen s
 - **Allgemeines:** Analyse, Speicherort für Mixe (jedes Mal fragen oder fester Ordner – vorhandene Dateien werden nie überschrieben), Podcast-Funktionen auch für DJ-Sets und **Funktionen freischalten** per Key
 - **Sound & Wiedergabe:** Ausgabegerät, Latenz/Puffer und ein Ausgleich in Millisekunden (z. B. für Bluetooth-Kopfhörer)
 - **Eigene Presets:** alle eigenen Übergangs-Presets, einzeln oder zusammen exportieren und importieren
-- **Cloud Backup:** Sync über einen Cloud-Ordner oder 7evenCloud (sichtbar, wenn freigeschaltet)
+- **Cloud Backup:** Sync über einen Cloud-Ordner wie Dropbox, OneDrive, Google Drive oder Nextcloud (sichtbar, wenn freigeschaltet)
 - **System & Diagnose:** Diagnosetest, Fehlerbericht, Anwendung zurücksetzen, Versionsnummer
 
 ### Diagnosetest

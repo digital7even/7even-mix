@@ -9,9 +9,12 @@ const APP = path.join(R, 'src', 'app');
 
 const worker = fs.readFileSync(path.join(UI, 'analysis.js'), 'utf8');
 if (worker.includes('</script')) throw new Error('analysis.js darf kein </script enthalten');
+const worklet = fs.readFileSync(path.join(UI, 'worklet.js'), 'utf8');
+if (worklet.includes('</script')) throw new Error('worklet.js darf kein </script enthalten');
 const icon = 'data:image/png;base64,' + fs.readFileSync(path.join(R, 'assets', 'icon-white-256.png')).toString('base64');
 const html = fs.readFileSync(path.join(UI, 'index.src.html'), 'utf8')
   .replace('/*WORKER*/', () => worker)
+  .replace('/*WORKLET*/', () => worklet)
   .split('/*ICON*/').join(icon);
 
 fs.rmSync(APP, { recursive: true, force: true });

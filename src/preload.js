@@ -29,6 +29,7 @@ contextBridge.exposeInMainWorld('native', {
   audio: (op, mode, dir, rel, local, size) => ipcRenderer.invoke('audio', op, mode, dir, rel, local, size),
   onAudioProg: fn => ipcRenderer.on('audio-prog', (_e, p) => fn(p)),
   resetApp: () => ipcRenderer.invoke('reset-app'),
+  relaunch: () => ipcRenderer.invoke('relaunch'),
   lic: { check: (key, fresh) => ipcRenderer.invoke('lic-check', key, !!fresh) },
   openUrl: url => ipcRenderer.invoke('open-url', url),
   diag: () => ipcRenderer.invoke('diag'),

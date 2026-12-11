@@ -1,6 +1,5 @@
 ## Neu in dieser Version
 
-- **Wann abgeglichen wird:** Unter Einstellungen → Cloud Backup wählst du jetzt zwischen *Echtzeit* (wie bisher), *Automatisch* (alle 5 Minuten), *Beim Beenden* und *Nur von Hand*. Außer bei Echtzeit zeigt ein Wolken-Symbol oben rechts offene Änderungen an – ein Klick gleicht sofort ab. Beim Schließen werden offene Änderungen noch hochgeladen.
-- **Schnellerer Sync:** Die Wellenform wird nicht mehr mit hochgeladen – Track-Einträge in der Cloud sind dadurch winzig statt mehrere MB groß.
-- **Wellenform bleibt sichtbar:** Kam während der Wiedergabe eine Änderung von einem anderen Computer, konnte die Wellenform verschwinden. Behoben – fehlende oder beschädigte Wellenformen werden außerdem automatisch neu berechnet.
-- **Flex In / Flex Out bei erkanntem Flex-Grid:** Setzt du bei einem automatisch erkannten Flex-Grid eigene Punkte, schaltet 7evenMIX beim Flex Out selbst auf „von Hand“ um – vorher passierte dabei nichts.
+- **Neue Startseite:** Rechts blendet kurz nach dem Start eine Seitenleiste ein – dort legst du einen neuen Mix an und springst direkt zu deinen letzten Mixen und Podcast-Folgen. Die Startseite passt jetzt ohne Scrollen auf den Bildschirm.
+- **7evenAudio (experimentell):** Unter Einstellungen → Sound & Wiedergabe lässt sich ein eigener, fester Audio-Thread für die Wiedergabe einschalten. Weiterspielen nach einer Pause und Springen im Zeitstrahl gehen damit praktisch sofort und ohne Knacksen. Die Funktion ist noch in der Testphase; zum Umschalten startet 7evenMIX neu.
+- **Zurücksetzen setzt wirklich alles zurück:** „Zurücksetzen“ verwirft bei einem Track jetzt auch das selbst gesetzte Beatgrid und die Flex-Bereiche und analysiert ihn neu – als wäre er frisch eingelesen. Playlists bleiben erhalten.
