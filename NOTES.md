@@ -1,4 +1,7 @@
 ## Neu in dieser Version
 
-- **Ruhige Wellenform:** Beim Abspielen flackert die Wellenform in den Track-Details und im Mix nicht mehr – sie läuft gleichmäßig hell und scharf mit.
-- **Abschnitt im Flex-Grid verschieben:** Ziehst du den orangen Marker eines Abschnitts (z. B. nach „Ab hier ausrichten“), wandert der ganze Abschnitt ab dort mit – der Startmarker vorn bleibt, der Ausgleich passiert davor im Break. Mit Umschalt verschiebst du nur diesen einen Marker.
+- **Flex In / Flex Out:** Für Tracks mit Tempowechsel oder versetzter Kick nach dem Break. Mit Flex In markierst du, ab wo überbrückt wird, mit Flex Out die erste Kick des neuen Abschnitts – dort liegt der neue Taktmarker, das Tempo ab hier wird gemessen und dazwischen läuft das Raster als weiche Kurve. Mehrere Bereiche pro Track möglich.
+- **Tempo je Abschnitt eintragen:** Wurde das Tempo eines Abschnitts falsch erkannt, klickst du im Flex-Kasten auf die BPM und trägst es ein – die Übergangskurve richtet sich danach.
+- **Aufgeräumtes Flex-Grid:** Keine Reihen gelber Marker mehr – sichtbar sind nur Anfang und Ende der Bereiche.
+- **Raster verschieben wie gewohnt:** Eine Linie ziehen verschiebt wieder immer das ganze Raster, alle Abstände bleiben gleich. Ersetzt „Ab hier ausrichten“ und das Abschnitts-Ziehen der letzten Version.
+- **Tracks & Playlist übersichtlicher:** Dort werden Track-Infos und Wellenform angezeigt, das Beatgrid bearbeitest du im Schritt „Beatgrid“.

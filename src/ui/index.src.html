@@ -117,7 +117,7 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .wiz p{margin:0;color:var(--mute);font-size:14px;flex:1 1 300px}
 .wiz .acts{display:flex;gap:8px;margin-left:auto}
 .wiz.mxw{max-width:none;padding:12px max(1.6vw,12px) 0}
-.fxbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;min-width:0;padding:9px 12px;border:1px solid #ffb547;border-radius:10px;background:rgba(255,181,71,.09)}.fxbox .fxh{font-weight:800;color:#ffb547;letter-spacing:.02em;margin-right:4px}.fxbox .fxc{border:1px solid rgba(255,181,71,.55);background:rgba(255,181,71,.14);color:#ffd59a;border-radius:6px;padding:2px 8px;font:inherit;font-size:12px;cursor:pointer}.fxbox .fxc:hover{background:rgba(255,181,71,.28)}.fxbox .btn{margin-left:auto}.fxt{color:#ffb547;font-weight:800}
+.fxbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;min-width:0;padding:9px 12px;border:1px solid #ffb547;border-radius:10px;background:rgba(255,181,71,.09)}.fxbox .fxh{font-weight:800;color:#ffb547;letter-spacing:.02em;margin-right:4px}.fxbox .fxc{border:1px solid rgba(255,181,71,.55);background:rgba(255,181,71,.14);color:#ffd59a;border-radius:6px;padding:2px 8px;font:inherit;font-size:12px;cursor:pointer}.fxbox .fxc:hover{background:rgba(255,181,71,.28)}.fxbox span.fxc{display:inline-flex;align-items:center;padding:0;cursor:default}.fxbox .fxl,.fxbox .fxx{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:2px 8px}.fxbox .fxx{border-left:1px solid rgba(255,181,71,.4);padding:2px 7px}.fxbox .fxx:hover{color:#fff}.fxbox .fxp{border-style:dashed}.fxbox .fxt2{padding-left:0;font-weight:700;color:#fff;text-decoration:underline dotted rgba(255,213,154,.6);text-underline-offset:3px}.fxbox .fxin{width:84px;background:#111;border:1px solid #ffb547;color:#fff;border-radius:4px;font:inherit;padding:1px 6px;margin:0 4px}.fxbtn{border-color:rgba(255,181,71,.55)!important;color:#ffd59a!important}.fxbox .btn{margin-left:auto}.fxt{color:#ffb547;font-weight:800}
 .rrng{display:inline-flex;align-items:center;gap:6px;border:1px solid #2ee6d6;color:#2ee6d6;background:rgba(46,230,214,.1);border-radius:6px;padding:2px 4px 2px 8px;font-size:12px;font-weight:700;white-space:nowrap}.rrng[hidden]{display:none}.rrng button{background:none;border:0;color:#2ee6d6;cursor:pointer;font-size:12px;padding:0 4px;line-height:1}.rrng button:hover{color:#fff}
 .ptag{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;color:#111;white-space:nowrap}
 .chk{color:var(--mid);font-weight:700}
@@ -233,7 +233,7 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
 .empty{padding:30px 16px;text-align:center;color:var(--mute)}
 .insp{margin-top:16px;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:14px}
 .tscroll{max-height:calc(44px + 10 * 58px);overflow:auto;background:var(--p1);border:1px solid var(--line);border-radius:var(--r)}.tscroll table{margin:0}body.sheetOpen .tscroll{max-height:calc(44px + 5 * 58px)}.tscroll thead th{position:sticky;top:0;background:#141414;z-index:2}
-.ibody{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 28px;margin-top:8px}@media(max-width:900px){.ibody{grid-template-columns:minmax(0,1fr)}}
+.ibody{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 28px;margin-top:8px}.ibody.one{grid-template-columns:minmax(0,1fr)}@media(max-width:900px){.ibody{grid-template-columns:minmax(0,1fr)}}
 .istats{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:6px!important;margin:8px 0 4px!important}.istats div{padding:6px 8px!important}.istats b{font-size:15px!important}.istats span{font-size:11px!important;line-height:1.25;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1100px){.istats{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 .ibody .ctl{margin:5px 0;flex-wrap:nowrap}.ibody .icol:last-child .ctl{flex-wrap:wrap}.ibody .ctl label{min-width:86px}.ibody .ctl .hint{white-space:nowrap}.ibody input[type=number]{width:90px}.ibody #iCom{flex:1 1 auto;min-width:0}
@@ -1383,7 +1383,7 @@ function renderTable() {
 function renderInsp() {
   const t = trk(S.sel); const el = $('#insp'); if (t && SIG[t.id] === undefined) SIG[t.id] = gridSig(t);
   if (!t || (curView === 'lib' && !visibleTracks().includes(t))) { el.innerHTML = ''; sheetState(false); return; } // nur Tracks der gewählten Playlist zeigen
-  const P = t.bpm ? 60 / t.bpm : 0;
+  const P = t.bpm ? 60 / t.bpm : 0, ed = curView !== 'lib'; // in „Tracks“ nur ansehen, Beatgrid bearbeiten im Schritt Beatgrid
   el.innerHTML = `<div class="insp" ${curView === 'parts' ? 'style="margin-top:0"' : ''}>
   ${curView === 'parts' ? `<div class="ihead" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px"><span class="sm mute">Liegen die roten Linien (Taktanfang) und die weißen Linien genau am Anfang der Kicks?</span><button class="btn pri" id="iGridOk">${t.gridOk ? 'Geprüft' : 'Grid stimmt'} <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg> – nächster Track</button></div>` : ''}
   <div class="ihead"><h3>${esc(t.title)} <span class="mute" style="font-weight:500">${esc(t.artist)}</span></h3>
@@ -1391,7 +1391,7 @@ function renderInsp() {
   ${t.wave ? `<div class="fig" style="height:56px;background:#0b0b0b;border-radius:8px;cursor:pointer" id="iOvW"><canvas id="iOv"></canvas></div>
   <div class="fig" style="height:120px;background:#0b0b0b;border-radius:8px;margin-top:6px;touch-action:none" ><canvas id="iZm"></canvas></div>
   <div class="ctl" style="margin:6px 0 0"><label>Zoom</label><button class="btn sm" data-zm="2">−</button><span class="sm" style="min-width:70px;text-align:center">${S.zSpan % 4 ? S.zSpan + ' Beats' : S.zSpan / 4 + (S.zSpan === 4 ? ' Takt' : ' Takte')}</span><button class="btn sm" data-zm="0.5">+</button><button class="btn sm" data-zs="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><button class="btn sm" data-zs="1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" data-zs="first">Takt 1</button>
-    <span class="hint ihint" title="Mausrad zoomt, Umschalt + Mausrad blättert. Mit gedrückter Umschalttaste entsteht beim Ziehen ein Grid-Marker (Flex-Grid), Doppelklick entfernt ihn. Orangen Marker ziehen verschiebt den Abschnitt ab dort, der Startmarker vorn bleibt (mit Umschalt nur diesen Marker).">Klick: Vorhör-Punkt · Linie ziehen: Raster verschieben · Mausrad: Zoom</span></div>` : `<p class="mute">${t.status === 'Fehler' ? 'Analyse fehlgeschlagen: ' + esc(t.err || '') : 'Noch nicht analysiert.'}</p>`}
+    <span class="hint ihint" title="Mausrad zoomt, Umschalt + Mausrad blättert. Mit gedrückter Umschalttaste entsteht beim Ziehen ein Grid-Marker (Flex-Grid), Doppelklick entfernt ihn. Tempowechsel und Versatz nach einem Break am besten mit Flex In / Flex Out überbrücken.">${ed ? 'Klick: Vorhör-Punkt · Linie ziehen: Raster verschieben · Mausrad: Zoom' : 'Klick: Vorhör-Punkt · Mausrad: Zoom · Beatgrid bearbeiten im Schritt „Beatgrid“'}</span></div>` : `<p class="mute">${t.status === 'Fehler' ? 'Analyse fehlgeschlagen: ' + esc(t.err || '') : 'Noch nicht analysiert.'}</p>`}
   <div class="stats istats">
     <div><b>${t.bpm ? t.bpm.toFixed(2) : '–'}</b><span>BPM${t.bpmA && Math.abs(t.bpmA - t.bpm) > 0.001 ? ' (Analyse ' + t.bpmA.toFixed(2) + ')' : ''}</span></div>
     <div><b>${camS(t)}</b><span>${esc(keyName(t))} · ${openKey(t)}</span></div>
@@ -1402,13 +1402,13 @@ function renderInsp() {
     <div><b>${t.t0 != null ? (t.t0 * 1000).toFixed(0) + ' ms' : '–'}</b><span>erster Taktmarker</span></div>
     <div><b>${t.keyConf != null ? Math.round(clamp(t.keyConf * 400, 5, 99)) + ' %' : '–'}</b><span>Key-Sicherheit</span></div>
   </div>
-  ${fxBox(t)}
-  <div class="ibody">
-  <div class="icol">
+  ${fxBox(t, ed)}
+  <div class="ibody${ed ? '' : ' one'}">
+  ${ed ? `<div class="icol">
   ${t.bpm ? `<div class="ctl"><label>Tempo</label><input type="number" id="iBpm" step="0.01" value="${t.bpm.toFixed(2)}" aria-label="BPM"><button class="btn sm" data-ib="-0.01">−0,01</button><button class="btn sm" data-ib="0.01">+0,01</button><button class="btn sm" data-ib="half">÷2</button><button class="btn sm" data-ib="dbl">×2</button><button class="btn sm" data-ib="round">runden</button></div>
-  <div class="ctl"><label title="Verschiebt das ganze Raster">Beatgrid</label><button class="btn sm" data-ig="-0.01"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>10 ms</button><button class="btn sm" data-ig="-0.001"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>1 ms</button><button class="btn sm" data-ig="0.001">1 ms<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" data-ig="0.01">10 ms<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" id="iAlign" title="Für Tracks, bei denen das Raster ab einer Stelle (meist nach einem Break) nicht mehr passt: im Zoom genau auf die erste Kick klicken, die falsch liegt, dann hier drücken. Der Schlag daneben springt auf diese Stelle, alles danach rückt mit, der Versatz wird im Abschnitt davor ausgeglichen. Davor bleibt das Raster unverändert. Danach lässt sich der Abschnitt feinjustieren: seinen orangen Marker ziehen verschiebt alles ab dort, der Startmarker vorn bleibt; mit Umschalt nur diesen einen Marker.">Ab hier ausrichten</button></div>
+  <div class="ctl"><label title="Verschiebt das ganze Raster">Beatgrid</label><button class="btn sm" data-ig="-0.01"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>10 ms</button><button class="btn sm" data-ig="-0.001"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>1 ms</button><button class="btn sm" data-ig="0.001">1 ms<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" data-ig="0.01">10 ms<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm fxbtn" id="iFxIn" title="Vorhörpunkt (Klick in den Zoom) = Beginn des Bereichs, in dem kein Mainpart läuft (z. B. Break vor einem Tempowechsel). Bis hierhin bleibt das Raster unverändert.">Flex In</button><button class="btn sm fxbtn" id="iFxOut" title="Vorhörpunkt genau auf die erste Kick des neuen Abschnitts setzen, dann klicken: Dort liegt der neue Taktmarker, das Tempo ab hier wird gemessen. Zwischen Flex In und Flex Out wird das Raster als weiche Kurve überbrückt.">Flex Out</button></div>
   <div class="ctl"><label title="Wenn die „1“ nicht auf dem Taktanfang liegt">Taktmarker</label><button class="btn sm" data-id="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>1 Beat</button><button class="btn sm" data-id="1">1 Beat<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button></div>` : ''}
-  </div>
+  </div>` : ''}
   <div class="icol">
   <div class="ctl"><label>Gain-Korrektur</label><input type="number" id="iGain" step="0.5" value="${t.gain || 0}" aria-label="Gain dB"><span class="hint">dB · gesamt ${t.lufs != null ? (autoGain(t) >= 0 ? '+' : '') + autoGain(t).toFixed(1) + ' dB' : 'nach Analyse'}</span></div>
   <div class="ctl"><label>Bewertung</label><span class="stars">${[1, 2, 3, 4, 5].map(i => `<button data-star="${i}" class="${i <= (t.rating || 0) ? 'on' : ''}" aria-label="${i} Sterne">★</button>`).join('')}</span></div>
@@ -1416,7 +1416,7 @@ function renderInsp() {
   <div class="ctl"><label>Kommentar</label><input type="text" id="iCom" value="${esc(t.comment || '')}" style="flex:1 1 200px"></div>
   </div>
   </div>
-  <div class="ctl iacts"><button class="btn sm" id="iRe">Neu analysieren</button>${t.t0A != null ? '<button class="btn sm" id="iRestore">Grid aus Analyse</button><button class="btn sm" id="iReset" title="Setzt den Track zurück, als wäre er frisch importiert und analysiert: Raster, „Grid geprüft“-Häkchen, Abschnitte, Gain, Bewertung und Kommentar">Zurücksetzen</button>' : ''}${NATIVE && t.path ? `<button class="btn sm" id="iShow" title="${esc(t.path)}">${NATIVE.platform === 'linux' ? 'Datei im Dateimanager anzeigen' : 'Datei im Explorer anzeigen'}</button>` : ''}${curView === 'lib' && isPl(S.folder) ? '' : `<button class="btn sm" id="iMix" ${t.bpm ? '' : 'disabled'}>Zum Mix hinzufügen</button>`}<button class="btn sm" id="iDel">${isPl(S.folder) && curView === 'lib' ? 'Aus Playlist entfernen' : 'Track löschen'}</button></div>
+  <div class="ctl iacts"><button class="btn sm" id="iRe">Neu analysieren</button>${t.t0A != null ? (ed ? '<button class="btn sm" id="iRestore">Grid aus Analyse</button>' : '') + '<button class="btn sm" id="iReset" title="Setzt den Track zurück, als wäre er frisch importiert und analysiert: Raster, „Grid geprüft“-Häkchen, Abschnitte, Gain, Bewertung und Kommentar">Zurücksetzen</button>' : ''}${NATIVE && t.path ? `<button class="btn sm" id="iShow" title="${esc(t.path)}">${NATIVE.platform === 'linux' ? 'Datei im Dateimanager anzeigen' : 'Datei im Explorer anzeigen'}</button>` : ''}${curView === 'lib' && isPl(S.folder) ? '' : `<button class="btn sm" id="iMix" ${t.bpm ? '' : 'disabled'}>Zum Mix hinzufügen</button>`}<button class="btn sm" id="iDel">${isPl(S.folder) && curView === 'lib' ? 'Aus Playlist entfernen' : 'Track löschen'}</button></div>
   </div>`;
   if (curView === 'lib') { const a = el.querySelector('.iacts'), c = el.querySelector('#iClose'); if (a && c) { a.classList.add('itop'); c.before(a); const sh = { iMix: '+ Mix', iShow: NATIVE && NATIVE.platform === 'linux' ? 'Im Ordner' : 'Im Explorer', iDel: isPl(S.folder) ? 'Entfernen' : 'Löschen' }; for (const [id, tx] of Object.entries(sh)) { const b = a.querySelector('#' + id); if (b) { b.title = b.title || b.textContent; b.textContent = tx; } } } } // Aktionen in die Kopfzeile – spart eine Zeile
   drawInsp(); sheetState(true);
@@ -1504,6 +1504,7 @@ const zDef = (t, gr) => gr.bt(0) - S.zSpan * 60 / t.bpm * 0.08;
 const zMin = t => -S.zSpan * 60 / t.bpm * 0.15;
 function drawInsp() {
   const t = trk(S.sel); if (!t || !t.wave) return;
+  if (t.fx && !t.gm) fxBuild(t); // Flex-Bereiche ohne fertiges Raster (z. B. frisch synchronisiert)
   const ov = $('#iOv'), zm = $('#iZm'); if (!ov) return;
   const gr = gridOf(t, 1), P = 60 / t.bpm;
   { const { g, W, H } = setupCv(ov); g.clearRect(0, 0, W, H);
@@ -1511,10 +1512,14 @@ function drawInsp() {
     const d = devicePixelRatio || 1, key = `${t.id}|${ov.width}|${ov.height}|${t.wave.hp ? t.wave.hp.length : t.wave.pk.length}|${t.dur}`;
     if (!OVC.cv || OVC.key !== key || OVC.w !== t.wave) { OVC.w = t.wave; OVC.cv = OVC.cv || document.createElement('canvas'); OVC.cv.width = ov.width; OVC.cv.height = ov.height; const og = OVC.cv.getContext('2d'); og.setTransform(d, 0, 0, d, 0, 0); og.clearRect(0, 0, W, H); drawWave(og, t, 0, W, H / 2, H / 2 - 4, px => px / W * t.dur); OVC.key = key; }
     g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(OVC.cv, 0, 0); g.setTransform(d, 0, 0, d, 0, 0);
-    { const fi = flexInfo(t); if (fi) { g.font = '700 11px Segoe UI, system-ui, sans-serif';
+    { const fi = t.fx ? null : flexInfo(t); if (fi) { g.font = '700 11px Segoe UI, system-ui, sans-serif';
       for (const r of fi.regs) { const x0 = r.t0 / t.dur * W, x1 = r.t1 / t.dur * W; g.fillStyle = 'rgba(255,181,71,.22)'; g.fillRect(x0, 0, x1 - x0, H); g.fillStyle = '#ffb547'; g.fillRect(x0 - 1, 0, 2, H); if (r.t1 < t.dur - 2) g.fillRect(x1 - 1, 0, 2, H); const lb = fxBpm(r.bpm) + ' BPM'; if (x1 - x0 > g.measureText(lb).width + 8) { g.fillStyle = '#111'; g.fillRect(x0 + 3, H - 17, g.measureText(lb).width + 6, 14); g.fillStyle = '#ffb547'; g.fillText(lb, x0 + 6, H - 6); } }
       for (const s of fi.shifts) { const x = s.t / t.dur * W; g.fillStyle = '#ffb547'; g.fillRect(x - 1, 0, 2, H); } } }
-    if (t.gm) for (const mk of t.gm) { g.fillStyle = '#ffb547'; const x = mk.t / t.dur * W; g.beginPath(); g.moveTo(x - 4, 0); g.lineTo(x + 4, 0); g.lineTo(x, 7); g.fill(); }
+    if (t.fx) { g.font = '700 11px Segoe UI, system-ui, sans-serif'; const gO = (t.gm || []).filter(m => m.fo);
+      t.fx.forEach((f, i) => { const x0 = f.i / t.dur * W, x1 = f.o / t.dur * W; g.fillStyle = 'rgba(255,181,71,.25)'; g.fillRect(x0, 0, Math.max(2, x1 - x0), H); g.fillStyle = '#ffb547'; g.fillRect(x0 - 1, 0, 2, H); g.fillStyle = '#ff2e93'; g.fillRect(x1 - 1, 0, 2, H);
+        const lb = fxBpm(f.bpm) + ' BPM', nx = t.fx[i + 1], xe = (nx ? nx.i : t.dur) / t.dur * W, tw = g.measureText(lb).width; if (xe - x1 > tw + 10) { g.fillStyle = '#111'; g.fillRect(x1 + 3, H - 17, tw + 6, 14); g.fillStyle = '#ffb547'; g.fillText(lb, x1 + 6, H - 6); } }); }
+    { const vm = visMarks(t); if (t.gm) for (const mk of t.gm) { if (!vm.has(mk.b)) continue; g.fillStyle = '#ffb547'; const x = mk.t / t.dur * W; g.beginPath(); g.moveTo(x - 4, 0); g.lineTo(x + 4, 0); g.lineTo(x, 7); g.fill(); } }
+    if (FXIN && FXIN.id === t.id) { const x = FXIN.T / t.dur * W; g.fillStyle = '#ffb547'; for (let y = 0; y < H; y += 6) g.fillRect(x - 1, y, 2, 3); }
     { const z0 = S.zoomT ?? zDef(t, gr); g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(z0 / t.dur * W, 0, Math.max(2, S.zSpan * P / t.dur * W), H); }
     { const c = cueOf(t); if (c != null) { g.fillStyle = '#2ee6d6'; g.fillRect(c / t.dur * W - 1, 0, 2, H); } }
     const a = $('#aud'); if (a.dataset.t === t.id) { g.fillStyle = '#fff'; g.fillRect(audPos(a) / t.dur * W, 0, 1.5, H); } }
@@ -1527,8 +1532,10 @@ function drawInsp() {
     // Startzeit auf ganze Gerätepixel runden: jede Spalte liegt so immer exakt auf dem Pixelraster und zeigt beim Mitlaufen denselben Inhalt
     { const step = span / (W * (devicePixelRatio || 1)), za = Math.round(z0 / step) * step;
       drawWave(g, t, 0, W, H / 2, H / 2 - 6, px => za + px / W * span); }
-    { const fi = flexInfo(t); if (fi) for (const r of fi.regs) { const x0 = (r.t0 - z0) / span * W, x1 = (r.t1 - z0) / span * W; if (x1 < 0 || x0 > W) continue; g.fillStyle = 'rgba(255,181,71,.08)'; g.fillRect(x0, 0, x1 - x0, H); g.fillStyle = '#ffb547'; g.fillRect(Math.max(0, x0), H - 4, Math.min(W, x1) - Math.max(0, x0), 4); } }
-    const isMk = k => t.gm && t.gm.some(mk => mk.b === k);
+    if (t.fx) for (const f of t.fx) { const x0 = (f.i - z0) / span * W, x1 = (f.o - z0) / span * W; if (x1 < 0 || x0 > W) continue; g.fillStyle = 'rgba(255,181,71,.10)'; g.fillRect(x0, 0, x1 - x0, H); g.fillStyle = '#ffb547'; g.fillRect(Math.max(0, x0), H - 4, Math.min(W, x1) - Math.max(0, x0), 4); g.font = '700 11px Segoe UI, system-ui, sans-serif'; if (x1 - x0 > 60) g.fillText('Flex-Übergang', Math.max(4, x0 + 6), H - 9); }
+    if (FXIN && FXIN.id === t.id) { const x = (FXIN.T - z0) / span * W; if (x >= -2 && x <= W + 2) { g.fillStyle = '#ffb547'; for (let y = 0; y < H; y += 8) g.fillRect(x - 1, y, 2, 4); g.font = '700 11px Segoe UI, system-ui, sans-serif'; g.fillText('Flex In', x + 5, H - 9); } }
+    { const fi = t.fx ? null : flexInfo(t); if (fi) for (const r of fi.regs) { const x0 = (r.t0 - z0) / span * W, x1 = (r.t1 - z0) / span * W; if (x1 < 0 || x0 > W) continue; g.fillStyle = 'rgba(255,181,71,.08)'; g.fillRect(x0, 0, x1 - x0, H); g.fillStyle = '#ffb547'; g.fillRect(Math.max(0, x0), H - 4, Math.min(W, x1) - Math.max(0, x0), 4); } }
+    const vm = visMarks(t), isMk = k => vm.has(k), isOut = k => t.fx && t.gm && t.gm.some(mk => mk.fo && mk.b === k);
     // Vorhör-Punkt (türkis) liegt unter dem Raster, damit er keinen Taktmarker verdeckt; nur das Dreieck unten bleibt sichtbar
     { const c = cueOf(t); if (c != null) { const x = (c - z0) / span * W; if (x >= -6 && x <= W + 6) { g.fillStyle = 'rgba(46,230,214,.55)'; g.fillRect(x - 1, 0, 2, H); g.fillStyle = '#2ee6d6'; g.beginPath(); g.moveTo(x - 7, H); g.lineTo(x + 7, H); g.lineTo(x, H - 10); g.fill(); } } }
     // Zwei Durchgänge: erst die weißen Schlaglinien, dann Taktmarker und Grid-Marker obendrauf – so verdeckt nie eine weiße Linie den Taktmarker
@@ -1539,7 +1546,8 @@ function drawInsp() {
       g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(x - (top ? 2 : 1.5), 0, top ? 4 : 3, H); // dunkler Rand, damit die Linie auf hellen Wellen sichtbar bleibt
       g.fillStyle = mk ? '#ffb547' : db ? '#ff2e93' : 'rgba(255,255,255,.9)'; g.fillRect(x - (top ? 1 : .5), 0, top ? 2 : 1, H);
       if (mk) { g.beginPath(); g.moveTo(x - 6, 0); g.lineTo(x + 6, 0); g.lineTo(x, 9); g.fill(); }
-      if (db && (!dense || ((k / 4) % Math.ceil(S.zSpan / 64)) === 0)) { g.fillStyle = '#ff2e93'; g.font = '600 12px Segoe UI, system-ui, sans-serif'; g.fillText(String(Math.floor(k / 4) + 1), x + 4, 13); }
+      if (db && (!dense || ((k / 4) % Math.ceil(S.zSpan / 64)) === 0)) { g.fillStyle = '#ff2e93'; g.font = '600 12px Segoe UI, system-ui, sans-serif'; g.fillText(String(Math.floor(k / 4) + 1) + (isOut(k) ? ' · Flex Out' : ''), x + 4, 13); }
+      if (mk && t.fx) { g.fillStyle = '#ffb547'; g.font = '700 11px Segoe UI, system-ui, sans-serif'; g.fillText('Flex In', x + 5, 24); }
     }
     if (t.gm) { g.fillStyle = '#ffb547'; g.font = '600 11px Segoe UI, system-ui, sans-serif'; g.fillText(gr.bpmAt(gr.bAt(z0 + span / 2)).toFixed(2) + ' BPM', W - 90, H - 8); }
     { const a = $('#aud'); if (a.dataset.t === t.id && (a.currentTime || !a.paused)) { const x = (audPos(a) - z0) / span * W; if (x >= 0 && x <= W) { g.fillStyle = '#fff'; g.fillRect(x - 1, 0, 2, H); } } }
@@ -1583,8 +1591,23 @@ function flexInfo(t) {
   }
   return { base, regs: out, shifts, auto: !!t.gmA && JSON.stringify(t.gm) === JSON.stringify(t.gmA) };
 }
+function visMarks(t) {
+  const v = new Set(); if (!t.gm) return v;
+  if (t.fx) { t.gm.forEach(m => { if (m.fi) v.add(m.b); }); return v; }
+  const fi = flexInfo(t); if (fi) { fi.regs.forEach(r => { v.add(r.b0); v.add(r.b1); }); fi.shifts.forEach(x => v.add(x.b)); }
+  if (!fi || (!fi.regs.length && !fi.shifts.length)) t.gm.forEach(m => { if (!m.c) v.add(m.b); });
+  return v;
+}
 const fxBpm = v => (Math.abs(v - Math.round(v)) < 0.05 ? Math.round(v) : v.toFixed(1));
-function fxBox(t) {
+function fxBox(t, ed = true) {
+  const pend = ed && FXIN && FXIN.id === t.id;
+  if (t.fx || pend) {
+    const gmO = t.gm ? t.gm.filter(m => m.fo) : [], ch = (t.fx || []).map((f, i) => { const m = gmO[i];
+      if (!ed) return `<button class="fxc" data-fxgo="${f.i.toFixed(3)}" title="Zur Stelle springen">Flex ${i + 1}: ${fmtT(f.i)} → ${fmtT(f.o)}${m ? ` (Takt ${Math.floor(m.b / 4) + 1})` : ''} · danach ${fxBpm(f.bpm)} BPM</button>`;
+      return `<span class="fxc"><button class="fxl" data-fxgo="${f.i.toFixed(3)}" title="Zur Stelle springen">Flex ${i + 1}: ${fmtT(f.i)} → ${fmtT(f.o)}${m ? ` (Takt ${Math.floor(m.b / 4) + 1})` : ''} · danach</button><button class="fxl fxt2" data-fxbpm="${i}" title="Tempo dieses Abschnitts – falls falsch erkannt: klicken und eintragen, die Übergangskurve richtet sich danach">${fxBpm(f.bpm)} BPM ✎</button><button class="fxx" data-fxdel="${i}" title="Diesen Flex-Bereich entfernen" aria-label="Entfernen">✕</button></span>`; });
+    if (pend) ch.push(`<span class="fxc fxp"><button class="fxl" data-fxgo="${FXIN.T.toFixed(3)}">Flex In bei ${fmtT(FXIN.T)} – jetzt Flex Out setzen</button><button class="fxx" data-fxdel="p" title="Abbrechen" aria-label="Abbrechen">✕</button></span>`);
+    return `<div class="fxbox"><span class="fxh">Flex-Grid (von Hand)</span>${ch.join('')}${ed ? '<button class="btn sm" id="iFlexOff" title="Alle Flex-Bereiche entfernen und ein festes Raster mit dem Grundtempo verwenden">Festes Grid</button>' : ''}</div>`;
+  }
   const fi = flexInfo(t); if (!fi) return '';
   const tk = b => Math.floor(b / 4) + 1, ch = [];
   fi.regs.forEach(r => {
@@ -1592,24 +1615,81 @@ function fxBox(t) {
     if (r.t1 < t.dur - 2) ch.push(`<button class="fxc" data-fxgo="${r.t1.toFixed(3)}" title="Zur Stelle springen">zurück auf ${fxBpm(fi.base)} · ${fmtT(r.t1)} (Takt ${tk(r.b1)})</button>`);
   });
   fi.shifts.forEach(s => ch.push(`<button class="fxc" data-fxgo="${s.t.toFixed(3)}" title="Zur Stelle springen">Versatz ${s.ms > 0 ? '+' : ''}${s.ms} ms · ${fmtT(s.t)} (Takt ${tk(s.b)})</button>`));
-  return `<div class="fxbox"><span class="fxh">${fi.auto ? 'Flex-Grid erkannt' : 'Flex-Grid (angepasst)'}</span>${ch.join('') || '<span class="hint">Raster mit Markern</span>'}<button class="btn sm" id="iFlexOff" title="Alle Marker entfernen und ein festes Raster mit dem Grundtempo verwenden">Festes Grid</button></div>`;
+  return `<div class="fxbox"><span class="fxh">${fi.auto ? 'Flex-Grid erkannt' : 'Flex-Grid (angepasst)'}</span>${ch.join('') || '<span class="hint">Raster mit Markern</span>'}${ed ? '<button class="btn sm" id="iFlexOff" title="Alle Marker entfernen und ein festes Raster mit dem Grundtempo verwenden">Festes Grid</button>' : ''}</div>`;
 }
-// Von Hand: ab dem Vorhörpunkt neu ausrichten. Der nächste Schlag springt auf den Punkt, alles danach rückt mit;
-// der Ausgleich passiert im Abschnitt davor (meist dem Break), davor bleibt das Raster unverändert.
-function alignFrom(t, T) {
-  const g = gridOf(t, 1), k = Math.round(g.bAt(T)), d = T - g.bt(k);
-  if (k < 1 || Math.abs(d) < 0.0005) return false;
-  const starts = (t.parts || []).map(p => p.b).filter(b => b < k - 3 && b > 0);
-  let an = starts.length ? starts[starts.length - 1] : k - 16; if (k - an > 128 || an < 0) an = Math.max(0, k - 16);
-  const end = Math.floor(g.bAt(t.dur));
-  const gm = t.gm && t.gm.length >= 2 ? t.gm : [{ b: 0, t: g.bt(0) }, { b: end, t: g.bt(end) }];
-  const out = gm.filter(m => m.b <= an).map(m => ({ b: m.b, t: m.t }));
-  if (!out.some(m => m.b === an)) out.push({ b: an, t: g.bt(an) });
-  out.push({ b: k, t: T });
-  const after = gm.filter(m => m.b > k).map(m => ({ b: m.b, t: m.t + d }));
-  if (!after.length) after.push({ b: Math.max(k + 1, end), t: g.bt(Math.max(k + 1, end)) + d });
-  t.gm = out.concat(after).sort((x, y) => x.b - y.b).map(m => ({ b: m.b, t: Math.round(m.t * 100000) / 100000 }));
-  return { k, ms: Math.round(d * 1000), an };
+// Flex In / Flex Out (von Hand): zwischen In und Out wird das Raster als weiche Kurve überbrückt (dort läuft kein Mainpart),
+// bei Out beginnt ein neuer Takt mit eigenem, gemessenem Tempo. t.fx = [{ i, o, bpm }], mehrere Bereiche je Track.
+let FXIN = null; // gesetztes Flex In, das noch auf sein Flex Out wartet: { id, T }
+function fxTempo(t, a, b, bpmRef) {
+  // Tempo ab Out: Die Phase steht fest (Out liegt auf der Kick). Für jedes Tempo wird gezählt, wie gut die Schläge auf Anschläge fallen –
+  // in drei Hüllkurven (Tiefbass, Effektivwert und Spitze, 1 ms). Die Werte werden je Hüllkurve normiert und addiert.
+  const W = t.wave; if (!W || !W.hq || !W.hp || !W.lo) return null;
+  if (b - a < 6) return null;
+  const mk = (arr, d, r0, r1) => { const i0 = Math.max(d, Math.floor(r0) - 20), i1 = Math.min(arr.length - 1, Math.ceil(r1) + 20), o = new Float32Array(i1 - i0 + 1); for (let i = i0; i <= i1; i++) o[i - i0] = Math.max(0, arr[i] - arr[i - d]); return { o, i0 }; };
+  const hitF = (od, rate, k0, k1) => x => { const c = Math.round(x * rate) - od.i0; let m = 0; for (let k = c + k0; k <= c + k1; k++) if (k >= 0 && k < od.o.length && od.o[k] > m) m = od.o[k]; return m; };
+  const F = [hitF(mk(W.lo, 1, a * W.fr, b * W.fr), W.fr, -1, 5), hitF(mk(W.hq, 3, a * W.hr, b * W.hr), W.hr, -4, 4), hitF(mk(W.hp, 3, a * W.hr, b * W.hr), W.hr, -4, 4)];
+  // kleine Phasen-Toleranz (±15 ms), falls Out nicht ganz exakt auf dem Anschlag liegt
+  const sc = (f, T) => { const P = 60 / T; let best = 0; for (let d = -0.015; d <= 0.0151; d += 0.003) { let s = 0, n = 0; for (let x = a + d; x <= b; x += P, n++) s += f(x); if (n && s / n > best) best = s / n; } return best; };
+  const Ts = []; for (let T = bpmRef * 0.85; T <= bpmRef * 1.15; T += 0.05) Ts.push(Math.round(T * 100) / 100);
+  const z = new Float64Array(Ts.length);
+  for (const f of F) { const v = Ts.map(T => sc(f, T)), m = v.reduce((x, y) => x + y, 0) / v.length, sd = Math.sqrt(v.reduce((x, y) => x + (y - m) ** 2, 0) / v.length) || 1; v.forEach((x, i) => { z[i] += (x - m) / sd; }); }
+  const zAt = T => { let bi = 0; for (let i = 1; i < Ts.length; i++) if (Math.abs(Ts[i] - T) < Math.abs(Ts[bi] - T)) bi = i; return Math.abs(Ts[bi] - T) < 0.03 ? z[bi] : -1e9; };
+  let bi = 0; for (let i = 1; i < Ts.length; i++) if (z[i] > z[bi]) bi = i; const best = Ts[bi], zb = z[bi];
+  // Ein Tempowechsel muss klar belegt sein: Grundtempo bzw. bisheriges Tempo gewinnen, wenn sie fast so gut passen; sonst ganze BPM, wenn sie gut passen
+  const keep = [t.bpm, bpmRef].map(T => ({ T, z: zAt(T) })).sort((x, y) => y.z - x.z)[0];
+  if (keep.z >= zb - 4.5) return keep.T;
+  if (Math.abs(best / bpmRef - 1) > 0.08 && zb < 9) return keep.T; // großer Sprung ohne klare Belege: lieber beim bisherigen Tempo bleiben
+  const r = Math.round(best); if (zAt(r) >= zb - 3) return r;
+  return best;
+}
+function fxBuild(t) {
+  const fx = (t.fx || []).slice().sort((x, y) => x.i - y.i); if (!fx.length) { t.fx = null; return; }
+  t.fx = fx;
+  let cur = { b: 0, t: t.t0, P: 60 / t.bpm }; const gm = [{ b: 0, t: t.t0, c: 1 }];
+  for (const f of fx) {
+    const bIn = cur.b + Math.max(1, Math.round((f.i - cur.t) / cur.P)), tIn = cur.t + (bIn - cur.b) * cur.P, Pk = 60 / f.bpm;
+    // Out ist ein Taktanfang (roter Taktmarker); die Zahl der Schläge im Übergang ergibt sich aus der Lücke
+    let bOut = Math.round((bIn + (f.o - tIn) / ((cur.P + Pk) / 2)) / 4) * 4; if (bOut <= bIn) bOut = Math.ceil((bIn + 1) / 4) * 4;
+    const h = bOut - bIn, gmI = { b: bIn, t: tIn, fi: 1 };
+    if (gm[gm.length - 1].b === bIn) gm[gm.length - 1] = gmI; else gm.push(gmI);
+    // weiche Kurve (Hermite): startet mit dem alten, endet mit dem neuen Tempo; bei zu starker Krümmung gleichmäßig verteilen
+    const pts = []; let ok = true, last = tIn;
+    for (let k = 1; k < h; k++) { const u = k / h, u2 = u * u, u3 = u2 * u; const x = (2 * u3 - 3 * u2 + 1) * tIn + (u3 - 2 * u2 + u) * h * cur.P + (-2 * u3 + 3 * u2) * f.o + (u3 - u2) * h * Pk; if (x - last < 0.4 * Math.min(cur.P, Pk)) ok = false; pts.push(x); last = x; }
+    if (f.o - last < 0.4 * Math.min(cur.P, Pk)) ok = false;
+    pts.forEach((x, k) => gm.push({ b: bIn + k + 1, t: ok ? x : tIn + (k + 1) * (f.o - tIn) / h, c: 1 }));
+    gm.push({ b: bOut, t: f.o, fo: 1 });
+    cur = { b: bOut, t: f.o, P: Pk };
+  }
+  const bEnd = cur.b + Math.max(4, Math.ceil((t.dur - cur.t) / cur.P)); gm.push({ b: bEnd, t: cur.t + (bEnd - cur.b) * cur.P, c: 1 });
+  t.gm = gm.map(m => Object.assign(m, { t: Math.round(m.t * 100000) / 100000 }));
+}
+// Automatisch erkanntes Flex-Grid in Flex-Bereiche umwandeln, damit es beim Bearbeiten erhalten bleibt
+function fxFromAuto(t) {
+  const fi = flexInfo(t); if (!fi) return [];
+  const out = [], P = 60 / t.bpm;
+  for (const r of fi.regs) {
+    const main = r.parts.reduce((x, y) => (y.b1 - y.b0 > x.b1 - x.b0 ? y : x));
+    out.push({ i: r.t0, o: main.t0 > r.t0 + P ? main.t0 : r.t0 + 4 * P, bpm: Math.round(main.bpm * 100) / 100 });
+    if (r.t1 < t.dur - 2 && main.t1 < r.t1 - P / 2) out.push({ i: main.t1, o: r.t1, bpm: t.bpm });
+  }
+  for (const sh of fi.shifts) { const prev = t.gm.filter(m => m.t < sh.t - 0.01).pop(); if (prev) out.push({ i: prev.t, o: sh.t, bpm: t.bpm }); }
+  return out.sort((x, y) => x.i - y.i);
+}
+function fxSet(t, isIn) {
+  if (!S.cue || S.cue.id !== t.id) { toast(isIn ? 'Erst im Zoom auf die Stelle klicken, ab der überbrückt werden soll' : 'Erst im Zoom genau auf die erste Kick des neuen Abschnitts klicken'); return; }
+  const T = S.cue.T, list = t.fx || [];
+  if (list.some(f => T > f.i - 0.05 && T < f.o + 0.05)) { toast('Hier liegt schon ein Flex-Bereich'); return; }
+  if (isIn) { FXIN = { id: t.id, T }; toast('Flex In gesetzt – jetzt auf die erste Kick danach klicken und Flex Out drücken'); drawInsp(); renderInsp(); return; }
+  if (!FXIN || FXIN.id !== t.id) { toast('Zuerst Flex In setzen'); return; }
+  if (T <= FXIN.T + 0.3) { toast('Flex Out muss hinter Flex In liegen'); return; }
+  if (list.some(f => f.i > FXIN.T && f.i < T)) { toast('Dazwischen liegt schon ein Flex-Bereich'); return; }
+  if (!t.fx) t.fx = fxFromAuto(t);
+  const nx = t.fx.filter(f => f.i > T).sort((x, y) => x.i - y.i)[0], end = Math.min(nx ? nx.i : t.dur, T + 32); // die ersten gut 20 Takte nach Out bestimmen das Tempo
+  const ref = gridOf(t, 1).bpmAt(gridOf(t, 1).bAt(FXIN.T)), bpm = fxTempo(t, T, end, ref) || ref;
+  t.fx.push({ i: FXIN.T, o: T, bpm }); FXIN = null; fxBuild(t);
+  const f = t.gm.find(m => m.fo && Math.abs(m.t - T) < 0.001);
+  slog('Korrektur', `${t.artist ? t.artist + ' – ' : ''}${t.title || t.file}: Flex-Bereich bis ${fmtT(T)}, danach ${bpm} BPM`);
+  toast(`Flex gesetzt: ab Takt ${f ? Math.floor(f.b / 4) + 1 : '?'} mit ${fxBpm(bpm)} BPM`); return saveTrack(t);
 }
 // Merkt sich den zuletzt von Hand korrigierten Track (Tempo, Taktmarker, Grid-Marker) für den Fehlerbericht
 const gridSig = t => `${t.bpm}|${(t.t0 || 0).toFixed(4)}|${t.gm ? t.gm.map(m => m.b + ':' + m.t.toFixed(4)).join(',') : ''}`;
@@ -1620,6 +1700,7 @@ const ms = v => (v * 1000).toFixed(0) + ' ms';
 const gridShift = t => { const B = 4 * 60 / t.bpm; let d = (t.t0 || 0) - (t.t0A || 0); d -= Math.round(d / B) * B; return d; };
 const sgn = v => (v >= 0 ? '+' : '−') + Math.abs(v);
 async function saveTrack(t) {
+  if (t.fx) fxBuild(t); // Grundtempo/Startmarker geändert: Flex-Bereiche neu verbinden
   const sg = gridSig(t);
   if (SIG[t.id] !== undefined && SIG[t.id] !== sg && isFixed(t)) {
     try { localStorage.setItem('7m-lastfix', t.id); } catch { }
@@ -2992,19 +3073,20 @@ $('#insp').addEventListener('click', async e => {
   }
   if (d.ib) { let b = t.bpm; b = d.ib === 'half' ? b / 2 : d.ib === 'dbl' ? b * 2 : d.ib === 'round' ? Math.round(b) : b + +d.ib;
     if (t.parts && (d.ib === 'half' || d.ib === 'dbl')) t.parts = normParts(t.parts.map(p => ({ ...p, b: Math.round(p.b * (d.ib === 'half' ? 0.5 : 2) / 4) * 4 }))); /* Abschnitte mitskalieren */ t.bpm = Math.round(clamp(b, 40, 250) * 1000) / 1000; return saveTrack(t); }
-  if (d.ig) { const P = 60 / t.bpm; if (t.gm) t.gm.forEach(mk => mk.t += +d.ig); else t.t0 = ((t.t0 + +d.ig) % (4 * P) + 4 * P) % (4 * P); return saveTrack(t); }
+  if (d.ig) { const P = 60 / t.bpm; if (t.fx) { t.t0 += +d.ig; t.fx.forEach(f => { f.i += +d.ig; f.o += +d.ig; }); fxBuild(t); } else if (t.gm) t.gm.forEach(mk => mk.t += +d.ig); else t.t0 = ((t.t0 + +d.ig) % (4 * P) + 4 * P) % (4 * P); return saveTrack(t); }
   if (d.id) { const P = 60 / t.bpm; if (t.gm) t.gm.forEach(mk => mk.b -= +d.id); else t.t0 = ((t.t0 + +d.id * P) % (4 * P) + 4 * P) % (4 * P); return saveTrack(t); }
   if (d.zm) { zoomInsp(+d.zm, 0.5); return; }
   if (d.zs) { const gr = gridOf(t, 1), z0 = S.zoomT ?? zDef(t, gr); S.zoomT = d.zs === 'first' ? zDef(t, gr) : clamp(z0 + +d.zs * S.zSpan * 0.75 * 60 / t.bpm, zMin(t), t.dur - 1); drawInsp(); return; }
   if (d.star) { t.rating = t.rating === +d.star ? 0 : +d.star; return saveTrack(t); }
   if (e.target.id === 'iRe') { enqueue([t.id]); return; }
   if (d.fxgo) { const T = +d.fxgo, sp = S.zSpan * 60 / t.bpm; S.zoomT = clamp(T - sp * 0.4, zMin(t), Math.max(0, t.dur - sp)); setCue(t, T); return; }
-  if (e.target.id === 'iAlign') {
-    if (!S.cue || S.cue.id !== t.id) { toast('Erst im Zoom genau auf die Kick klicken, die auf dem Schlag liegen soll'); return; }
-    const r = alignFrom(t, S.cue.T); if (!r) { toast('Der Schlag liegt dort schon richtig'); return; }
-    slog('Korrektur', `${t.artist ? t.artist + ' – ' : ''}${t.title || t.file}: ab Takt ${Math.floor(r.k / 4) + 1} um ${r.ms > 0 ? '+' : ''}${r.ms} ms ausgerichtet (Ausgleich ab Takt ${Math.floor(r.an / 4) + 1})`);
-    toast(`Ab Takt ${Math.floor(r.k / 4) + 1} neu ausgerichtet (${r.ms > 0 ? '+' : ''}${r.ms} ms)`); return saveTrack(t); }
-  if (e.target.id === 'iFlexOff') { const g = gridOf(t, 1); t.t0 = g.bt(0); t.gm = null; return saveTrack(t); }
+  if (e.target.id === 'iFxIn' || e.target.id === 'iFxOut') return fxSet(t, e.target.id === 'iFxIn');
+  if (d.fxbpm != null) { // Tempo eines Flex-Abschnitts von Hand ändern
+    const i = +d.fxbpm, inp = document.createElement('input'); let done = false; inp.type = 'number'; inp.step = '0.01'; inp.min = '60'; inp.max = '250'; inp.className = 'fxin'; inp.value = t.fx[i].bpm; e.target.replaceWith(inp); inp.focus(); inp.select();
+    const fin = ok => { if (done) return; done = true; const v = +inp.value; if (ok && v >= 60 && v <= 250 && v !== t.fx[i].bpm) { t.fx[i].bpm = Math.round(v * 100) / 100; saveTrack(t); } else renderInsp(); };
+    inp.onkeydown = ev => { ev.stopPropagation(); if (ev.key === 'Enter') fin(true); else if (ev.key === 'Escape') fin(false); }; inp.onblur = () => fin(true); return; }
+  if (d.fxdel != null) { if (d.fxdel === 'p') { FXIN = null; drawInsp(); renderInsp(); return; } t.fx.splice(+d.fxdel, 1); if (!t.fx.length) { t.fx = null; t.gm = null; } else fxBuild(t); toast('Flex-Bereich entfernt'); return saveTrack(t); }
+  if (e.target.id === 'iFlexOff') { const g = gridOf(t, 1); t.t0 = g.bt(0); t.gm = null; t.fx = null; FXIN = null; return saveTrack(t); }
   if (e.target.closest('#iClose')) { closeSheet(); return; }
   if (e.target.id === 'iReset') {
     if (!e.target.dataset.arm) { e.target.dataset.arm = 1; e.target.textContent = 'Wirklich alles zurücksetzen?'; return; }
@@ -3014,7 +3096,7 @@ $('#insp').addEventListener('click', async e => {
     slog('Zurückgesetzt', `${t.artist ? t.artist + ' – ' : ''}${t.title || t.file}: auf Analyse-Stand zurückgesetzt`);
     await saveTrack(t); enqueue([t.id], true); // Abschnitte mit dem Analyse-Raster neu berechnen
     if (curView === 'parts') renderGrid(); toast('Track zurückgesetzt'); return; }
-  if (e.target.id === 'iRestore') { t.t0 = t.t0A; t.bpm = t.bpmA; t.gm = t.gmA ? clone(t.gmA) : null; return saveTrack(t); }
+  if (e.target.id === 'iRestore') { t.t0 = t.t0A; t.bpm = t.bpmA; t.gm = t.gmA ? clone(t.gmA) : null; t.fx = null; FXIN = null; return saveTrack(t); }
   if (e.target.id === 'iMix') { chooseMix([t.id]); return; }
   if (e.target.id === 'iShow') { const ok = NATIVE && NATIVE.showInFolder ? await NATIVE.showInFolder(t.path) : false; if (!ok) toast('Datei nicht gefunden – wurde sie verschoben oder umbenannt?'); return; }
   if (e.target.id === 'iGridOk') { gridNext(); return; }
@@ -3031,26 +3113,24 @@ $('#insp').addEventListener('pointerdown', e => {
   const r = e.target.getBoundingClientRect(), x = e.clientX - r.left, T = ZM.z0 + x / ZM.W * ZM.span;
   let k = Math.round(ZM.gr.bAt(T)), xk = (ZM.gr.bt(k) - ZM.z0) / ZM.span * ZM.W;
   { const kb = Math.round(ZM.gr.bAt(T) / 4) * 4, xb = Math.max(1, (ZM.gr.bt(kb) - ZM.z0) / ZM.span * ZM.W); if (Math.abs(xb - x) <= 10) { k = kb; xk = xb; } } // Taktmarker hat Vorrang
-  if (t.gm) for (const mk of t.gm) { const xm = (mk.t - ZM.z0) / ZM.span * ZM.W; if (Math.abs(xm - x) <= 8 && Math.abs(xm - x) <= Math.abs(xk - x)) { k = mk.b; xk = xm; } } // Grid-Marker hat Vorrang
-  if (Math.abs(xk - x) > 8) { ZM.pan = { x: e.clientX, z0: ZM.z0, T, moved: false }; e.target.setPointerCapture(e.pointerId); return; }
-  // Marker eines Abschnitts ziehen verschiebt den ganzen Abschnitt ab dort (alle späteren Marker mit), davor wird ausgeglichen;
-  // der Startmarker vorn bleibt. Mit Umschalt nur diesen einen Marker.
-  const blk = !!t.gm && !e.shiftKey && t.gm.some(mk => mk.b === k) && k > t.gm[0].b;
-  ZM.drag = { k, x0: e.clientX, t0: ZM.gr.bt(k), whole: !e.shiftKey && !t.gm, blk, gm0: blk ? t.gm.map(mk => ({ b: mk.b, t: mk.t })) : null, tt0: t.t0, lbl: '', T, moved: false }; e.target.setPointerCapture(e.pointerId);
+  if (Math.abs(xk - x) > 8 || curView === 'lib') { ZM.pan = { x: e.clientX, z0: ZM.z0, T, moved: false }; e.target.setPointerCapture(e.pointerId); return; } // in „Tracks“ nur blättern
+  // Linie ziehen verschiebt immer das ganze Raster (alle Abstände bleiben); nur mit Umschalt entsteht ein einzelner Grid-Marker
+  const whole = !e.shiftKey || !!t.fx;
+  ZM.drag = { k, x0: e.clientX, t0: ZM.gr.bt(k), whole, gm0: t.gm ? t.gm.map(mk => Object.assign({}, mk)) : null, fx0: t.fx ? t.fx.map(f => Object.assign({}, f)) : null, tt0: t.t0, lbl: '', T, moved: false }; e.target.setPointerCapture(e.pointerId);
 });
 $('#insp').addEventListener('pointermove', e => {
   if (OVD && e.target.id === 'iOv') { const t = trk(S.sel); if (t) ovSet(e, t); return; }
   if (e.target.id !== 'iZm' || !ZM) return; const t = trk(S.sel);
   if (ZM.pan) { const dx = e.clientX - ZM.pan.x; if (Math.abs(dx) > 3) ZM.pan.moved = true; S.zoomT = clamp(ZM.pan.z0 - dx / ZM.W * ZM.span, zMin(t), Math.max(0, t.dur - ZM.span * 0.2)); e.target.style.cursor = 'grabbing'; drawInsp(); return; }
-  if (!ZM.drag) { const r = e.target.getBoundingClientRect(), x = e.clientX - r.left, T = ZM.z0 + x / ZM.W * ZM.span, k = Math.round(ZM.gr.bAt(T)); e.target.style.cursor = Math.abs((ZM.gr.bt(k) - ZM.z0) / ZM.span * ZM.W - x) <= 8 ? 'ew-resize' : 'grab'; return; }
+  if (!ZM.drag) { const r = e.target.getBoundingClientRect(), x = e.clientX - r.left, T = ZM.z0 + x / ZM.W * ZM.span, k = Math.round(ZM.gr.bAt(T)); e.target.style.cursor = curView !== 'lib' && Math.abs((ZM.gr.bt(k) - ZM.z0) / ZM.span * ZM.W - x) <= 8 ? 'ew-resize' : 'grab'; return; }
   if (!ZM.drag.moved && Math.abs(e.clientX - ZM.drag.x0) < 3) return; ZM.drag.moved = true;
   const dt = (e.clientX - ZM.drag.x0) / ZM.W * ZM.span;
-  if (ZM.drag.whole) t.t0 = ZM.drag.tt0 + dt;
-  else if (ZM.drag.blk) { const g0 = ZM.drag.gm0, k = ZM.drag.k, prev = g0.filter(mk => mk.b < k).pop(), cur = g0.find(mk => mk.b === k);
-    const d = Math.max(dt, prev.t + 0.05 - cur.t); t.gm = g0.map(mk => ({ b: mk.b, t: mk.b >= k ? mk.t + d : mk.t })); }
+  if (ZM.drag.whole) { t.t0 = ZM.drag.tt0 + dt;
+    if (ZM.drag.fx0) { t.fx = ZM.drag.fx0.map(f => ({ i: f.i + dt, o: f.o + dt, bpm: f.bpm })); fxBuild(t); }
+    else if (ZM.drag.gm0) t.gm = ZM.drag.gm0.map(mk => Object.assign({}, mk, { t: mk.t + dt })); }
   else setMarker(t, ZM.drag.k, ZM.drag.t0 + dt);
   ZM.gr = gridOf(t, 1);
-  ZM.drag.lbl = ZM.drag.whole ? `Raster: ${dt >= 0 ? '+' : ''}${(dt * 1000).toFixed(1)} ms` : ZM.drag.blk ? `Ab Takt ${Math.floor(ZM.drag.k / 4) + 1}: ${dt >= 0 ? '+' : ''}${(dt * 1000).toFixed(1)} ms` : `Schlag ${ZM.drag.k + 1}: ${dt >= 0 ? '+' : ''}${(dt * 1000).toFixed(1)} ms`; drawInsp();
+  ZM.drag.lbl = ZM.drag.whole ? `Raster: ${dt >= 0 ? '+' : ''}${(dt * 1000).toFixed(1)} ms` : `Schlag ${ZM.drag.k + 1}: ${dt >= 0 ? '+' : ''}${(dt * 1000).toFixed(1)} ms`; drawInsp();
 });
 function zoomInsp(f, ax) { // ax: Anteil der Breite, um den gezoomt wird
   const t = trk(S.sel); if (!t || !t.bpm) return; const gr = gridOf(t, 1), z0 = S.zoomT ?? zDef(t, gr), sp0 = S.zSpan * 60 / t.bpm;
@@ -3069,7 +3149,7 @@ $('#insp').addEventListener('pointerup', e => {
   if (ZM && ZM.pan) { const p = ZM.pan; ZM.pan = null; e.target.style.cursor = ''; if (!p.moved) { const t = trk(S.sel); if (t) setCue(t, p.T); } return; }
   if (ZM && ZM.drag) { const d = ZM.drag; ZM.drag = null; const t = trk(S.sel); if (!t) return; if (d.moved) saveTrack(t); else setCue(t, d.T); } });
 $('#insp').addEventListener('dblclick', e => {
-  if (e.target.id !== 'iZm' || !ZM) return; const t = trk(S.sel); if (!t || !t.gm) return;
+  if (e.target.id !== 'iZm' || !ZM || curView === 'lib') return; const t = trk(S.sel); if (!t || !t.gm) return;
   const r = e.target.getBoundingClientRect(), x = e.clientX - r.left, T = ZM.z0 + x / ZM.W * ZM.span, k = Math.round(ZM.gr.bAt(T));
   if (t.gm.some(mk => mk.b === k)) { removeMarker(t, k); saveTrack(t); }
 });
