@@ -14,7 +14,7 @@
 <p align="center"><b>Komplette DJ-Mixe und Podcasts planen, beatgenau überblenden und als MP3 oder WAV rendern.</b><br>
 Für Windows und Linux · läuft komplett auf deinem Rechner · keine Anmeldung, kein Abo · Open Source</p>
 
-<p align="center"><a href="https://digital7even.github.io/7even-mix/"><b>Webseite</b></a> · <a href="../../releases/latest"><b>Neueste Version herunterladen</b></a> · <b>Deutsch</b> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="https://7evenmix.digital7even.de/"><b>Webseite</b></a> · <a href="../../releases/latest"><b>Neueste Version herunterladen</b></a> · <b>Deutsch</b> · <a href="README.en.md">English</a></p>
 
 ![Der Mix-Editor von 7evenMIX](docs/screens/mix.png)
 
@@ -125,6 +125,7 @@ Ein Klick auf einen Track öffnet seine Details:
 - **Vorhör-Punkt:** Ein Klick in die Welle setzt einen türkisen Punkt, ab dem **Vorhören** startet. Beim Abspielen läuft die Welle flüssig unter der Abspiellinie durch.
 - **Grid-Ansicht:** Jede Linie sollte am Anfang eines Kicks liegen, die roten nummerierten Linien sind Taktanfänge. Mit dem Mausrad zoomst du hinein, mit Umschalt + Mausrad blätterst du.
 - Beginnt ein Track mit Stille, liegt der erste Taktanfang automatisch auf dem ersten Kick.
+- Hier siehst du Infos und Wellenform; bearbeitet wird das Beatgrid im Schritt **Beatgrid**. Gain, Bewertung, Playlists und Kommentar lassen sich direkt ändern.
 
 ---
 
@@ -143,7 +144,17 @@ Für saubere Übergänge müssen die Linien genau auf den Kicks liegen. Geh die 
 | Track zu laut oder zu leise | **Gain-Korrektur** in dB |
 | Alles wie nach der Analyse | **Grid aus Analyse** |
 
-**Flex-Grid:** Ändert sich das Tempo innerhalb eines Tracks, setzt 7evenMIX Grid-Marker, damit das Raster dem Tempoverlauf folgt. Mit gedrückter Umschalttaste und Ziehen setzt du selbst einen Marker, ein Doppelklick entfernt ihn.
+### Flex-Grid: Tempowechsel und Versatz nach dem Break
+
+![Flex-Grid mit zwei Bereichen](docs/screens/flexgrid.png)
+
+Ändert sich das Tempo innerhalb eines Tracks oder setzt die Kick nach einem Break versetzt ein, erkennt 7evenMIX das meist selbst und zeigt **Flex-Grid erkannt** mit jeder Stelle zum Anspringen. Von Hand geht es so:
+
+1. Im Zoom auf die Stelle klicken, ab der überbrückt werden soll (dort läuft kein Mainpart, z. B. Beginn des Breaks), dann **Flex In**.
+2. Genau auf die erste Kick des neuen Abschnitts klicken, dann **Flex Out**. Dort liegt der neue Taktmarker, das Tempo ab hier wird gemessen.
+3. Dazwischen läuft das Raster als weiche Kurve vom alten ins neue Tempo. Pro Track sind mehrere Bereiche möglich.
+
+Im Kasten **Flex-Grid** siehst du jeden Bereich mit seinem Tempo. Ein Klick auf die **BPM ✎** trägt ein anderes Tempo ein – die Übergangskurve richtet sich danach. **✕** entfernt einen Bereich, **Festes Grid** alle.
 
 ---
 
@@ -200,7 +211,13 @@ Der Reiter **Playlist** zeigt alle Tracks des Mixes mit Übergang, Länge, Tonar
 
 ### Mix rendern
 
-Ganz unten wählst du das Format (MP3 320/256/192 kbit/s oder WAV 16 Bit), die Master-Absenkung und klickst **Rendern**. 7evenMIX rechnet schneller als in Echtzeit und speichert die Datei direkt. **Tracklist (.txt)** erzeugt eine Titelliste mit Zeitmarken – passend für SoundCloud, Mixcloud oder YouTube.
+Oben rechts in der Leiste wählst du das Format (MP3 320/256/192 kbit/s oder WAV 16 Bit), die Master-Absenkung und klickst **Rendern**. 7evenMIX rechnet schneller als in Echtzeit und speichert die Datei direkt.
+
+**Bereich rendern:** Ziehst du oben im Zeitlineal einen Bereich auf, wird nur dieser Ausschnitt gerendert – praktisch, um Übergänge schnell zu testen. ✕ oder Esc heben ihn wieder auf.
+
+![Render-Bereich im Mix](docs/screens/render-range.png)
+
+ **Tracklist (.txt)** erzeugt eine Titelliste mit Zeitmarken – passend für SoundCloud, Mixcloud oder YouTube.
 
 ---
 
@@ -230,14 +247,19 @@ In der Zeitleiste erscheinen Sprachteile als lila Blöcke. Für DJ-Sets lassen s
 
 <p align="center"><img src="docs/screens/settings.png" alt="Einstellungen" width="560"></p>
 
-Über das **Zahnrad** rechts oben:
+Über das **Zahnrad** rechts oben, gegliedert in ein Seitenmenü:
 
-- **Wiedergabe:** Ausgabegerät, Latenz/Puffer und ein Ausgleich in Millisekunden (z. B. für Bluetooth-Kopfhörer)
-- **Speicherort für Mixe:** jedes Mal fragen oder immer in einen festen Ordner. Vorhandene Dateien werden nie überschrieben.
-- **Podcast:** Podcast-Funktionen auch für DJ-Sets anzeigen
-- **Beta-Funktionen:** neue, noch ungetestete Funktionen vorab ausprobieren
-- **Fehlerbericht:** siehe unten
-- Versionsnummer und Link zum Projekt
+- **Allgemeines:** Analyse, Speicherort für Mixe (jedes Mal fragen oder fester Ordner – vorhandene Dateien werden nie überschrieben), Podcast-Funktionen auch für DJ-Sets und **Funktionen freischalten** per Key
+- **Sound & Wiedergabe:** Ausgabegerät, Latenz/Puffer und ein Ausgleich in Millisekunden (z. B. für Bluetooth-Kopfhörer)
+- **Eigene Presets:** alle eigenen Übergangs-Presets, einzeln oder zusammen exportieren und importieren
+- **Cloud Backup:** Sync über einen Cloud-Ordner oder 7evenCloud (sichtbar, wenn freigeschaltet)
+- **System & Diagnose:** Diagnosetest, Fehlerbericht, Anwendung zurücksetzen, Versionsnummer
+
+### Diagnosetest
+
+<p align="center"><img src="docs/screens/diagnose.png" alt="Diagnosetest" width="560"></p>
+
+Prüft in etwa 15 Sekunden Computer, Speicher, Bibliothek, Audioausgabe und die Wiedergabe-Leistung unter Last und gibt Empfehlungen. Der Bericht lässt sich als Textdatei exportieren.
 
 ### Fehlerbericht
 

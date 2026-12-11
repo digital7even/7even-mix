@@ -19,6 +19,7 @@ if (process.platform === 'linux' && process.env.APPIMAGE) app.commandLine.append
 if (!app.requestSingleInstanceLock()) app.quit();
 
 let win = null;
+let closeSync = false, closeOk = false, closing = false;
 function createWindow() {
   win = new BrowserWindow({
     width: 1440,
@@ -39,6 +40,13 @@ function createWindow() {
     }
   });
   win.once('ready-to-show', () => { win.maximize(); win.show(); }); // immer maximiert starten
+  // Beim Schließen erst noch synchronisieren, wenn die Oberfläche das wünscht (Einstellung „Beim Beenden“ o. ä.)
+  win.on('close', e => {
+    if (closeOk || !closeSync) return;
+    e.preventDefault(); if (closing) return; closing = true;
+    win.webContents.send('closing');
+    setTimeout(() => { closeOk = true; if (win && !win.isDestroyed()) win.close(); }, 45000); // spätestens dann trotzdem schließen
+  });
   // Links nach außen im Standardbrowser öffnen, nie im App-Fenster
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https:\/\//.test(url)) shell.openExternal(url);
@@ -103,6 +111,8 @@ app.whenReady().then(() => {
   setInterval(() => checkUpdate(false), 4 * 3600 * 1000);
 });
 app.on('window-all-closed', () => app.quit());
+ipcMain.handle('close-sync', (_e, on) => { closeSync = !!on; return true; });
+ipcMain.handle('close-now', () => { closeOk = true; if (win && !win.isDestroyed()) win.close(); return true; });
 
 /* ---------- Dateizugriff für die Oberfläche ---------- */
 ipcMain.handle('app-version', () => app.getVersion());
@@ -195,7 +205,7 @@ function getUpdater() {
   updater.on('update-available', i => send({ state: 'available', version: i.version }));
 
   updater.on('download-progress', p => send({ state: 'downloading', percent: Math.round(p.percent) }));
-  updater.on('update-downloaded', () => { send({ state: 'installing' }); setTimeout(() => updater.quitAndInstall(true, true), 1200); });
+  updater.on('update-downloaded', () => { send({ state: 'installing' }); closeOk = true; setTimeout(() => updater.quitAndInstall(true, true), 1200); });
   // Fehler nur melden, wenn gerade geladen/installiert wird – eine stille Prüfung soll nicht stören
   updater.on('error', e => { mlog('Update-Fehler', e && e.stack || e); if (upd.state === 'downloading' || upd.state === 'installing') send({ state: 'error', error: String(e && e.message || e).slice(0, 300) }); });
   return updater;
@@ -228,7 +238,7 @@ async function downloadPortable() {
   for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; if (!out.write(Buffer.from(value))) await new Promise(res => out.once('drain', res)); if (total) send({ state: 'downloading', percent: Math.round(got / total * 100) }); }
   await new Promise(res => out.end(res)); fs.renameSync(tmp, dest); portableFile = dest;
   send({ state: 'installing', portable: dest });
-  setTimeout(() => { require('child_process').spawn(dest, [], { detached: true, stdio: 'ignore' }).unref(); app.quit(); }, 1500);
+  setTimeout(() => { require('child_process').spawn(dest, [], { detached: true, stdio: 'ignore' }).unref(); closeOk = true; app.quit(); }, 1500);
 }
 ipcMain.handle('update-state', () => upd);
 ipcMain.handle('update-check', () => checkUpdate(true));
@@ -407,7 +417,7 @@ ipcMain.handle('audio', async (_e, op, mode, dir, rel, local, size) => {
 ipcMain.handle('reset-app', async () => {
   try { await session.defaultSession.clearStorageData(); await session.defaultSession.clearCache(); } catch (e) { mlog('Zurücksetzen', e.message); }
   for (const f of ['revoked.json', 'd7.json']) { try { fs.rmSync(path.join(app.getPath('userData'), f), { force: true }); } catch { } }
-  D7.sid = null; app.relaunch(); app.exit(0); return true;
+  D7.sid = null; closeOk = true; app.relaunch(); app.exit(0); return true;
 });
 
 /* ---------- Sync-Ordner ----------

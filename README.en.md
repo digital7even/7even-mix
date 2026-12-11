@@ -14,7 +14,7 @@
 <p align="center"><b>Plan complete DJ mixes and podcasts, blend tracks beat-accurately and render them as MP3 or WAV.</b><br>
 For Windows and Linux · runs entirely on your computer · no account, no subscription · open source</p>
 
-<p align="center"><a href="https://digital7even.github.io/7even-mix/"><b>Website (German)</b></a> · <a href="../../releases/latest"><b>Download the latest version</b></a> · <a href="README.md">Deutsch</a> · <b>English</b></p>
+<p align="center"><a href="https://7evenmix.digital7even.de/"><b>Website (German)</b></a> · <a href="../../releases/latest"><b>Download the latest version</b></a> · <a href="README.md">Deutsch</a> · <b>English</b></p>
 
 ![The 7evenMIX mix editor](docs/screens/mix.png)
 
@@ -125,6 +125,7 @@ Clicking a track opens its details:
 - **Preview point:** clicking the waveform sets a turquoise point where **Vorhören** (preview) starts. During playback the waveform scrolls smoothly under the playhead.
 - **Grid view:** every line should sit at the start of a kick; the red numbered lines mark the start of each bar. Use the mouse wheel to zoom in and Shift + mouse wheel to scroll.
 - If a track starts with silence, bar 1 is placed on the first kick automatically.
+- Here you see the info and waveform; the beatgrid is edited in the **Beatgrid** step. Gain, rating, playlists and comment can be changed right here.
 
 ---
 
@@ -143,7 +144,17 @@ For clean transitions, the lines need to sit exactly on the kicks. Go through th
 | Track too loud or too quiet | **Gain-Korrektur** (gain correction) in dB |
 | Back to the analysis result | **Grid aus Analyse** (grid from analysis) |
 
-**Flex grid:** if the tempo changes within a track, 7evenMIX places grid markers so the grid follows the tempo. Hold Shift and drag to set a marker yourself; double-click removes it.
+### Flex grid: tempo changes and offsets after a break
+
+![Flex grid with two areas](docs/screens/flexgrid.png)
+
+If the tempo changes within a track, or the kick comes back offset after a break, 7evenMIX usually detects it and shows **Flex-Grid erkannt** (flex grid detected) with every spot to jump to. To do it by hand:
+
+1. Click the spot in the zoom view where bridging should start (no main part playing there, e.g. the start of the break), then **Flex In**.
+2. Click exactly on the first kick of the new section, then **Flex Out**. The new bar marker goes there and the tempo from this point on is measured.
+3. In between, the grid runs as a smooth curve from the old to the new tempo. Several areas per track are possible.
+
+The **Flex-Grid** box lists every area with its tempo. Click the **BPM ✎** to enter a different tempo – the transition curve follows it. **✕** removes an area, **Festes Grid** (fixed grid) removes all.
 
 ---
 
@@ -200,7 +211,13 @@ The **Playlist** tab lists all tracks in the mix with transition, length, key ma
 
 ### Render the mix
 
-At the bottom, choose the format (MP3 320/256/192 kbps or 16-bit WAV) and master level, then click **Rendern** (render). 7evenMIX renders faster than real time and saves the file directly. **Tracklist (.txt)** creates a track list with timestamps – ready for SoundCloud, Mixcloud or YouTube.
+In the bar at the top right, choose the format (MP3 320/256/192 kbps or 16-bit WAV) and master level, then click **Rendern** (render). 7evenMIX renders faster than real time and saves the file directly.
+
+**Render a range:** drag a range in the time ruler at the top and only that part is rendered – handy for quickly testing transitions. ✕ or Esc clears it.
+
+![Render range in the mix](docs/screens/render-range.png)
+
+ **Tracklist (.txt)** creates a track list with timestamps – ready for SoundCloud, Mixcloud or YouTube.
 
 ---
 
@@ -230,14 +247,19 @@ Speech appears as purple blocks in the timeline. The podcast features can also b
 
 <p align="center"><img src="docs/screens/settings.png" alt="Settings" width="560"></p>
 
-Open them with the **gear icon** at the top right:
+Open them with the **gear icon** at the top right; a side menu groups them:
 
-- **Wiedergabe** (playback): output device, latency/buffer and an offset in milliseconds (e.g. for Bluetooth headphones)
-- **Speicherort für Mixe** (save location): ask every time, or always use a fixed folder. Existing files are never overwritten.
-- **Podcast:** show the podcast features for DJ sets too
-- **Beta-Funktionen:** try new, not yet fully tested features early
-- **Fehlerbericht** (error report): see below
-- Version number and a link to the project
+- **Allgemeines** (general): analysis, save location for mixes (ask every time or a fixed folder – existing files are never overwritten), podcast features for DJ sets and **Funktionen freischalten** (unlock features) with a key
+- **Sound & Wiedergabe** (sound & playback): output device, latency/buffer and an offset in milliseconds (e.g. for Bluetooth headphones)
+- **Eigene Presets** (your presets): all your transition presets, export and import them one by one or all together
+- **Cloud Backup:** sync via a cloud folder or 7evenCloud (visible once unlocked)
+- **System & Diagnose:** diagnostic test, error report, reset the app, version number
+
+### Diagnostic test
+
+<p align="center"><img src="docs/screens/diagnose.png" alt="Diagnostic test" width="560"></p>
+
+Checks the computer, storage, library, audio output and playback performance under load in about 15 seconds and gives recommendations. The report can be exported as a text file.
 
 ### Error report
 

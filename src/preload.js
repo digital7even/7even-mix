@@ -31,5 +31,8 @@ contextBridge.exposeInMainWorld('native', {
   resetApp: () => ipcRenderer.invoke('reset-app'),
   lic: { check: (key, fresh) => ipcRenderer.invoke('lic-check', key, !!fresh) },
   openUrl: url => ipcRenderer.invoke('open-url', url),
-  diag: () => ipcRenderer.invoke('diag')
+  diag: () => ipcRenderer.invoke('diag'),
+  closeSync: on => ipcRenderer.invoke('close-sync', on),
+  closeNow: () => ipcRenderer.invoke('close-now'),
+  onClosing: fn => ipcRenderer.on('closing', () => fn())
 });

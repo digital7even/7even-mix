@@ -1,7 +1,6 @@
 ## Neu in dieser Version
 
-- **Flex In / Flex Out:** Für Tracks mit Tempowechsel oder versetzter Kick nach dem Break. Mit Flex In markierst du, ab wo überbrückt wird, mit Flex Out die erste Kick des neuen Abschnitts – dort liegt der neue Taktmarker, das Tempo ab hier wird gemessen und dazwischen läuft das Raster als weiche Kurve. Mehrere Bereiche pro Track möglich.
-- **Tempo je Abschnitt eintragen:** Wurde das Tempo eines Abschnitts falsch erkannt, klickst du im Flex-Kasten auf die BPM und trägst es ein – die Übergangskurve richtet sich danach.
-- **Aufgeräumtes Flex-Grid:** Keine Reihen gelber Marker mehr – sichtbar sind nur Anfang und Ende der Bereiche.
-- **Raster verschieben wie gewohnt:** Eine Linie ziehen verschiebt wieder immer das ganze Raster, alle Abstände bleiben gleich. Ersetzt „Ab hier ausrichten“ und das Abschnitts-Ziehen der letzten Version.
-- **Tracks & Playlist übersichtlicher:** Dort werden Track-Infos und Wellenform angezeigt, das Beatgrid bearbeitest du im Schritt „Beatgrid“.
+- **Wann abgeglichen wird:** Unter Einstellungen → Cloud Backup wählst du jetzt zwischen *Echtzeit* (wie bisher), *Automatisch* (alle 5 Minuten), *Beim Beenden* und *Nur von Hand*. Außer bei Echtzeit zeigt ein Wolken-Symbol oben rechts offene Änderungen an – ein Klick gleicht sofort ab. Beim Schließen werden offene Änderungen noch hochgeladen.
+- **Schnellerer Sync:** Die Wellenform wird nicht mehr mit hochgeladen – Track-Einträge in der Cloud sind dadurch winzig statt mehrere MB groß.
+- **Wellenform bleibt sichtbar:** Kam während der Wiedergabe eine Änderung von einem anderen Computer, konnte die Wellenform verschwinden. Behoben – fehlende oder beschädigte Wellenformen werden außerdem automatisch neu berechnet.
+- **Flex In / Flex Out bei erkanntem Flex-Grid:** Setzt du bei einem automatisch erkannten Flex-Grid eigene Punkte, schaltet 7evenMIX beim Flex Out selbst auf „von Hand“ um – vorher passierte dabei nichts.
