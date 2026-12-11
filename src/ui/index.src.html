@@ -67,6 +67,7 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .pmtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--p2);border-radius:9px;padding:3px}.pmtabs button{background:none;border:0;border-radius:7px;padding:7px 8px;color:var(--mute);font-weight:600;cursor:pointer}.pmtabs button.on{background:var(--p3);color:#fff}.pmtabs small{color:var(--mute);font-weight:500;margin-left:3px}
 .pmgen{display:flex;gap:6px;flex-wrap:wrap}.pmgen button{background:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600;color:#cfcfcf;cursor:pointer;white-space:nowrap}.pmgen button.on{border-color:var(--acc);color:#fff;background:rgba(155,92,255,.16)}
 .pmlist{display:flex;flex-direction:column;max-height:300px;overflow:auto}.pi{display:flex;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;border-radius:8px;padding:8px 10px;text-align:left;color:#eee;cursor:pointer;font-size:14px}.pi:hover{background:var(--p2)}.pi.on{color:#fff;font-weight:600}.pi .ic{color:var(--acc)}
+.pmsep{display:flex;align-items:center;gap:8px;margin:8px 10px 4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.pmsep::after{content:'';flex:1;height:1px;background:var(--line)}.pmlist>.pmsep:first-child{margin-top:4px}
 .pi.soon{color:#5c5c5c;cursor:not-allowed}.pi.soon:hover{background:none}.pi.soon em{font-style:normal;font-size:12px;color:var(--mute);opacity:0;transition:opacity .12s}.pi.soon:hover em{opacity:1}
 .pi.own{cursor:pointer}.pi .pr{display:flex;align-items:center;gap:6px}.ptrash{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:7px;background:none;color:var(--mute);cursor:pointer}.ptrash svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ptrash:hover{color:var(--bad);background:rgba(255,80,80,.12)}
 .pi.ask{background:var(--p2);cursor:default;flex-wrap:wrap}.pi.ask .btn{min-height:30px}.btn.pdel{background:var(--bad);border-color:var(--bad);color:#fff}.pmgen small{color:var(--mute);font-weight:500;margin-left:2px}
@@ -1841,7 +1842,13 @@ const BUILTIN = [
 ];
 const FX0 = () => ({ echo: { on: false, at: .75, len: .75, fb: .45 } });
 for (const p of BUILTIN) { for (const l of LANES) p.modes[l.k] = p.modes[l.k] || MD('none'); p.lanes = lanesFromModes(p.modes); }
-const allPresets = () => BUILTIN.concat(S.presets);
+// Vorgefertigt: Hardstyle (Kurven von Hand gezeichnet, deshalb mit festen Spuren statt aus Modi berechnet)
+const BUILTIN_HS = [
+  {"id":"b-hs-climax","name":"Climax zu Intro","genre":"hs","sub":"Hardstyle","modes":{"vol":{"m":"man"},"bass":{"m":"man"},"low":{"m":"none"},"mid":{"m":"none"},"high":{"m":"none"},"filter":{"m":"none"}},"lanes":{"vol":{"A":[[0,1],[0.9999,0.9071006348974677,0.55],[1,0,0]],"B":[[0,0],[0.46875,0.19667226154856599,0.5888888888888889],[0.5,0.4955849084142159,0],[1,1,0.8944444444444444],[1,1,0]]},"bass":{"A":[[0,0.5],[0.25,0.5],[0.75,0.5,1],[0.953125,0.5,0],[1,0,0]],"B":[[0,0],[0.25,0],[0.953125,0,1],[1,0.5,0]]},"low":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"mid":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"high":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"filter":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]}},"fx":{"echo":{"on":false,"at":0.75,"len":0.75,"fb":0.45}},"bars":16},
+  {"id":"b-hs-climax-s","name":"Climax zu Intro (Short)","genre":"hs","sub":"Hardstyle","modes":{"vol":{"m":"man"},"bass":{"m":"man"},"low":{"m":"none"},"mid":{"m":"none"},"high":{"m":"none"},"filter":{"m":"none"}},"lanes":{"vol":{"A":[[0,1],[0.9999,0.9071006348974677,0.55],[1,0,0]],"B":[[0,0.5049259286287675,0],[0.03125,0.4955849084142159,0.5888888888888889],[0.5001,0.48624388819966435,0],[1,1,0.8944444444444444],[1,1,0]]},"bass":{"A":[[0,0.5],[0.25,0.5],[0.75,0.5,1],[0.953125,0.5,0],[1,0,0]],"B":[[0,0],[0.25,0],[0.953125,0,1],[1,0.5,0]]},"low":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"mid":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"high":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"filter":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]}},"fx":{"echo":{"on":false,"at":0.75,"len":0.75,"fb":0.45}},"bars":8},
+  {"id":"b-hs-midintro","name":"Midintro zu Intro","genre":"hs","sub":"Hardstyle","modes":{"vol":{"m":"man"},"bass":{"m":"man"},"low":{"m":"none"},"mid":{"m":"none"},"high":{"m":"none"},"filter":{"m":"none"}},"lanes":{"vol":{"A":[[0,1],[0.9999,0.9538057359702254,0.55],[1,0,0]],"B":[[0,0],[0.46875,0.19667226154856599,0.5888888888888889],[0.5,0.4955849084142159,0],[1,1,1],[1,1,0]]},"bass":{"A":[[0,0.5],[0.25,0.5],[0.75,0.5,1],[0.953125,0.5,0],[1,0,0]],"B":[[0,0],[0.25,0],[0.953125,0,1],[1,0.5,0]]},"low":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"mid":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"high":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"filter":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]}},"fx":{"echo":{"on":false,"at":0.75,"len":0.75,"fb":0.45}},"bars":16}
+];
+const allPresets = () => BUILTIN.concat(BUILTIN_HS, S.presets);
 const presetById = id => allPresets().find(p => p.id === id);
 function curMix() { return S.mixes.find(m => m.id === S.set.mix) || S.mixes[0]; }
 function newMix(name) { const m = { id: uid(), name: name || 'Mein Mix', tempo: { mode: 'track', bpm: 155 }, keylock: true, items: [], trans: [] }; S.mixes.push(m); S.set.mix = m.id; return m; }
@@ -3416,7 +3423,10 @@ $('#mTempo').onchange = e => { stop(); edit(m => { m.tempo.mode = e.target.value
 $('#mBpm').onchange = e => { const v = +e.target.value; if (v > 50 && v < 260) { stop(); edit(m => m.tempo.bpm = v); } };
 $('#mKey').onchange = e => { stop(); edit(m => m.keylock = e.target.checked); toast(e.target.checked ? 'Keylock an – die Tonhöhe bleibt erhalten' : 'Keylock aus – die Tonhöhe folgt dem Tempo'); };
 /* ---------- Preset-Auswahl: vorgefertigt (nach Genre) oder eigene ---------- */
-const GENRES = [{ k: 'std', n: 'Standard' }, { k: 'hs', n: 'Hardstyle & Hardcore', soon: true }, { k: 'edm', n: 'Anderes EDM', soon: true }];
+const GENRES = [{ k: 'std', n: 'Standard' }, { k: 'hs', n: 'Hardstyle & Hardcore' }, { k: 'edm', n: 'Anderes EDM', soon: true }];
+// Vorgefertigte Presets je Genre, in Gruppen mit Trennstrich; soon = Platzhalter „Folgt in Kürze“
+const PRE_GROUPS = { std: [{ items: () => BUILTIN }], hs: [{ n: 'Hardstyle', items: () => BUILTIN_HS }, { n: 'Hardcore / Uptempo', soon: 3 }] };
+const preGenre = id => BUILTIN_HS.some(p => p.id === id) ? 'hs' : 'std';
 const PM = { tab: null, genre: 'std', own: 'std' };
 const pGenre = p => !p ? 'std' : String(p.id).startsWith('u-') ? (GENRES.some(g => g.k === p.genre) ? p.genre : 'std') : 'std';
 function delPreset(id) {
@@ -3434,6 +3444,7 @@ function pmOutside(e) { if (!e.target.closest('#pmenu') && !e.target.closest('[d
 function openPMenu(btn, cur, pick) {
   if ($('#pmenu')) { const same = $('#pmenu').dataset.for === btn.dataset.pmenu; closePMenu(); if (same) return; }
   if (!PM.tab) PM.tab = String(cur).startsWith('u-') ? 'own' : 'pre';
+  if (cur && !String(cur).startsWith('u-')) PM.genre = preGenre(cur);
   if (String(cur).startsWith('u-')) PM.own = pGenre(presetById(cur)); let ask = null;
   const el = document.createElement('div'); el.id = 'pmenu'; el.className = 'pmenu'; el.dataset.for = btn.dataset.pmenu; document.body.appendChild(el);
   const item = p => `<button type="button" class="pi${p.id === cur ? ' on' : ''}" data-pid="${p.id}"><span>${esc(p.name)}</span>${p.id === cur ? '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>' : ''}</button>`;
@@ -3443,7 +3454,7 @@ function openPMenu(btn, cur, pick) {
       : `<div class="pi own${x.id === cur ? ' on' : ''}" data-pid="${x.id}"><span>${esc(x.name)}</span><span class="pr">${x.id === cur ? '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>' : ''}<button type="button" class="ptrash" data-pmexp="${x.id}" title="Preset exportieren" aria-label="Preset exportieren"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M3 12.5v1h10v-1"/></svg></button><button type="button" class="ptrash" data-pmdel="${x.id}" title="Preset löschen" aria-label="Preset löschen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M7 7v4M9 7v4"/></svg></button></span></div>`;
     el.innerHTML = `<div class="pmtabs"><button type="button" data-pmtab="pre" class="${PM.tab === 'pre' ? 'on' : ''}">Vorgefertigt</button><button type="button" data-pmtab="own" class="${PM.tab === 'own' ? 'on' : ''}">Eigene${own.length ? ` <small>${own.length}</small>` : ''}</button></div>
       ${PM.tab === 'pre' ? `<div class="pmgen">${GENRES.map(x => `<button type="button" data-pmgen="${x.k}" class="${x.k === g.k ? 'on' : ''}">${x.n}</button>`).join('')}</div>
-        <div class="pmlist">${g.soon ? [1, 2, 3].map(n => `<div class="pi soon" title="Folgt in Kürze" aria-disabled="true"><span>Preset ${n}</span><em>Folgt in Kürze</em></div>`).join('') : BUILTIN.map(item).join('')}</div>`
+        <div class="pmlist">${(g.soon ? [{ soon: 3 }] : PRE_GROUPS[g.k]).map(gr => (gr.n ? `<div class="pmsep">${esc(gr.n)}</div>` : '') + (gr.soon ? Array.from({ length: gr.soon }, (_, n) => `<div class="pi soon" title="Folgt in Kürze" aria-disabled="true"><span>Preset ${n + 1}</span><em>Folgt in Kürze</em></div>`).join('') : gr.items().map(item).join(''))).join('')}</div>`
       : `<div class="pmgen">${GENRES.map(x => { const n = own.filter(y => pGenre(y) === x.k).length; return `<button type="button" data-pmown="${x.k}" class="${x.k === og ? 'on' : ''}">${x.n}${n ? ` <small>${n}</small>` : ''}</button>`; }).join('')}</div>
         <div class="pmlist">${mine.length ? mine.map(ownItem).join('') : `<p class="hint" style="margin:8px 10px">${own.length ? 'In diesem Genre hast du noch keine Presets.' : 'Noch keine eigenen Presets.'} Stell einen Übergang ein und sichere ihn unter „Feinabstimmung → Als Preset“.</p>`}</div>`}`;
     const r = btn.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
