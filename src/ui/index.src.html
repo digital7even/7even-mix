@@ -941,9 +941,12 @@ function diagText(r) {
    selbst ausschalten (S.set.featOff). Wird eine Funktion später allgemein verfügbar, hier einfach aus FEATS nehmen. */
 const FEATS = {
   sync: { n: 'Sync-Ordner', d: 'Bibliothek, Mixe, Presets und Einstellungen über einen Cloud-Ordner auf mehreren Computern gleich halten.' },
-  cloud7: { n: 'Cloud-Server', d: 'Abgleich direkt über den Cloud-Server – ohne Cloud-Programm auf dem Computer.', needs: 'sync' }
+  cloud7: { n: 'Cloud-Server', d: 'Abgleich direkt über den Cloud-Server – ohne Cloud-Programm auf dem Computer.', needs: 'sync' },
+  beta: { n: 'Beta-Updates', d: 'Neue Versionen schon testen, bevor sie für alle erscheinen. Beta-Versionen können noch Fehler enthalten.' }
 };
-const featsOf = d => [...new Set(((d && d.f) || []).flatMap(x => x === 'beta' ? ['sync'] : [x]))].filter(x => FEATS[x]);
+const featsOf = d => [...new Set((d && d.f) || [])].filter(x => FEATS[x]);
+// Update-Kanal an den Hauptprozess melden (der prüft die Keys dort selbst noch einmal)
+const updChannel = () => { if (NATIVE && NATIVE.update && NATIVE.update.channel) NATIVE.update.channel(featOn('beta') ? LICS.filter(l => l.ok).map(l => l.key) : []).catch(() => { }); };
 const LICS = [];
 const featHas = f => LICS.some(l => l.ok && featsOf(l.data).includes(f));
 const featOn = f => !!(FEATS[f] && featHas(f) && !(S.set.featOff || {})[f] && (!FEATS[f].needs || featOn(FEATS[f].needs)));
@@ -959,6 +962,7 @@ async function licLoad(fresh) {
   LICS.length = 0; LICS.push(...next);
   const lost = [...had].filter(f => !featHas(f)), bad = LICS.filter(l => !l.ok && (l.reason === 'expired' || l.reason === 'revoked'));
   bad.forEach(l => slog('Freischaltung', `Key-Nr. ${l.data ? l.data.i : '?'}: ${l.reason}`));
+  updChannel();
   if (lost.length) toast(`Nicht mehr freigeschaltet: ${lost.map(f => FEATS[f].n).join(', ')} – ein Key ist abgelaufen oder wurde gesperrt.`);
 }
 let SPG = 'gen'; const SPANE_Y = {};
@@ -1094,19 +1098,19 @@ async function showSettings() {
       const fs = featsOf(r.data); if (!fs.length) { err.textContent = 'Dieser Key schaltet in dieser Version noch nichts frei – bitte 7evenMIX aktualisieren.'; return; }
       if (LICS.some(l => l.ok && l.data.i === r.data.i)) { err.textContent = 'Dieser Key ist schon eingetragen.'; return; }
       S.set.licKeys = [...(S.set.licKeys || []), key]; LICS.push({ key, ok: true, data: r.data }); const off = S.set.featOff || {}; fs.forEach(f => delete off[f]); S.set.featOff = off; saveMixes();
-      slog('Freischaltung', `Key-Nr. ${r.data.i} hinzugefügt: ${fs.join(', ')}`); toast('Freigeschaltet: ' + fs.map(f => FEATS[f].n).join(', ')); showSettings(); syncStart();
+      slog('Freischaltung', `Key-Nr. ${r.data.i} hinzugefügt: ${fs.join(', ')}`); toast('Freigeschaltet: ' + fs.map(f => FEATS[f].n).join(', ')); showSettings(); syncStart(); updChannel();
     };
     host.querySelectorAll('[data-kdel]').forEach(b => b.onclick = () => {
       if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Wirklich entfernen?'; return; }
       const l = LICS[+b.dataset.kdel]; S.set.licKeys = (S.set.licKeys || []).filter(k => k !== l.key); LICS.splice(+b.dataset.kdel, 1); saveMixes();
-      slog('Freischaltung', `Key-Nr. ${l.data ? l.data.i : '?'} entfernt`); showSettings(); syncStart();
+      slog('Freischaltung', `Key-Nr. ${l.data ? l.data.i : '?'} entfernt`); showSettings(); syncStart(); updChannel();
     });
-    host.querySelectorAll('[data-feat]').forEach(c => c.onchange = () => { const off = S.set.featOff || {}; if (c.checked) delete off[c.dataset.feat]; else off[c.dataset.feat] = true; S.set.featOff = off; saveMixes(); slog('Freischaltung', `${FEATS[c.dataset.feat].n} ${c.checked ? 'eingeschaltet' : 'ausgeschaltet'}`); showSettings(); syncStart(); });
+    host.querySelectorAll('[data-feat]').forEach(c => c.onchange = () => { const off = S.set.featOff || {}; if (c.checked) delete off[c.dataset.feat]; else off[c.dataset.feat] = true; S.set.featOff = off; saveMixes(); slog('Freischaltung', `${FEATS[c.dataset.feat].n} ${c.checked ? 'eingeschaltet' : 'ausgeschaltet'}`); showSettings(); syncStart(); updChannel(); });
   }
   if (host.querySelector('section.sync')) {
     syncUi();
-    host.querySelectorAll('[name="syMode"]').forEach(r => r.onchange = () => { S.set.syncMode = r.value; saveMixes(); slog('Sync', 'Variante: ' + r.value); showSettings(); syncStart(); });
-    const pick = host.querySelector('#syPick'); if (pick) pick.onclick = async () => { const d = await NATIVE.pickFolder(S.set.syncDir || '', 'Sync-Ordner wählen (z. B. in Dropbox oder OneDrive)'); if (!d) return; S.set.syncDir = d; saveMixes(); slog('Sync', 'Sync-Ordner gewählt'); showSettings(); syncStart(); };
+    host.querySelectorAll('[name="syMode"]').forEach(r => r.onchange = () => { S.set.syncMode = r.value; saveMixes(); slog('Sync', 'Variante: ' + r.value); showSettings(); syncStart(); updChannel(); });
+    const pick = host.querySelector('#syPick'); if (pick) pick.onclick = async () => { const d = await NATIVE.pickFolder(S.set.syncDir || '', 'Sync-Ordner wählen (z. B. in Dropbox oder OneDrive)'); if (!d) return; S.set.syncDir = d; saveMixes(); slog('Sync', 'Sync-Ordner gewählt'); showSettings(); syncStart(); updChannel(); };
     const off = host.querySelector('#syOff'); if (off) off.onclick = () => { if (off.dataset.sure !== '1') { off.dataset.sure = '1'; off.textContent = 'Wirklich trennen?'; return; } S.set.syncDir = ''; saveMixes(); clearInterval(SY.poll); slog('Sync', 'Sync-Ordner getrennt'); showSettings(); };
     const go = host.querySelector('#d7Go');
     if (go) {
@@ -1118,7 +1122,7 @@ async function showSettings() {
         go.disabled = true; err.textContent = 'Melde an …';
         const r = await NATIVE.d7('login', '', { account, password, otp, remember: host.querySelector('#d7Rem').checked }); go.disabled = false;
         if (r && r.error) { err.textContent = r.error; if (r.code === 403 || r.code === 404) { otpL.hidden = false; host.querySelector('#d7Otp').focus(); } slog('Cloud-Server', 'Anmeldung fehlgeschlagen: ' + r.code); return; }
-        S.set.d7On = true; S.set.d7User = account; saveMixes(); slog('Cloud-Server', 'Angemeldet'); toast('Mit dem Cloud-Server verbunden'); showSettings(); syncStart();
+        S.set.d7On = true; S.set.d7User = account; saveMixes(); slog('Cloud-Server', 'Angemeldet'); toast('Mit dem Cloud-Server verbunden'); showSettings(); syncStart(); updChannel();
       };
     }
     const out = host.querySelector('#d7Out'); if (out) out.onclick = async () => { if (out.dataset.sure !== '1') { out.dataset.sure = '1'; out.textContent = 'Wirklich abmelden?'; return; } await NATIVE.d7('logout'); S.set.d7On = false; saveMixes(); clearInterval(SY.poll); slog('Cloud-Server', 'Abgemeldet'); showSettings(); };
@@ -2923,9 +2927,9 @@ function renderUpd() {
   el.hidden = !show; if (!show) return;
   const notes = (S.rel || []).filter(r => S.ver && newerV(r.version, S.ver));
   el.innerHTML = `<button class="x" id="updX" aria-label="Ausblenden" ${u.state === 'downloading' || u.state === 'installing' ? 'hidden' : ''}><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button>
-    <h4>${u.state === 'error' ? 'Update fehlgeschlagen' : 'Update verfügbar: 7evenMIX ' + esc(u.version || '')}</h4>
+    <h4>${u.state === 'error' ? 'Update fehlgeschlagen' : (u.pre ? 'Beta-Update verfügbar: 7evenMIX ' : 'Update verfügbar: 7evenMIX ') + esc(u.version || '')}</h4>
     <div class="sm mute">${u.state === 'error' ? esc(u.error || '') : 'Installiert ist ' + esc(S.ver || '') + '. Deine Bibliothek, Mixe und Presets bleiben erhalten.'}</div>
-    ${notes.length && u.state !== 'error' ? `<div class="rn">${notes.map(r => `<h4>${esc(r.version)}</h4>${mdHtml(relNotes(r.notes))}`).join('')}</div>` : '<div style="height:10px"></div>'}
+    ${notes.length && u.state !== 'error' ? `<div class="rn">${notes.map(r => `<h4>${esc(r.version)}${r.pre ? ' (Beta)' : ''}</h4>${mdHtml(relNotes(r.notes))}`).join('')}</div>` : '<div style="height:10px"></div>'}
     <div class="acts">${u.state === 'available' || u.state === 'error' ? `<button class="btn pri" id="updGo">${u.state === 'error' ? 'Erneut versuchen' : 'Jetzt Update laden'}</button><button class="btn" id="updNotes">Release Notes</button>`
       : u.state === 'downloading' ? `<div style="flex:1"><div class="prog"><i style="width:${u.percent || 0}%"></i></div><div class="sm mute" style="margin-top:6px">Lädt herunter … ${u.percent || 0} %</div></div>`
       : `<div class="sm">${u.portable ? 'Neue Version gespeichert – sie startet gleich.' : 'Wird installiert – 7evenMIX startet gleich neu.'}</div>`}</div>`;

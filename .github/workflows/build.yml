@@ -72,6 +72,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           {
+            echo "> **Beta-Version** – zunächst nur für Tester mit Beta-Key. Nach dem Test wird sie für alle freigegeben."
+            echo
             cat NOTES.md
             echo
             echo "## Installation"
@@ -81,4 +83,5 @@ jobs:
             echo "- **Update:** Ist 7evenMIX schon installiert, erscheint das Update automatisch auf dem Startbildschirm. Bibliothek, Mixe und Presets bleiben erhalten."
           } > notes.md
           ls -la out
-          gh release create "v$VERSION" out/* --target "$GITHUB_SHA" --title "7evenMIX $VERSION" --notes-file notes.md
+          # Jeder Build erscheint erst als Beta (Pre-Release). Für alle freigegeben wird über den Workflow „Beta freigeben“.
+          gh release create "v$VERSION" out/* --target "$GITHUB_SHA" --title "7evenMIX $VERSION (Beta)" --notes-file notes.md --prerelease

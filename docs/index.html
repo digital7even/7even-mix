@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>7evenMIX – Komplette DJ-Mixe, beatgenau gerendert</title>
+<title>7evenMIX | Komplette DJ-Mixe, beatgenau gerendert</title>
 <meta name="description" content="7evenMIX baut aus deinen Tracks einen kompletten, beatgenauen DJ-Mix oder Podcast und rendert ihn als MP3 oder WAV. Für Windows und Linux, kostenlos und Open Source.">
-<meta property="og:title" content="7evenMIX – Komplette DJ-Mixe, beatgenau gerendert">
+<meta property="og:title" content="7evenMIX | Komplette DJ-Mixe, beatgenau gerendert">
 <meta property="og:description" content="Tracks rein, Reihenfolge festlegen, Übergänge feinschleifen, Mix rendern. Für Windows und Linux, kostenlos und Open Source.">
 <meta property="og:image" content="screens/mix.png">
 <link rel="icon" href="icon-white.png">
@@ -98,6 +98,26 @@ section{padding:96px 0}
 .file .sz{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap}
 .file.pri{background:var(--btn);border:0}.file.pri span,.file.pri .sz{color:rgba(255,255,255,.85)}
 .note{color:var(--mute);font-size:14px}
+.beta{margin-top:16px;background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:start}
+.beta h3{display:flex;align-items:center;flex-wrap:wrap;gap:4px}.beta p{color:var(--mute);margin:10px 0 0}
+.bmail{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--p2);border:1px solid var(--line);min-width:0;margin-top:8px}
+.bmail code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none;padding:0;font-size:14px}
+.bmail button{flex:none;font:600 13px var(--body);color:#fff;background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:34px}
+.bmail button:hover{border-color:var(--acc)}
+.beta .small{font-size:13px;margin:0}
+.bform{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bform label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#ddd;min-width:0}
+.bform .full{grid-column:1/-1}
+.bform input,.bform select,.bform textarea{font:400 15px var(--body);color:#fff;background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;min-height:44px}
+.bform textarea{resize:vertical;min-height:110px}
+.bform select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#aaa 50%),linear-gradient(135deg,#aaa 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.bform input:focus,.bform select:focus,.bform textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(155,44,255,.25)}
+.bform .ro{color:var(--mute);background:transparent;border-style:dashed}
+.bform .bad{border-color:#ff5c7a}
+.bform .btn{justify-content:center}
+.berr{margin:0;color:#ff8aa0;font-size:14px}
+@media(max-width:820px){.beta{grid-template-columns:1fr;padding:22px;gap:24px}.bform{grid-template-columns:1fr}.bmail code{font-size:13px;white-space:normal;overflow-wrap:anywhere;text-overflow:clip}}
+
 .note code,pre{font:13px/1.5 ui-monospace,Consolas,monospace;background:#0b0b0b;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
 pre{padding:10px 12px;margin-top:8px;overflow:auto;color:#ddd}
 .rel{margin-top:26px;background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
@@ -135,7 +155,7 @@ footer a{color:#ddd}
 <main>
 <div class="hero"><div class="wrap">
   <h1>Komplette DJ-Mixe, <span class="gt">beatgenau</span> gerendert.</h1>
-  <p class="lead">7evenMIX baut aus deinen Tracks einen kompletten Mix: Tempo, Beatgrid und Tonart werden erkannt, die Übergänge liegen taktgenau übereinander – du schleifst sie fein und renderst das Ergebnis als MP3 oder WAV. Gemacht für DJs und Podcaster.</p>
+  <p class="lead">7evenMIX baut aus deinen Tracks einen kompletten Mix: Tempo, Beatgrid und Tonart werden erkannt, die Übergänge liegen taktgenau übereinander. Du schleifst sie fein und renderst das Ergebnis als MP3 oder WAV. Gemacht für DJs und Podcaster.</p>
   <div class="dlrow">
     <a class="btn pri lg" id="heroDl" href="https://github.com/digital7even/7even-mix/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span>Neueste Version herunterladen</span></a>
     <a class="btn lg" href="#funktionen">Alle Funktionen</a>
@@ -146,11 +166,11 @@ footer a{color:#ddd}
 </div></div>
 
 <section id="ablauf"><div class="wrap">
-  <div class="sec-h"><span class="kick">In vier Schritten</span><h2>Vom Ordner voller Tracks zum fertigen Set</h2><p class="lead">Ein geführter Ablauf – du kannst jederzeit zwischen den Schritten springen.</p></div>
+  <div class="sec-h"><span class="kick">In vier Schritten</span><h2>Vom Ordner voller Tracks zum fertigen Set</h2><p class="lead">Ein geführter Ablauf, bei dem du jederzeit zwischen den Schritten springen kannst.</p></div>
   <div class="steps">
     <div class="step"><div class="n">1</div><h3>Tracks</h3><p>Dateien in eine Playlist ziehen. Die Analyse läuft sofort im Hintergrund.</p></div>
-    <div class="step"><div class="n">2</div><h3>Beatgrid</h3><p>Kurz prüfen, ob die Linien auf den Kicks liegen – und bei Bedarf mit der Maus korrigieren.</p></div>
-    <div class="step"><div class="n">3</div><h3>Reihenfolge</h3><p>Nach Tempo, Tonart oder automatisch anordnen – oder per Drag &amp; Drop.</p></div>
+    <div class="step"><div class="n">2</div><h3>Beatgrid</h3><p>Kurz prüfen, ob die Linien auf den Kicks liegen, und bei Bedarf mit der Maus korrigieren.</p></div>
+    <div class="step"><div class="n">3</div><h3>Reihenfolge</h3><p>Nach Tempo, Tonart oder automatisch anordnen oder einfach per Drag &amp; Drop.</p></div>
     <div class="step"><div class="n">4</div><h3>Mix</h3><p>Übergänge feinschleifen, anhören und als MP3 oder WAV rendern.</p></div>
   </div>
 </div></section>
@@ -161,13 +181,13 @@ footer a{color:#ddd}
     <div class="txt">
       <span class="kick">Analyse</span>
       <h2>Das Raster sitzt auf dem Kick</h2>
-      <p class="lead">Jeder Track wird automatisch vermessen – abgestimmt auf harte, schnelle Musik von 140 bis 220 BPM, einstellbar auch für langsamere Genres.</p>
+      <p class="lead">Jeder Track wird automatisch vermessen. Abgestimmt ist die Analyse auf harte, schnelle Musik von 140 bis 220 BPM, einstellbar auch für langsamere Genres.</p>
       <ul>
-        <li><b>BPM, Beatgrid und Taktanfang</b> – die „1“ liegt auf dem ersten Kick, auch nach Stille am Anfang</li>
+        <li><b>BPM, Beatgrid und Taktanfang:</b> die „1“ liegt auf dem ersten Kick, auch nach Stille am Anfang</li>
         <li><b>Tonart</b> in Camelot-Schreibweise mit Sicherheitsangabe</li>
-        <li><b>Lautheit (LUFS) und Peak</b> – alle Tracks klingen automatisch gleich laut</li>
+        <li><b>Lautheit (LUFS) und Peak:</b> alle Tracks klingen automatisch gleich laut</li>
         <li><b>Energie</b> von 1 bis 10 und <b>Abschnitte</b>: Intro, Break, Midintro, Climax, Outro</li>
-        <li>Analyse im Hintergrund mit Warteschlange – du arbeitest währenddessen weiter</li>
+        <li>Analyse im Hintergrund mit Warteschlange, du arbeitest währenddessen weiter</li>
       </ul>
     </div>
     <div class="img"><img src="screens/library.png" alt="Bibliothek mit BPM, Tonart, Energie und Lautheit" loading="lazy"></div>
@@ -177,12 +197,12 @@ footer a{color:#ddd}
     <div class="txt">
       <span class="kick">Flex-Grid</span>
       <h2>Auch wenn sich das Tempo ändert <span class="tag new">NEU</span></h2>
-      <p class="lead">Manche Tracks werden nach dem Break schneller oder die Kick setzt versetzt wieder ein. 7evenMIX erkennt das und legt ein Raster, das dem Track folgt – und du kannst es mit Flex In und Flex Out genau so setzen, wie du es brauchst.</p>
+      <p class="lead">Manche Tracks werden nach dem Break schneller oder die Kick setzt versetzt wieder ein. 7evenMIX erkennt das und legt ein Raster, das dem Track folgt. Mit Flex In und Flex Out setzt du es genau so, wie du es brauchst.</p>
       <ul>
         <li><b>Tempowechsel und Rampen</b> werden automatisch erkannt</li>
         <li><b>Versatz nach dem Break</b> wird im Break ausgeglichen</li>
         <li><b>„Flex-Grid erkannt“</b> mit jeder Stelle zum Anspringen, farbig markiert in der Wellenform</li>
-        <li><b>Flex In / Flex Out:</b> Bereiche ohne Mainpart von Hand überbrücken – ab Flex Out wird das Tempo gemessen, dazwischen läuft eine weiche Kurve</li>
+        <li><b>Flex In / Flex Out:</b> Bereiche ohne Mainpart von Hand überbrücken. Ab Flex Out wird das Tempo gemessen, dazwischen läuft eine weiche Kurve</li>
         <li><b>Tempo je Abschnitt</b> bei Bedarf selbst eintragen, die Kurve richtet sich danach</li>
       </ul>
     </div>
@@ -213,7 +233,7 @@ footer a{color:#ddd}
       <ul>
         <li><b>Nach Tempo</b> für ein Set, das sich steigert</li>
         <li><b>Nach Tonart</b> mit möglichst passenden Camelot-Schritten</li>
-        <li><b>Automatisch</b> – Tempo und Tonart zusammen</li>
+        <li><b>Automatisch:</b> Tempo und Tonart zusammen</li>
         <li>Übersicht zeigt Tempo-Abfälle und Tonart-Kollisionen; fertige Übergänge bleiben beim Umsortieren erhalten</li>
       </ul>
     </div>
@@ -226,10 +246,10 @@ footer a{color:#ddd}
       <h2>Übergänge wie am Pult</h2>
       <p class="lead">Zwei Decks, eine Zeitleiste und Kurven direkt auf der Wellenform.</p>
       <ul>
-        <li><b>Kurven für Lautstärke, Bass, Tiefen, Mitten, Höhen und Filter</b> – Crossfade, Swap, Ein-/Ausblenden oder frei gezeichnet</li>
-        <li><b>Presets:</b> Bass-Swap, Crossfade, Höhen zuerst, Bass zuerst, Filter-Fade, Echo-Out, Quick Cut – plus <b>eigene Presets</b>, einzeln exportier- und importierbar</li>
+        <li><b>Kurven für Lautstärke, Bass, Tiefen, Mitten, Höhen und Filter:</b> Crossfade, Swap, Ein-/Ausblenden oder frei gezeichnet</li>
+        <li><b>Presets:</b> Bass-Swap, Crossfade, Höhen zuerst, Bass zuerst, Filter-Fade, Echo-Out, Quick Cut und <b>eigene Presets</b>, einzeln exportier- und importierbar</li>
         <li><b>Automix</b> setzt alle Übergänge auf einmal; Kopieren &amp; Einfügen inklusive Länge und Mixpunkt</li>
-        <li><b>Tempo-Spur:</b> das Tempo wandert in sauberen Rampen – vor, im oder nach dem Übergang</li>
+        <li><b>Tempo-Spur:</b> das Tempo wandert in sauberen Rampen vor, im oder nach dem Übergang</li>
         <li><b>Keylock</b>, taktsynchrones <b>Echo-Out</b>, <b>Half-/Double-Time</b>, Einstieg von Track B per Ziehen</li>
         <li>Übergang vorhören, Rückgängig/Wiederholen, Mausrad-Zoom an der Mausposition</li>
       </ul>
@@ -244,7 +264,7 @@ footer a{color:#ddd}
       <p class="lead">7evenMIX rechnet schneller als in Echtzeit und schreibt die Datei direkt auf die Platte.</p>
       <ul>
         <li><b>MP3</b> mit 320, 256 oder 192 kbit/s oder <b>WAV</b> 16 Bit, Master-Pegel wählbar</li>
-        <li><b>Bereich rendern</b> <span class="tag new">NEU</span> – im Zeitlineal einen Ausschnitt ziehen und nur den rendern, ideal zum Testen von Übergängen</li>
+        <li><b>Bereich rendern</b> <span class="tag new">NEU</span>: im Zeitlineal einen Ausschnitt ziehen und nur den rendern, ideal zum Testen von Übergängen</li>
         <li><b>Tracklist</b> mit Zeitmarken für SoundCloud, Mixcloud oder YouTube</li>
         <li>Fester Speicherordner möglich, vorhandene Dateien werden nie überschrieben</li>
       </ul>
@@ -258,10 +278,10 @@ footer a{color:#ddd}
       <h2>Serien, Folgen und Sprache über der Musik</h2>
       <p class="lead">Für Radioshows und Podcasts: Jede Folge ist ein eigener Mix mit eigenen Tracks.</p>
       <ul>
-        <li><b>Serien mit Folgen</b> – Intro, Outro und Einstellungen werden in die nächste Folge übernommen</li>
+        <li><b>Serien mit Folgen:</b> Intro, Outro und Einstellungen werden in die nächste Folge übernommen</li>
         <li><b>Intro:</b> die Musik kommt leise „aus der Tiefe“ und baut sich nach dem Sprechen voll auf</li>
         <li><b>Outro:</b> der letzte Track blendet sanft unter die Stimme aus</li>
-        <li><b>Sprachclips</b> an beliebiger Stelle – die Musik wird darunter automatisch leiser (Ducking)</li>
+        <li><b>Sprachclips</b> an beliebiger Stelle, die Musik wird darunter automatisch leiser (Ducking)</li>
       </ul>
     </div>
     <div class="img"><img src="screens/podcast.png" alt="Podcast-Reiter im Mix" loading="lazy"></div>
@@ -273,11 +293,11 @@ footer a{color:#ddd}
       <h2>Aufgeräumt, prüfbar, sicher</h2>
       <p class="lead">Einstellungen in klaren Bereichen und Werkzeuge, wenn mal etwas hakt.</p>
       <ul>
-        <li><b>Diagnosetest</b> <span class="tag new">NEU</span> – prüft Computer, Speicher, Bibliothek, Audioausgabe und misst die Wiedergabe-Leistung unter Last, mit exportierbarem Bericht</li>
+        <li><b>Diagnosetest</b> <span class="tag new">NEU</span>: prüft Computer, Speicher, Bibliothek, Audioausgabe und misst die Wiedergabe-Leistung unter Last, mit exportierbarem Bericht</li>
         <li><b>Wiedergabe:</b> Ausgabegerät, Puffer und Latenz-Ausgleich, z. B. für Bluetooth-Kopfhörer</li>
-        <li><b>Fehlerbericht</b> mit einem Klick – Passwörter und Codes landen nie darin</li>
+        <li><b>Fehlerbericht</b> mit einem Klick. Passwörter und Codes landen nie darin</li>
         <li><b>Anwendung zurücksetzen</b> auf den Stand einer frischen Installation</li>
-        <li><b>Updates</b> werden beim Start angeboten, mit Versionshinweisen – Bibliothek und Mixe bleiben erhalten</li>
+        <li><b>Updates</b> werden beim Start angeboten, mit Versionshinweisen. Bibliothek und Mixe bleiben erhalten</li>
       </ul>
     </div>
     <div class="img sm"><img src="screens/diagnose.png" alt="Diagnosetest in den Einstellungen" loading="lazy"></div>
@@ -287,11 +307,11 @@ footer a{color:#ddd}
   <div class="grid">
     <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Bibliothek &amp; Playlists</h3><p>DJ-Sets als Playlists, ein Track in mehreren Playlists, MP3, WAV, FLAC, AIFF, M4A und OGG. Deine Dateien bleiben, wo sie sind.</p></div>
     <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h3l3-8 4 16 3-8h5"/></svg></div><h3>Track-Details</h3><p>Ganze Wellenform in hoher Auflösung, flüssig mitlaufende Grid-Ansicht und Vorhören ab jedem Punkt.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/></svg></div><h3>Auto-Gain</h3><p>Ziel-Lautheit einstellen – jeder Track wird passend angehoben oder abgesenkt.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/></svg></div><h3>Auto-Gain</h3><p>Ziel-Lautheit einstellen, und jeder Track wird passend angehoben oder abgesenkt.</p></div>
     <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></div><h3>Tempo-Rampen</h3><p>Das Mix-Tempo folgt den Tracks oder bleibt fest. Die Tempo-Spur zeigt den Verlauf über den ganzen Mix.</p></div>
     <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/></svg></div><h3>Eigene Presets</h3><p>Nach Genre sortiert, einzeln oder alle zusammen als Datei exportieren und auf einem anderen Computer importieren.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></svg></div><h3>Cloud Sync <span class="tag key">MIT KEY</span></h3><p>Bibliothek, Analysen, Playlists, Mixe und Presets auf allen Computern gleich – über Dropbox, OneDrive, Google Drive oder Nextcloud, auf Wunsch inklusive Audiodateien und mit Schnappschüssen.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Funktionen freischalten</h3><p>Zusätzliche Funktionen per Key freischalten – jederzeit selbst ein- und ausschaltbar.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></svg></div><h3>Cloud Sync <span class="tag key">MIT KEY</span></h3><p>Bibliothek, Analysen, Playlists, Mixe und Presets auf allen Computern gleich, über Dropbox, OneDrive, Google Drive oder Nextcloud, auf Wunsch inklusive Audiodateien und mit Schnappschüssen.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Funktionen freischalten</h3><p>Zusätzliche Funktionen per Key freischalten und jederzeit selbst ein- und ausschalten.</p></div>
     <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/><path d="M8 4v16"/></svg></div><h3>Musikordner je Computer</h3><p>Liegen deine Tracks woanders als auf dem anderen Rechner, findet 7evenMIX sie über die eingetragenen Ordner wieder.</p></div>
     <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h2M11 10h2M15 10h2M8 14h8"/></svg></div><h3>Tastenkürzel</h3><p>Leertaste spielt ab, Strg+Z/Y für Rückgängig und Wiederholen, Mausrad zoomt, Umschalt rastet frei.</p></div>
   </div>
@@ -306,7 +326,7 @@ footer a{color:#ddd}
         <a class="file pri" data-asset="setup" href="https://github.com/digital7even/7even-mix/releases/latest"><div><b>Installer</b><span>Startmenü, Desktop-Verknüpfung, automatische Updates</span></div><span class="sz"></span></a>
         <a class="file" data-asset="portable" href="https://github.com/digital7even/7even-mix/releases/latest"><div><b>Portable</b><span>Ohne Installation, z. B. vom USB-Stick</span></div><span class="sz"></span></a>
       </div>
-      <p class="note"><b>SmartScreen:</b> Weil die Anwendung nicht digital signiert ist, kann beim ersten Start „Der Computer wurde durch Windows geschützt“ erscheinen – dann auf <b>Weitere Informationen → Trotzdem ausführen</b> klicken.</p>
+      <p class="note"><b>SmartScreen:</b> Weil die Anwendung nicht digital signiert ist, kann beim ersten Start „Der Computer wurde durch Windows geschützt“ erscheinen. Dann auf <b>Weitere Informationen → Trotzdem ausführen</b> klicken.</p>
     </div>
     <div class="plat" data-os="linux">
       <h3><svg viewBox="0 0 24 24"><path d="M12 2c-2.2 0-3.6 1.9-3.6 4.6 0 1.6-.4 2.7-1.4 4-1.3 1.7-2.5 3.6-2.5 5.9 0 .8.2 1.5.6 2.1-.6.4-1.1 1-1.1 1.6 0 1.1 1.8 1.8 4 1.8 1 0 1.9-.2 2.5-.6.4.1.9.1 1.5.1s1.1 0 1.5-.1c.6.4 1.5.6 2.5.6 2.2 0 4-.7 4-1.8 0-.6-.5-1.2-1.1-1.6.4-.6.6-1.3.6-2.1 0-2.3-1.2-4.2-2.5-5.9-1-1.3-1.4-2.4-1.4-4C15.6 3.9 14.2 2 12 2z"/></svg>Linux</h3>
@@ -320,6 +340,25 @@ footer a{color:#ddd}
     </div>
   </div>
   <div class="rel" id="rel" hidden><h3><span id="relT">Neu in dieser Version</span><small id="relD"></small></h3><ul id="relL"></ul></div>
+  <div class="beta" id="beta">
+    <div>
+      <h3>Neue Versionen vorab testen <span class="tag new">BETA</span></h3>
+      <p>Mit einem Beta-Key bekommst du neue Versionen, bevor sie für alle erscheinen. Sie kommen ganz normal über das automatische Update in 7evenMIX. Beta-Versionen können noch Fehler enthalten, und genau dabei hilft deine Rückmeldung.</p>
+      <p>Füll das Formular aus. Beim Absenden öffnet sich deine Mail-App mit der fertigen Anfrage, du musst sie nur noch abschicken. Den Key bekommst du per Mail und trägst ihn unter Einstellungen → Allgemeines → Funktionen freischalten ein.</p>
+      <p class="note small" style="margin-top:16px">Öffnet sich keine Mail-App? Dann schreib direkt an:</p>
+      <div class="bmail"><code id="bAddr">contact@digital7even.de</code><button type="button" id="bCopy">Kopieren</button></div>
+    </div>
+    <form class="bform" id="bForm" novalidate>
+      <label>E-Mail<input type="email" id="bfMail" autocomplete="email" required placeholder="du@beispiel.de"></label>
+      <label>Dein Name<input type="text" id="bfName" autocomplete="name" required placeholder="Vor- und Nachname oder DJ-Name"></label>
+      <label>Betreff<input type="text" value="Beta-Key für 7evenMIX" readonly tabindex="-1" class="ro"></label>
+      <label>Du bist<select id="bfRole" required><option value="">Bitte auswählen</option><option>DJ</option><option>Musiker</option><option>Developer</option><option>Sonstiges</option></select></label>
+      <label class="full">Du nutzt 7evenMIX für<input type="text" id="bfUse" placeholder="z. B. Hardstyle-Sets für Twitch, Podcast, Radioshow"></label>
+      <label class="full">Was du noch sagen möchtest<textarea id="bfMsg" rows="5" placeholder="Optional: Betriebssystem, Wünsche, Fragen …"></textarea></label>
+      <p class="berr full" id="bfErr" role="alert" hidden></p>
+      <button class="btn pri full" type="submit">Anfrage per Mail senden</button>
+    </form>
+  </div>
   <p class="note" style="text-align:center;margin-top:22px">64-Bit-System erforderlich, für Sets über eine Stunde sind 8 GB Arbeitsspeicher empfehlenswert · <a href="https://github.com/digital7even/7even-mix/releases">Alle Versionen</a></p>
 </div></section>
 
@@ -327,11 +366,12 @@ footer a{color:#ddd}
   <div class="sec-h"><span class="kick">Fragen</span><h2>Gut zu wissen</h2></div>
   <div class="faq">
     <details><summary>Werden meine Tracks irgendwo hochgeladen?</summary><p>Nein. Analyse, Wiedergabe und Rendern laufen vollständig auf deinem Rechner. 7evenMIX fragt nur bei GitHub nach, ob es eine neue Version gibt. Nur wenn du Sync selbst einrichtest, werden Daten in deinen eigenen Cloud-Ordner geschrieben.</p></details>
-    <details><summary>Was kostet 7evenMIX?</summary><p>Nichts. 7evenMIX ist Open Source unter der MIT-Lizenz – ohne Anmeldung, ohne Abo, ohne Werbung.</p></details>
-    <details><summary>Funktioniert es auch mit langsameren Genres?</summary><p>Ja. Stelle in der Bibliothek einen passenden BPM-Bereich ein, z. B. 70–140 für House oder Hip-Hop, und analysiere die Tracks neu.</p></details>
-    <details><summary>Bleiben meine Mixe bei einem Update erhalten?</summary><p>Ja. Bibliothek, Playlists, Mixe, Presets und Einstellungen bleiben bei jedem Update erhalten. Wird die Analyse verbessert, fragt 7evenMIX, ob deine Tracks neu analysiert werden sollen – eigene Korrekturen bleiben dabei bestehen.</p></details>
+    <details><summary>Was kostet 7evenMIX?</summary><p>Nichts. 7evenMIX ist Open Source unter der MIT-Lizenz. Ohne Anmeldung, ohne Abo, ohne Werbung.</p></details>
+    <details><summary>Funktioniert es auch mit langsameren Genres?</summary><p>Ja. Stelle in der Bibliothek einen passenden BPM-Bereich ein, z. B. 70 bis 140 für House oder Hip-Hop, und analysiere die Tracks neu.</p></details>
+    <details><summary>Bleiben meine Mixe bei einem Update erhalten?</summary><p>Ja. Bibliothek, Playlists, Mixe, Presets und Einstellungen bleiben bei jedem Update erhalten. Wird die Analyse verbessert, fragt 7evenMIX, ob deine Tracks neu analysiert werden sollen. Eigene Korrekturen bleiben dabei bestehen.</p></details>
     <details><summary>Wo liegen meine Daten?</summary><p>Unter Windows in <code>%APPDATA%\7evenMIX</code>, unter Linux in <code>~/.config/7evenMIX</code>. Deine Audiodateien bleiben an ihrem Ort.</p></details>
-    <details><summary>Gibt es eine Mac-Version?</summary><p>Derzeit nicht – 7evenMIX gibt es für Windows und Linux.</p></details>
+    <details><summary>Wie werde ich Beta-Tester?</summary><p>Fordere unter <a href="#beta">Download → Neue Versionen vorab testen</a> einen Beta-Key an. Mit dem Key bekommt 7evenMIX neue Versionen als Beta-Update, bevor sie für alle freigegeben werden. Du kannst die Beta-Updates in den Einstellungen jederzeit wieder ausschalten.</p></details>
+    <details><summary>Gibt es eine Mac-Version?</summary><p>Derzeit nicht. 7evenMIX gibt es für Windows und Linux.</p></details>
     <details><summary>In welcher Sprache ist die Oberfläche?</summary><p>Die Oberfläche ist derzeit auf Deutsch.</p></details>
   </div>
 </div></section>
@@ -344,7 +384,7 @@ footer a{color:#ddd}
 
 <script>
 // Neueste Version von GitHub holen und die Download-Links direkt auf die Dateien setzen.
-// Ohne Verbindung zur API bleiben die Links auf der Release-Seite – Download funktioniert trotzdem.
+// Ohne Verbindung zur API bleiben die Links auf der Release-Seite. Der Download funktioniert trotzdem.
 (function () {
   var REPO = 'digital7even/7even-mix';
   var ua = navigator.userAgent, os = /Windows/i.test(ua) ? 'win' : /Linux|X11/i.test(ua) && !/Android/i.test(ua) ? 'linux' : null;
@@ -352,6 +392,30 @@ footer a{color:#ddd}
   var mb = function (n) { return (n / 1048576).toFixed(0) + ' MB'; };
   var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var md = function (s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>'); };
+  // Beta-Key anfordern: Formular füllt eine Mail vor und öffnet die Mail-App
+  (function () { var f = document.getElementById('bForm'); if (!f) return;
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); var err = document.getElementById('bfErr'), miss = [];
+      [['bfMail', 'E-Mail'], ['bfName', 'Name'], ['bfRole', 'Du bist']].forEach(function (x) { var el = document.getElementById(x[0]), bad = !v(x[0]) || (x[0] === 'bfMail' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v(x[0]))); el.classList.toggle('bad', bad); if (bad) miss.push(x[1]); });
+      if (miss.length) { err.textContent = 'Bitte noch ausfüllen: ' + miss.join(', ') + '.'; err.hidden = false; return; }
+      err.hidden = true;
+      var body = 'Hallo,\n\nich möchte neue Versionen von 7evenMIX als Beta-Tester ausprobieren.\n\n'
+        + 'E-Mail: ' + v('bfMail') + '\nName: ' + v('bfName') + '\nIch bin: ' + v('bfRole') + '\n'
+        + (v('bfUse') ? 'Ich nutze 7evenMIX für: ' + v('bfUse') + '\n' : '')
+        + (v('bfMsg') ? '\n' + v('bfMsg') + '\n' : '') + '\nViele Grüße\n' + v('bfName');
+      location.href = 'mailto:contact@digital7even.de?subject=' + encodeURIComponent('Beta-Key für 7evenMIX') + '&body=' + encodeURIComponent(body);
+    });
+    var clr = function (e) { if (e.target.classList) e.target.classList.remove('bad'); if (!f.querySelector('.bad')) document.getElementById('bfErr').hidden = true; };
+    f.addEventListener('input', clr); f.addEventListener('change', clr);
+  })();
+  // Beta: Mail-Adresse kopieren (Fallback, falls sich keine Mail-App öffnet)
+  (function () { var b = document.getElementById('bCopy'); if (!b) return; b.addEventListener('click', function () {
+    var t = document.getElementById('bAddr').textContent, ok = function () { b.textContent = 'Kopiert ✓'; setTimeout(function () { b.textContent = 'Kopieren'; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { sel(); });
+    else sel();
+    function sel() { var r = document.createRange(); r.selectNodeContents(document.getElementById('bAddr')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); ok(); } catch (e) { b.textContent = 'Markiert, bitte kopieren'; } }
+  }); })();
   fetch('https://api.github.com/repos/' + REPO + '/releases/latest').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (rel) {
     var find = { setup: /Setup-.*\.exe$/, portable: /portable\.exe$/, appimage: /\.AppImage$/, deb: /\.deb$/ }, got = {};
     (rel.assets || []).forEach(function (a) { for (var k in find) if (find[k].test(a.name)) got[k] = a; });
@@ -360,7 +424,7 @@ footer a{color:#ddd}
     var hero = document.getElementById('heroDl'), pick = os === 'linux' ? got.appimage : os === 'win' ? got.setup : null;
     if (pick) { hero.href = pick.browser_download_url; hero.querySelector('span').textContent = 'Download für ' + (os === 'win' ? 'Windows' : 'Linux'); }
     document.getElementById('heroVer').innerHTML = 'Version ' + esc(v) + (d ? ' vom ' + d : '') + ' · Windows 10/11 und Linux · <a href="#download">alle Downloads</a>';
-    document.getElementById('dlLead').textContent = 'Version ' + v + (d ? ' vom ' + d : '') + ' – kostenlos für Windows und Linux.';
+    document.getElementById('dlLead').textContent = 'Version ' + v + (d ? ' vom ' + d : '') + ', kostenlos für Windows und Linux.';
     // nur der Abschnitt „Neu in dieser Version“ (Installationshinweise darunter stehen schon auf der Seite)
     var items = [], on = false;
     (rel.body || '').split('\n').forEach(function (l) { if (/^#+\s/.test(l)) { if (items.length) on = null; else if (on !== null) on = true; return; } if (on && /^\s*[-*]\s+/.test(l)) items.push('<li>' + md(l.replace(/^\s*[-*]\s+/, '')) + '</li>'); });

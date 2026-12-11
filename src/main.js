@@ -198,12 +198,14 @@ ipcMain.handle('save-file', async (_e, name, data, dir) => {
 const REPO = 'digital7even/7even-mix';
 const PORTABLE = process.env.PORTABLE_EXECUTABLE_FILE || '';
 let updater = null, upd = { state: 'idle' }, portableFile = null;
+// Beta-Kanal: nur mit gültigem Key, der „beta“ freischaltet – dann kommen auch Vorabversionen (Pre-Releases)
+let BETA = false;
 function send(s) { upd = Object.assign({}, upd, s); if (win && !win.isDestroyed()) win.webContents.send('update', upd); }
 function getUpdater() {
   if (updater || !app.isPackaged || PORTABLE) return updater;
   if (process.platform === 'linux' && !process.env.APPIMAGE && !fs.existsSync(path.join(process.resourcesPath, 'package-type'))) return null;
   try { updater = require('electron-updater').autoUpdater; } catch { return null; }
-  updater.autoDownload = false; updater.autoInstallOnAppQuit = true; updater.allowPrerelease = false;
+  updater.autoDownload = false; updater.autoInstallOnAppQuit = true; updater.allowPrerelease = BETA;
   updater.on('update-available', i => send({ state: 'available', version: i.version }));
 
   updater.on('download-progress', p => send({ state: 'downloading', percent: Math.round(p.percent) }));
@@ -217,7 +219,7 @@ const newer = (a, b) => { const x = String(a).replace(/^v/, '').split('.').map(N
 async function releases() {
   const r = await net.fetch(`https://api.github.com/repos/${REPO}/releases?per_page=20`, { headers: ghHeaders });
   if (!r.ok) throw new Error('GitHub antwortet nicht (' + r.status + ')');
-  return (await r.json()).filter(x => !x.draft && !x.prerelease).map(x => ({ version: x.tag_name.replace(/^v/, ''), name: x.name, notes: x.body || '', date: x.published_at, url: x.html_url, assets: x.assets.map(a => ({ name: a.name, url: a.browser_download_url, size: a.size })) }));
+  return (await r.json()).filter(x => !x.draft && (BETA || !x.prerelease)).map(x => ({ version: x.tag_name.replace(/^v/, ''), pre: !!x.prerelease, name: x.name, notes: x.body || '', date: x.published_at, url: x.html_url, assets: x.assets.map(a => ({ name: a.name, url: a.browser_download_url, size: a.size })) }));
 }
 async function checkUpdate(manual) {
   if (!app.isPackaged) { if (manual) send({ state: 'none' }); return upd; }
@@ -226,7 +228,7 @@ async function checkUpdate(manual) {
   try {
     const list = await releases(), latest = list[0];
     if (!latest || !newer(latest.version, app.getVersion())) { send({ state: 'none', latest: latest && latest.version }); return upd; }
-    send({ state: 'available', version: latest.version, url: latest.url });
+    send({ state: 'available', version: latest.version, url: latest.url, pre: latest.pre });
     const u = getUpdater(); if (u) u.checkForUpdates().catch(() => {});
   } catch (e) { send({ state: manual ? 'error' : 'idle', error: String(e.message || e) }); }
   return upd;
@@ -244,6 +246,11 @@ async function downloadPortable() {
 }
 ipcMain.handle('update-state', () => upd);
 ipcMain.handle('update-check', () => checkUpdate(true));
+ipcMain.handle('update-channel', (_e, keys) => {
+  const on = (Array.isArray(keys) ? keys : []).some(k => { const r = licCheck(k); return r.ok && r.data && Array.isArray(r.data.f) && r.data.f.includes('beta'); });
+  if (on !== BETA) { BETA = on; if (updater) updater.allowPrerelease = on; mlog('Update-Kanal', on ? 'Beta' : 'Stabil'); if (upd.state !== 'downloading' && upd.state !== 'installing') checkUpdate(false); }
+  return BETA;
+});
 ipcMain.handle('update-releases', () => releases());
 ipcMain.handle('update-install', async () => {
   try {

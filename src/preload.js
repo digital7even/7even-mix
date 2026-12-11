@@ -22,6 +22,7 @@ contextBridge.exposeInMainWorld('native', {
     check: () => ipcRenderer.invoke('update-check'),
     releases: () => ipcRenderer.invoke('update-releases'),
     install: () => ipcRenderer.invoke('update-install'),
+    channel: keys => ipcRenderer.invoke('update-channel', keys),
     onChange: fn => ipcRenderer.on('update', (_e, s) => fn(s))
   },
   sync: (op, dir, rel, data) => ipcRenderer.invoke('sync', op, dir, rel, data),
