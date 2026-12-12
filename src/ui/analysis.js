@@ -264,8 +264,8 @@ function robustOff(A, bs) {
   for (let i = 0, j = 0; i < o.length; i++) { while (o[i] - o[j] > 0.006) j++; if (i - j + 1 > bn) { bn = i - j + 1; bi = j; } }
   return bn >= 3 && bn >= o.length / 2 ? o[bi + (bn >> 1)] : null;
 }
-function flexGrid(mono, sr, env, rate, bpm, t0, dur) {
-  const P = 60 / bpm, AE = attackEnv(mono, sr);
+function flexGrid(mono, sr, env, rate, bpm, t0, dur, AE0) {
+  const P = 60 / bpm, AE = AE0 || attackEnv(mono, sr);
   // Wie gut trifft das feste Raster die Anschläge? Passt es fast überall (≥ 90 % der Fenster), bleibt es fest.
   const nbF = Math.floor((dur - t0) / P), hitsF = gridHits(AE, b => t0 + b * P, nbF);
   const { on, R } = kickOnsets(mono, sr);
@@ -627,10 +627,13 @@ function analyze(chs, sr, opt, progress) {
   }
   if (t0 < 0 && t0 > -0.005) t0 = 0; // Kick direkt am Dateianfang: Takt 1 genau auf 0 statt minimal davor (sonst liegt er außerhalb der Anzeige)
   // Beat-Tracking: Flex-Grid (nur bei echten Tempowechseln oder Versatz) und Abschnitte mit/ohne Kick
+  // Anschlags-Hüllkurve (Kick-Band + Höhen, 1 kHz): Flex-Grid nutzt sie, und sie wird als wave.ka gespeichert,
+  // damit die Oberfläche bei jedem (auch von Hand geänderten) Raster prüfen kann, wie sicher es sitzt
+  const AE = attackEnv(mono, sr);
   let gm = null, kickBeat = null;
   if (rf.env) {
     const obs = trackBeats(rf.env, rf.rate, fb, t0, dur);
-    if (rf.refined && opt.flex !== false) gm = flexGrid(mono, sr, rf.env, rf.rate, fb, t0, dur);
+    if (rf.refined && opt.flex !== false) gm = flexGrid(mono, sr, rf.env, rf.rate, fb, t0, dur, AE);
     kickBeat = obs.map(o => !!o);
   }
   const bars = gm ? Math.floor(beatAtFn({ bpm: fb, t0, gm })(dur) / 4) : Math.floor((dur - t0) / (4 * P));
@@ -692,7 +695,7 @@ function analyze(chs, sr, opt, progress) {
   }
   const h8 = (a, m) => { const o = new Uint8Array(a.length); for (let i = 0; i < a.length; i++) o[i] = Math.min(255, Math.round(255 * a[i] / m)); return o; };
   const wave = {
-    v: 2, hr: HR, hp: h8(hpk, mxP), hq: h8(hrm, mxP), sh: N / 2 / sr2,
+    v: 2, hr: HR, hp: h8(hpk, mxP), hq: h8(hrm, mxP), sh: N / 2 / sr2, ka: Uint8Array.from(AE.env, v => Math.min(255, Math.round(v * 28))),
     fr, pk: q8(i => pk[i], mP),
     lo: q8(i => Math.sqrt(eL[Math.max(0, i - 4)]), mE), mi: q8(i => Math.sqrt(eM[Math.max(0, i - 4)]) * 1.6, mE), hi: q8(i => Math.sqrt(eH[Math.max(0, i - 4)]) * 3, mE)
   };
@@ -862,5 +865,5 @@ if (typeof self !== 'undefined' && typeof window === 'undefined' && typeof modul
     } catch (err) { self.postMessage({ id, error: String(err && err.message || err) }); }
   };
 }
-if (typeof module !== 'undefined') module.exports = { analyze, stretch, warp, sections, beatTimeFn, beatAtFn };
+if (typeof module !== 'undefined') module.exports = { analyze, stretch, warp, sections, beatTimeFn, beatAtFn, attackEnv };
 

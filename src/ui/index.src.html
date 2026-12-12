@@ -68,6 +68,8 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .pmgen{display:flex;gap:6px;flex-wrap:wrap}.pmgen button{background:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600;color:#cfcfcf;cursor:pointer;white-space:nowrap}.pmgen button.on{border-color:var(--acc);color:#fff;background:rgba(155,92,255,.16)}
 .pmlist{display:flex;flex-direction:column;max-height:300px;overflow:auto}.pi{display:flex;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;border-radius:8px;padding:8px 10px;text-align:left;color:#eee;cursor:pointer;font-size:14px}.pi:hover{background:var(--p2)}.pi.on{color:#fff;font-weight:600}.pi .ic{color:var(--acc)}
 .pmsep{display:flex;align-items:center;gap:8px;margin:8px 10px 4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.pmsep::after{content:'';flex:1;height:1px;background:var(--line)}.pmlist>.pmsep:first-child{margin-top:4px}
+.gst{width:16px;text-align:center;color:var(--mute);flex:none}.gst.ok{color:var(--ok)}.gst.warn{color:#111;background:#ffb547;border-radius:50%;width:16px;height:16px;font-size:11px;line-height:16px;font-weight:800}
+.gwarn{color:#ffb547}
 .pi.soon{color:#5c5c5c;cursor:not-allowed}.pi.soon:hover{background:none}.pi.soon em{font-style:normal;font-size:12px;color:var(--mute);opacity:0;transition:opacity .12s}.pi.soon:hover em{opacity:1}
 .pi.own{cursor:pointer}.pi .pr{display:flex;align-items:center;gap:6px}.ptrash{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:7px;background:none;color:var(--mute);cursor:pointer}.ptrash svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ptrash:hover{color:var(--bad);background:rgba(255,80,80,.12)}
 .pi.ask{background:var(--p2);cursor:default;flex-wrap:wrap}.pi.ask .btn{min-height:30px}.btn.pdel{background:var(--bad);border-color:var(--bad);color:#fff}.pmgen small{color:var(--mute);font-weight:500;margin-left:2px}
@@ -138,7 +140,7 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
       <label class="sm mute">Master <select id="rGain" title="Master-Pegel"><option value="0">0 dB</option><option value="-1">−1 dB</option><option value="-2" selected>−2 dB</option><option value="-3">−3 dB</option></select></label>
       <span class="rrng" id="rRng" hidden><span id="rRngT"></span><button id="rRngX" title="Bereich aufheben – dann wird der ganze Mix gerendert" aria-label="Bereich aufheben">✕</button></span><button class="btn pri sm" id="rGo">Rendern</button>
       <div class="prog"><i id="rProg"></i></div><span class="sm mute" id="rStat"></span>
-      <button class="btn sm" id="rDl" hidden>Herunterladen</button><button class="btn sm" id="rShow" hidden>Im Ordner zeigen</button><button class="btn sm" id="tlDl" title="Tracklist als .txt speichern">Tracklist</button>
+      <button class="btn sm" id="rDl" hidden>Herunterladen</button><button class="btn sm" id="rShow" hidden>Im Ordner zeigen</button>
     </div>
   <button class="gear sybtn" id="syBtn" hidden title="Jetzt synchronisieren" aria-label="Jetzt synchronisieren"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19.5 11 3.6 3.6 0 0 1 18 18z"/><path d="M12 11v5m0-5-2 2m2-2 2 2"/></svg><i></i></button>
   <button class="gear" id="setBtn" title="Einstellungen" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -327,7 +329,7 @@ body.sheetOpen #insp .iacts{margin-top:4px!important;padding-top:6px}.iacts.itop
 .ptbtn.on{opacity:1;box-shadow:0 0 0 2px #fff inset}
 @media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="wiz"><span class="wn">Schritt 2 von 4</span><h2>Beatgrid prüfen</h2><p>Für saubere Übergänge müssen die Linien genau auf den Kicks liegen. Prüfe jeden Track kurz und korrigiere ihn bei Bedarf – <span id="gridSum"></span></p><span class="acts"><a class="btn" href="#bibliothek"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 4 3.5 8l4 4"/></svg>Tracks</a><a class="btn pri" href="#reihenfolge">Weiter: Reihenfolge<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a></span></div>
+<div class="wiz"><span class="wn">Schritt 2 von 4</span><h2>Beatgrid prüfen</h2><p>Für saubere Übergänge müssen die Linien genau auf den Kicks liegen. Tracks, bei denen sich die Analyse nicht sicher ist, sind gelb markiert. Die solltest du dir ansehen, die übrigen kannst du gesammelt übernehmen. <span id="gridSum"></span></p><span class="acts"><a class="btn" href="#bibliothek"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 4 3.5 8l4 4"/></svg>Tracks</a><button class="btn" id="gridSure" hidden>Sichere übernehmen</button><a class="btn pri" href="#reihenfolge">Weiter: Reihenfolge<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a></span></div>
 <div class="pgrid"><aside class="plist2" id="pTracks"></aside><section id="pEd"></section></div>
 </main>
 
@@ -424,6 +426,14 @@ table.pl{width:100%;border-collapse:collapse;font-size:14px}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
 .dlg>div{background:var(--p1);border:1px solid var(--line);border-radius:12px;width:min(720px,100%);max-height:86vh;display:flex;flex-direction:column;padding:14px}
 .dlg .list{overflow:auto;flex:1;margin:10px 0}
+.exbox{width:min(560px,100%)!important;gap:4px}.exbox h3{font-weight:500;font-size:19px;margin:0}
+.exsec{padding:12px 0;border-bottom:1px solid #232323}.exsec h4{margin:0 0 8px;font-size:13px;color:var(--mute);font-weight:600}
+.exdir{display:flex;gap:8px;align-items:center}.exdir span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.excb{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.excb input{margin-top:3px}.excb b{display:block;font-weight:600}.excb small{color:var(--mute);font-size:12px}
+.explat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0 0 26px}
+.expl{text-align:left;background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.expl small{color:var(--mute);font-size:11.5px;line-height:1.3}.expl:hover{border-color:#555}.expl.on{border-color:var(--acc);background:rgba(155,44,255,.14)}
+.expl.on b::after{content:' ✓';color:#c77dff}
 .dlg label.row{display:flex;gap:10px;align-items:center;padding:7px 6px;border-bottom:1px solid #232323;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--p2);border:1px solid var(--line);color:#fff;padding:10px 16px;border-radius:9px;font-weight:600;z-index:60;max-width:90vw}
 @media(max-width:1250px){.cols{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -596,7 +606,7 @@ function remapTrack(old, nw) { // gleiche Datei, auf zwei Computern unabhängig 
   if (S.sel === old) S.sel = nw; if (S.picks.has(old)) { S.picks.delete(old); S.picks.add(nw); }
 }
 // Wellenform-Daten sind Byte-Arrays; über JSON (ältere Sync-Stände) kommen sie als einfache Objekte an und lassen sich nicht zeichnen
-const WAVE_ARR = ['hp', 'hq', 'pk', 'lo', 'mi', 'hi'];
+const WAVE_ARR = ['hp', 'hq', 'pk', 'lo', 'mi', 'hi', 'ka'];
 const waveOk = w => !!(w && ArrayBuffer.isView(w.pk));
 function waveFix(w) {
   if (!w || typeof w !== 'object' || !w.pk) return null; if (waveOk(w)) return w;
@@ -1295,7 +1305,7 @@ async function readAudio(id) {
   const rec = await DB.get('blobs', id); if (!rec) throw new Error('Audiodatei fehlt');
   return rec.data.arrayBuffer();
 }
-const ANA_V = 8; // Stand der Analyse; bei älteren Ergebnissen wird beim Start gefragt, ob neu analysiert werden soll
+const ANA_V = 9; // Stand der Analyse; bei älteren Ergebnissen wird beim Start gefragt, ob neu analysiert werden soll
 const queue = []; let qRun = false; const partsOnly = new Set(), waveOnly = new Set(), qDone = []; // waveOnly: nur die Wellenform neu berechnen (z. B. nach Sync)
 // Leiste beim Überfahren der Analyse-Anzeige: welcher Track gerade läuft und welche noch warten
 function askReanalyse(full, kept) {
@@ -1472,7 +1482,7 @@ function renderInsp() {
   if (t.fx && !t.gm) fxBuild(t);
   const P = t.bpm ? 60 / t.bpm : 0, ed = curView !== 'lib'; // in „Tracks“ nur ansehen, Beatgrid bearbeiten im Schritt Beatgrid
   el.innerHTML = `<div class="insp" ${curView === 'parts' ? 'style="margin-top:0"' : ''}>
-  ${curView === 'parts' ? `<div class="ihead" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px"><span class="sm mute">Liegen die roten Linien (Taktanfang) und die weißen Linien genau am Anfang der Kicks?</span><button class="btn pri" id="iGridOk">${t.gridOk ? 'Geprüft' : 'Grid stimmt'} <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg> – nächster Track</button></div>` : ''}
+  ${curView === 'parts' ? `<div class="ihead" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px"><span class="sm ${gridUnsure(t) ? 'gwarn' : 'mute'}">${gridUnsure(t) ? (gridConf(t).few ? 'Wenige klare Kicks gefunden – bitte genau ansehen: ' : 'Die Analyse ist sich bei diesem Track nicht sicher – bitte genau ansehen: ') : ''}Liegen die roten Linien (Taktanfang) und die weißen Linien genau am Anfang der Kicks?</span><button class="btn pri" id="iGridOk">${t.gridOk ? 'Geprüft' : 'Grid stimmt'} <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg> – nächster Track</button></div>` : ''}
   <div class="ihead"><h3>${esc(t.title)} <span class="mute" style="font-weight:500">${esc(t.artist)}</span></h3>
     <button class="btn sm pri" id="iPlay">${(() => { const a = $('#aud'); return a && a.dataset.t === t.id && !a.paused ? 'Stopp' : 'Vorhören'; })()}</button><button class="btn sm" id="iCue">Ab Taktmarker</button><span class="sm mute" id="iPos"></span>${curView === 'lib' ? '<button class="btn sm iclose" id="iClose" title="Schließen (Esc)" aria-label="Schließen"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>' : ''}</div>
   ${t.wave ? `<div class="fig" style="height:56px;background:#0b0b0b;border-radius:8px;cursor:pointer" id="iOvW"><canvas id="iOv"></canvas></div>
@@ -1887,6 +1897,27 @@ function syncTrans(m) {
 
 /* Beatgrid eines Tracks: fest (bpm, t0) oder Flex-Grid (Marker {b, t}).
    mult: halbes/doppeltes Tempo im Mix (Schläge werden umgezählt). */
+/* Wie sicher sitzt das Beatgrid? Je 16 Schläge wird die Anschlags-Hüllkurve (wave.ka) über eine Schlagperiode gefaltet.
+   Bei einem passenden Raster liegt der stärkste Anschlag in vielen Fenstern direkt auf der Linie (±10 ms);
+   bei Versatz, halbem Schlag daneben oder falschem Tempo kaum noch. Gilt auch für von Hand geänderte Raster. */
+const GC_MIN = 0.22;
+function gridConf(t) {
+  const w = t && t.wave, ka = w && w.ka; if (!ka || !ka.length || !t.bpm) return null;
+  const key = [t.bpm, t.t0, t.gm ? JSON.stringify(t.gm) : '', ka.length].join('|'); if (t._gc && t._gc.k === key) return t._gc.v;
+  const g = gridOf(t), R = w.hr || 1000, n = ka.length, nb = Math.floor(g.bAt(n / R)); let clear = 0, hit = 0;
+  for (let b = Math.max(0, Math.ceil(g.bAt(0))); b + 16 <= nb; b += 16) {
+    const P = (g.bt(b + 16) - g.bt(b)) / 16, h = Math.round(P * R / 2); if (h < 20) continue; const prof = new Float64Array(2 * h); let used = 0;
+    for (let k = b; k < b + 16; k++) { const c = Math.round(g.bt(k) * R); if (c - h < 0 || c + h >= n) continue; for (let o = -h; o < h; o++) prof[o + h] += ka[c + o]; used++; }
+    if (used < 8) continue;
+    let bi = 0, mean = 0, mx = -1; for (let i = 0; i < 2 * h; i++) { const v = (prof[Math.max(0, i - 1)] + prof[i] + prof[Math.min(2 * h - 1, i + 1)]) / 3; mean += v; if (v > mx) { mx = v; bi = i; } }
+    mean /= 2 * h; if (mx / (mean || 1) < 1.5) continue;
+    clear++; if (Math.abs(bi - h) / R <= 0.010) hit++;
+  }
+  const v = clear >= 8 ? { s: hit / clear, n: clear, ok: hit / clear >= GC_MIN } : { s: 0, n: clear, ok: false, few: true };
+  Object.defineProperty(t, '_gc', { value: { k: key, v }, enumerable: false, configurable: true, writable: true }); return v;
+}
+// unsicher = Raster sollte man sich ansehen (noch nicht von Hand bestätigt)
+const gridUnsure = t => { if (t.gridOk) return false; const c = gridConf(t); return !!c && !c.ok; };
 function gridOf(t, mult) {
   mult = mult || 1;
   const gm = t.gm && t.gm.length >= 2 ? t.gm : null, P = 60 / t.bpm;
@@ -2024,10 +2055,13 @@ async function ensureSrc(t) {
   wsrc.push(t.id); while (wsrc.length > 3) wsrc.shift(); // Worker hält bis zu 4
 }
 // Liefert {buf, t0}: Puffer in Master-Zeit für Track e im Bereich [a, b] (Sekunden)
+const wKey = (e, kl, a, b) => { const { mapT, mapS } = e.map(); return [e.t.id, kl ? 1 : 0, hashArr(mapT), hashArr(mapS), (a - e.S).toFixed(3), (b - e.S).toFixed(3)].join('|'); };
+// Ganzer Track schon fertig (oder gerade in Arbeit)? Dann kann jede Startposition darin sofort spielen.
+function warpFull(e, kl) { const k = wKey(e, kl, e.S, e.E); if (wCache.has(k)) return { buf: wCache.get(k), t0: e.S }; return wPending.get(k) || null; }
 async function warpBuf(e, kl, a, b, onp) {
   a = Math.max(a, e.S); b = Math.min(b, e.E);
   const { mapT, mapS } = e.map(), o0 = a - e.S, o1 = b - e.S;
-  const key = [e.t.id, kl ? 1 : 0, hashArr(mapT), hashArr(mapS), o0.toFixed(3), o1.toFixed(3)].join('|');
+  const key = wKey(e, kl, a, b);
   if (wCache.has(key)) { const v = wCache.get(key); wCache.delete(key); wCache.set(key, v); return { buf: v, t0: a }; }
   if (wPending.has(key)) return wPending.get(key);
   const pr = (async () => {
@@ -2177,7 +2211,7 @@ async function play(T0, T1) {
   // Erste Puffer vorbereiten, damit alles synchron startet
   $('#play').disabled = true; const info = $('#mInfo'), was = info.textContent;
   const pre = new Map();
-  try { await Promise.all(first.map(async e => pre.set(e.i, await warpBuf(e, kl, Math.max(T0, e.S), Math.min(e.E, end), p => info.textContent = 'Bereite vor … ' + Math.round(p * 100) + ' %')))); }
+  try { await Promise.all(first.map(async e => pre.set(e.i, await (warpFull(e, kl) || warpBuf(e, kl, Math.max(T0, e.S), Math.min(e.E, end), p => info.textContent = 'Bereite vor … ' + Math.round(p * 100) + ' %'))))); }
   catch (err) { console.error(err); toast('Track konnte nicht geladen werden'); }
   info.textContent = was; $('#play').disabled = false;
   // Audio-Thread: braucht keinen Vorlauf zum Aufbauen, startet fast sofort
@@ -2208,14 +2242,14 @@ async function tick() {
     if (PB.done.has(e.i) || e.E <= now || e.E <= PB.T0 || (PB.plan && e.S >= PB.plan.Mend) || e.S <= now + 25) continue;
     if (wlActive() && wlHas(e, PB.T0, PB.T1)) { PB.done.add(e.i); continue; }
     if (ahead >= 2 || e.S > now + 120) break; ahead++;
-    if (!PB.prep.has(e.i)) { const a = Math.max(PB.T0, e.S), b = Math.min(e.E, PB.T1); const pr = warpBuf(e, kl, a, b); pr.catch(() => { }); PB.prep.set(e.i, pr); }
+    if (!PB.prep.has(e.i)) { const a = Math.max(PB.T0, e.S), b = Math.min(e.E, PB.T1); const pr = Promise.resolve(warpFull(e, kl) || warpBuf(e, kl, a, b)); pr.catch(() => { }); PB.prep.set(e.i, pr); }
   }
   for (const e of PB.L.T) {
     if (PB.done.has(e.i) || e.E <= now || e.S > now + 25 || e.E <= PB.T0 || (PB.plan && e.S >= PB.plan.Mend)) continue;
     PB.done.add(e.i);
     try {
       const a = Math.max(PB.T0, e.S), b = Math.min(e.E, PB.T1);
-      const wb = PB.pre && PB.pre.has(e.i) ? PB.pre.get(e.i) : PB.prep.has(e.i) ? await PB.prep.get(e.i) : await warpBuf(e, kl, a, b);
+      const wb = PB.pre && PB.pre.has(e.i) ? PB.pre.get(e.i) : PB.prep.has(e.i) ? await PB.prep.get(e.i) : await (warpFull(e, kl) || warpBuf(e, kl, a, b));
       if (!PB.on) return;
       const from = Math.max(a, pbPos() + 0.05); // schedTrack schiebt zusätzlich auf „jetzt + 60 ms“ in Kontextzeit
       if (wlActive()) { wlLoad(PB.m, PB.L, e.i, wb); continue; }
@@ -2416,7 +2450,19 @@ function renderMix() {
   renderDecks(); renderTrans(m, L); renderList(m, L);
   requestAnimationFrame(drawAll);
 }
-function drawAll() { drawMini(); drawTL(); updateDecks(); }
+function drawAll() { drawMini(); drawTL(); updateDecks(); if (!PB.on) prewarm(); }
+// Vorab berechnen: Track an der Abspielposition und der nächste werden im Hintergrund fertig gemacht (Tempo-Spur/Keylock),
+// sobald 0,8 s lang nichts passiert – dann startet „Abspielen“ ohne „Bereite vor …“.
+let PWT = 0, PWG = 0;
+function prewarm() {
+  clearTimeout(PWT); const g = ++PWG;
+  PWT = setTimeout(async () => {
+    if (PB.on || rendering || curView !== 'mix' || document.hidden) return;
+    const m = curMix(); if (!m || !m.items.length) return; let L; try { L = layout(m); } catch { return; } if (!L.ok) return;
+    const kl = m.keylock !== false, T = PB.cursor || 0, i0 = L.T.findIndex(e => e.E > T); if (i0 < 0) return;
+    for (const e of L.T.slice(i0, i0 + 2)) { if (g !== PWG || PB.on || rendering) return; if (warpFull(e, kl)) continue; try { await warpBuf(e, kl, e.S, e.E); } catch { return; } }
+  }, 800);
+}
 
 /* Deck-Regler links (zeigen die Kurvenwerte an der Abspielposition) */
 const KNOBS = [['vol', 'Vol'], ['high', 'Höhen'], ['mid', 'Mitten'], ['low', 'Tiefen'], ['bass', 'Bass'], ['filter', 'Filter']];
@@ -2744,9 +2790,9 @@ function loadLame() {
 }
 let lastFile = null, rendering = false;
 async function renderMixFile() {
-  if (rendering) return; stop();
-  const m = clone(curMix()), L = layout(m); if (!L.ok) { toast('Mix ist leer oder noch nicht analysiert'); return; }
-  const plan = podPlan(m, L); try { await podLoad(plan); } catch (err) { toast(err.message); return; }
+  if (rendering) return null; stop();
+  const m = clone(curMix()), L = layout(m); if (!L.ok) { toast('Mix ist leer oder noch nicht analysiert'); return null; }
+  const plan = podPlan(m, L); try { await podLoad(plan); } catch (err) { toast(err.message); return null; }
   const rg = rngOf(m, L), a0 = plan ? plan.Tmin : 0, tA = rg ? rg.a : a0, tB = rg ? rg.b : plan ? plan.Tend : L.total;
   const mmss = v => `${Math.floor(v / 60)}m${String(Math.floor(v % 60)).padStart(2, '0')}s`;
   const fmt = $('#rFmt').value, sr = 44100, total = tB - tA, N = Math.ceil(total * sr), CH = 30, PRE = 1;
@@ -2754,7 +2800,7 @@ async function renderMixFile() {
   const base = (('7evenMIX - ' + m.name).replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || '7evenMIX') + (rg ? ` - Ausschnitt ${mmss(tA - a0)}-${mmss(tB - a0)}` : '');
   // Desktop: direkt in die gewählte Datei schreiben (kein ZIP, kein Arbeitsspeicher-Stau)
   let out = null;
-  if (NATIVE) { out = await NATIVE.saveOpen(base + (fmt === 'wav' ? '.wav' : '.mp3'), fmt === 'wav' ? 'wav' : 'mp3', saveDir()); if (!out) return; }
+  if (NATIVE) { out = await NATIVE.saveOpen(base + (fmt === 'wav' ? '.wav' : '.mp3'), fmt === 'wav' ? 'wav' : 'mp3', saveDir()); if (!out) return null; }
   rendering = true; $('#rGo').disabled = true; $('#rDl').hidden = true; $('#rShow').hidden = true; lastFile = null;
   const stat = s => $('#rStat').textContent = s, prog = p => $('#rProg').style.width = (p * 100).toFixed(1) + '%';
   let parts = [];
@@ -2807,17 +2853,88 @@ async function renderMixFile() {
       lastFile = { name: base + '.zip', blob: new Blob([lh.buffer, fn, ...parts, cd.buffer, fn, eo.buffer], { type: 'application/zip' }) };
     }
     if (!out) { stat(`Fertig: ${fmtT(total)} · ${(lastFile.blob.size / 1048576).toFixed(1)} MB`); prog(1); $('#rDl').hidden = false; }
-  } catch (e) { console.error(e); stat('Fehler: ' + (e.message || e)); if (out) NATIVE.saveAbort(out.id); }
+  } catch (e) { console.error(e); stat('Fehler: ' + (e.message || e)); if (out) NATIVE.saveAbort(out.id); rendering = false; $('#rGo').disabled = false; return null; }
   rendering = false; $('#rGo').disabled = false;
+  return lastFile ? (lastFile.path ? lastFile.path.split(/[\\/]/).pop() : lastFile.name) : null;
 }
 async function saveFile(name, data) {
-  if (NATIVE) { try { const pth = await NATIVE.saveFile(name, typeof data === 'string' ? new TextEncoder().encode(data) : new Uint8Array(await new Blob([data]).arrayBuffer()), saveDir()); if (pth) toast('Gespeichert: ' + pth.split(/[\\/]/).pop()); } catch (e) { toast('Speichern fehlgeschlagen'); } return; }
+  if (NATIVE) { try { const pth = await NATIVE.saveFile(name, typeof data === 'string' ? new TextEncoder().encode(data) : new Uint8Array(await new Blob([data]).arrayBuffer()), saveDir()); if (pth) toast('Gespeichert: ' + pth.split(/[\\/]/).pop()); return pth || null; } catch (e) { toast('Speichern fehlgeschlagen'); } return null; }
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); a.download = name; document.body.appendChild(a); a.click(); a.remove(); } catch { toast('Download wird hier nicht unterstützt'); }
 }
-function tracklist() {
-  const m = curMix(), L = layout(m); if (!L.ok) return '';
-  const pl = podPlan(m, L), t0 = pl ? pl.Tmin : 0, tot = pl ? pl.Tend - t0 : L.total;
-  return `${m.name}\n${L.Bm.toFixed(2)} BPM · ${fmtT(tot)}\n\n` + (pl && pl.intro ? `${fmtT(0).padStart(5, '0')}  Intro\n` : '') + L.T.map((e, i) => { const at = (i ? (L.X[i - 1].Ts + L.X[i - 1].Te) / 2 : 0) - t0; return `${fmtT(at).padStart(5, '0')}  ${e.t.artist ? e.t.artist + ' – ' : ''}${e.t.title}  [${e.t.bpm.toFixed(1)} BPM, ${camS(e.t)}]`; }).join('\n') + '\n\nErstellt mit 7evenMIX\n';
+/* ---------- Tracklist für die Upload-Plattformen ----------
+   Zeitpunkt eines Tracks = Mitte des Übergangs (dort ist er „da“). Bei gesetztem Render-Bereich zählt die Zeit ab Bereichsanfang. */
+function tlEntries(m, L) {
+  const pl = podPlan(m, L), t0 = pl ? pl.Tmin : 0, rg = rngOf(m, L), a = rg ? rg.a : t0, b = rg ? rg.b : pl ? pl.Tend : L.total, out = [];
+  if (pl && pl.intro && !rg) out.push({ at: 0, title: 'Intro', artist: '', chap: 1 });
+  L.T.forEach((e, i) => { const st = i ? (L.X[i - 1].Ts + L.X[i - 1].Te) / 2 : e.S, en = L.X[i] ? (L.X[i].Ts + L.X[i].Te) / 2 : e.E; if (en <= a || st >= b) return;
+    out.push({ at: Math.max(0, st - a), artist: (e.t.artist || '').trim(), title: (e.t.title || '').trim(), bpm: e.t.bpm, key: camS(e.t) }); });
+  out.sort((x, y) => x.at - y.at); if (out.length) out[0].at = 0;
+  return { list: out, dur: b - a, name: m.name, bpm: L.Bm, part: !!rg };
+}
+const tlName = x => x.artist ? `${x.artist} - ${x.title}` : x.title;
+const hms = (t, long) => { t = Math.max(0, Math.floor(t + 1e-6)); const h = Math.floor(t / 3600), mi = Math.floor(t % 3600 / 60), se = t % 60, p = n => String(n).padStart(2, '0'); return long ? `${h}:${p(mi)}:${p(se)}` : `${mi}:${p(se)}`; };
+const TL_PLAT = {
+  youtube: { n: 'YouTube', d: 'Kapitel für die Videobeschreibung', ext: 'txt',
+    make(T, warn) { // Regeln für Kapitel: erstes bei 0:00, mindestens drei, jedes mindestens 10 s lang, aufsteigend
+      const L = []; for (const x of T.list) { if (L.length && x.at - L[L.length - 1].at < 10) { if (T.dur - (L[L.length - 1].at + 10) < 10) continue; x.at = L[L.length - 1].at + 10; } L.push(x); }
+      if (L.length < 3) warn('YouTube zeigt Kapitel erst ab drei Einträgen an.');
+      const long = T.dur >= 3600, txt = L.map(x => `${hms(x.at, long)} ${tlName(x)}`).join('\n') + '\n';
+      if (txt.length > 4500) warn('Die Tracklist ist sehr lang. Die YouTube-Beschreibung erlaubt höchstens 5.000 Zeichen.');
+      return txt; } },
+  soundcloud: { n: 'SoundCloud', d: 'Tracklist für die Beschreibung', ext: 'txt',
+    make(T, warn) { const long = T.dur >= 3600, w = String(T.list.length).length;
+      const txt = 'Tracklist:\n' + T.list.map((x, i) => `${String(i + 1).padStart(Math.max(2, w), '0')}. [${hms(x.at, long)}] ${tlName(x)}`).join('\n') + '\n';
+      if (txt.length > 3800) warn('Die Tracklist ist sehr lang. Die SoundCloud-Beschreibung erlaubt höchstens 4.000 Zeichen.');
+      return txt; } },
+  mixcloud: { n: 'Mixcloud', d: 'Zum Einfügen unter „Tracklist & Timestamp“', ext: 'txt',
+    make(T) { return T.list.filter(x => !x.chap).map(x => `${x.artist || 'Unbekannt'} - ${x.title} - ${hms(x.at, true).padStart(8, '0')}`).join('\n') + '\n'; } },
+  cue: { n: 'Cue-Datei', d: 'Für Player, Mixcloud-Import und CD', ext: 'cue',
+    make(T, warn, file) { const q = v => String(v || '').replace(/"/g, "'"), ff = t => { const f = Math.round(t * 75), mi = Math.floor(f / 4500), se = Math.floor(f % 4500 / 75), fr = f % 75, p = n => String(n).padStart(2, '0'); return `${p(mi)}:${p(se)}:${p(fr)}`; };
+      const fn = file || (('7evenMIX - ' + T.name).replace(/[^\p{L}\p{N} ._-]/gu, '').trim() + '.mp3'), typ = /\.wav$/i.test(fn) ? 'WAVE' : 'MP3';
+      return `PERFORMER "7evenMIX"\nTITLE "${q(T.name)}"\nFILE "${q(fn)}" ${typ}\n` + T.list.map((x, i) => `  TRACK ${String(i + 1).padStart(2, '0')} AUDIO\n    TITLE "${q(x.title)}"\n${x.artist ? `    PERFORMER "${q(x.artist)}"\n` : ''}    INDEX 01 ${ff(x.at)}`).join('\n') + '\n'; } },
+  text: { n: 'Allgemein', d: 'Mit BPM und Tonart, zum Archivieren', ext: 'txt',
+    make(T) { const long = T.dur >= 3600; return `${T.name}${T.part ? ' (Ausschnitt)' : ''}\n${T.bpm.toFixed(2)} BPM · ${fmtT(T.dur)}\n\n` + T.list.map(x => `${hms(x.at, long).padStart(long ? 7 : 5, '0')}  ${tlName(x)}${x.bpm ? `  [${x.bpm.toFixed(1)} BPM, ${x.key}]` : ''}`).join('\n') + '\n\nErstellt mit 7evenMIX\n'; } }
+};
+function tracklist(plat, file, warn) { const m = curMix(), L = layout(m); if (!L.ok) return ''; const T = tlEntries(m, L); if (!T.list.length) return ''; return TL_PLAT[plat || 'text'].make(T, warn || (() => { }), file); }
+
+/* ---------- Export-Menü: Ordner, Mix rendern, Tracklist je Plattform ---------- */
+function exportDlg() {
+  if (rendering) return; const m = curMix(), L = layout(m); if (!L.ok) { toast('Mix ist leer oder noch nicht analysiert'); return; }
+  const host = $('#dlgHost'), E = Object.assign({ mix: true, tl: false, plats: [] }, S.set.exp || {}), rg = rngOf(m, L);
+  const draw = () => {
+    const dir = saveDir(), any = E.mix || E.tl, lbl = E.mix && E.tl ? 'Mix und Tracklist exportieren' : E.mix ? (rg ? 'Bereich rendern' : 'Mix rendern') : E.tl ? 'Nur Tracklist exportieren' : 'Nichts ausgewählt';
+    host.innerHTML = `<div class="dlg" id="exDlg"><div class="exbox"><h3>Exportieren</h3>
+      ${rg ? '<p class="hint" style="margin:4px 0 0">Es ist ein Bereich gewählt: Mix und Zeitmarken beziehen sich nur auf diesen Ausschnitt.</p>' : ''}
+      ${NATIVE ? `<div class="exsec"><h4>Speicherort</h4><div class="exdir"><span title="${esc(dir)}">${dir ? esc(dir) : 'Jedes Mal fragen'}</span><button class="btn sm" id="exDir">Ordner wählen</button>${dir ? '<button class="btn sm" id="exAsk">Jedes Mal fragen</button>' : ''}</div></div>` : ''}
+      <div class="exsec"><label class="excb"><input type="checkbox" id="exMix" ${E.mix ? 'checked' : ''}><span><b>Mix rendern</b><small>${esc($('#rFmt').selectedOptions[0].text)} · Master ${esc($('#rGain').selectedOptions[0].text)}</small></span></label></div>
+      <div class="exsec"><label class="excb"><input type="checkbox" id="exTl" ${E.tl ? 'checked' : ''}><span><b>Tracklist exportieren</b><small>Zeitmarken passend für die Plattform, auf die du den Mix hochlädst</small></span></label>
+        <div class="explat">${Object.entries(TL_PLAT).map(([k, p]) => `<button type="button" class="expl${E.plats.includes(k) ? ' on' : ''}" data-xp="${k}" aria-pressed="${E.plats.includes(k)}"><b>${p.n}</b><small>${p.d}</small></button>`).join('')}</div></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px"><button class="btn" id="exNo">Abbrechen</button><button class="btn pri" id="exGo" ${any ? '' : 'disabled'}>${lbl}</button></div></div></div>`;
+  };
+  const save = () => { S.set.exp = { mix: E.mix, tl: E.tl, plats: E.plats.slice() }; saveMixes(); };
+  host.onclick = async ev => {
+    const t = ev.target;
+    if (t.id === 'exDlg' || t.closest('#exNo')) { host.innerHTML = ''; host.onclick = null; return; }
+    if (t.closest('#exDir')) { const d = await NATIVE.pickFolder(setv('saveDir')); if (d) { S.set.saveDir = d; S.set.saveMode = 'dir'; saveMixes(); } draw(); return; }
+    if (t.closest('#exAsk')) { S.set.saveMode = 'ask'; saveMixes(); draw(); return; }
+    const pb = t.closest('[data-xp]'); if (pb) { const k = pb.dataset.xp, i = E.plats.indexOf(k); if (i < 0) { E.plats.push(k); E.tl = true; } else E.plats.splice(i, 1); save(); draw(); return; }
+    if (t.closest('#exGo')) { host.innerHTML = ''; host.onclick = null; await runExport(E); }
+  };
+  host.onchange = ev => { if (ev.target.id === 'exMix') E.mix = ev.target.checked; if (ev.target.id === 'exTl') { E.tl = ev.target.checked; if (!E.tl) E.plats = []; } save(); draw(); };
+  draw();
+}
+async function runExport(E) {
+  const m = curMix(), base = ('7evenMIX - ' + m.name).replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || '7evenMIX';
+  let file = null;
+  if (E.mix) { file = await renderMixFile(); if (!file) return; }
+  if (!E.tl) return;
+  const plats = E.plats.length ? E.plats : ['text'], warns = [];
+  for (const k of plats) {
+    const p = TL_PLAT[k], txt = tracklist(k, file || base + ($('#rFmt').value === 'wav' ? '.wav' : '.mp3'), w => warns.push(w)); if (!txt) { toast('Mix ist leer'); return; }
+    // Cue-Datei heißt wie der Mix, damit Player sie automatisch zuordnen
+    await saveFile(k === 'cue' ? (file ? file.replace(/\.[^.]+$/, '') : base) + '.cue' : `${base} - Tracklist ${p.n}.${p.ext}`, txt);
+  }
+  if (warns.length) setTimeout(() => toast(warns.join(' ')), 1600);
 }
 
 /* ---------- Track-Auswahl-Dialog ---------- */
@@ -2851,19 +2968,31 @@ function stepTracks() { // Tracks des aktuellen Mixes, sonst der gewählten Play
   return src.filter(t => t && t.bpm);
 }
 function normParts(a) { const o = []; a.slice().sort((x, y) => x.b - y.b).forEach(p => { if (o.length && o[o.length - 1].type === p.type) return; if (o.length && p.b <= o[o.length - 1].b) return; o.push({ b: p.b, type: p.type, u: !!p.u }); }); if (o.length) o[0].b = 0; return o; }
+// Status-Symbol: grün = von dir bestätigt, gelb = Analyse unsicher, grau = Analyse sicher (noch nicht bestätigt)
+function gIcon(t) {
+  if (t.gridOk) return `<b class="gst ok" title="Geprüft"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></b>`;
+  const c = gridConf(t);
+  if (c && !c.ok) return `<b class="gst warn" title="${c.few ? 'Wenige klare Kicks – bitte ansehen' : 'Die Analyse ist sich unsicher – bitte ansehen'}">!</b>`;
+  return `<b class="gst" title="${c ? 'Raster sitzt laut Analyse sicher' : 'Noch nicht geprüft'}"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/></svg></b>`;
+}
 function renderGrid() {
   const list = stepTracks();
-  if (!list.find(t => t.id === S.sel)) { S.sel = (list.find(t => !t.gridOk) || list[0] || {}).id || null; S.zoomT = null; }
-  $('#pTracks').innerHTML = list.length ? list.map(t => `<div class="pi2 ${t.id === S.sel ? 'cur' : ''}" data-pt="${t.id}"><b style="color:${t.gridOk ? 'var(--ok)' : 'var(--mute)'};width:16px;text-align:center">${t.gridOk ? `<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>` : `<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/></svg>`}</b><span class="t">${esc(t.title)}<span class="ar sm mute" style="display:block">${esc(t.artist || '')} · ${t.bpm ? (t.gm ? '~' : '') + t.bpm.toFixed(2) + ' BPM' : ''}</span></span></div>`).join('')
+  if (!list.find(t => t.id === S.sel)) { S.sel = (list.find(gridUnsure) || list.find(t => !t.gridOk) || list[0] || {}).id || null; S.zoomT = null; }
+  $('#pTracks').innerHTML = list.length ? list.map(t => `<div class="pi2 ${t.id === S.sel ? 'cur' : ''}" data-pt="${t.id}">${gIcon(t)}<span class="t">${esc(t.title)}<span class="ar sm mute" style="display:block">${esc(t.artist || '')} · ${t.bpm ? (t.gm ? '~' : '') + t.bpm.toFixed(2) + ' BPM' : ''}</span></span></div>`).join('')
     : '<div class="empty">Noch keine analysierten Tracks. Füge in Schritt 1 Tracks hinzu.</div>';
-  const n = list.filter(t => t.gridOk).length;
-  $('#gridSum').textContent = list.length ? `${n} von ${list.length} geprüft` : '';
+  const n = list.filter(t => t.gridOk).length, un = list.filter(gridUnsure).length, sure = list.filter(t => !t.gridOk && !gridUnsure(t)).length;
+  $('#gridSum').textContent = list.length ? `${n} von ${list.length} geprüft${un ? ` · ${un === 1 ? '1 Track' : un + ' Tracks'} bitte ansehen` : ''}` : '';
+  const sb = $('#gridSure'); sb.hidden = !sure; sb.textContent = `Sichere übernehmen (${sure})`;
   const host = $('#pEd'), ins = $('#insp'); if (ins.parentNode !== host) host.appendChild(ins);
   renderInsp();
 }
+$('#gridSure').onclick = async () => {
+  const l = stepTracks().filter(t => !t.gridOk && !gridUnsure(t)); for (const t of l) { t.gridOk = true; await DB.put('tracks', t); }
+  toast(`${l.length === 1 ? '1 Track' : l.length + ' Tracks'} als geprüft übernommen`); renderGrid(); renderTable();
+};
 function gridNext() {
   const t = trk(S.sel); if (t) { t.gridOk = true; DB.put('tracks', t); }
-  const list = stepTracks(), i = list.findIndex(x => x.id === S.sel), nx = list.slice(i + 1).concat(list.slice(0, i)).find(x => !x.gridOk);
+  const list = stepTracks(), i = list.findIndex(x => x.id === S.sel), rest = list.slice(i + 1).concat(list.slice(0, i)), nx = rest.find(gridUnsure) || rest.find(x => !x.gridOk);
   if (nx) { S.sel = nx.id; S.zoomT = null; const a = $('#aud'); if (!a.paused) a.pause(); toast('Gespeichert – weiter mit „' + nx.title + '“'); } else toast('Alle Beatgrids geprüft – weiter mit der Reihenfolge');
   renderGrid(); renderTable();
 }
@@ -2905,7 +3034,7 @@ function renderOrder() {
       <td class="r" style="color:${!pv ? 'inherit' : d < -0.5 ? 'var(--bad)' : d > 5 ? 'var(--mid)' : 'var(--ok)'}">${pv ? (d >= 0 ? '+' : '') + d.toFixed(1) : ''}</td>
       <td><span class="key" style="background:${keyCol(t)}">${camS(t)}</span> ${pv ? `<span class="dot" style="background:${compatCol(c)}" title="${compatTxt(c)} zum vorherigen Track"></span>` : ''}</td>
       <td>${t.energy ? `<span class="ebar"><i style="width:${t.energy * 10}%"></i></span>${t.energy.toFixed(1)}` : '–'}</td>
-      <td>${t.gridOk ? `<span class="sm" style="color:var(--ok);display:inline-flex;gap:4px;align-items:center">Grid <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>` : `<a class="sm" href="#beatgrid" data-opt="${t.id}" style="color:var(--mute)">Grid prüfen</a>`}</td>
+      <td>${t.gridOk ? `<span class="sm" style="color:var(--ok);display:inline-flex;gap:4px;align-items:center">Grid <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>` : `<a class="sm" href="#beatgrid" data-opt="${t.id}" style="color:${gridUnsure(t) ? '#ffb547' : 'var(--mute)'}"${gridUnsure(t) ? ' title="Die Analyse ist sich beim Raster unsicher"' : ''}>${gridUnsure(t) ? '! ' : ''}Grid prüfen</a>`}</td>
       <td><button class="x" data-orm="${i}" aria-label="Aus dem Mix entfernen"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></td></tr>`;
   }).join('');
   el.innerHTML = `<div class="scroll"><table class="pl"><thead><tr><th></th><th>Titel</th><th class="r">BPM</th><th class="r">Δ BPM</th><th>Key</th><th>Energie</th><th></th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -3570,12 +3699,12 @@ $('#pList').addEventListener('dragstart', e => { const p = e.target.closest('[da
 $('#pList').addEventListener('dragover', e => { if (dragI != null) e.preventDefault(); });
 $('#pList').addEventListener('drop', e => { e.preventDefault(); const p = e.target.closest('[data-pi]'); if (dragI == null || !p) return; const to = +p.dataset.pi, from = dragI; dragI = null; if (to === from) return renderMix(); stop(); edit(m => { const [it] = m.items.splice(from, 1); m.items.splice(to, 0, it); syncTrans(m); }); });
 $('#pList').addEventListener('dragend', () => { dragI = null; document.querySelectorAll('.pl tr.dragging').forEach(x => x.classList.remove('dragging')); });
-$('#rGo').onclick = renderMixFile;
+$('#rGo').onclick = exportDlg;
 $('#syBtn').onclick = () => syncNow(true);
 $('#rRngX').onclick = () => { delete curMix().rng; saveMixes(); drawAll(); };
 $('#rDl').onclick = () => { if (lastFile && lastFile.blob) saveFile(lastFile.name, lastFile.blob); };
 $('#rShow').onclick = () => { if (lastFile && lastFile.path) NATIVE.showInFolder(lastFile.path); };
-$('#tlDl').onclick = () => { const t = tracklist(); if (!t) return toast('Mix ist leer'); saveFile(('7evenMIX - ' + curMix().name).replace(/[^\p{L}\p{N} ._-]/gu, '') + ' Tracklist.txt', t); };
+
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && $('#insp').classList.contains('sheet')) { closeSheet(); return; }
   if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
