@@ -11,6 +11,7 @@
   "homepage": "https://github.com/digital7even/7even-mix",
   "scripts": {
     "build:ui": "node scripts/build-ui.js",
+    "i18n:check": "node scripts/build-ui.js --missing",
     "start": "npm run build:ui && electron .",
     "test": "node --test test/analysis.test.js",
     "dist": "npm run build:ui && electron-builder --win nsis portable --x64 --publish never",
@@ -31,6 +32,7 @@
     },
     "files": [
       "src/main.js",
+      "src/lang-main.js",
       "src/preload.js",
       "src/app/**/*",
       "package.json"

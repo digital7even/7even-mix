@@ -5,6 +5,7 @@ const { contextBridge, ipcRenderer, webUtils } = require('electron');
 contextBridge.exposeInMainWorld('native', {
   platform: process.platform,
   version: () => ipcRenderer.invoke('app-version'),
+  lang: { get: () => ipcRenderer.invoke('lang-get'), set: v => ipcRenderer.invoke('lang-set', v) },
   pathFor: file => { try { return webUtils.getPathForFile(file) || ''; } catch { return ''; } },
   readFile: async p => {
     const u8 = await ipcRenderer.invoke('read-file', p);

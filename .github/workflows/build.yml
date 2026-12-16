@@ -73,6 +73,8 @@ jobs:
         run: |
           {
             echo "> **Beta-Version** – zunächst nur für Tester mit Beta-Key. Nach dem Test wird sie für alle freigegeben."
+            echo ">"
+            echo "> **Beta version** – for testers with a beta key first. After testing it is released for everyone."
             echo
             cat NOTES.md
             echo
@@ -81,6 +83,12 @@ jobs:
             echo "- **Windows 10/11:** \`7evenMIX-Setup-$VERSION.exe\` herunterladen und starten. Ohne Installation: \`7evenMIX-$VERSION-portable.exe\`."
             echo "- **Ubuntu / Linux:** \`7evenMIX-$VERSION-amd64.deb\` per Doppelklick installieren – oder \`7evenMIX-$VERSION-x86_64.AppImage\` ausführbar machen und starten."
             echo "- **Update:** Ist 7evenMIX schon installiert, erscheint das Update automatisch auf dem Startbildschirm. Bibliothek, Mixe und Presets bleiben erhalten."
+            echo
+            echo "## Installation (English)"
+            echo
+            echo "- **Windows 10/11:** Download and run \`7evenMIX-Setup-$VERSION.exe\`. Without installing: \`7evenMIX-$VERSION-portable.exe\`."
+            echo "- **Ubuntu / Linux:** Install \`7evenMIX-$VERSION-amd64.deb\` by double-clicking – or make \`7evenMIX-$VERSION-x86_64.AppImage\` executable and start it."
+            echo "- **Update:** If 7evenMIX is already installed, the update appears automatically on the start screen. Library, mixes and presets are kept."
           } > notes.md
           ls -la out
           # Jeder Build erscheint erst als Beta (Pre-Release). Für alle freigegeben wird über den Workflow „Beta freigeben“.

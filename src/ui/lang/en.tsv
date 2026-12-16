@@ -1,0 +1,1223 @@
+# Deutsch<TAB>English – Wörterbuch für die englische Oberfläche (scripts/i18n.js)
+7evenMIX Start	7evenMIX Start
+Format	Format
+Master-Pegel	Master level
+Bereich aufheben – dann wird der ganze Mix gerendert	Clear range – then the whole mix is rendered
+Bereich aufheben	Clear range
+Jetzt synchronisieren	Sync now
+Einstellungen	Settings
+Start	Start
+Tracks	Tracks
+Beatgrid	Beatgrid
+Reihenfolge	Order
+Mix	Mix
+Mix rendern	Render mix
+MP3 320 kbit/s	MP3 320 kbps
+MP3 256 kbit/s	MP3 256 kbps
+MP3 192 kbit/s	MP3 192 kbps
+WAV 16 Bit	WAV 16 bit
+Master	Master
+0 dB	0 dB
+−1 dB	−1 dB
+−2 dB	−2 dB
+−3 dB	−3 dB
+Rendern	Render
+Herunterladen	Download
+Im Ordner zeigen	Show in folder
+Mixe und Podcasts	Mixes and podcasts
+Name des neuen Mixes	Name of the new mix
+Komplette DJ-Mixe,	Complete DJ mixes,
+beatgenau	beat-matched
+7evenMIX baut aus deinen Tracks einen kompletten, beatgenauen Mix – gemacht für DJs und Podcaster.	7evenMIX turns your tracks into a complete, beat-accurate mix – made for DJs and podcasters.
+Automatische Analyse	Automatic analysis
+BPM, Beatgrid, Tonart und Lautheit – das Raster sitzt genau auf dem Kick.	BPM, beatgrid, key and loudness – the grid sits right on the kick.
+Synchrone Übergänge	Synced transitions
+Tracks laufen beatgenau übereinander, das Tempo steigt in sauberen Tempo-Ranges.	Tracks run beat-accurately on top of each other, the tempo rises in clean tempo ranges.
+Kurven wie am Pult	Curves like on a mixer
+Presets oder eigene Kurven für Lautstärke, Bass, Mitten, Höhen und Filter.	Presets or your own curves for volume, bass, mids, highs and filter.
+Keylock & Echo-Out	Keylock & echo out
+Tonhöhe bleibt beim Angleichen erhalten, harte Wechsel klingen mit Echo aus.	Pitch stays the same when matching tempo, hard cuts fade out with an echo.
+Fertiger Mix	Finished mix
+Export als MP3 oder WAV mit Tracklist – alles läuft offline auf deinem Rechner.	Export as MP3 or WAV with tracklist – everything runs offline on your computer.
+Playlist wählen oder anlegen, Dateien hineinziehen. Die Analyse läuft automatisch.	Choose or create a playlist, drag your files in. The analysis runs automatically.
+Jeden Track kurz prüfen: Liegen die Linien auf den Kicks? Bei Bedarf mit der Maus korrigieren.	Check each track briefly: Are the lines on the kicks? Correct them with the mouse if needed.
+Nach Tempo, Tonart oder automatisch anordnen – oder per Drag &amp; Drop.	Sort by tempo, key or automatically – or by drag &amp; drop.
+Übergänge feinschleifen, anhören und als MP3 oder WAV rendern.	Fine-tune transitions, listen and render as MP3 or WAV.
+Neuen Mix erstellen	Create new mix
+Mix erstellen	Create mix
+Letzte Mixes	Recent mixes
+Letzte Podcasts	Recent podcasts
+Schritt 1 von 4	Step 1 of 4
+Tracks &amp; Playlist	Tracks &amp; playlist
+Wähle links eine Playlist oder lege eine neue an und zieh deine Dateien hinein.	Choose a playlist on the left or create a new one and drag your files in.
+Weiter: Beatgrid prüfen	Next: Check beatgrid
+Suchen: Titel, Artist, Key, BPM	Search: title, artist, key, BPM
+Tracks &amp; Playlists	Tracks &amp; playlists
+140–220 (schnell)	140–220 (fast)
+Ziel-Lautheit	Target loudness
+−9 LUFS	−9 LUFS
+−11 LUFS	−11 LUFS
+−12 LUFS	−12 LUFS
+−14 LUFS	−14 LUFS
+Tracks hinzufügen	Add tracks
+Playlist analysieren	Analyze playlist
+Audiodateien hierher ziehen – sie landen in der gewählten Playlist und werden automatisch analysiert.	Drag audio files here – they go into the selected playlist and are analyzed automatically.
+Schritt 2 von 4	Step 2 of 4
+Beatgrid prüfen	Check beatgrid
+Für saubere Übergänge müssen die Linien genau auf den Kicks liegen. Tracks, bei denen sich die Analyse nicht sicher ist, sind gelb markiert. Die solltest du dir ansehen, die übrigen kannst du gesammelt übernehmen.	For clean transitions the lines have to sit exactly on the kicks. Tracks where the analysis isn’t sure are marked yellow. Take a look at those, you can accept the rest all at once.
+Sichere übernehmen	Accept confident ones
+Weiter: Reihenfolge	Next: Order
+Schritt 3 von 4	Step 3 of 4
+Reihenfolge festlegen	Set the order
+Zeilen per Drag &amp; Drop verschieben oder automatisch anordnen lassen. Fertige Übergänge bleiben dabei erhalten.	Move rows by drag &amp; drop or let them be sorted automatically. Finished transitions are kept.
+Weiter: Mix bauen	Next: Build mix
+Nach Tempo (steigend)	By tempo (rising)
+Nach Tonart (harmonisch)	By key (harmonic)
+Automatisch anordnen	Sort automatically
+Mix wählen	Choose mix
+Mix umbenennen, neu, löschen	Rename, new or delete mix
+Mix-Name	Mix name
+Vorheriger Übergang	Previous transition
+Nächster Übergang	Next transition
+Tempo-Modus	Tempo mode
+Festes Tempo in BPM	Fixed tempo in BPM
+Tonhöhe bleibt beim Tempo-Angleichen erhalten	Pitch stays the same when matching tempo
+Rückgängig (Strg+Z)	Undo (Ctrl+Z)
+Rückgängig	Undo
+Wiederholen (Strg+Y)	Redo (Ctrl+Y)
+Wiederholen	Redo
+Zurück zur Reihenfolge	Back to order
+Herauszoomen	Zoom out
+Hineinzoomen	Zoom in
+Takte	Bars
+Schritt 4	Step 4
+Mix bauen	Build mix
+Name	Name
+Neuer Mix	New mix
+Mix löschen	Delete mix
+Abspielen	Play
+Stopp	Stop
+Tempo	Tempo
+folgt den Tracks	follows the tracks
+fest	fixed
+Keylock	Keylock
+Übergang	Transition
+Playlist	Playlist
+Podcast	Podcast
+Alles	All
++ Tracks	+ Tracks
+Automix	Automix
+Alle Übergänge auf ein Preset setzen	Set all transitions to one preset
+4 Takte	4 bars
+8 Takte	8 bars
+16 Takte	16 bars
+32 Takte	32 bars
+Auf alle Übergänge anwenden	Apply to all transitions
+geändert	changed
+Fehler	Error
+App gestartet	App started
+Fehler (Konsole)	Error (console)
+Warnung	Warning
+Klick	Click
+(Track-Zeile)	(track row)
+Eingabe	Input
+Datei(en)	File(s)
+an	on
+aus	off
+Ansicht	View
+Meldung	Message
+C♯	C♯
+E♭	E♭
+F♯	F♯
+A♭	A♭
+B♭	B♭
+hsl(	hsl(
+var(--p3)	var(--p3)
+var(--bad)	var(--bad)
+var(--mid)	var(--mid)
+var(--ok)	var(--ok)
+Tonart-Clash	Key clash
+mit Spannung	with tension
+harmonisch	harmonic
+Key unbekannt	Key unknown
+Intro	Intro
+Midintro	Midintro
+Break	Break
+Climax	Climax
+Kick Outro	Kick Outro
+data/	data/
+Echtzeit	Real time
+Automatisch	Automatic
+Beim Beenden	On exit
+Nur von Hand	Manual only
+snapshots/	snapshots/
+Nicht beim Cloud-Server angemeldet – bitte in den Einstellungen unter „Cloud Backup“ anmelden.	Not signed in to the cloud server – please sign in under Settings → “Cloud Backup”.
+Sync-Ordner nicht erreichbar – ist das Laufwerk verbunden?	Sync folder not reachable – is the drive connected?
+Die Sync-Daten werden gerade vom Cloud-Dienst übertragen – nächster Versuch gleich.	The sync data is being transferred by the cloud service right now – next attempt shortly.
+Dieser Sync-Ordner stammt von einer neueren 7evenMIX-Version. Bitte zuerst aktualisieren.	This sync folder comes from a newer 7evenMIX version. Please update first.
+Mein Mix	My mix
+audio/	audio/
+Sync	Sync
+hochgeschrieben,	written up,
+übernommen	taken over
+1 Änderung	1 change
+Änderungen	changes
+von einem anderen Computer übernommen	taken over from another computer
+Track	Track
+Hochladen fehlgeschlagen (	Upload failed (
+Herunterladen fehlgeschlagen (	Download failed (
+hochgeladen,	uploaded,
+1 Track	1 track
+aus der Cloud geladen	loaded from the cloud
+Wird synchronisiert …	Syncing …
+7evenMIX schließt gleich von selbst.	7evenMIX will close by itself in a moment.
+Gleiche ab …	Syncing …
+Ungesicherte Änderungen – jetzt synchronisieren	Unsaved changes – sync now
+(zuletzt	(last
+lädt hoch	uploading
+lädt herunter	downloading
+· Audio:	· Audio:
+Kein Sync-Ordner gewählt.	No sync folder selected.
+Abgeglichen um	Synced at
+Einträge	entries
+Noch nicht abgeglichen.	Not synced yet.
+Schnappschuss nicht gefunden	Snapshot not found
+Schnappschuss wiederhergestellt:	Snapshot restored:
+Schnappschuss wiederhergestellt	Snapshot restored
+Computer prüfen …	Checking computer …
+Computer	Computer
+Prozessor	Processor
+Threads	Threads
+Wenige Rechenkerne: Analyse und Keylock laufen langsamer, während der Wiedergabe lieber nichts analysieren.	Few CPU cores: analysis and keylock run slower, better not analyze during playback.
+Arbeitsspeicher	Memory
+GB, frei	GB, free
+Wenig freier Arbeitsspeicher – andere Programme schließen, sonst kann die Wiedergabe stocken.	Little free memory – close other programs, otherwise playback may stutter.
+System	System
+· läuft seit	· running for
+Grafikbeschleunigung	Graphics acceleration
+aktiv	active
+Ohne Grafikbeschleunigung zeichnet der Prozessor die Wellenformen – Grafiktreiber aktualisieren.	Without graphics acceleration the processor draws the waveforms – update your graphics driver.
+Speicher prüfen …	Checking storage …
+Speicher	Storage
+Datenbank lesen/schreiben	Database read/write
+ms für 200 KB	ms for 200 KB
+Daten kamen nicht unverändert zurück	Data did not come back unchanged
+Datenträger reagiert langsam.	Drive responds slowly.
+Die Bibliothek kann nicht gespeichert werden.	The library can’t be saved.
+Belegung	Usage
+MB von	MB of
+Der Speicher für 7evenMIX ist fast voll.	The storage for 7evenMIX is almost full.
+Bibliothek prüfen …	Checking library …
+Bibliothek	Library
+Tracks,	tracks,
+mit Fehler	with errors
+Fehlerhafte Tracks:	Faulty tracks:
+Audiodateien erreichbar	Audio files reachable
+Nicht gefunden:	Not found:
+. Laufwerk verbunden? Sonst Musikordner unter „Cloud Backup“ eintragen.	. Drive connected? Otherwise set the music folder under “Cloud Backup”.
+Audio-Ausgabe prüfen …	Checking audio output …
+Audio	Audio
+Ausgabegerät	Output device
+gewählt	selected
+Systemstandard	System default
+gewähltes Gerät nicht angeschlossen	selected device not connected
+Es wird der Systemstandard benutzt. Gerät anschließen oder in „Sound & Wiedergabe“ neu wählen.	The system default is used. Connect the device or choose it again in “Sound & Playback”.
+Audio-Ausgabe	Audio output
+Hz · Puffer	Hz · buffer
+ms · Ausgabe	ms · output
+Die Audioausgabe startet nicht – ist ein anderes Programm im Exklusivmodus?	The audio output doesn’t start – is another program using exclusive mode?
+Abtastrate	Sample rate
+Hz	Hz
+Ungewöhnliche Abtastrate – in den Windows-Soundeinstellungen 44,1 oder 48 kHz wählen.	Unusual sample rate – choose 44.1 or 48 kHz in the Windows sound settings.
+Audio-Takt im Ruhezustand messen …	Measuring audio clock at idle …
+Audio-Takt (Ruhe)	Audio clock (idle)
+Stocker in 2,5 s	stutters in 2.5 s
+gleichmäßig	steady
+Die Audioausgabe stockt schon ohne Last – Treiber des Audiogeräts prüfen oder „Latenz / Puffer“ auf „Hoch – stabil“ stellen.	The audio output stutters even without load – check the audio device driver or set “Latency / buffer” to “High – stable”.
+Testsignal erzeugen …	Creating test signal …
+Dekodierung messen …	Measuring decoding …
+Leistung	Performance
+Audio dekodieren	Decode audio
+× Echtzeit	× real time
+Dekodieren ist langsam – große WAV/FLAC-Dateien brauchen beim Laden länger.	Decoding is slow – large WAV/FLAC files take longer to load.
+Analyse messen …	Measuring analysis …
+Analyse	Analysis
+× Echtzeit · erkannt	× real time · detected
+BPM (erwartet 150)	BPM (expected 150)
+Das Tempo des Testsignals wurde falsch erkannt – bitte Bericht schicken.	The tempo of the test signal was detected wrongly – please send a report.
+Analyse langsam – große Bibliotheken brauchen entsprechend Zeit.	Analysis is slow – large libraries take a while accordingly.
+Keylock messen …	Measuring keylock …
+Keylock (Tempo ohne Tonhöhe)	Keylock (tempo without pitch)
+Knapp: Bei vielen schnellen Übergängen kann der nächste Track spät fertig werden.	Tight: with many fast transitions the next track may be ready late.
+Zu langsam für flüssige Wiedergabe mit Keylock – Keylock ausschalten oder Tempo „pro Track“ nutzen.	Too slow for smooth playback with keylock – turn keylock off or use tempo “per track”.
+Mix-Berechnung messen …	Measuring mix processing …
+Mix-Berechnung (EQ, Filter, Echo)	Mix processing (EQ, filter, echo)
+Der Rechner hat wenig Reserve für Übergänge mit vielen Effekten.	The computer has little headroom for transitions with many effects.
+Mix-Berechnung	Mix processing
+Bildaufbau messen …	Measuring drawing …
+Bildaufbau (Wellenform)	Drawing (waveform)
+Bilder/s · 95 % der Bilder unter	fps · 95 % of frames under
+ms ·	ms ·
+Hänger	stalls
+Die Anzeige ruckelt – andere Programme schließen, Grafiktreiber aktualisieren.	The display stutters – close other programs, update your graphics driver.
+Stresstest: Wiedergabe unter Last …	Stress test: playback under load …
+Stresstest	Stress test
+Audio-Takt unter Last	Audio clock under load
+Stocker in 4 s	stutters in 4 s
+gleichmäßig, keine Stocker	steady, no stutters
+„Latenz / Puffer“ auf „Hoch – stabil“ stellen; während der Wiedergabe nicht analysieren lassen.	Set “Latency / buffer” to “High – stable”; don’t analyze during playback.
+Bildaufbau unter Last	Drawing under load
+95 % der Bilder unter	95 % of frames under
+Unter Last ruckelt die Anzeige – der Ton ist davon nicht betroffen, solange der Audio-Takt gleichmäßig bleibt.	Under load the display stutters – the sound is not affected as long as the audio clock stays steady.
+Wiedergabe unter Last	Playback under load
+übersprungen – Audioausgabe läuft nicht	skipped – audio output is not running
+Cloud-Verbindung messen …	Measuring cloud connection …
+Cloud Backup	Cloud Backup
+Cloud-Server erreichbar	Cloud server reachable
+Sync-Ordner erreichbar	Sync folder reachable
+Antwortzeit	Response time
+· zuletzt abgeglichen	· last synced
+Langsame Verbindung – der Abgleich dauert länger.	Slow connection – syncing takes longer.
+Protokoll	Log
+Fehler in den letzten 24 h	Errors in the last 24 h
+keine	none
+Fertig	Done
+Diagnose	Diagnostics
+Fehler,	errors,
+Hinweise	notes
+7evenMIX – Diagnosebericht	7evenMIX – Diagnostics report
+· Dauer	· Duration
+s · Version	s · Version
+Linux	Linux
+Windows	Windows
+Problem(e),	problem(s),
+Hinweis(e)	note(s)
+Hinweis(e), sonst alles in Ordnung	note(s), otherwise all fine
+Alles in Ordnung	All fine
+=== Empfehlungen	=== Recommendations
+=== Einstellungen	=== Settings
+Ende des Berichts.	End of report.
+\r\n	\r\n
+Sync-Ordner	Sync folder
+Bibliothek, Mixe, Presets und Einstellungen über einen Cloud-Ordner auf mehreren Computern gleich halten.	Keep library, mixes, presets and settings the same on several computers via a cloud folder.
+Cloud-Server	Cloud server
+Abgleich direkt über den Cloud-Server – ohne Cloud-Programm auf dem Computer.	Sync directly via the cloud server – no cloud program needed on the computer.
+Beta-Updates	Beta updates
+Neue Versionen schon testen, bevor sie für alle erscheinen. Beta-Versionen können noch Fehler enthalten.	Try new versions before they are released for everyone. Beta versions may still contain bugs.
+Abgelaufen am	Expired on
+Dieser Key wurde gesperrt.	This key has been revoked.
+Dieser Key ist ungültig.	This key is invalid.
+Wird nur in der installierten App geprüft.	Only checked in the installed app.
+Das ist kein gültiger 7evenMIX-Key. Bitte vollständig einfügen.	This is not a valid 7evenMIX key. Please paste it completely.
+Freischaltung	Unlock
+Nicht mehr freigeschaltet:	No longer unlocked:
+– ein Key ist abgelaufen oder wurde gesperrt.	– a key has expired or was revoked.
+Allgemeines	General
+Sound & Wiedergabe	Sound & Playback
+Eigene Presets	Custom presets
+System & Diagnose	System & Diagnostics
+Bereiche	Sections
+Neue Tracks automatisch analysieren	Analyze new tracks automatically
+Ausgeschaltet werden neue Tracks nur hinzugefügt. Die Analyse startest du dann selbst über „Playlist analysieren“ oder in den Track-Details.	When off, new tracks are only added. You then start the analysis yourself via “Analyze playlist” or in the track details.
+Wiedergabe	Playback
+Latenz / Puffer	Latency / buffer
+Niedrig – schnelle Reaktion	Low – fast response
+Ausgewogen	Balanced
+Hoch – stabil auf schwächeren PCs	High – stable on weaker PCs
+Ausgleich	Offset
+ms – verschiebt die Abspielposition auf der Zeitleiste, falls sie dem Ton voraus- oder hinterherläuft (z. B. bei Bluetooth).	ms – shifts the play position on the timeline if it runs ahead of or behind the sound (e.g. with Bluetooth).
+Experimentell	Experimental
+Audio-Thread statt Knoten-Gerüst	Audio thread instead of node graph
+Decks, EQ, Filter, Keylock und Echo laufen in einem eigenen, festen Audio-Thread, der beim Abspielen und Spulen nicht jedes Mal neu aufgebaut wird: sofortiger Start und Stopp, Springen ohne Knackser, keine Aussetzer, wenn die Oberfläche zeichnet. Das gerenderte Ergebnis bleibt gleich.	Decks, EQ, filter, keylock and echo run in their own fixed audio thread that isn’t rebuilt every time you play or seek: instant start and stop, jumping without clicks, no dropouts while the interface draws. The rendered result stays the same.
+Diese Funktion ist noch in der Testphase. Falls etwas anders klingt oder hakt, schalte sie wieder aus und beschreib das Problem gern unter System &amp; Diagnose im Fehlerbericht. Zum Umschalten startet 7evenMIX neu.	This feature is still being tested. If something sounds different or hangs, turn it off again and feel free to describe the problem in the error report under System &amp; Diagnostics. 7evenMIX restarts to switch.
+7evenMIX muss dafür neu starten.	7evenMIX needs to restart for this.
+Abbrechen	Cancel
+Jetzt neu starten	Restart now
+Speicherort für Mixe	Save location for mixes
+Jedes Mal fragen	Ask every time
+Immer in diesen Ordner	Always in this folder
+noch kein Ordner gewählt	no folder selected yet
+Ordner wählen …	Choose folder …
+Gilt für gerenderte Mixe und Tracklisten. Vorhandene Dateien werden nie überschrieben – es wird dann „(2)“ angehängt.	Applies to rendered mixes and tracklists. Existing files are never overwritten – “(2)” is appended instead.
+Podcast-Funktionen anzeigen	Show podcast features
+Intro und Outro für jeden Mix sowie eine Sprachspur mit automatischem Absenken der Musik (Ducking). Im Mix-Editor erscheint dann der Reiter „Podcast“.	Intro and outro for every mix plus a voice track that automatically lowers the music (ducking). The mix editor then shows the “Podcast” tab.
+Funktionen freischalten	Unlock features
+Mit einem Key schaltest du zusätzliche Funktionen frei. Freigeschaltete Funktionen kannst du jederzeit selbst ein- und ausschalten.	A key unlocks additional features. You can turn unlocked features on and off yourself at any time.
+für	for
+gültig bis	valid until
+unbegrenzt gültig	valid indefinitely
+Entfernen	Remove
+7MIX-…	7MIX-…
+Key hinzufügen	Add key
+Freischalten	Unlock
+Freigeschaltete Funktionen	Unlocked features
+Braucht zusätzlich „	Also needs “
+Wirkt nur, wenn „	Only works when “
+“ eingeschaltet ist.	” is turned on.
+Hält Tracks samt Analyse und Korrekturen, Playlists, Mixe, Presets und Einstellungen auf allen deinen Computern gleich	Keeps tracks including analysis and corrections, playlists, mixes, presets and settings the same on all your computers
+– auf Wunsch auch die Audiodateien selbst	– optionally the audio files themselves too
+. Audiodateien werden nicht kopiert	. Audio files are not copied
+Cloud-Ordner	Cloud folder
+Angemeldet als	Signed in as
+· Eigene Dateien › 7evenMix	· My Files › 7evenMix
+Abmelden	Sign out
+Melde dich mit deinen Zugangsdaten für den Cloud-Server an. 7evenMIX legt in „Eigene Dateien“ den Ordner „7evenMix“ an und gleicht darüber ab.	Sign in with your credentials for the cloud server. 7evenMIX creates the folder “7evenMix” in “My Files” and syncs through it.
+Benutzername	Username
+Passwort	Password
+Angemeldet bleiben	Stay signed in
+Anmelden	Sign in
+Wähle einen Ordner in deinem Cloud-Speicher, z. B. Dropbox, OneDrive, Google Drive oder Nextcloud. 7evenMIX legt dort „7evenMIX-Sync“ an, den Abgleich übernimmt dein Cloud-Programm.	Choose a folder in your cloud storage, e.g. Dropbox, OneDrive, Google Drive or Nextcloud. 7evenMIX creates “7evenMIX-Sync” there, your cloud program does the syncing.
+Kein Ordner gewählt	No folder selected
+Ändern …	Change …
+Trennen	Disconnect
+Jetzt abgleichen	Sync now
+Abgleich	Sync
+Jede Änderung wird nach wenigen Sekunden abgeglichen, Änderungen anderer Computer kommen sofort an.	Every change is synced after a few seconds, changes from other computers arrive immediately.
+Abgleich beim Start, alle 5 Minuten und beim Beenden – spart Leistung.	Sync at start, every 5 minutes and on exit – saves resources.
+Abgleich nur beim Start und beim Beenden – ideal, wenn du gerade nur an einem Computer arbeitest.	Sync only at start and on exit – ideal if you’re only working on one computer right now.
+Abgeglichen wird nur, wenn du auf „Jetzt abgleichen“ oder das Wolken-Symbol oben klickst.	Syncing only happens when you click “Sync now” or the cloud icon at the top.
+Oben rechts zeigt ein Wolken-Symbol mit Punkt, dass Änderungen noch nicht abgeglichen sind.	At the top right a cloud icon with a dot shows that changes aren’t synced yet.
+Audiodateien	Audio files
+Audiodateien mit abgleichen	Sync audio files too
+Deine Tracks werden in die Cloud hochgeladen und auf anderen Computern automatisch heruntergeladen, wenn sie dort fehlen. Das braucht entsprechend Speicherplatz	Your tracks are uploaded to the cloud and downloaded automatically on other computers if they’re missing there. This needs storage space accordingly
+auf dem Cloud-Server	on the cloud server
+in deinem Cloud-Ordner	in your cloud folder
+Ablage hier:	Stored here:
+Musik › 7evenMIX	Music › 7evenMIX
+Musikordner auf diesem Computer	Music folders on this computer
+Liegen deine Tracks hier unter einem anderen Laufwerk oder Pfad als auf dem anderen Computer, findet 7evenMIX sie in diesen Ordnern wieder.	If your tracks are on a different drive or path here than on the other computer, 7evenMIX finds them again in these folders.
+Noch kein Musikordner eingetragen.	No music folder added yet.
++ Musikordner	+ Music folder
+Schnappschüsse	Snapshots
+Vor jeder Übernahme von einem anderen Computer wird der bisherige Stand gesichert (die letzten 20).	Before every takeover from another computer the previous state is saved (the last 20).
+Wird geladen …	Loading …
+Wiederherstellen	Restore
+Exportieren	Export
+Preset löschen	Delete preset
+Löschen	Delete
+Noch keine eigenen Presets. Stell einen Übergang ein und sichere ihn unter „Feinabstimmung → Als Preset“.	No custom presets yet. Set up a transition and save it under “Fine-tuning → As preset”.
+Importieren …	Import …
+Alle exportieren	Export all
+Presets werden als JSON-Datei mit Kurven, Modi, Echo, Länge und Genre gespeichert – zum Weitergeben, Sichern oder um sie an den Entwickler zu schicken. Beim Importieren werden bereits vorhandene Presets übersprungen.	Presets are saved as a JSON file with curves, modes, echo, length and genre – for sharing, backing up or sending them to the developer. When importing, presets that already exist are skipped.
+Diagnosetest	Diagnostics test
+Prüft deinen Computer und misst in etwa 15 Sekunden, wie viel Reserve er für 7evenMIX hat: Audio-Ausgabe, Dekodierung, Analyse, Keylock, Mix-Berechnung, Bildaufbau und ein kurzer Stresstest der Wiedergabe unter Last. Dabei ist nichts zu hören.	Checks your computer and measures in about 15 seconds how much headroom it has for 7evenMIX: audio output, decoding, analysis, keylock, mix processing, drawing and a short stress test of playback under load. Nothing can be heard while it runs.
+Diagnosetest starten	Start diagnostics test
+Was ist passiert? Was hast du kurz davor gemacht? (optional)	What happened? What did you do right before? (optional)
+Bericht exportieren	Export report
+Fehlerbericht	Error report
+Nur letzten Track protokollieren	Log last track only
+– zuletzt korrigiert: „	– last corrected: “
+– noch keine Korrektur, es wird der ausgewählte Track „	– no correction yet, the selected track “
+“ verwendet	” is used
+– noch kein Track korrigiert	– no track corrected yet
+Fehlerbericht exportieren	Export error report
+Speichert eine Textdatei mit Version, Computer, Grafik, Audio-Geräten und -Treibern, deiner Bibliothek (nur Namen und Werte, keine Audiodateien), dem aktuellen Mix und deinen letzten Schritten. Dein Benutzerordner wird dabei unkenntlich gemacht. Mit dem Häkchen entsteht ein kurzer Bericht nur zum zuletzt korrigierten Track – mit Analyse- und korrigierten Werten. Hänge am besten die Audiodatei mit an.	Saves a text file with version, computer, graphics, audio devices and drivers, your library (names and values only, no audio files), the current mix and your last steps. Your user folder is anonymized. With the checkbox you get a short report only for the last corrected track – with analyzed and corrected values. Ideally attach the audio file too.
+Anwendung zurücksetzen	Reset application
+Setzt 7evenMIX auf den Stand einer frischen Installation zurück: Bibliothek mit allen Analysen, Playlists, Mixe, Presets, Keys, Einstellungen und die Anmeldung am Cloud-Server werden auf diesem Computer gelöscht. Deine Audiodateien, gespeicherte Mixe auf der Festplatte und die Daten im Sync-Ordner bzw. auf dem Cloud-Server bleiben erhalten.	Resets 7evenMIX to the state of a fresh installation: library with all analyses, playlists, mixes, presets, keys, settings and the cloud server sign-in are deleted on this computer. Your audio files, mixes saved on disk and the data in the sync folder or on the cloud server are kept.
+Anwendung zurücksetzen …	Reset application …
+Entwickelt von	Developed by
+· Open Source unter der MIT-Lizenz	· Open source under the MIT license
+github.com/digital7even/7even-mix	github.com/digital7even/7even-mix
+Problem	Problem
+Hinweis	Note
+– sonst alles in Ordnung	– otherwise all fine
+Läuft …	Running …
+Diagnosetest abgebrochen:	Diagnostics test aborted:
+Erneut testen	Test again
+text/plain	text/plain
+Diagnosebericht gespeichert	Diagnostics report saved
+Ausgabegerät gespeichert	Output device saved
+Einstellung	Setting
+7evenAudio (Test)	7evenAudio (test)
+Standard	Default
+[name="sSave"]	[name="sSave"]
+Wirklich löschen?	Really delete?
+Wird erstellt …	Creating …
+Fehlerbericht konnte nicht erstellt werden	Error report could not be created
+Bitte füge einen Key ein.	Please paste a key.
+Freischalten geht nur in der installierten App.	Unlocking only works in the installed app.
+Dieser Key ist schon eingetragen.	This key is already added.
+Wird geprüft …	Checking …
+Key abgelehnt:	Key rejected:
+Dieser Key schaltet in dieser Version noch nichts frei – bitte 7evenMIX aktualisieren.	This key doesn’t unlock anything in this version yet – please update 7evenMIX.
+hinzugefügt:	added:
+Wirklich entfernen?	Really remove?
+eingeschaltet	turned on
+ausgeschaltet	turned off
+[name="syMode"]	[name="syMode"]
+Sync-Ordner wählen (z. B. in Dropbox oder OneDrive)	Choose sync folder (e.g. in Dropbox or OneDrive)
+Sync-Ordner gewählt	Sync folder selected
+Wirklich trennen?	Really disconnect?
+Sync-Ordner getrennt	Sync folder disconnected
+Bitte Benutzername und Passwort eingeben.	Please enter username and password.
+Melde an …	Signing in …
+Anmeldung fehlgeschlagen:	Sign-in failed:
+Angemeldet	Signed in
+Mit dem Cloud-Server verbunden	Connected to the cloud server
+Wirklich abmelden?	Really sign out?
+Abgemeldet	Signed out
+[name="syWhen"]	[name="syWhen"]
+Ordner für heruntergeladene Tracks wählen	Choose folder for downloaded tracks
+Musikordner auf diesem Computer wählen	Choose music folder on this computer
+im Musikordner gefunden	found in music folder
+Noch keine Schnappschüsse	No snapshots yet
+Wirklich wiederherstellen?	Really restore?
+Wiederherstellen fehlgeschlagen	Restore failed
+Wirklich alles löschen und neu starten?	Really delete everything and restart?
+Wird zurückgesetzt …	Resetting …
+[name="sSave"][value="dir"]	[name="sSave"][value="dir"]
+[name="sSave"][value="ask"]	[name="sSave"][value="ask"]
+7evenMIX – Fehlerbericht	7evenMIX – Error report
+Beschreibung	Description
+(keine Beschreibung angegeben)	(no description given)
+App	App
+Version	Version
+Variante	Variant
+Linux AppImage	Linux AppImage
+Windows portable	Windows portable
+Windows Installer	Windows installer
+Browser	Browser
+Analyse-Stand	Analysis version
+Sprache	Language
+Läuft seit	Running since
+Electron	Electron
+Chromium	Chromium
+Node	Node
+Betriebssystem	Operating system
+Threads ·	threads ·
+GB (frei	GB (free
+GB)	GB)
+System läuft seit	System running for
+Gerät	Device
+Mainboard	Mainboard
+Windows-Build	Windows build
+(Build	(build
+Distribution	Distribution
+Desktop	Desktop
+Bildschirm	Screen
+· Skalierung	· scaling
+· Hauptbildschirm	· main screen
+Fenster	Window
+· Pixelverhältnis	· pixel ratio
+Grafik	Graphics
+Grafikkarte	Graphics card
+· Treiber	· driver
+Beschleunigung	Acceleration
+Basis-Latenz	Base latency
+Ausgabe-Latenz	Output latency
+Zustand	State
+(Testkontext)	(test context)
+Audio-Engine	Audio engine
+7evenAudio – Audio-Thread (Test)	7evenAudio – audio thread (test)
+, nicht verfügbar:	, not available:
+Standard (Knoten)	Default (nodes)
+Keylock-Verfahren	Keylock method
+älteres Verfahren (	older method (
+Signalsmith Stretch + Kick 1:1	Signalsmith Stretch + Kick 1:1
+älteres Verfahren	older method
+noch nicht benutzt	not used yet
+Latenz-Einstellung	Latency setting
+Wiedergabe läuft	Playback running
+ja	yes
+nein	no
+Gewähltes Ausgabegerät	Selected output device
+nicht mehr verfügbar	no longer available
+(ohne Namen)	(no name)
+Ausgabegeräte	Output devices
+nicht abfragbar:	not queryable:
+Soundgerät	Sound device
+Audiotreiber	Audio driver
+\n	\n
+(analysiert	(analyzed
+, Fehler	, errors
+, verknüpft	, linked
+Ordner	Folders
+Playlists	Playlists
+Serien	Series
+Folgen	Episodes
+Mixe	Mixes
+Speicher belegt	Storage used
+Analysefehler	Analysis errors
+Aktueller Mix	Current mix
+Art	Type
+Podcast-Folge	Podcast episode
+DJ Set	DJ set
+frei	free
+, Outro	, outro
+, Clips	, clips
+BPM ·	BPM ·
+· BPM von Hand (Analyse	· BPM set by hand (analysis
+· Raster	· grid
+ms verschoben (Phase	ms shifted (phase
+ms)	ms)
+Grid-Marker	grid markers
+(Track fehlt)	(track missing)
+, bis	, until
+· aktiv:	· active:
+noch nicht abgeglichen	not synced yet
+Letzte Schritte (neueste unten)	Last steps (newest at the bottom)
+Hauptprozess	Main process
+Prozesse	Processes
+%  RAM	%  RAM
+7evenMIX – Fehlerbericht (ein Track)	7evenMIX – Error report (one track)
+Titel	Title
+Artist	Artist
+Datei	File
+Länge	Length
+s)	s)
+Status	Status
+Analysiert mit Stand	Analyzed with version
+(Analyse	(analysis
+, Änderung	, change
+Raster-Phase	Grid phase
+Verschiebung	Shift
+ms =	ms =
+Schläge gegenüber der Analyse	beats compared to the analysis
+Schlag	beat
+keine (festes Raster)	none (fixed grid)
+Grid-Marker Analyse	Grid markers analysis
+Grid geprüft	Grid checked
+Weitere Werte	More values
+Tonart	Key
+· Sicherheit	· confidence
+Lautheit	Loudness
+LUFS · Peak	LUFS · peak
+Gain-Korrektur	Gain correction
+Energie	Energy
+Abschnitte	Sections
+ab Takt	from bar
+(von Hand)	(by hand)
+In Playlists	In playlists
+Schritte zu diesem Track	Steps for this track
+Letzte Schritte allgemein	Last steps in general
+Noch kein Track korrigiert oder ausgewählt	No track corrected or selected yet
+Bericht	Report
+Fehlerbericht für einen Track wird erstellt	Creating error report for one track
+Noch keine eigenen Presets	No custom presets yet
+Export	Export
+Preset „	Preset “
+“ exportiert	” exported
+Presets exportiert	presets exported
+application/json	application/json
+“ gespeichert	” saved
+Presets gespeichert	presets saved
+Import	Import
+übernommen,	imported,
+schon vorhanden,	already there,
+ungültig	invalid
+1 Preset	1 preset
+Presets	presets
+schon vorhanden	already there
+In dieser Datei wurden keine Presets gefunden.	No presets were found in this file.
+Fehlerbericht gespeichert	Error report saved
+Fehlerbericht wird erstellt	Creating error report
+text/javascript	text/javascript
+Datei nicht gefunden:	File not found:
+Audiodatei fehlt	Audio file missing
+Neue Analyse verfügbar:	New analysis available:
+unverändert,	unchanged,
+mit Korrekturen	with corrections
+Verbesserte Analyse verfügbar	Improved analysis available
+Seit dem letzten Update wurde an der Analyse gearbeitet – Tempo, Beatgrid und Taktmarker werden jetzt genauer erkannt.	The analysis has been worked on since the last update – tempo, beatgrid and bar markers are now detected more accurately.
+Soll die neue Analyse auf deine bisherigen	Apply the new analysis to your existing
+angewendet werden?	?
+ohne eigene Änderungen	without your own changes
+wird	is
+werden	are
+komplett neu analysiert.	completely re-analyzed.
+mit deinen Korrekturen	with your corrections
+behält	keeps
+behalten	keep
+Raster und Taktmarker – nur Wellenform und Abschnitte werden aktualisiert.	grid and bar markers – only waveform and sections are updated.
+Die Analyse läuft im Hintergrund, du kannst währenddessen weiterarbeiten.	The analysis runs in the background, you can keep working meanwhile.
+Bei „Erstmal nicht“ bleibt alles, wie es ist – du wirst beim nächsten Start erneut gefragt. Einzelne Tracks kannst du jederzeit über „Neu analysieren“ aktualisieren.	With “Not now” everything stays as it is – you’ll be asked again at the next start. You can update single tracks at any time via “Re-analyze”.
+Erstmal nicht	Not now
+Neu analysieren	Re-analyze
+Neue Analyse: erstmal nicht	New analysis: not now
+Neue Analyse wird angewendet	Applying new analysis
+neu analysiert	re-analyzed
+(Aktualisierung)	(update)
+Wird analysiert	Analyzing
+Wartet noch (	Still waiting (
+… und	… and
+Analysiere … noch	Analyzing … remaining
+Wellenform nicht berechnet:	Waveform not computed:
+Analyse fehlgeschlagen:	Analysis failed:
+image/jpeg	image/jpeg
+image/png	image/png
+Track war schon in der Bibliothek und wurde hinzugefügt	track was already in the library and has been added
+Tracks waren schon in der Bibliothek und wurden hinzugefügt	tracks were already in the library and have been added
+Keine unterstützten Audiodateien gefunden	No supported audio files found
+Track hinzugefügt	track added
+Tracks hinzugefügt	tracks added
+– noch nicht analysiert	– not analyzed yet
+Titel / Artist	Title / artist
+Key	Key
+Peak	Peak
+Gain	Gain
+Bewertung	Rating
+Alle Tracks	All tracks
+Ohne Playlist	Without playlist
+DJ Sets	DJ sets
+Neue Playlist	New playlist
+Anlegen	Create
+Podcasts	Podcasts
+Folge	Episode
++ Neue Folge hinzufügen	+ Add new episode
+Neue Podcast-Serie	New podcast series
+aus „	from “
+“ – Dateien hierher ziehen oder über „Tracks hinzufügen“ wählen. Intro, Outro und Sprachclips legst du im Mix unter „Podcast“ fest.	” – drag files here or choose them via “Add tracks”. You set intro, outro and voice clips in the mix under “Podcast”.
+– Dateien hierher ziehen oder über „Tracks hinzufügen“ wählen. Mit „Weiter“ wird sie zum Mix	– drag files here or choose them via “Add tracks”. With “Next” it becomes the mix
+Wähle links eine Playlist oder Podcast-Folge – oder lege unter „DJ Sets“ eine neue Playlist bzw. unter „Podcasts“ eine Serie an.	Choose a playlist or podcast episode on the left – or create a new playlist under “DJ sets” or a series under “Podcasts”.
+Lege links unter „Neue Playlist“ eine Playlist für deinen Mix an und zieh deine Dateien hinein.	Create a playlist for your mix on the left under “New playlist” and drag your files in.
+ausgewählt	selected
+Zum Mix	To mix
+Entfernt die Tracks aus dieser Playlist. Liegen sie in keiner anderen Playlist oder Folge, werden sie komplett gelöscht.	Removes the tracks from this playlist. If they aren’t in any other playlist or episode, they are deleted completely.
+Löscht die Tracks komplett aus allen Playlists und Folgen.	Deletes the tracks completely from all playlists and episodes.
+Alle entfernen	Remove all
+Alle löschen	Delete all
+Häkchen setzen, um mehrere Tracks zu verschieben oder zu löschen	Tick to move or delete several tracks
+Alle wählen	Select all
+Artwork	Artwork
+Diese Playlist ist noch leer – zieh Audiodateien hierher.	This playlist is still empty – drag audio files here.
+Noch keine Tracks. Zieh Audiodateien hierher oder wähle sie über „Tracks hinzufügen“.	No tracks yet. Drag audio files here or choose them via “Add tracks”.
+neu	new
+wartet	waiting
+wählen	choose
+art sm	art sm
+Ziehen, um die Reihenfolge zu ändern	Drag to change the order
+Flex-Grid: Tempo ändert sich im Track	Flex grid: the tempo changes within the track
+· Open Key	· Open Key
+fertig	done
+Analyse fertig	Analysis done
+Liegt bereits im Mix dieser Playlist	Already in this playlist’s mix
++ Mix	+ Mix
+Wenige klare Kicks gefunden – bitte genau ansehen:	Few clear kicks found – please take a close look:
+Die Analyse ist sich bei diesem Track nicht sicher – bitte genau ansehen:	The analysis isn’t sure about this track – please take a close look:
+Liegen die roten Linien (Taktanfang) und die weißen Linien genau am Anfang der Kicks?	Are the red lines (bar start) and the white lines exactly at the start of the kicks?
+Geprüft	Checked
+Grid stimmt	Grid is correct
+– nächster Track	– next track
+Vorhören	Preview
+Ab Taktmarker	From bar marker
+Schließen (Esc)	Close (Esc)
+Schließen	Close
+art lg	art lg
+Zoom	Zoom
+Beats	Beats
+Takt	Bar
+Mausrad zoomt, Umschalt + Mausrad blättert. Mit gedrückter Umschalttaste entsteht beim Ziehen ein Grid-Marker (Flex-Grid), Doppelklick entfernt ihn. Tempowechsel und Versatz nach einem Break am besten mit Flex In / Flex Out überbrücken.	Mouse wheel zooms, Shift + mouse wheel scrolls. Holding Shift while dragging creates a grid marker (flex grid), double-click removes it. Tempo changes and offsets after a break are best bridged with Flex In / Flex Out.
+Takt 1	Bar 1
+Klick: Vorhör-Punkt · Linie ziehen: Raster verschieben · Mausrad: Zoom	Click: preview point · drag line: shift grid · mouse wheel: zoom
+Klick: Vorhör-Punkt · Mausrad: Zoom · Beatgrid bearbeiten im Schritt „Beatgrid“	Click: preview point · mouse wheel: zoom · edit the beatgrid in the “Beatgrid” step
+Noch nicht analysiert.	Not analyzed yet.
+LUFS integriert	LUFS integrated
+Peak dBFS	Peak dBFS
+Energie (Schätzung)	Energy (estimate)
+erster Taktmarker	first bar marker
+Key-Sicherheit	Key confidence
+Verschiebt das ganze Raster	Shifts the whole grid
+Vorhörpunkt (Klick in den Zoom) = Beginn des Bereichs, in dem kein Mainpart läuft (z. B. Break vor einem Tempowechsel). Bis hierhin bleibt das Raster unverändert.	Preview point (click in the zoom) = start of the range where no main part is playing (e.g. a break before a tempo change). Up to here the grid stays unchanged.
+Vorhörpunkt genau auf die erste Kick des neuen Abschnitts setzen, dann klicken: Dort liegt der neue Taktmarker, das Tempo ab hier wird gemessen. Zwischen Flex In und Flex Out wird das Raster als weiche Kurve überbrückt.	Set the preview point exactly on the first kick of the new section, then click: the new bar marker is there and the tempo is measured from here on. Between Flex In and Flex Out the grid is bridged as a smooth curve.
+Wenn die „1“ nicht auf dem Taktanfang liegt	If the “1” isn’t on the start of the bar
+10 ms	10 ms
+1 ms	1 ms
+Flex In	Flex In
+Flex Out	Flex Out
+Taktmarker	Bar marker
+1 Beat	1 beat
+Gain dB	Gain dB
+dB · gesamt	dB · total
+nach Analyse	after analysis
+keiner zugeordnet	none assigned
++ Hinzufügen zu …	+ Add to …
+Kommentar	Comment
+Grid aus Analyse	Grid from analysis
+Setzt den Track zurück, als wäre er frisch importiert, und analysiert ihn neu: Raster und Flex-Bereiche, „Grid geprüft“-Häkchen, Abschnitte, Gain, Bewertung und Kommentar. Playlists bleiben.	Resets the track as if it had just been imported and analyzes it again: grid and flex ranges, “Grid checked” tick, sections, gain, rating and comment. Playlists are kept.
+Zurücksetzen	Reset
+Datei im Dateimanager anzeigen	Show file in file manager
+Datei im Explorer anzeigen	Show file in Explorer
+Zum Mix hinzufügen	Add to mix
+Aus Playlist entfernen	Remove from playlist
+Track löschen	Delete track
+Im Ordner	In folder
+Im Explorer	In Explorer
+tbody tr	tbody tr
+rgba(	rgba(
+700 11px Segoe UI, system-ui, sans-serif	700 11px Segoe UI, system-ui, sans-serif
+rgba(255,181,71,.22)	rgba(255,181,71,.22)
+rgba(255,181,71,.25)	rgba(255,181,71,.25)
+rgba(255,255,255,.12)	rgba(255,255,255,.12)
+rgba(255,255,255,.035)	rgba(255,255,255,.035)
+rgba(255,255,255,.25)	rgba(255,255,255,.25)
+rgba(255,255,255,.35)	rgba(255,255,255,.35)
+11px Segoe UI, system-ui, sans-serif	11px Segoe UI, system-ui, sans-serif
+Dateianfang	Start of file
+rgba(255,181,71,.10)	rgba(255,181,71,.10)
+Flex-Übergang	Flex transition
+rgba(255,181,71,.08)	rgba(255,181,71,.08)
+rgba(46,230,214,.55)	rgba(46,230,214,.55)
+rgba(0,0,0,.55)	rgba(0,0,0,.55)
+rgba(255,255,255,.9)	rgba(255,255,255,.9)
+600 12px Segoe UI, system-ui, sans-serif	600 12px Segoe UI, system-ui, sans-serif
+· Flex Out	· Flex Out
+600 11px Segoe UI, system-ui, sans-serif	600 11px Segoe UI, system-ui, sans-serif
+rgba(14,14,14,.85)	rgba(14,14,14,.85)
+Zur Stelle springen	Jump to this point
+Flex	Flex
+(Takt	(bar
+· danach	· then
+Tempo dieses Abschnitts – falls falsch erkannt: klicken und eintragen, die Übergangskurve richtet sich danach	Tempo of this section – if detected wrongly: click and enter it, the transition curve follows
+BPM ✎	BPM ✎
+Diesen Flex-Bereich entfernen	Remove this flex range
+Flex In bei	Flex In at
+– jetzt Flex Out setzen	– now set Flex Out
+Flex-Grid (von Hand)	Flex grid (by hand)
+Alle Flex-Bereiche entfernen und ein festes Raster mit dem Grundtempo verwenden	Remove all flex ranges and use a fixed grid with the base tempo
+Festes Grid	Fixed grid
+zurück auf	back to
+Versatz	Offset
+Flex-Grid erkannt	Flex grid detected
+Flex-Grid (angepasst)	Flex grid (adjusted)
+Raster mit Markern	Grid with markers
+Alle Marker entfernen und ein festes Raster mit dem Grundtempo verwenden	Remove all markers and use a fixed grid with the base tempo
+Erst im Zoom auf die Stelle klicken, ab der überbrückt werden soll	First click in the zoom on the point from which to bridge
+Erst im Zoom genau auf die erste Kick des neuen Abschnitts klicken	First click in the zoom exactly on the first kick of the new section
+Hier liegt schon ein Flex-Bereich	There’s already a flex range here
+Flex In gesetzt – jetzt auf die erste Kick danach klicken und Flex Out drücken	Flex In set – now click on the first kick after it and press Flex Out
+Zuerst Flex In setzen	Set Flex In first
+Flex Out muss hinter Flex In liegen	Flex Out has to come after Flex In
+Dazwischen liegt schon ein Flex-Bereich	There’s already a flex range in between
+Korrektur	Correction
+: Flex-Bereich bis	: flex range until
+, danach	, then
+Auf Flex von Hand umgestellt –	Switched to flex by hand –
+Flex gesetzt: ab Takt	Flex set: from bar
+BPM (Analyse	BPM (analysis
+), Raster	), grid
+ms gegenüber Analyse	ms compared to analysis
+Lautstärke	Volume
+Bass	Bass
+Tiefen	Lows
+Mitten	Mids
+Höhen	Highs
+Filter	Filter
+Keine	None
+Crossfade	Crossfade
+Einblenden	Fade in
+Ausblenden	Fade out
+Swap	Swap
+Position	Position
+Swap-Fade	Swap fade
+Manuell	Manual
+Bass-Swap	Bass swap
+Höhen zuerst	Highs first
+Bass zuerst	Bass first
+Filter-Fade	Filter fade
+Echo-Out	Echo out
+Quick Cut	Quick cut
+Climax zu Intro	Climax to intro
+Hardstyle	Hardstyle
+Climax zu Intro (Short)	Climax to intro (short)
+Midintro zu Intro	Midintro to intro
+Position liegt im vorherigen Übergang – Übergänge überlappen.	Position lies in the previous transition – transitions overlap.
+Track A ist zu Ende, bevor der Übergang fertig ist.	Track A ends before the transition is finished.
+Lowpass	Lowpass
+Highpass	Highpass
+Kill	Kill
+– Keylock nutzt das ältere Verfahren	– keylock uses the older method
+Track konnte nicht geladen werden	Track could not be loaded
+Automation übersprungen:	Automation skipped:
+7evenAudio nicht verfügbar, normale Wiedergabe:	7evenAudio not available, normal playback:
+Audio-Thread nicht verfügbar – es wird normal abgespielt	Audio thread not available – playing normally
+Mix ist leer oder noch nicht analysiert	Mix is empty or not analyzed yet
+Audio wird von diesem Browser blockiert	Audio is blocked by this browser
+Bereite vor …	Preparing …
+Pause	Pause
+Track konnte nicht geladen werden:	Track could not be loaded:
+Sprachdatei fehlt	Voice file missing
+Bereich	Range
+Bereich rendern	Render range
+Nur analysierte Tracks können in den Mix	Only analyzed tracks can go into the mix
+im Mix „	in mix “
+zum Mix hinzufügen	– add to mix
+Wähle, wohin die Tracks sollen.	Choose where the tracks should go.
+Gehört der Mix zu einer Playlist, kommt der Track dort ebenfalls hinein.	If the mix belongs to a playlist, the track goes in there too.
+Hinzufügen	Add
+input[value="new"]	input[value="new"]
+input[name="tgMix"]:checked	input[name="tgMix"]:checked
+Bereits im Mix „	Already in mix “
+Nur neue hinzufügen (	Add only new ones (
+Doppelt hinzufügen	Add twice
+Track(s) zu „	track(s) added to “
+“ hinzugefügt	”
+keine Kurven	no curves
+Eigene	Custom
+Tracks ·	tracks ·
+mit Podcast	with podcast
+Einige Tracks sind noch nicht analysiert	Some tracks are not analyzed yet
+Vol	Vol
+Tempo an der Abspielposition	Tempo at the play position
+Keylock an	Keylock on
+Keylock aus	Keylock off
+Deck	Deck
+Ende	End
+Nach	After
+Sobald zwei Tracks im Mix sind, gestaltest du hier jeden Übergang.	As soon as two tracks are in the mix, you shape every transition here.
+Übergang kopieren und auf einen anderen legen	Copy transition and apply it to another one
+Kopieren	Copy
+Einfügen	Paste
+mit Länge &amp; Position	with length &amp; position
+Übergang vorhören	Preview transition
+Ablauf	Flow
+Preset	Preset
+Eigene Kurven	Custom curves
+Start in Track A	Start in track A
+(automatisch)	(automatic)
+1 Takt früher	1 bar earlier
+1 Takt später	1 bar later
+Zurück zur automatischen Position	Back to the automatic position
+Tempo-Wechsel	Tempo change
+Vor dem Übergang	Before the transition
+Im Übergang	In the transition
+Nach dem Übergang	After the transition
+Feinabstimmung	Fine-tuning
+Beat-genau, Phase, Tempo-Range, Echo	Beat-accurate, phase, tempo range, echo
+Start A	Start A
+Beat	Beat
+Einstieg B	Entry B
+Phase B	Phase B
+Grid B	Grid B
+−5 ms	−5 ms
++5 ms	+5 ms
+Tempo-Range	Tempo Range
+Echo ab	Echo from
+Feedback	Feedback
+Genre	Genre
+Genre, unter dem das Preset in „Eigene“ einsortiert wird	Genre under which the preset is filed in “Custom”
+Auf alle Übergänge	To all transitions
+Als Preset	As preset
+Sichern	Save
+Kurven je Spur	Curves per track
+auf der Wellenform	on the waveform
+Auf der Wellenform: Punkte ziehen (rastet auf Beats, Umschalt = frei), Doppelklick setzt einen Punkt, Doppelklick auf einen Punkt löscht ihn, die Raute biegt die Kurve. Den lila Reiter ziehen verschiebt den Übergang in Track A, die Welle von Track B waagrecht ziehen verschiebt dessen Einstieg (taktweise, Umschalt = beatweise), seine rechte Kante ändert die Länge. Oben im Lineal ziehen verschiebt die Abspielposition.	On the waveform: drag points (snaps to beats, Shift = free), double-click sets a point, double-click on a point deletes it, the diamond bends the curve. Dragging the purple tab moves the transition in track A, dragging track B’s waveform sideways moves its entry (by bars, Shift = by beats), its right edge changes the length. Dragging in the ruler at the top moves the play position.
+Punkte ziehen · Doppelklick setzt oder löscht einen Punkt · Raute biegt · Welle von Track B ziehen verschiebt seinen Einstieg · im Zeitlineal ziehen wählt einen Bereich zum Rendern	Drag points · double-click sets or deletes a point · diamond bends · dragging track B’s waveform moves its entry · dragging in the timeline ruler selects a range to render
+Noch leer. Füge Tracks aus der Bibliothek hinzu.	Still empty. Add tracks from the library.
+Übergang danach	Transition after
+Match	Match
+Faktor	Factor
+Pitch	Pitch
+(fehlt)	(missing)
+Tempo-Faktor	Tempo factor
+Abweichung vom Originaltempo im Mix	Deviation from the original tempo in the mix
+14px Segoe UI, system-ui, sans-serif	14px Segoe UI, system-ui, sans-serif
+Einige Tracks sind noch nicht analysiert.	Some tracks are not analyzed yet.
+Füge Tracks hinzu, um den Mix zu bauen.	Add tracks to build the mix.
+Intro ·	Intro ·
+Outro ·	Outro ·
+Render-Bereich	Render range
+Beats vor Takt 1	beats before bar 1
+Einstieg Track B:	Entry track B:
+Biegung	Bend
+· Takt	· bar
+vendor/lame.min.js	vendor/lame.min.js
+MP3-Encoder konnte nicht geladen werden – WAV geht immer	MP3 encoder could not be loaded – WAV always works
+7evenMIX -	7evenMIX -
+- Ausschnitt	- Excerpt
+Lade MP3-Encoder …	Loading MP3 encoder …
+Rendere	Rendering
+Bereite „	Preparing “
+“ vor …	” …
+audio/mpeg	audio/mpeg
+application/zip	application/zip
+Speichern fehlgeschlagen	Saving failed
+Download wird hier nicht unterstützt	Download is not supported here
+Kapitel für die Videobeschreibung	Chapters for the video description
+YouTube zeigt Kapitel erst ab drei Einträgen an.	YouTube only shows chapters with three or more entries.
+Die Tracklist ist sehr lang. Die YouTube-Beschreibung erlaubt höchstens 5.000 Zeichen.	The tracklist is very long. The YouTube description allows at most 5,000 characters.
+Tracklist für die Beschreibung	Tracklist for the description
+Tracklist:\n	Tracklist:\n
+Die Tracklist ist sehr lang. Die SoundCloud-Beschreibung erlaubt höchstens 4.000 Zeichen.	The tracklist is very long. The SoundCloud description allows at most 4,000 characters.
+Mixcloud	Mixcloud
+Zum Einfügen unter „Tracklist & Timestamp“	For pasting under “Tracklist & Timestamp”
+Unbekannt	Unknown
+Cue-Datei	Cue file
+Für Player, Mixcloud-Import und CD	For players, Mixcloud import and CD
+PERFORMER "7evenMIX"\nTITLE "	PERFORMER "7evenMIX"\nTITLE "
+"\nFILE "	"\nFILE "
+AUDIO\n    TITLE "	AUDIO\n    TITLE "
+"\n	"\n
+PERFORMER "	PERFORMER "
+INDEX 01	INDEX 01
+Allgemein	General
+Mit BPM und Tonart, zum Archivieren	With BPM and key, for archiving
+(Ausschnitt)	(excerpt)
+\n\n	\n\n
+BPM,	BPM,
+\n\nErstellt mit 7evenMIX\n	\n\nCreated with 7evenMIX\n
+Mix und Tracklist exportieren	Export mix and tracklist
+Nur Tracklist exportieren	Export tracklist only
+Nichts ausgewählt	Nothing selected
+Es ist ein Bereich gewählt: Mix und Zeitmarken beziehen sich nur auf diesen Ausschnitt.	A range is selected: mix and timestamps only refer to this excerpt.
+Speicherort	Save location
+Ordner wählen	Choose folder
+· Master	· Master
+Tracklist exportieren	Export tracklist
+Zeitmarken passend für die Plattform, auf die du den Mix hochlädst	Timestamps matching the platform you upload the mix to
+Mix ist leer	Mix is empty
+- Tracklist	- Tracklist
+Keine analysierten Tracks. Lade zuerst Tracks in die Bibliothek.	No analyzed tracks. Load tracks into the library first.
+Tracks zum Mix hinzufügen	Add tracks to mix
+Suchen	Search
+am Ende	at the end
+am Anfang	at the start
+Wenige klare Kicks – bitte ansehen	Few clear kicks – please take a look
+Die Analyse ist sich unsicher – bitte ansehen	The analysis is unsure – please take a look
+Raster sitzt laut Analyse sicher	According to the analysis the grid is reliable
+Noch nicht geprüft	Not checked yet
+Noch keine analysierten Tracks. Füge in Schritt 1 Tracks hinzu.	No analyzed tracks yet. Add tracks in step 1.
+geprüft	checked
+bitte ansehen	please take a look
+Sichere übernehmen (	Accept confident ones (
+als geprüft übernommen	accepted as checked
+Gespeichert – weiter mit „	Saved – continue with “
+Alle Beatgrids geprüft – weiter mit der Reihenfolge	All beatgrids checked – continue with the order
+Der Mix ist noch leer. Füge in Schritt 1 Tracks hinzu oder nutze „Tracks hinzufügen“.	The mix is still empty. Add tracks in step 1 or use “Add tracks”.
+Grid	Grid
+var(--mute)	var(--mute)
+Die Analyse ist sich beim Raster unsicher	The analysis is unsure about the grid
+Grid prüfen	Check grid
+Aus dem Mix entfernen	Remove from mix
+Δ BPM	Δ BPM
+aus der Playlist „	from the playlist “
+· Tempo	· Tempo
+× fällt das Tempo	× the tempo drops
+· alle Übergänge harmonisch oder mit Spannung	· all transitions harmonic or with tension
+Update fehlgeschlagen	Update failed
+Beta-Update verfügbar: 7evenMIX	Beta update available: 7evenMIX
+Update verfügbar: 7evenMIX	Update available: 7evenMIX
+Installiert ist	Installed is
+. Deine Bibliothek, Mixe und Presets bleiben erhalten.	. Your library, mixes and presets are kept.
+(Beta)	(Beta)
+Erneut versuchen	Try again
+Jetzt Update laden	Download update now
+Release Notes	Release Notes
+Lädt herunter …	Downloading …
+Neue Version gespeichert – sie startet gleich.	New version saved – it starts in a moment.
+Wird installiert – 7evenMIX startet gleich neu.	Installing – 7evenMIX restarts in a moment.
+Versionshinweise	Release notes
+Lade Versionshinweise …	Loading release notes …
+Auf GitHub ansehen	View on GitHub
+installiert	installed
+Versionshinweise konnten nicht geladen werden. Bist du online?	Release notes could not be loaded. Are you online?
+Suche nach Updates …	Checking for updates …
+7evenMIX ist aktuell (	7evenMIX is up to date (
+Update-Suche fehlgeschlagen:	Update check failed:
+1  Tracks	1  Tracks
+2  Beatgrid	2  Beatgrid
+3  Reihenfolge	3  Order
+4  Mix	4  Mix
+SCHRITT 4	STEP 4
+Sommer-Set 2026  ▾	Summer Set 2026  ▾
+folgt den Tracks  ▾	follows the tracks  ▾
+← Reihenfolge	← Order
+Automix ▾	Automix ▾
+6 Tracks · 18:04	6 tracks · 18:04
+Übergang 1 / 5	Transition 1 / 5
+150.0 → 152.0 BPM	150.0 → 152.0 BPM
+Bass-Swap  ▾	Bass swap  ▾
+4 Takte  ▾	4 bars  ▾
+‹   Takt 29   ›	‹   Bar 29   ›
+Einstieg Track B	Entry track B
+‹   Takt 1   ›	‹   Bar 1   ›
+Im Übergang  ▾	In the transition  ▾
+MP3 320 kbit/s  ▾	MP3 320 kbps  ▾
+Tracklist (.txt)	Tracklist (.txt)
+1   Bass-Swap · 4 T	1   Bass swap · 4 b
+Ein neuer Track aus der Playlist steht jetzt am Ende des Mixes	A new track from the playlist is now at the end of the mix
+neue Tracks aus der Playlist stehen jetzt am Ende des Mixes	new tracks from the playlist are now at the end of the mix
+gerade eben	just now
+gestern	yesterday
+Tagen	days ago
+Noch keine Mixe – leg oben deinen ersten an.	No mixes yet – create your first one above.
+Noch keine Podcast-Folgen.	No podcast episodes yet.
+Files	Files
+Gilt für neue Analysen – „Ordner analysieren“ wendet ihn auf vorhandene Tracks an	Applies to new analyses – “Analyze folder” applies it to existing tracks
+Keine Tracks in dieser Playlist	No tracks in this playlist
+Wirklich	Really
+entfernen?	remove?
+löschen?	delete?
+davon lagen nirgends sonst und wurden komplett gelöscht	of them weren’t anywhere else and were deleted completely
+Track gelöscht	track deleted
+Tracks gelöscht	tracks deleted
+“ gelöscht	” deleted
+Serie „	Series “
+“ angelegt	” created
+Neue Folge in „	New episode in “
+Intro und Outro werden aus „	Intro and outro are taken from “
+“ übernommen – du kannst sie im Mix unter „Podcast“ jederzeit ändern.	” – you can change them at any time in the mix under “Podcast”.
+Einstellungen aus „	Take over settings from “
+“ übernehmen?	”?
+Übergangs-Vorlage, Tempo-Modus, Keylock und Lautstärke der Musik unter Sprache.	Transition template, tempo mode, keylock and music volume under voice.
+Nein, Standard	No, default
+Ja, übernehmen	Yes, take over
+Folge anlegen	Create episode
+“ angelegt – jetzt Tracks hinzufügen	” created – now add tracks
+text/x-track	text/x-track
+zu „	to “
+Wiedergabe blockiert	Playback blocked
+Flex-Bereich entfernt	Flex range removed
+Wirklich alles zurücksetzen?	Really reset everything?
+Zurückgesetzt	Reset done
+: zurückgesetzt und neu analysiert	: reset and re-analyzed
+Track zurückgesetzt – wird neu analysiert	Track reset – being re-analyzed
+Datei nicht gefunden – wurde sie verschoben oder umbenannt?	File not found – was it moved or renamed?
+Mix „	Mix “
+“ angelegt – jetzt Tracks in die Playlist ziehen	” created – now drag tracks into the playlist
+Die Playlist ist noch leer – zieh zuerst Dateien hinein	The playlist is still empty – drag files into it first
+Wähle eine Playlist oder markiere Tracks per Häkchen	Choose a playlist or tick tracks
+Nach Tempo sortiert	Sorted by tempo
+Harmonisch nach Tonart sortiert	Sorted harmonically by key
+Automatisch angeordnet: Tempo, Tonart und Energie	Sorted automatically: tempo, key and energy
+-Datei wählen …	 file …
+· Sprache bis	· voice until
+Musik setzt ein	Music comes in
+vor Sprachende	before end of voice
+Aufbau danach	Build-up after
+4 Takte früher	4 bars earlier
+Outro beginnt	Outro starts
+4 Takte später	4 bars later
+Ende letzter Climax	End of last climax
+vor dem Outro	before the outro
+Anhören	Listen
+Ersetzen …	Replace …
+1 s früher	1 s earlier
+1 s später	1 s later
+An Abspielposition	At play position
+Sprache oder Jingle vor dem ersten Track. Die Musik kommt leise und gedämpft darunter hervor und baut sich nach der Sprache vollständig auf.	Voice or jingle before the first track. The music comes in quietly and muffled underneath and builds up fully after the voice.
+Outro	Outro
+Sprache oder Jingle zum Schluss. Der letzte Track blendet sanft darunter aus.	Voice or jingle at the end. The last track fades out gently underneath.
+Sprachspur	Voice track
+Moderation zwischen den Tracks – die Musik wird darunter automatisch leiser	Talk between the tracks – the music automatically gets quieter underneath
+Sprachclip hinzufügen …	Add voice clip …
+wird an der aktuellen Abspielposition eingefügt (	is inserted at the current play position (
+Musik unter Sprache	Music under voice
+Unter Intro/Outro	Under intro/outro
+Noch keine Sprachclips.	No voice clips yet.
+Lade „	Loading “
+Datei konnte nicht gelesen werden	File could not be read
+Sprachclip eingefügt	Voice clip inserted
+Sicher?	Sure?
+Keylock an – die Tonhöhe bleibt erhalten	Keylock on – the pitch is kept
+Keylock aus – die Tonhöhe folgt dem Tempo	Keylock off – the pitch follows the tempo
+Hardstyle & Hardcore	Hardstyle & Hardcore
+Anderes EDM	Other EDM
+Hardcore / Uptempo	Hardcore / Uptempo
+Preset löschen?	Delete preset?
+“ wird endgültig gelöscht. Übergänge, die es nutzen, behalten ihre Kurven.	” will be deleted permanently. Transitions that use it keep their curves.
+“ löschen?	” – delete?
+Preset exportieren	Export preset
+Vorgefertigt	Ready-made
+Folgt in Kürze	Coming soon
+In diesem Genre hast du noch keine Presets.	You don’t have any presets in this genre yet.
+Noch keine eigenen Presets.	No custom presets yet.
+Stell einen Übergang ein und sichere ihn unter „Feinabstimmung → Als Preset“.	Set up a transition and save it under “Fine-tuning → As preset”.
+Alle Übergänge:	All transitions:
+[data-tab="pod"]	[data-tab="pod"]
+select,input	select,input
+button,input,h4	button,input,h4
+Übergang kopiert	Transition copied
+Übergang eingefügt	Transition pasted
+Kurven und Länge auf alle Übergänge übertragen	Curves and length applied to all transitions
+Bitte einen Namen eingeben	Please enter a name
+“ gesichert	” saved
+[data-tab="trans"]	[data-tab="trans"]
+Nach Updates suchen	Check for updates
+WAV 16 Bit (ZIP)	WAV 16 bit (ZIP)
+Signalsmith nicht verfügbar	Signalsmith not available
+gerendert.	and rendered.
+heruntergeladen	downloaded
+analysiert	analyzed
+von	of
+zuletzt	last
+importiert	imported
+weitere	more
+runden	round
+mit	at
+nichts	nothing
+entfernt	removed
+gesetzt	set
+nach {0}. {1}	after {0}. {1}
+vor {0} Min.	{0} min ago
+vor {0} Std.	{0} h ago
+vor {0} Tagen	{0} days ago
+{0} Probleme gefunden	{0} problems found
+1 Problem gefunden	1 problem found
+{0} Hinweise – sonst alles in Ordnung	{0} notes – otherwise all fine
+1 Hinweis – sonst alles in Ordnung	1 note – otherwise all fine
+{0} Tonart-Clashes	{0} key clashes
+1 Tonart-Clash	1 key clash
+Dieser Track liegt schon im Mix. Soll er doppelt hinzugefügt werden?	This track is already in the mix. Should it be added twice?
+Diese {0} Tracks liegen schon im Mix. Sollen sie doppelt hinzugefügt werden?	These {0} tracks are already in the mix. Should they be added twice?
+de-DE	en-GB
+1 Afterglow	1 Afterglow
+2 Iron Tide	2 Iron Tide
+3 Glass Cathedral	3 Glass Cathedral
+4 Night Signal	4 Night Signal
+5 Paper Suns	5 Paper Suns
+6 Last Light	6 Last Light
+Sun Rising	Sun Rising
+Night Drive	Night Drive
+1  Sun Rising – Track A	1  Sun Rising – Track A
+2  Night Drive – Track B	2  Night Drive – Track B
+Sprache · Language	Sprache · Language
+Deutsch	Deutsch
+English	English
+Wähle die Sprache für 7evenMIX.	Wähle die Sprache für 7evenMIX.
+Choose the language for 7evenMIX.	Choose the language for 7evenMIX.
+Deutsche Oberfläche	Deutsche Oberfläche
+English interface	English interface
+Später änderbar unter Einstellungen → Allgemeines.	Später änderbar unter Einstellungen → Allgemeines.
+You can change it later under Settings → General.	You can change it later under Settings → General.
+Weiter · Continue	Weiter · Continue
+My mix	My mix
+Sprache:	Language:
+Name, z. B. Sommer-Set 2026	Name, e.g. Summer Set 2026
+Nicht angemeldet.	Not signed in.
+.d7login input	.d7login input
+150.00 BPM	150.00 BPM
+.btn,select	.btn,select
+.nav a	.nav a
+.tabs button	.tabs button
+BPM-Bereich	BPM range
+Anordnen:	Sort:
+Abgleich:	Sync:
+Fehler:	Error:
+Audio:	Audio:
+Sync-Fehler:	Sync error:
+Zuletzt:	Last:
+Diagnosetest:	Diagnostics test:
+Erstellt:	Created:
+Ergebnis:	Result:
+Key-Nr.	Key no.
+2-Faktor-Code	2-factor code
+7evenMIX-Diagnose-	7evenMIX-Diagnostics-
+Audio-Engine:	Audio engine:
+Freigeschaltet:	Unlocked:
+Variante:	Variant:
+Soundkarten:	Sound cards:
+Soundserver:	Sound server:
+7evenMIX-Fehlerbericht-	7evenMIX-Error-report-
+Presets:	Presets:
+Gespeichert:	Saved:
+Fertig:	Done:
+Raster:	Grid:
+PipeWire	PipeWire
+YouTube	YouTube
+SoundCloud	SoundCloud
+MHz	MHz
+dBFS	dBFS
+WAVEfmt	WAVEfmt
+Signalsmith:	Signalsmith:
+{0} T	{0} b
+Folge {0}	Episode {0}

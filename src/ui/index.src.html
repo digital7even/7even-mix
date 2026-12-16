@@ -78,6 +78,7 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .feat .keys{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.kcard{border:1px solid var(--line);border-radius:10px;background:var(--p2);padding:10px 12px}.kcard.bad{border-color:rgba(255,90,95,.45)}.kcard.bad .kt span{color:var(--bad)}.kh{display:flex;gap:10px;align-items:center}.kt{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13.5px}.kt span{color:var(--mute)}.kf{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{padding:2px 10px;border-radius:999px;background:rgba(155,92,255,.16);color:#d6bfff;font-size:12.5px;font-weight:600}
 .xbadge{display:inline-block;vertical-align:2px;margin-left:6px;padding:1px 7px;border-radius:6px;font:700 11px var(--body,inherit);letter-spacing:.03em;color:#111;background:#ffb547}
 .xwarn{margin:8px 0 0;padding:8px 10px;border:1px solid rgba(255,181,71,.5);background:rgba(255,181,71,.08);border-radius:8px;color:#ffd59a;font-size:13px}
+.langpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lp{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border-radius:var(--r);border:1px solid var(--line);background:var(--p2);color:var(--ink);cursor:pointer;font:inherit;text-align:left}.lp b{font-size:17px;font-weight:600}.lp span{font-size:12.5px;color:var(--mute)}.lp:hover{border-color:#555}.lp.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:rgba(155,44,255,.10)}
 .xrst{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.xrst[hidden]{display:none}.xrst span{flex:1;font-size:13px}
 .frow{margin:8px 0}.frow .hint{margin:2px 0 0 52px}.seg{display:inline-flex;background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;margin:2px 0 10px}.seg label{cursor:pointer}.seg input{position:absolute;opacity:0;pointer-events:none}.seg span{display:block;padding:6px 14px;border-radius:7px;font-weight:600;font-size:13.5px;color:var(--mute)}.seg input:checked+span{background:var(--p3);color:#fff}.seg input:focus-visible+span{outline:2px solid var(--acc)}
 .d7grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}.d7grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.d7grid input{min-height:34px}
@@ -350,6 +351,7 @@ body.sheetOpen #insp .iacts{margin-top:4px!important;padding-top:6px}.iacts.itop
 <main id="v-mix" hidden>
 <style>
 .mx{padding:12px max(1.6vw,12px) 40px;max-width:none}
+.mx:has(#pList:not([hidden])){padding-bottom:16px}
 .mbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .mbar h2{font-size:24px;margin-right:6px}
 .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:5px 8px}
@@ -488,7 +490,16 @@ table.pl{width:100%;border-collapse:collapse;font-size:14px}
 <script>
 {
 const $ = s => document.querySelector(s);
+const fmtS = (s, ...a) => s.replace(/\{(\d)\}/g, (_, i) => a[i]); // Satz mit Platzhaltern {0}, {1} …
 const NATIVE = window.native || null; // Desktop-Brücke (Windows/Linux)
+// Sprache: Diese Datei ist die deutsche Oberfläche, beim Bauen entsteht daraus index.en.html (UI_LANG = 'en').
+const UI_LANG = 'de';
+const LANG_KEY = '7evenmix-lang';
+const langFileOf = v => (v === 'en' ? 'index.en.html' : 'index.html');
+async function langGet() { if (NATIVE && NATIVE.lang) { try { return await NATIVE.lang.get(); } catch { return null; } } try { return localStorage.getItem(LANG_KEY); } catch { return null; } }
+async function langSet(v) { if (NATIVE && NATIVE.lang) return NATIVE.lang.set(v); try { localStorage.setItem(LANG_KEY, v); } catch { } }
+// Im Browser die gespeicherte Sprache sofort laden (in der App wählt der Hauptprozess die Datei)
+if (!NATIVE) { try { const v = localStorage.getItem(LANG_KEY); if (v && v !== UI_LANG) location.replace(langFileOf(v) + location.hash); } catch { } }
 /* ---------- Schritt-Protokoll für den Fehlerbericht ----------
    Merkt sich die letzten Aktionen, Meldungen und Fehler (auch über einen Neustart hinweg, damit Abstürze nachvollziehbar bleiben). */
 const SLOG = (() => { try { return JSON.parse(localStorage.getItem('7m-log') || '[]'); } catch { return []; } })();
@@ -997,7 +1008,10 @@ async function showSettings() {
   const pages = [['gen', 'Allgemeines'], ['snd', 'Sound & Wiedergabe'], ['pre', 'Eigene Presets'], ...(featOn('sync') ? [['sync', 'Cloud Backup']] : []), ['sys', 'System & Diagnose']];
   if (!pages.some(p => p[0] === SPG)) SPG = 'gen';
   host.innerHTML = `<div class="dlg"><div class="sset"><h3 style="font-weight:500;font-size:20px;margin-bottom:10px">Einstellungen</h3><div class="sgrid"><nav class="snav" role="tablist" aria-label="Bereiche">${pages.map(([k, n]) => `<button type="button" role="tab" data-spg="${k}" class="${k === SPG ? 'on' : ''}" aria-selected="${k === SPG}">${esc(n)}</button>`).join('')}</nav><div class="list spane" style="margin:0">
-    <section data-pg="gen"><h4>Analyse</h4>
+    <section data-pg="gen"><h4>Sprache · Language</h4>
+      <div class="row"><select id="sLang" aria-label="Sprache · Language" style="max-width:220px"><option value="de" ${UI_LANG === 'de' ? 'selected' : ''}>Deutsch</option><option value="en" ${UI_LANG === 'en' ? 'selected' : ''}>English</option></select></div>
+      <div class="xrst" id="sLangAsk" hidden><span>7evenMIX muss dafür neu starten.</span><button class="btn sm" id="sLangNo">Abbrechen</button><button class="btn pri sm" id="sLangGo">Jetzt neu starten</button></div>
+      <h4>Analyse</h4>
       <div class="row"><label class="sw"><input type="checkbox" id="sAuto" ${setv('autoAna') ? 'checked' : ''}>Neue Tracks automatisch analysieren</label></div>
       <p class="hint" style="margin:0 0 4px">Ausgeschaltet werden neue Tracks nur hinzugefügt. Die Analyse startest du dann selbst über „Playlist analysieren“ oder in den Track-Details.</p>
     </section>
@@ -1080,7 +1094,7 @@ async function showSettings() {
       if (DG.run) { out.innerHTML = `<div class="dg-prog"><div class="bar"><i style="width:${Math.round(DG.pct * 100)}%"></i></div><span>${esc(DG.step)}</span></div>`; return; }
       if (!DG.res) { out.innerHTML = ''; return; }
       const it = DG.res.items, f = it.filter(i => i.st === 'fail').length, w = it.filter(i => i.st === 'warn').length; let g = '';
-      out.innerHTML = `<div class="dg-sum ${f ? 'fail' : w ? 'warn' : 'ok'}">${f ? `${f} Problem${f > 1 ? 'e' : ''} gefunden` : w ? `${w} Hinweis${w > 1 ? 'e' : ''} – sonst alles in Ordnung` : 'Alles in Ordnung'}<span>${DG.res.at.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · ${DG.res.dur.toFixed(0)} s</span></div>
+      out.innerHTML = `<div class="dg-sum ${f ? 'fail' : w ? 'warn' : 'ok'}">${f ? (f > 1 ? fmtS('{0} Probleme gefunden', f) : '1 Problem gefunden') : w ? (w > 1 ? fmtS('{0} Hinweise – sonst alles in Ordnung', w) : '1 Hinweis – sonst alles in Ordnung') : 'Alles in Ordnung'}<span>${DG.res.at.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · ${DG.res.dur.toFixed(0)} s</span></div>
         <div class="dg-list">${it.map(i => { const h = i.g !== g ? `<div class="dg-g">${esc(i.g)}</div>` : ''; g = i.g; return h + `<div class="dg-i ${i.st}"><span class="dg-b">${i.st === 'ok' ? '✓' : i.st === 'warn' ? '!' : i.st === 'fail' ? '✕' : 'i'}</span><div><b>${esc(i.n)}</b><span>${esc(i.v)}</span>${i.h ? `<em>${esc(i.h)}</em>` : ''}</div></div>`; }).join('')}</div>`; };
     paint();
     go.onclick = async () => { if (DG.run) return; DG.run = true; go.disabled = true; ex.disabled = true; go.textContent = 'Läuft …'; paint();
@@ -1096,6 +1110,10 @@ async function showSettings() {
   { const ta = host.querySelector('#sRepTxt'); ta.value = S.repDraft || ''; ta.oninput = () => { S.repDraft = ta.value; }; }
   host.querySelector('#sDev').onchange = e => { S.set.outDev = e.target.value; applyAudioOut(); saveMixes(); toast('Ausgabegerät gespeichert'); };
   host.querySelector('#sHint').onchange = e => { S.set.latHint = e.target.value; stop(); if (PB.ctx) { try { PB.ctx.close(); } catch { } PB.ctx = null; } if (PB.wl && !PB.wl.err) PB.wl = null; saveMixes(); };
+  { const sel = host.querySelector('#sLang'), ask = host.querySelector('#sLangAsk');
+    sel.onchange = () => { ask.hidden = sel.value === UI_LANG; };
+    host.querySelector('#sLangNo').onclick = () => { sel.value = UI_LANG; ask.hidden = true; };
+    host.querySelector('#sLangGo').onclick = async () => { slog('Einstellung', 'Sprache: ' + sel.value); await langSet(sel.value); langRestart(sel.value); }; }
   { const cb = host.querySelector('#sEng'), ask = host.querySelector('#sEngAsk');
     cb.onchange = () => { ask.hidden = (cb.checked ? 'wl' : 'nodes') === ENGINE; };
     host.querySelector('#sEngNo').onclick = () => { cb.checked = ENGINE === 'wl'; ask.hidden = true; };
@@ -1545,7 +1563,7 @@ function renderTable() {
   }
   const plM = isPl(S.folder) ? S.mixes.find(m => m.pl === S.folder) : null, inM = new Set(plM ? plM.items.map(it => it.tid) : []);
   $('#tb').innerHTML = rows.map(t => {
-    const st = t.status === 'läuft' ? Math.round((S.prog[t.id] || 0) * 100) + ' %' : t.status;
+    const st = t.status === 'läuft' ? Math.round((S.prog[t.id] || 0) * 100) + ' %' : ({ neu: 'neu', wartet: 'wartet', Fehler: 'Fehler' }[t.status] || t.status);
     return `<tr data-t="${t.id}" draggable="true" class="${S.sel === t.id ? 'sel' : ''}">
     <td><input type="checkbox" data-pick="${t.id}" ${S.picks.has(t.id) ? 'checked' : ''} aria-label="wählen"></td>
     <td class="artc">${artImg(t, 'art sm')}</td>
@@ -2492,7 +2510,7 @@ function chooseMix(ids) {
     if (!dup.length) { close(); putInMix(m, ok); return; }
     const box = host.querySelector('.dlg > div');
     box.innerHTML = `<h3 style="font-weight:500;font-size:19px">Bereits im Mix „${esc(m.name)}“</h3>
-      <p style="margin:10px 0 6px">${dup.length === 1 ? 'Dieser Track liegt' : `Diese ${dup.length} Tracks liegen`} schon im Mix. Soll${dup.length === 1 ? ' er' : 'en sie'} doppelt hinzugefügt werden?</p>
+      <p style="margin:10px 0 6px">${dup.length === 1 ? 'Dieser Track liegt schon im Mix. Soll er doppelt hinzugefügt werden?' : fmtS('Diese {0} Tracks liegen schon im Mix. Sollen sie doppelt hinzugefügt werden?', dup.length)}</p>
       <ul class="sm" style="margin:0 0 14px;padding-left:18px;color:#cfcfcf;line-height:1.6;max-height:30vh;overflow:auto">${dup.map(t => `<li>${esc(t.title)}${t.artist ? ' <span class="mute">– ' + esc(t.artist) + '</span>' : ''}</li>`).join('')}</ul>
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="dpNo">Abbrechen</button>${fresh.length ? `<button class="btn" id="dpNew">Nur neue hinzufügen (${fresh.length})</button>` : ''}<button class="btn pri" id="dpYes">Doppelt hinzufügen</button></div>`;
     box.querySelector('#dpNo').onclick = close;
@@ -2682,12 +2700,17 @@ function renderList(m, L) {
   putAdd();
   fitList(); const sc = el.querySelector('.scroll'); if (sc) sc.scrollTop = LIST_TOP;
 }
-// höchstens 7 Einträge sichtbar, der Rest per Scrollen (nur messbar, wenn der Reiter sichtbar ist)
+// Die Liste füllt das Fenster bis kurz vor den unteren Rand, der Rest per Scrollen. Die Seite selbst scrollt nicht.
 let LIST_TOP = 0;
+const LIST_GAP = 16; // Abstand vom Abschnittsrand zum Fensterrand
 function fitList() {
-  const sc = $('#pList .scroll'); if (!sc || $('#pList').hidden) return; const rs = sc.querySelectorAll('tbody tr[data-pi]'), hd = sc.querySelector('thead');
-  if (rs.length <= 7) { sc.style.maxHeight = ''; return; }
-  const h = hd.getBoundingClientRect().height + [...rs].slice(0, 7).reduce((a, r) => a + r.getBoundingClientRect().height, 0); if (h > 0) sc.style.maxHeight = Math.ceil(h) + 'px';
+  const sc = $('#pList .scroll'); if (!sc || $('#pList').hidden) return; const rs = [...sc.querySelectorAll('tbody tr[data-pi]')], hd = sc.querySelector('thead');
+  if (!rs.length) { sc.style.maxHeight = ''; return; }
+  sc.style.maxHeight = '0px';
+  const sr = sc.getBoundingClientRect(), below = $('#pList').getBoundingClientRect().bottom - sr.bottom; // Rahmen und Innenabstand des Abschnitts
+  const avail = innerHeight - sr.top - below - LIST_GAP;
+  const hh = hd.getBoundingClientRect().height, full = hh + rs.reduce((a, r) => a + r.getBoundingClientRect().height, 0), min = hh + rs[0].getBoundingClientRect().height;
+  sc.style.maxHeight = full <= avail ? '' : Math.floor(Math.max(min, avail)) + 'px';
   sc.onscroll = () => { LIST_TOP = sc.scrollTop; };
 }
 
@@ -2754,7 +2777,7 @@ function drawTL() {
     g.fillStyle = sel ? '#9b2cff' : 'rgba(155,44,255,.55)'; g.beginPath(); g.roundRect ? g.roundRect(a, G.RUL + 2, b - a, G.HB - 4, 4) : g.rect(a, G.RUL + 2, b - a, G.HB - 4); g.fill();
     g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(b - 5, G.RUL + 6, 2, G.HB - 12);
     g.save(); g.beginPath(); g.rect(a, G.RUL, b - a - 8, G.HB); g.clip(); g.fillStyle = '#fff'; g.font = '600 11.5px Segoe UI, system-ui, sans-serif';
-    g.fillText(`${i + 1}  ${presetName(tr)} · ${tr.bars} T${x.warn ? '  !' : ''}`, a + 6, G.RUL + 15); g.restore();
+    g.fillText(`${i + 1}  ${presetName(tr)} · ${fmtS('{0} T', tr.bars)}${x.warn ? '  !' : ''}`, a + 6, G.RUL + 15); g.restore();
     const order = LANES.filter(l => l.k !== S.lane).concat(sel ? [laneOf(S.lane)] : []);
     for (const l of order) for (const [side, d] of [['A', dA], ['B', dB]]) {
       const pts = tr.lanes[l.k][side], act = sel && l.k === S.lane, md = tr.modes[l.k];
@@ -3099,7 +3122,7 @@ function picker() {
   };
   host.innerHTML = `<div class="dlg"><div><h3 style="font-weight:500;font-size:18px">Tracks zum Mix hinzufügen</h3>
    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><select id="psF"><option value="all">Alle Tracks</option>${S.folders.filter(x => x.kind !== 'series').map(x => `<option value="${x.id}">${esc(fLabel(x))}</option>`).join('')}</select><input type="search" id="psQ" placeholder="Suchen" style="flex:1"></div>
-   <div class="list"></div><div style="display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap"><span class="mute sm" id="psN" style="margin-right:auto"></span><label class="sm mute">Einfügen <select id="psAt"><option value="">am Ende</option><option value="0">am Anfang</option>${curMix().items.map((it, j) => j < curMix().items.length - 1 ? `<option value="${j + 1}">nach ${j + 1}. ${esc((trk(it.tid) || {}).title || '')}</option>` : '').join('')}</select></label><button class="btn" id="psX">Abbrechen</button><button class="btn pri" id="psOk">Hinzufügen</button></div></div></div>`;
+   <div class="list"></div><div style="display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap"><span class="mute sm" id="psN" style="margin-right:auto"></span><label class="sm mute">Einfügen <select id="psAt"><option value="">am Ende</option><option value="0">am Anfang</option>${curMix().items.map((it, j) => j < curMix().items.length - 1 ? `<option value="${j + 1}">${fmtS('nach {0}. {1}', j + 1, esc((trk(it.tid) || {}).title || ''))}</option>` : '').join('')}</select></label><button class="btn" id="psX">Abbrechen</button><button class="btn pri" id="psOk">Hinzufügen</button></div></div></div>`;
   draw();
   host.querySelector('#psF').onchange = e => { f = e.target.value; draw(); };
   host.querySelector('#psQ').oninput = e => { q = e.target.value.toLowerCase(); draw(); };
@@ -3218,12 +3241,20 @@ function renderOrder() {
   const b0 = itBpm(m.items[0]), b1 = itBpm(m.items[m.items.length - 1]);
   { const sc = el.querySelector('.scroll'), rs = sc.querySelectorAll('tbody tr[data-oi]'), hd = sc.querySelector('thead'); sc.style.maxHeight = '';
     if (rs.length > 11) { const h = hd.getBoundingClientRect().height + [...rs].slice(0, 11).reduce((a, r) => a + r.getBoundingClientRect().height, 0); if (h > 0) sc.style.maxHeight = Math.ceil(h) + 'px'; sc.scrollTop = ORD_TOP; sc.onscroll = () => { ORD_TOP = sc.scrollTop; }; } }
-  $('#oHint').innerHTML = `${m.items.length} Tracks${plName(m) ? ' aus der Playlist „' + esc(plName(m)) + '“' : ''} · Tempo ${b0.toFixed(1)} → ${b1.toFixed(1)} BPM` + (drop ? ` · <span style="color:var(--bad)">${drop}× fällt das Tempo</span>` : '') + (clash ? ` · <span style="color:var(--bad)">${clash} Tonart-Clash${clash > 1 ? 'es' : ''}</span>` : ' · alle Übergänge harmonisch oder mit Spannung');
+  $('#oHint').innerHTML = `${m.items.length} Tracks${plName(m) ? ' aus der Playlist „' + esc(plName(m)) + '“' : ''} · Tempo ${b0.toFixed(1)} → ${b1.toFixed(1)} BPM` + (drop ? ` · <span style="color:var(--bad)">${drop}× fällt das Tempo</span>` : '') + (clash ? ` · <span style="color:var(--bad)">${clash > 1 ? fmtS('{0} Tonart-Clashes', clash) : '1 Tonart-Clash'}</span>` : ' · alle Übergänge harmonisch oder mit Spannung');
 }
 
 /* ---------- Updates & Versionshinweise ---------- */
 // Kleines Markdown für Release Notes: Überschriften, Listen, fett, Code, Links
-const relNotes = md => String(md || '').split(/\n#{1,4} Installation\b/)[0]; // Installationshinweise sind nur auf GitHub nötig
+// Versionshinweise: Installationshinweise sind nur auf GitHub nötig. Zweisprachige Hinweise: nur den Abschnitt der eigenen Sprache zeigen
+// (ältere Versionen haben nur den deutschen Abschnitt, dann wird der gezeigt).
+const relNotes = md => {
+  const s = String(md || '').split(/\n#{1,4} Installation\b/)[0].replace(/^>.*\n?/gm, '').trim();
+  const secs = [...s.matchAll(/(^|\n)(#{1,4}) (Neu in dieser Version|New in this version)[^\n]*\n([\s\S]*?)(?=\n#{1,4} (?:Neu in dieser Version|New in this version)|$)/g)];
+  if (!secs.length) return s;
+  const want = UI_LANG === 'en' ? /^New/ : /^Neu/, hit = secs.find(m => want.test(m[3])) || secs[0];
+  return hit[4].trim();
+};
 function mdHtml(md) {
   const inl = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" data-ext>$1</a>');
   let out = '', ul = false;
@@ -3395,7 +3426,7 @@ function fitMbar() {
   const over = () => [...mb.children].some(c => need(c) > c.clientWidth + 1) || mb.scrollWidth > mb.clientWidth + 1;
   for (const c of ['m1', 'm2']) { if (!over()) break; mb.classList.add(c); }
 }
-addEventListener('resize', () => requestAnimationFrame(() => { fitTop(); fitMbar(); }));
+addEventListener('resize', () => requestAnimationFrame(() => { fitTop(); fitMbar(); fitList(); }));
 new MutationObserver(() => requestAnimationFrame(fitTop)).observe(document.getElementById('rBar'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
 function route() {
   const h = location.hash.slice(1), v = VIEWS[h] || 'start', was = curView;
@@ -3411,7 +3442,7 @@ function route() {
   else if (v === 'lib') { renderFolders(); renderTable(); renderInsp(); } else { renderStart(); drawHero(); }
 }
 const isPodMix = m => { const f = m.pl && fold(m.pl); return !!(f && f.kind === 'episode') || !!m.ep; };
-const agoTxt = t => { if (!t) return ''; const d = (Date.now() - t) / 6e4; return d < 2 ? 'gerade eben' : d < 60 ? `vor ${Math.round(d)} Min.` : d < 1440 ? `vor ${Math.round(d / 60)} Std.` : d < 2880 ? 'gestern' : `vor ${Math.round(d / 1440)} Tagen`; };
+const agoTxt = t => { if (!t) return ''; const d = (Date.now() - t) / 6e4; return d < 2 ? 'gerade eben' : d < 60 ? fmtS('vor {0} Min.', Math.round(d)) : d < 1440 ? fmtS('vor {0} Std.', Math.round(d / 60)) : d < 2880 ? 'gestern' : fmtS('vor {0} Tagen', Math.round(d / 1440)); };
 let SSIDE = false;
 function renderStart() {
   const all = S.mixes.map((m, i) => [m, i]).filter(([m]) => m.items.length || m.pl).sort((a, b) => (b[0].at || 0) - (a[0].at || 0) || b[1] - a[1]).map(x => x[0]);
@@ -3480,7 +3511,7 @@ function newEpisode(sid) {
   const sr = fold(sid); if (!sr) return; const eps = S.folders.filter(f => f.kind === 'episode' && f.parent === sid), prev = eps[eps.length - 1], pm = prev && S.mixes.find(m => m.pl === prev.id);
   const host = dlgHost(), hasIO = pm && pm.pod && (pm.pod.intro || pm.pod.outro);
   host.innerHTML = `<div class="dlg"><div style="width:min(520px,100%)"><h3 style="font-weight:500;font-size:19px">Neue Folge in „${esc(sr.name)}“</h3>
-    <div class="row" style="display:flex;gap:8px;align-items:center;margin:12px 0"><label class="sm mute" style="min-width:60px">Name</label><input type="text" id="epName" value="Folge ${eps.length + 1}" style="flex:1"></div>
+    <div class="row" style="display:flex;gap:8px;align-items:center;margin:12px 0"><label class="sm mute" style="min-width:60px">Name</label><input type="text" id="epName" value="${fmtS('Folge {0}', eps.length + 1)}" style="flex:1"></div>
     ${prev ? `${hasIO ? `<p class="sm" style="margin:6px 0">Intro und Outro werden aus „${esc(prev.name)}“ übernommen – du kannst sie im Mix unter „Podcast“ jederzeit ändern.</p>` : ''}
       <p style="margin:10px 0 6px;font-weight:600">Einstellungen aus „${esc(prev.name)}“ übernehmen?</p><p class="hint" style="margin:0 0 12px">Übergangs-Vorlage, Tempo-Modus, Keylock und Lautstärke der Musik unter Sprache.</p>
       <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="epCancel">Abbrechen</button><button class="btn" data-epgo="0">Nein, Standard</button><button class="btn pri" data-epgo="1">Ja, übernehmen</button></div>`
@@ -3488,7 +3519,7 @@ function newEpisode(sid) {
   const inp = host.querySelector('#epName'); inp.select();
   host.querySelector('#epCancel').onclick = () => host.innerHTML = '';
   host.querySelectorAll('[data-epgo]').forEach(b => b.onclick = async () => {
-    const take = b.dataset.epgo === '1', name = inp.value.trim() || `Folge ${eps.length + 1}`;
+    const take = b.dataset.epgo === '1', name = inp.value.trim() || fmtS('Folge {0}', eps.length + 1);
     const f = { id: uid(), name, kind: 'episode', parent: sid }; S.folders.push(f); await DB.put('folders', f);
     const m = newMix(`${sr.name} – ${name}`); m.pl = f.id; m.ep = true; m.pod = { clips: [] };
     if (pm && pm.pod) { if (pm.pod.intro) m.pod.intro = clone(pm.pod.intro); if (pm.pod.outro) m.pod.outro = clone(pm.pod.outro); }
@@ -3886,6 +3917,30 @@ window.addEventListener('hashchange', route);
 const ro = new ResizeObserver(() => { if (curView === 'mix') { drawAll(); } else { drawInsp(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) drawHero(); } });
 ro.observe(document.body);
 
+/* ---------- Sprache ---------- */
+async function langRestart(v) {
+  stop(); clearTimeout(saveT); try { await DB.put('kv', { id: 'mixes', v: S.mixes }); await DB.put('kv', { id: 'settings', v: S.set }); } catch { }
+  if (NATIVE && NATIVE.relaunch) NATIVE.relaunch(); else location.replace(langFileOf(v) + location.hash);
+}
+// Erster Start: Sprache wählen (vorausgewählt ist die Systemsprache)
+function askLang() {
+  const host = dlgHost(); let pick = /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
+  host.innerHTML = `<div class="dlg"><div style="width:min(460px,100%)"><h3 style="font-weight:500;font-size:20px">Sprache · Language</h3>
+    <p class="hint" style="margin:6px 0 16px">Wähle die Sprache für 7evenMIX.<br>Choose the language for 7evenMIX.</p>
+    <div class="langpick"><button type="button" class="lp" data-lang="de"><b>Deutsch</b><span>Deutsche Oberfläche</span></button><button type="button" class="lp" data-lang="en"><b>English</b><span>English interface</span></button></div>
+    <p class="hint" style="margin:14px 0 16px">Später änderbar unter Einstellungen → Allgemeines.<br>You can change it later under Settings → General.</p>
+    <div style="display:flex;justify-content:flex-end"><button class="btn pri" id="lpGo">Weiter · Continue</button></div></div></div>`;
+  const mark = () => host.querySelectorAll('.lp').forEach(b => b.classList.toggle('on', b.dataset.lang === pick));
+  host.querySelectorAll('.lp').forEach(b => { b.onclick = () => { pick = b.dataset.lang; mark(); }; b.ondblclick = () => host.querySelector('#lpGo').click(); });
+  mark();
+  host.querySelector('#lpGo').onclick = async () => {
+    await langSet(pick); slog('Einstellung', 'Sprache: ' + pick);
+    if (pick === UI_LANG) { host.innerHTML = ''; return; }
+    const m0 = S.mixes[0]; if (S.mixes.length === 1 && m0 && !m0.items.length && m0.name === 'Mein Mix') m0.name = 'My mix';
+    langRestart(pick);
+  };
+}
+
 /* ---------- Start ---------- */
 (async () => {
   await openDB();
@@ -3897,6 +3952,7 @@ ro.observe(document.body);
   for (const t of S.tracks) { if (!t.folders) { t.folders = t.folder ? [t.folder] : []; delete t.folder; DB.put('tracks', t); } }
   for (const t of S.tracks) { MEM.tracks.set(t.id, t); if (t.status === 'läuft' || t.status === 'wartet') t.status = t.bpm ? 'fertig' : 'neu'; }
   const kv = await DB.all('kv'), get = k => (kv.find(x => x.id === k) || {}).v;
+  const fresh = !S.tracks.length && !(get('mixes') || []).some(m => m.items && m.items.length) && !get('settings'); // frische Installation
   S.mixes = get('mixes') || []; S.presets = get('presets') || []; Object.assign(S.set, get('settings') || {}); ENGINE = setv('engine') === 'wl' ? 'wl' : 'nodes';
   if (!S.mixes.length) newMix('Mein Mix');
   for (const m of S.mixes) { fixMix(m); syncTrans(m); }
@@ -3911,6 +3967,8 @@ ro.observe(document.body);
   S.tracks.forEach((t, i) => { if (t.pos == null) t.pos = t.added || i; });
   const old = S.tracks.filter(t => t.bpm && t.status === 'fertig' && (t.av || 1) < ANA_V);
   const untouched = t => Math.abs(t.bpm - t.bpmA) < 1e-6 && Math.abs(t.t0 - t.t0A) < 1e-6 && !t.partsOk;
+  // Sprache: frische Installation fragt, bestehende Nutzer behalten Deutsch
+  if (!(await langGet())) { if (fresh) { askLang(); return; } await langSet('de'); }
   // Nach einem Update mit verbesserter Analyse nicht automatisch neu analysieren, sondern erst fragen
   if (old.length) askReanalyse(old.filter(untouched), old.filter(t => !untouched(t)));
 })();

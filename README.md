@@ -11,35 +11,36 @@
   </picture>
 </p>
 
-<p align="center"><b>Komplette DJ-Mixe und Podcasts planen, beatgenau überblenden und als MP3 oder WAV rendern.</b><br>
-Für Windows und Linux · läuft komplett auf deinem Rechner · keine Anmeldung, kein Abo · Open Source</p>
+<p align="center"><b>Plan complete DJ mixes and podcasts, blend tracks beat-accurately and render them as MP3 or WAV.</b><br>
+For Windows and Linux · runs entirely on your computer · no account, no subscription · open source</p>
 
-<p align="center"><a href="https://7evenmix.digital7even.de/"><b>Webseite</b></a> · <a href="../../releases/latest"><b>Neueste Version herunterladen</b></a> · <b>Deutsch</b> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="https://7evenmix.digital7even.de/"><b>Website</b></a> · <a href="../../releases/latest"><b>Download the latest version</b></a> · <b>English</b> · <a href="README.de.md">🇩🇪 Deutsche Version</a></p>
 
-![Der Mix-Editor von 7evenMIX](docs/screens/mix.png)
+![The 7evenMIX mix editor](docs/screens/en/mix.png)
 
 ---
 
-## Worum geht es?
+## What is it?
 
-7evenMIX baut aus deinen Tracks einen kompletten, beatgenauen Mix – ohne Controller und ohne dass du ihn live in einem Rutsch aufnehmen musst. Du legst die Tracks in eine Reihenfolge, 7evenMIX erkennt Tempo, Beatgrid und Tonart und legt die Übergänge automatisch taktgenau übereinander. Danach formst du jeden Übergang so, wie du ihn am Pult fahren würdest: Bass tauschen, Höhen einblenden, Filter aufziehen, Echo-Out. Am Ende rendert 7evenMIX den ganzen Mix als eine Datei.
+7evenMIX turns your tracks into a complete, beat-accurate mix – no controller needed, and no need to record it live in one take. You put your tracks in order, 7evenMIX detects tempo, beatgrid and key, and lines up the transitions automatically, bar by bar. Then you shape each transition the way you would on a mixer: swap the bass, bring in the highs, open the filter, echo out. Finally, 7evenMIX renders the whole mix into a single file.
 
-Gemacht für **DJs und Podcaster**: Für Podcasts gibt es Serien mit Folgen, ein gesprochenes Intro und Outro sowie Sprachclips, unter denen die Musik automatisch leiser wird.
+Made for **DJs and podcasters**: podcasts get series with episodes, a spoken intro and outro, and voice clips that automatically duck the music underneath.
 
-**Auf einen Blick**
+**At a glance**
 
-- Automatische Analyse: BPM, Beatgrid, Taktmarker, Tonart, Lautheit und Energie
-- Geführter Ablauf in vier Schritten: Tracks → Beatgrid → Reihenfolge → Mix
-- Bibliothek mit DJ-Sets (Playlists) und Podcast-Serien mit Folgen
-- Studio-Zeitleiste mit zwei Decks und Kurven direkt auf der Wellenform
-- Tempo-Spur: Das Tempo wandert in sauberen Tempo-Ranges von Track zu Track
-- Keylock, Flex-Grid, Echo-Out, Half-/Double-Time
-- Presets, Automix, Kopieren & Einfügen, Rückgängig/Wiederholen
-- Podcast: Intro, Outro und Sprachclips mit automatischem Ducking
-- Export als MP3 (bis 320 kbit/s) oder WAV, dazu eine Tracklist mit Zeitmarken
-- Eingebauter Updater mit Versionshinweisen
+- Automatic analysis: BPM, beatgrid, downbeat, key, loudness and energy
+- Guided workflow in four steps: Tracks → Beatgrid → Order → Mix
+- Library with DJ sets (playlists) and podcast series with episodes
+- Studio timeline with two decks and curves drawn right on the waveform
+- Tempo track: the tempo moves from track to track in smooth tempo ranges
+- Keylock, flex grid, echo out, half/double time
+- Presets, automix, copy & paste, undo/redo
+- Podcast: intro, outro and voice clips with automatic ducking
+- Export as MP3 (up to 320 kbps) or WAV, plus a tracklist with timestamps
+- Built-in updater with release notes
+- Interface in English or German
 
-> Die Oberfläche von 7evenMIX ist derzeit auf Deutsch.
+> 7evenMIX is available in English and German. You choose the language at the first start and can change it any time under **Settings → General**.
 
 ---
 
@@ -47,301 +48,301 @@ Gemacht für **DJs und Podcaster**: Für Podcasts gibt es Serien mit Folgen, ein
 
 ### Windows 10 / 11
 
-1. Unter [Releases](../../releases/latest) die Datei **`7evenMIX-Setup-<Version>.exe`** herunterladen.
-2. Doppelklick und dem Assistenten folgen. 7evenMIX erscheint danach im Startmenü und auf dem Desktop.
+1. Download **`7evenMIX-Setup-<version>.exe`** from [Releases](../../releases/latest).
+2. Double-click it and follow the wizard. 7evenMIX then appears in the Start menu and on the desktop.
 
-Lieber ohne Installation? **`7evenMIX-<Version>-portable.exe`** herunterladen – etwa auf einen USB-Stick – und direkt starten.
+Prefer no installation? Download **`7evenMIX-<version>-portable.exe`** – e.g. onto a USB stick – and run it directly.
 
-> **Windows SmartScreen:** Beim ersten Start kann „Der Computer wurde durch Windows geschützt“ erscheinen, weil die Anwendung nicht digital signiert ist. Klicke auf **Weitere Informationen → Trotzdem ausführen**.
+> **Windows SmartScreen:** On first launch, Windows may say "Windows protected your PC" because the app is not digitally signed. Click **More info → Run anyway**.
 
-### Linux (z. B. Ubuntu)
+### Linux (e.g. Ubuntu)
 
-- **AppImage:** `7evenMIX-<Version>-x86_64.AppImage` herunterladen, ausführbar machen und starten:
+- **AppImage:** download `7evenMIX-<version>-x86_64.AppImage`, make it executable and run it:
   ```bash
   chmod +x 7evenMIX-*.AppImage
   ./7evenMIX-*.AppImage
   ```
-- **Debian/Ubuntu-Paket:** `7evenMIX-<Version>-amd64.deb` herunterladen und installieren:
+- **Debian/Ubuntu package:** download `7evenMIX-<version>-amd64.deb` and install it:
   ```bash
   sudo apt install ./7evenMIX-*-amd64.deb
   ```
 
-**Systemvoraussetzungen:** 64-Bit-System. Für lange Sets (über eine Stunde) sind 8 GB Arbeitsspeicher empfehlenswert.
+**Requirements:** a 64-bit system. For long sets (over an hour), 8 GB of RAM is recommended.
 
 ### Updates
 
-7evenMIX prüft beim Start, ob es eine neue Version gibt. Unten rechts auf der Startseite erscheint dann eine Karte mit **Jetzt Update laden** und den Versionshinweisen. Deine Bibliothek, Playlists, Mixe und Presets bleiben bei jedem Update erhalten.
+7evenMIX checks for a new version at startup. A card then appears at the bottom right of the start page with **Download update now** and the release notes. Your library, playlists, mixes and presets are kept with every update.
 
 ---
 
-## Die Startseite
+## Start page
 
-![Startseite](docs/screens/start.png)
+![Start page](docs/screens/en/start.png)
 
-Die Startseite zeigt in Kurzform, was 7evenMIX kann. Gib einen Namen ein und klicke **Neuen Mix starten** – oder springe über die vier Schritte oben in der Leiste direkt zu einem Bereich. Rechts oben öffnet das **Zahnrad** die Einstellungen.
+The start page sums up what 7evenMIX does. Enter a name and click **Create mix** – or jump straight to any of the four steps in the top bar. The **gear icon** at the top right opens the settings.
 
 ---
 
-## Schritt 1 – Tracks & Playlists
+## Step 1 – Tracks & playlists
 
-![Tracks und Playlists](docs/screens/library.png)
+![Tracks and playlists](docs/screens/en/library.png)
 
-Hier sammelst du alle Tracks. Links ist die Bibliothek in drei Bereiche gegliedert:
+This is where you collect your tracks. On the left, the library is split into three sections:
 
-| Bereich | Inhalt |
+| Section | Contents |
 | --- | --- |
-| **Tracks & Playlists** | *Alle Tracks* der Bibliothek |
-| **DJ Sets** | Deine Playlists. Jede Playlist wird zu einem eigenen Mix. |
-| **Podcasts** | Podcast-Serien mit ihren Folgen (siehe [Podcasts](#podcasts)) |
+| **Tracks & Playlists** | *Alle Tracks* – every track in the library |
+| **DJ Sets** | Your playlists. Each playlist becomes its own mix. |
+| **Podcasts** | Podcast series and their episodes (see [Podcasts](#podcasts)) |
 
-**Tracks hinzufügen**
-- Audiodateien in das gestrichelte Feld ziehen oder auf **Tracks hinzufügen** klicken. Unterstützt werden MP3, WAV, FLAC, AIFF, M4A und OGG.
-- Neue Tracks landen in der gerade gewählten Playlist bzw. Folge. Die Analyse startet sofort im Hintergrund.
-- Die Dateien bleiben, wo sie sind – 7evenMIX merkt sich nur den Speicherort.
+**Adding tracks**
+- Drag audio files into the dashed area or click **Add tracks**. MP3, WAV, FLAC, AIFF, M4A and OGG are supported.
+- New tracks go into the currently selected playlist or episode, and analysis starts right away in the background.
+- Your files stay where they are – 7evenMIX only remembers their location.
 
-**Ein Track, mehrere Playlists**
-- Ein Track kann gleichzeitig in mehreren Playlists und Folgen liegen. Zieh ihn einfach auf eine weitere Playlist oder nutze in den Track-Details **+ Hinzufügen zu …**.
-- **Entfernen** in einer Playlist nimmt den Track nur dort heraus. Komplett gelöscht wird er erst, wenn er in keiner Playlist und Folge mehr liegt – oder wenn du ihn unter *Alle Tracks* löschst. Dabei werden auch alle zwischengespeicherten Analysedaten entfernt.
+**One track, several playlists**
+- A track can be in several playlists and episodes at once. Just drag it onto another playlist, or use **+ Add to …** in the track details.
+- **Remove** inside a playlist only takes the track out of that playlist. It is deleted completely only once it is no longer in any playlist or episode – or when you delete it under *Alle Tracks*. All cached analysis data is removed as well.
 
-**Was die Spalten bedeuten**
+**What the columns mean**
 
-| Spalte | Bedeutung |
+| Column | Meaning |
 | --- | --- |
-| **BPM** | Tempo. Werte, die höchstens 0,20 BPM neben einer ganzen Zahl liegen, werden automatisch gerundet (z. B. 157,80 → 158,00). |
-| **Key** | Tonart in Camelot-Schreibweise (z. B. 8A = A-Moll) |
-| **Energie** | Grobe Einschätzung von 1 (ruhig) bis 10 (sehr energiegeladen) |
-| **LUFS / Peak** | Gemessene Lautheit (ITU-R BS.1770) und lautester Spitzenwert |
-| **Gain** | Wie stark 7evenMIX den Track anpasst, damit alle Tracks gleich laut klingen |
+| **BPM** | Tempo. Values within 0.20 BPM of a whole number are rounded automatically (e.g. 157.80 → 158.00). |
+| **Key** | Key in Camelot notation (e.g. 8A = A minor) |
+| **Energie** | Rough energy rating from 1 (calm) to 10 (very energetic) |
+| **LUFS / Peak** | Measured loudness (ITU-R BS.1770) and highest peak |
+| **Gain** | How much 7evenMIX adjusts the track so all tracks play equally loud |
 
-Oben rechts stellst du den **BPM-Bereich** (Standard 140–220, für langsamere Musik z. B. 70–140) und die **Ziel-Lautheit** ein.
+At the top right you set the **BPM range** (default 140–220; for slower music e.g. 70–140) and the **target loudness**.
 
-### Track-Details
+### Track details
 
-![Track-Details mit Grid-Ansicht](docs/screens/inspector.png)
+![Track details with grid view](docs/screens/en/inspector.png)
 
-Ein Klick auf einen Track öffnet seine Details:
+Clicking a track opens its details:
 
-- **Obere Wellenform:** der ganze Track in hoher Auflösung. Klicken oder ziehen wählt den Ausschnitt darunter.
-- **Vorhör-Punkt:** Ein Klick in die Welle setzt einen türkisen Punkt, ab dem **Vorhören** startet. Beim Abspielen läuft die Welle flüssig unter der Abspiellinie durch.
-- **Grid-Ansicht:** Jede Linie sollte am Anfang eines Kicks liegen, die roten nummerierten Linien sind Taktanfänge. Mit dem Mausrad zoomst du hinein, mit Umschalt + Mausrad blätterst du.
-- Beginnt ein Track mit Stille, liegt der erste Taktanfang automatisch auf dem ersten Kick.
-- Hier siehst du Infos und Wellenform; bearbeitet wird das Beatgrid im Schritt **Beatgrid**. Gain, Bewertung, Playlists und Kommentar lassen sich direkt ändern.
+- **Top waveform:** the whole track in high resolution. Click or drag to choose the section shown below.
+- **Preview point:** clicking the waveform sets a turquoise point where **Preview** starts. During playback the waveform scrolls smoothly under the playhead.
+- **Grid view:** every line should sit at the start of a kick; the red numbered lines mark the start of each bar. Use the mouse wheel to zoom in and Shift + mouse wheel to scroll.
+- If a track starts with silence, bar 1 is placed on the first kick automatically.
+- Here you see the info and waveform; the beatgrid is edited in the **Beatgrid** step. Gain, rating, playlists and comment can be changed right here.
 
 ---
 
-## Schritt 2 – Beatgrid prüfen
+## Step 2 – Check the beatgrid
 
-![Beatgrid prüfen](docs/screens/beatgrid.png)
+![Check the beatgrid](docs/screens/en/beatgrid.png)
 
-Für saubere Übergänge müssen die Linien genau auf den Kicks liegen. Geh die Tracks links der Reihe nach durch und bestätige jeden mit **Grid stimmt – nächster Track**. In den allermeisten Fällen passt die Analyse schon.
+For clean transitions, the lines need to sit exactly on the kicks. Go through the tracks on the left one by one and confirm each with **Grid is correct – next track**. In most cases the analysis is already spot on.
 
-| Problem | Lösung |
+| Problem | Fix |
 | --- | --- |
-| Tempo halb oder doppelt so schnell erkannt | **÷2** bzw. **×2** |
-| Tempo minimal daneben | **−0,01 / +0,01**, Wert eintippen oder **runden** |
-| Linien liegen kurz vor oder nach den Kicks | **Beatgrid** in 1- oder 10-ms-Schritten verschieben – oder eine Linie mit der Maus ziehen |
-| Die „1“ liegt nicht am Taktanfang | **Taktmarker** um einen Beat verschieben |
-| Track zu laut oder zu leise | **Gain-Korrektur** in dB |
-| Alles wie nach der Analyse | **Grid aus Analyse** |
+| Tempo detected at half or double speed | **÷2** or **×2** |
+| Tempo slightly off | **−0.01 / +0.01**, type a value or **round** |
+| Lines sit slightly before or after the kicks | Shift the **beatgrid** in 1 or 10 ms steps – or drag a line with the mouse |
+| Bar "1" is not on the downbeat | Move the **Bar marker** by one beat |
+| Track too loud or too quiet | **Gain correction** in dB |
+| Back to the analysis result | **Grid from analysis** |
 
-### Flex-Grid: Tempowechsel und Versatz nach dem Break
+### Flex grid: tempo changes and offsets after a break
 
-![Flex-Grid mit zwei Bereichen](docs/screens/flexgrid.png)
+![Flex grid with two areas](docs/screens/en/flexgrid.png)
 
-Ändert sich das Tempo innerhalb eines Tracks oder setzt die Kick nach einem Break versetzt ein, erkennt 7evenMIX das meist selbst und zeigt **Flex-Grid erkannt** mit jeder Stelle zum Anspringen. Von Hand geht es so:
+If the tempo changes within a track, or the kick comes back offset after a break, 7evenMIX usually detects it and shows **Flex grid detected** with every spot to jump to. To do it by hand:
 
-1. Im Zoom auf die Stelle klicken, ab der überbrückt werden soll (dort läuft kein Mainpart, z. B. Beginn des Breaks), dann **Flex In**.
-2. Genau auf die erste Kick des neuen Abschnitts klicken, dann **Flex Out**. Dort liegt der neue Taktmarker, das Tempo ab hier wird gemessen.
-3. Dazwischen läuft das Raster als weiche Kurve vom alten ins neue Tempo. Pro Track sind mehrere Bereiche möglich.
+1. Click the spot in the zoom view where bridging should start (no main part playing there, e.g. the start of the break), then **Flex In**.
+2. Click exactly on the first kick of the new section, then **Flex Out**. The new bar marker goes there and the tempo from this point on is measured.
+3. In between, the grid runs as a smooth curve from the old to the new tempo. Several areas per track are possible.
 
-Im Kasten **Flex-Grid** siehst du jeden Bereich mit seinem Tempo. Ein Klick auf die **BPM ✎** trägt ein anderes Tempo ein – die Übergangskurve richtet sich danach. **✕** entfernt einen Bereich, **Festes Grid** alle.
-
----
-
-## Schritt 3 – Reihenfolge festlegen
-
-![Reihenfolge](docs/screens/order.png)
-
-Zeilen per Drag & Drop verschieben oder automatisch anordnen lassen:
-
-- **Nach Tempo (steigend)** – ideal für ein Set, das sich steigert
-- **Nach Tonart (harmonisch)** – möglichst passende Tonarten nacheinander
-- **Automatisch anordnen** – berücksichtigt Tempo und Tonart zusammen
-
-Die Zusammenfassung darüber zeigt, wie oft das Tempo fällt und wo Tonarten kollidieren. Bereits gestaltete Übergänge bleiben beim Umsortieren und beim späteren Einfügen neuer Tracks erhalten.
+The **Flex-Grid** box lists every area with its tempo. Click the **BPM ✎** to enter a different tempo – the transition curve follows it. **✕** removes an area, **Fixed grid** removes all.
 
 ---
 
-## Schritt 4 – Mix bauen
+## Step 3 – Set the order
 
-![Mix-Editor](docs/screens/mix.png)
+![Order](docs/screens/en/order.png)
 
-Das Herzstück von 7evenMIX. Ganz oben wählst du den Mix, das **Tempo** (*folgt den Tracks* oder *fest*), **Keylock** sowie Rückgängig/Wiederholen.
+Drag rows to reorder them, or let 7evenMIX sort them:
 
-**Die Zeitleiste**
-- **Übersicht (oben):** der komplette Mix mit den Titeln aller Tracks. Der weiße Rahmen zeigt den sichtbaren Ausschnitt.
-- **Zoomen:** Mit dem Mausrad zoomst du genau an der Stelle, auf die die Maus zeigt; Umschalt + Mausrad blättert.
-- **Deck 1 und Deck 2:** Die Tracks wechseln sich wie an einem DJ-Pult ab. Die Regler links zeigen Lautstärke, Höhen, Mitten, Tiefen, Bass und Filter an der aktuellen Position.
-- **Lila Reiter:** ein Übergang. Ziehen verschiebt ihn, die rechte Kante ändert die Länge – alles rastet auf Takte ein.
-- **Weiße Linien:** die Kurven des Übergangs, direkt auf der Wellenform bearbeitbar.
-- **Tempo-Spur (unten, orange):** das Mix-Tempo über die Zeit.
+- **Nach Tempo (steigend)** – by tempo, ascending: ideal for a set that builds up
+- **Nach Tonart (harmonisch)** – by key, so compatible keys follow each other
+- **Automatisch anordnen** – automatic, considering tempo and key together
 
-Standardmäßig beginnt ein Übergang am Ende des letzten Höhepunkts von Track A, dauert 16 Takte und läuft in das Intro von Track B.
+The summary above shows how often the tempo drops and where keys clash. Transitions you have already shaped are kept when you reorder or add tracks later.
 
-### Einen Übergang gestalten
+---
 
-![Einstellungen eines Übergangs](docs/screens/transition.png)
+## Step 4 – Build the mix
 
-- **Preset, Länge, Start in Track A, Einstieg Track B** – die wichtigsten Einstellungen auf einen Blick. **Übergang vorhören** spielt nur diese Stelle.
-- **Kopieren / Einfügen** (oben rechts im Übergang): einen fertigen Übergang auf einen anderen legen – mit dem Häkchen **mit Länge & Position** auch Länge und Mixpunkte.
-- **Tempo-Wechsel:** Die Tempo-Range läuft *vor*, *im* oder *nach* dem Übergang.
-- **Echo-Out:** Track A klingt mit einem taktsynchronen Echo aus.
-- **Kurven je Spur:** Für Lautstärke, Bass, Tiefen, Mitten, Höhen und Filter wählst du *Keine*, *Crossfade*, *Einblenden*, *Ausblenden*, *Swap*, *Swap-Fade* oder *Manuell*.
-- **Feinabstimmung:** Start und Einstieg beatweise, Phase und Grid von Track B in Millisekunden, **Auf alle Übergänge** und eigene Presets.
+![Mix editor](docs/screens/en/mix.png)
 
-**Kurven auf der Wellenform:** Punkt ziehen verschiebt ihn (rastet auf Beats, mit Umschalt frei), ein Klick setzt einen neuen Punkt, die Raute in der Mitte biegt die Kurve, ein Doppelklick löscht den Punkt.
+The heart of 7evenMIX. At the top you choose the mix, the **tempo** (*follows the tracks* or *fixed*), **Keylock**, and undo/redo.
 
-**Mitgelieferte Presets:** Bass-Swap, Crossfade, Höhen zuerst, Bass zuerst, Filter-Fade, Echo-Out und Quick Cut. Über **Automix** setzt du alle Übergänge auf einmal.
+**The timeline**
+- **Overview (top):** the entire mix with the titles of all tracks. The white frame shows the visible section.
+- **Zooming:** the mouse wheel zooms in exactly where the mouse points; Shift + mouse wheel scrolls.
+- **Deck 1 and Deck 2:** tracks alternate between the decks, just like on a DJ mixer. The knobs on the left show volume, highs, mids, lows, bass and filter at the current position.
+- **Purple tab:** a transition. Drag it to move it; drag its right edge to change its length – everything snaps to bars.
+- **White lines:** the transition curves, editable right on the waveform.
+- **Tempo track (bottom, orange):** the mix tempo over time.
+
+By default, a transition starts at the end of the last climax of track A, lasts 16 bars and leads into the intro of track B.
+
+### Shaping a transition
+
+![Transition settings](docs/screens/en/transition.png)
+
+- **Preset, length, start in track A, entry of track B** – the key settings at a glance. **Preview transition** previews just this transition.
+- **Copy / Paste** (top right of the transition): put a finished transition onto another one – tick **mit Länge & Position** to carry over length and mix points as well.
+- **Tempo change**: the tempo range happens *before*, *during* or *after* the transition.
+- **Echo-Out:** track A fades out with a tempo-synced echo.
+- **Curves per track**: for volume, bass, lows, mids, highs and filter, choose *Keine* (none), *Crossfade*, *Einblenden* (fade in), *Ausblenden* (fade out), *Swap*, *Swap-Fade* or *Manuell* (manual).
+- **Fine-tuning**: start and entry beat by beat, phase and grid of track B in milliseconds, **To all transitions** and your own presets.
+
+**Curves on the waveform:** drag a point to move it (snaps to beats, hold Shift for free placement), click to add a point, drag the diamond in the middle to bend the curve, double-click a point to delete it.
+
+**Built-in presets:** Bass swap, Crossfade, Highs first, Bass first, Filter fade, Echo out and Quick cut. **Automix** applies a preset to all transitions at once.
 
 ### Playlist
 
-![Playlist](docs/screens/playlist.png)
+![Playlist](docs/screens/en/playlist.png)
 
-Der Reiter **Playlist** zeigt alle Tracks des Mixes mit Übergang, Länge, Tonart-Match, BPM und Tempoänderung. Mit dem **Faktor ½× / 1× / 2×** mischst du Tracks in halbem oder doppeltem Tempo (Half-/Double-Time).
+The **Playlist** tab lists all tracks in the mix with transition, length, key match, BPM and tempo change. With the **½× / 1× / 2× factor** you can mix tracks at half or double tempo (half/double time).
 
-### Mix rendern
+### Render the mix
 
-Oben rechts in der Leiste wählst du das Format (MP3 320/256/192 kbit/s oder WAV 16 Bit), die Master-Absenkung und klickst **Rendern**. 7evenMIX rechnet schneller als in Echtzeit und speichert die Datei direkt.
+In the bar at the top right, choose the format (MP3 320/256/192 kbps or 16-bit WAV) and master level, then click **Render**. 7evenMIX renders faster than real time and saves the file directly.
 
-**Bereich rendern:** Ziehst du oben im Zeitlineal einen Bereich auf, wird nur dieser Ausschnitt gerendert – praktisch, um Übergänge schnell zu testen. ✕ oder Esc heben ihn wieder auf.
+**Render a range:** drag a range in the time ruler at the top and only that part is rendered – handy for quickly testing transitions. ✕ or Esc clears it.
 
-![Render-Bereich im Mix](docs/screens/render-range.png)
+![Render range in the mix](docs/screens/en/render-range.png)
 
- **Tracklist (.txt)** erzeugt eine Titelliste mit Zeitmarken – passend für SoundCloud, Mixcloud oder YouTube.
+ **Tracklist (.txt)** creates a track list with timestamps – ready for SoundCloud, Mixcloud or YouTube.
 
 ---
 
 ## Podcasts
 
-![Podcast-Serie mit Folgen](docs/screens/podcast-library.png)
+![Podcast series with episodes](docs/screens/en/podcast-library.png)
 
-Unter **Podcasts** legst du eine Serie an, zum Beispiel „Bass Talk“. Die erste Folge entsteht automatisch, jede weitere über **+ Neue Folge hinzufügen**. Jede Folge ist ein eigener Mix mit eigenen Tracks.
+Under **Podcasts** you create a series, for example "Bass Talk". The first episode is created automatically; add more with **+ Add new episode**. Each episode is its own mix with its own tracks.
 
-<p align="center"><img src="docs/screens/new-episode.png" alt="Neue Folge anlegen" width="560"></p>
+<p align="center"><img src="docs/screens/en/new-episode.png" alt="Creating a new episode" width="560"></p>
 
-Beim Anlegen einer neuen Folge werden **Intro und Outro der vorherigen Folge übernommen**. Zusätzlich fragt 7evenMIX, ob auch die übrigen Einstellungen übernommen werden sollen – Übergangs-Vorlage, Tempo-Modus, Keylock und Lautstärke der Musik unter Sprache.
+When you create a new episode, **the intro and outro of the previous episode are carried over**. 7evenMIX also asks whether to carry over the other settings – transition template, tempo mode, keylock and the music level under speech.
 
-![Podcast-Reiter im Mix](docs/screens/podcast.png)
+![Podcast tab in the mix](docs/screens/en/podcast.png)
 
-Im Mix einer Folge gibt es den Reiter **Podcast**:
+An episode's mix has a **Podcast** tab:
 
-- **Intro:** Die Musik kommt leise und gedämpft „aus der Tiefe“ hervor, während du sprichst, und baut sich nach dem Sprachende voll auf. *Musik setzt ein* und *Aufbau danach* stellen das Timing ein.
-- **Outro:** Der letzte Track blendet sanft unter das Outro aus. Standardmäßig beginnt es am Ende des letzten Höhepunkts und lässt sich in 4-Takt-Schritten verschieben.
-- **Sprachspur:** Sprachclips an beliebiger Stelle im Mix – die Musik wird darunter automatisch leiser (Ducking). Wie stark, stellst du rechts ein.
+- **Intro:** while you speak, the music rises quietly and muffled "from the depths", then builds up fully once the speech ends. *Musik setzt ein* (music starts) and *Aufbau danach* (build-up afterwards) control the timing.
+- **Outro:** the last track fades gently under the outro. By default it starts at the end of the last climax and can be moved in 4-bar steps.
+- **Voice track:** voice clips anywhere in the mix – the music is lowered automatically underneath (ducking). Set how much on the right.
 
-In der Zeitleiste erscheinen Sprachteile als lila Blöcke. Für DJ-Sets lassen sich die Podcast-Funktionen in den Einstellungen ebenfalls einschalten.
-
----
-
-## Einstellungen
-
-<p align="center"><img src="docs/screens/settings.png" alt="Einstellungen" width="560"></p>
-
-Über das **Zahnrad** rechts oben, gegliedert in ein Seitenmenü:
-
-- **Allgemeines:** Analyse, Speicherort für Mixe (jedes Mal fragen oder fester Ordner – vorhandene Dateien werden nie überschrieben), Podcast-Funktionen auch für DJ-Sets und **Funktionen freischalten** per Key
-- **Sound & Wiedergabe:** Ausgabegerät, Latenz/Puffer und ein Ausgleich in Millisekunden (z. B. für Bluetooth-Kopfhörer)
-- **Eigene Presets:** alle eigenen Übergangs-Presets, einzeln oder zusammen exportieren und importieren
-- **Cloud Backup:** Sync über einen Cloud-Ordner wie Dropbox, OneDrive, Google Drive oder Nextcloud (sichtbar, wenn freigeschaltet)
-- **System & Diagnose:** Diagnosetest, Fehlerbericht, Anwendung zurücksetzen, Versionsnummer
-
-### Diagnosetest
-
-<p align="center"><img src="docs/screens/diagnose.png" alt="Diagnosetest" width="560"></p>
-
-Prüft in etwa 15 Sekunden Computer, Speicher, Bibliothek, Audioausgabe und die Wiedergabe-Leistung unter Last und gibt Empfehlungen. Der Bericht lässt sich als Textdatei exportieren.
-
-### Fehlerbericht
-
-<p align="center"><img src="docs/screens/error-report.png" alt="Fehlerbericht exportieren" width="560"></p>
-
-Wenn etwas nicht funktioniert, beschreibe kurz, was passiert ist, und klicke **Fehlerbericht exportieren**. 7evenMIX speichert eine Textdatei mit App-Version, Betriebssystem, Prozessor, Arbeitsspeicher, Grafikkarte, Audio-Geräten und -Treibern, dem aktuellen Mix und deinen letzten Schritten. Audiodateien sind nicht enthalten, und dein Benutzerordner wird unkenntlich gemacht. Mit **Nur letzten Track protokollieren** entsteht stattdessen ein kurzer Bericht nur zum zuletzt korrigierten Track – mit den Werten der Analyse und deinen Korrekturen. Am besten hängst du die Audiodatei mit an. Die Datei kannst du einem [Issue](../../issues) anhängen.
+Speech appears as purple blocks in the timeline. The podcast features can also be enabled for DJ sets in the settings.
 
 ---
 
-## Tastenkürzel
+## Settings
 
-| Taste | Funktion |
+<p align="center"><img src="docs/screens/en/settings.png" alt="Settings" width="560"></p>
+
+Open them with the **gear icon** at the top right; a side menu groups them:
+
+- **General:** language, analysis, save location for mixes (ask every time or a fixed folder – existing files are never overwritten), podcast features for DJ sets and **Unlock features** with a key
+- **Sound & Playback:** output device, latency/buffer and an offset in milliseconds (e.g. for Bluetooth headphones)
+- **Custom presets:** all your transition presets, export and import them one by one or all together
+- **Cloud Backup:** sync via a cloud folder such as Dropbox, OneDrive, Google Drive or Nextcloud (visible once unlocked)
+- **System & Diagnostics:** diagnostic test, error report, reset the app, version number
+
+### Diagnostic test
+
+<p align="center"><img src="docs/screens/en/diagnose.png" alt="Diagnostic test" width="560"></p>
+
+Checks the computer, storage, library, audio output and playback performance under load in about 15 seconds and gives recommendations. The report can be exported as a text file.
+
+### Error report
+
+<p align="center"><img src="docs/screens/en/error-report.png" alt="Exporting an error report" width="560"></p>
+
+If something goes wrong, briefly describe what happened and click **Export error report**. 7evenMIX saves a text file with the app version, operating system, CPU, RAM, graphics card, audio devices and drivers, the current mix and your most recent steps. No audio files are included, and your user folder is anonymised. With **Log last track only** you get a short report on just the most recently corrected track instead – with the analysis values and your corrections. Ideally attach the audio file too. You can attach the report to an [issue](../../issues).
+
+---
+
+## Keyboard shortcuts
+
+| Key | Action |
 | --- | --- |
-| Leertaste | Abspielen / Stopp (im Mix und in den Track-Details) |
-| Strg + Z | Rückgängig |
-| Strg + Y oder Strg + Umschalt + Z | Wiederholen |
-| Mausrad | Zeitleiste an der Mausposition zoomen |
-| Umschalt + Mausrad | Zeitleiste scrollen |
-| Umschalt beim Ziehen | Kurvenpunkt frei setzen (ohne Raster) |
-| Doppelklick auf einen Punkt / Grid-Marker | Punkt bzw. Marker entfernen |
+| Space | Play / stop (in the mix and in track details) |
+| Ctrl + Z | Undo |
+| Ctrl + Y or Ctrl + Shift + Z | Redo |
+| Mouse wheel | Zoom the timeline at the mouse position |
+| Shift + mouse wheel | Scroll the timeline |
+| Shift while dragging | Place a curve point freely (no snapping) |
+| Double-click a point / grid marker | Remove the point or marker |
 
 ---
 
-## Häufige Fragen
+## FAQ
 
-**Werden meine Tracks irgendwo hochgeladen?**
-Nein. Analyse, Wiedergabe und Rendern laufen vollständig auf deinem Rechner. 7evenMIX fragt nur bei GitHub nach, ob es eine neue Version gibt.
+**Are my tracks uploaded anywhere?**
+No. Analysis, playback and rendering run entirely on your computer. 7evenMIX only contacts GitHub to check for new versions.
 
-**Wo speichert 7evenMIX Bibliothek und Mixe?**
-Unter Windows in `%APPDATA%\7evenMIX`, unter Linux in `~/.config/7evenMIX`. Deine Audiodateien bleiben an ihrem Ort.
+**Where does 7evenMIX store the library and mixes?**
+On Windows in `%APPDATA%\7evenMIX`, on Linux in `~/.config/7evenMIX`. Your audio files stay where they are.
 
-**Ein Track lässt sich nicht mehr abspielen.**
-Vermutlich wurde die Datei verschoben oder umbenannt. Füge sie einfach erneut hinzu.
+**A track no longer plays.**
+The file was probably moved or renamed. Simply add it again.
 
-**Das Tempo wurde doppelt oder halb so schnell erkannt.**
-Prüfe den BPM-Bereich in der Bibliothek oder korrigiere den Track mit **÷2** bzw. **×2**.
+**The tempo was detected at double or half speed.**
+Check the BPM range in the library or fix the track with **÷2** or **×2**.
 
-**Funktioniert 7evenMIX auch mit langsameren Genres?**
-Ja. Stelle einen passenden BPM-Bereich ein (z. B. 70–140 für House oder Hip-Hop) und analysiere die Tracks neu.
+**Does 7evenMIX work with slower genres?**
+Yes. Set a suitable BPM range (e.g. 70–140 for house or hip-hop) and re-analyse the tracks.
 
-**Gibt es eine Mac-Version?**
-Derzeit nicht – 7evenMIX gibt es für Windows und Linux.
+**Is there a Mac version?**
+Not at the moment – 7evenMIX is available for Windows and Linux.
 
 ---
 
-## Für Entwickler: selbst bauen
+## For developers: build it yourself
 
-Voraussetzung: [Node.js](https://nodejs.org) 20 oder neuer.
+Requirement: [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
 npm install
-npm start            # App im Entwicklungsmodus starten
-npm test             # Analyse-Tests
-npm run dist         # Windows: Installer und portable EXE unter dist/
-npm run dist:linux   # Linux: AppImage und .deb unter dist/
+npm start            # start the app in development mode
+npm test             # analysis tests
+npm run dist         # Windows: installer and portable EXE in dist/
+npm run dist:linux   # Linux: AppImage and .deb in dist/
 ```
 
-Jeder Push auf `main`, der Programmcode ändert, baut über GitHub Actions automatisch eine neue Version für Windows und Linux und veröffentlicht sie unter Releases.
+Every push to `main` that changes program code automatically builds a new version for Windows and Linux via GitHub Actions and publishes it under Releases.
 
-| Pfad | Inhalt |
+| Path | Contents |
 | --- | --- |
-| `src/main.js` | Hauptprozess: Fenster, Dateizugriff, Speichern, Updater |
-| `src/preload.js` | Schmale, abgesicherte Brücke zwischen Oberfläche und System |
-| `src/ui/index.src.html` | Oberfläche, Mix-Engine, Wiedergabe und Export |
-| `src/ui/analysis.js` | Analyse und Time-Stretching (eigener Worker-Thread) |
-| `scripts/build-ui.js` | Setzt die Oberfläche nach `src/app/` zusammen |
-| `test/` | Automatische Tests der Analyse |
-| `build/` | Programm-Icon, Installer-Grafiken und Lizenztext |
-| `docs/` | Bilder für diese Seite |
+| `src/main.js` | Main process: window, file access, saving, updater |
+| `src/preload.js` | Narrow, secured bridge between the UI and the system |
+| `src/ui/index.src.html` | UI, mix engine, playback and export |
+| `src/ui/analysis.js` | Analysis and time-stretching (separate worker thread) |
+| `scripts/build-ui.js` | Assembles the UI into `src/app/` |
+| `test/` | Automated analysis tests |
+| `build/` | App icon, installer graphics and license text |
+| `docs/` | Images for this page |
 
-Technik: Electron, Web Audio API (Offline-Rendering), Web Worker, IndexedDB, electron-updater.
+Tech: Electron, Web Audio API (offline rendering), Web Workers, IndexedDB, electron-updater.
 
 ---
 
-## Lizenz
+## License
 
-7evenMIX ist Open Source unter der [MIT-Lizenz](LICENSE).
+7evenMIX is open source under the [MIT License](LICENSE).
 © 2026 Digital7even
 
-Verwendete Komponenten:
-- [Electron](https://www.electronjs.org) – MIT-Lizenz
-- [electron-updater](https://github.com/electron-userland/electron-builder) – MIT-Lizenz
+Third-party components:
+- [Electron](https://www.electronjs.org) – MIT License
+- [electron-updater](https://github.com/electron-userland/electron-builder) – MIT License
 - [Poppins](https://github.com/itfoundry/Poppins) – SIL Open Font License 1.1 (`assets/fonts/OFL.txt`)
-- [lamejs](https://github.com/zhuker/lamejs) (MP3-Encoder) – LGPL 3.0, als eigenständige Datei eingebunden
-- [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch) (Keylock) – MIT-Lizenz
+- [lamejs](https://github.com/zhuker/lamejs) (MP3 encoder) – LGPL 3.0, included as a separate file
+- [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch) (keylock) – MIT license
