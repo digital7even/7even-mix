@@ -1,9 +1,9 @@
 ## Neu in dieser Version
 
-- **Wiedergabe auch im Hintergrund zuverlässig:** Ist 7evenMIX minimiert oder von einem anderen Fenster verdeckt, werden die nächsten Tracks jetzt genauso rechtzeitig vorbereitet wie im Vordergrund.
-- **Flüssigere Wiedergabe:** Beim Abspielen bewegt sich nur noch der Abspielkopf, die Zeitleiste wird nur bei Scrollen, Zoomen oder Änderungen neu gezeichnet. Die Oberfläche braucht dabei rund zehnmal weniger Rechenzeit.
+- **Mixe starten sofort:** Fertig berechnete Tracks (Tempo und Keylock) werden auf der Festplatte zwischengespeichert. Ein schon gespielter Mix startet dadurch auch nach einem Neustart ohne Wartezeit. Ändert sich ein Beatgrid oder ein Übergang, wird nur der betroffene Track neu berechnet. Belegung und „Zwischenspeicher leeren“ findest du unter Einstellungen → System & Diagnose.
+- **Weniger Arbeitsspeicher:** Dekodierte Originaldateien werden nach der Übergabe an die Berechnung sofort freigegeben.
 
 ## New in this version
 
-- **Reliable playback in the background:** When 7evenMIX is minimized or covered by another window, the next tracks are now prepared just as on time as in the foreground.
-- **Smoother playback:** During playback only the playhead moves, the timeline is redrawn only when scrolling, zooming or editing. The interface needs about ten times less computing time for this.
+- **Mixes start right away:** Finished tracks (tempo and keylock) are cached on disk. A mix you have played before now starts without waiting, even after a restart. If a beatgrid or a transition changes, only the affected track is recalculated. Usage and “Clear cache” are under Settings → System & Diagnostics.
+- **Less memory:** Decoded original files are released right after they are handed to the calculation.

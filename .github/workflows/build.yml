@@ -24,7 +24,7 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm test
-      - run: npm run build:ui
+      - run: node scripts/build-ui.js --strict # bricht ab, wenn englische Übersetzungen fehlen
       - name: Windows-Anwendung bauen
         shell: bash
         run: npx electron-builder --win nsis portable --x64 --publish never --config.extraMetadata.version="$VERSION"
@@ -47,7 +47,7 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm test
-      - run: npm run build:ui
+      - run: node scripts/build-ui.js --strict # bricht ab, wenn englische Übersetzungen fehlen
       - name: Linux-Anwendung bauen (AppImage und deb)
         run: npx electron-builder --linux AppImage deb --x64 --publish never --config.extraMetadata.version="$VERSION"
       - uses: actions/upload-artifact@v4

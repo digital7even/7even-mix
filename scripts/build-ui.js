@@ -40,5 +40,7 @@ if (fs.existsSync(lame)) fs.copyFileSync(lame, path.join(APP, 'vendor', 'lame.mi
 else console.warn('Hinweis: lamejs nicht installiert – MP3-Export lädt den Encoder dann aus dem Netz.');
 
 if (missing.size) console.warn(`Hinweis: ${missing.size} Texte ohne englische Übersetzung (npm run i18n:check zeigt sie)`);
-if (process.argv.includes('--missing')) for (const t of missing) console.log('  ' + t);
+if (process.argv.includes('--missing') || process.argv.includes('--strict')) for (const t of missing) console.log('  ' + t);
+// Beim Bauen auf GitHub: fehlende Übersetzungen sind ein Fehler, damit keine halb deutsche englische Oberfläche erscheint
+if (process.argv.includes('--strict') && missing.size) { console.error(`Fehler: ${missing.size} Texte ohne englische Übersetzung (src/ui/lang/en.tsv ergänzen)`); process.exit(1); }
 console.log('Oberfläche gebaut:', path.relative(R, path.join(APP, 'index.html')), (html.length / 1024).toFixed(0) + ' KB');

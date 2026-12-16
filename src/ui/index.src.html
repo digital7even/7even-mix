@@ -1074,6 +1074,10 @@ async function showSettings() {
       <div class="row"><button class="btn pri" id="dgGo">Diagnosetest starten</button><button class="btn" id="dgExp" ${DG.res ? '' : 'disabled'}>Bericht exportieren</button></div>
       <div id="dgOut"></div>
     </section>
+    ${WC ? `<section data-pg="sys"><h4>Zwischenspeicher</h4>
+      <div class="hint" style="margin-top:0">Fertig berechnete Tracks (Tempo und Keylock), damit ein schon gespielter Mix sofort startet. Ändert sich ein Beatgrid oder ein Übergang, wird der betroffene Track automatisch neu berechnet. Höchstens 2 GB, die am längsten nicht gespielten Tracks werden zuerst entfernt.</div>
+      <div class="row" style="margin-top:8px;align-items:center"><span id="wcInfo" class="hint" style="margin:0">Wird ermittelt …</span><button class="btn sm" id="wcClr">Zwischenspeicher leeren</button></div>
+    </section>` : ''}
     <section data-pg="sys"><h4>Fehlerbericht</h4>
       <textarea id="sRepTxt" rows="3" placeholder="Was ist passiert? Was hast du kurz davor gemacht? (optional)" style="width:100%;resize:vertical;font:inherit;padding:8px 10px;background:var(--p2);color:#fff;border:1px solid var(--line);border-radius:8px"></textarea>
       <label style="margin-top:10px;gap:8px;align-items:center;display:flex;cursor:pointer"><input type="checkbox" id="sRepOne"${lastFixed() || trk(S.sel) ? '' : ' disabled'}> Nur letzten Track protokollieren <span class="hint" style="margin:0">${lastFixed() ? `– zuletzt korrigiert: „${esc(lastFixed().title || lastFixed().file)}“` : trk(S.sel) ? `– noch keine Korrektur, es wird der ausgewählte Track „${esc(trk(S.sel).title || trk(S.sel).file)}“ verwendet` : '– noch kein Track korrigiert'}</span></label>
@@ -1089,6 +1093,10 @@ async function showSettings() {
   { const show = () => { let first = true; host.querySelectorAll('.spane > section').forEach(x => { x.hidden = x.dataset.pg !== SPG; x.classList.toggle('pfirst', !x.hidden && first); if (!x.hidden) first = false; }); host.querySelectorAll('[data-spg]').forEach(b => { b.classList.toggle('on', b.dataset.spg === SPG); b.setAttribute('aria-selected', b.dataset.spg === SPG); }); const pn = host.querySelector('.spane'); if (pn) pn.scrollTop = 0; };
     host.querySelectorAll('[data-spg]').forEach(b => b.onclick = () => { SPG = b.dataset.spg; show(); }); show();
     const pn = host.querySelector('.spane'); if (pn && SPANE_Y[SPG]) pn.scrollTop = SPANE_Y[SPG]; if (pn) pn.onscroll = () => { SPANE_Y[SPG] = pn.scrollTop; }; }
+  if (WC) {
+    const info = host.querySelector('#wcInfo'), show = async () => { try { const st = await WC.stat(); info.textContent = fmtS('{0} Tracks · {1} MB von {2} GB belegt', st.files, Math.round(st.bytes / 1048576), Math.round(st.max / 1073741824)); } catch { info.textContent = ''; } };
+    show(); host.querySelector('#wcClr').onclick = async () => { await WC.clear(); slog('Einstellung', 'Zwischenspeicher geleert'); toast('Zwischenspeicher geleert'); show(); };
+  }
   { const out = host.querySelector('#dgOut'), go = host.querySelector('#dgGo'), ex = host.querySelector('#dgExp');
     const paint = () => { if (!out.isConnected) return;
       if (DG.run) { out.innerHTML = `<div class="dg-prog"><div class="bar"><i style="width:${Math.round(DG.pct * 100)}%"></i></div><span>${esc(DG.step)}</span></div>`; return; }
@@ -1215,7 +1223,7 @@ async function buildReport(note) {
   h('Audio');
   let ctx = PB.ctx, tmp = false; if (!ctx) { try { ctx = new AudioContext({ latencyHint: setv('latHint') }); tmp = true; } catch { } }
   if (ctx) { kv('Abtastrate', ctx.sampleRate + ' Hz'); kv('Basis-Latenz', ctx.baseLatency != null ? (ctx.baseLatency * 1000).toFixed(1) + ' ms' : ''); kv('Ausgabe-Latenz', ctx.outputLatency != null ? (ctx.outputLatency * 1000).toFixed(1) + ' ms' : ''); kv('Zustand', ctx.state + (tmp ? ' (Testkontext)' : '')); if (tmp) try { ctx.close(); } catch { } }
-  kv('Aussetzer (Sitzung)', GLITCH.n ? `${GLITCH.n} · zusammen ${GLITCH.ms} ms` : 'keine'); kv('Verspätete Tracks', GLITCH.late || 'keine'); kv('Audio-Engine', ENGINE === 'wl' ? '7evenAudio – Audio-Thread (Test)' + (PB.wl && PB.wl.err ? ', nicht verfügbar: ' + PB.wl.err : '') : 'Standard (Knoten)'); kv('Keylock-Verfahren', SS_STATE.err ? 'älteres Verfahren (' + SS_STATE.err + ')' : SS_STATE.eng === 'ss' ? 'Signalsmith Stretch + Kick 1:1' : SS_STATE.eng ? 'älteres Verfahren' : 'noch nicht benutzt'); kv('Latenz-Einstellung', setv('latHint')); kv('Ausgleich', setv('latMs') + ' ms'); kv('Wiedergabe läuft', PB.on ? 'ja' : 'nein');
+  kv('Aussetzer (Sitzung)', GLITCH.n ? `${GLITCH.n} · zusammen ${GLITCH.ms} ms` : 'keine'); kv('Verspätete Tracks', GLITCH.late || 'keine'); kv('Zwischenspeicher (Sitzung)', WC ? fmtS('{0} geladen, {1} neu berechnet', WCS.hit, WCS.miss) : 'nicht verfügbar'); kv('Audio-Engine', ENGINE === 'wl' ? '7evenAudio – Audio-Thread (Test)' + (PB.wl && PB.wl.err ? ', nicht verfügbar: ' + PB.wl.err : '') : 'Standard (Knoten)'); kv('Keylock-Verfahren', SS_STATE.err ? 'älteres Verfahren (' + SS_STATE.err + ')' : SS_STATE.eng === 'ss' ? 'Signalsmith Stretch + Kick 1:1' : SS_STATE.eng ? 'älteres Verfahren' : 'noch nicht benutzt'); kv('Latenz-Einstellung', setv('latHint')); kv('Ausgleich', setv('latMs') + ' ms'); kv('Wiedergabe läuft', PB.on ? 'ja' : 'nein');
   try { const dv = await outDevices(), cur = setv('outDev'); kv('Gewähltes Ausgabegerät', cur ? ((dv.find(d => d.deviceId === cur) || {}).label || 'nicht mehr verfügbar') : 'Systemstandard'); dv.forEach(d => L.push(`  · ${d.label || '(ohne Namen)'}${d.deviceId === 'default' ? ' [Standard]' : ''}`)); } catch (e) { kv('Ausgabegeräte', 'nicht abfragbar: ' + e); }
   if (AS.sound) [].concat(AS.sound).forEach(d => kv('Soundgerät', `${d.Name} (${d.Manufacturer || '?'}) · ${d.Status || ''}`));
   if (AS.drivers) [].concat(AS.drivers).forEach(d => kv('Audiotreiber', `${d.DeviceName} · ${d.DriverProviderName || ''} ${d.DriverVersion || ''}${d.DriverDate ? ' · ' + String(d.DriverDate).slice(0, 10) : ''}`));
@@ -1327,7 +1335,7 @@ async function decode(id) {
   if (bufCache.has(id)) { const b = bufCache.get(id); bufCache.delete(id); bufCache.set(id, b); return b; }
   const ab = await readAudio(id);
   const buf = await decodeCtx().decodeAudioData(ab);
-  bufCache.set(id, buf); while (bufCache.size > 3) bufCache.delete(bufCache.keys().next().value);
+  bufCache.set(id, buf); while (bufCache.size > 2) bufCache.delete(bufCache.keys().next().value);
   return buf;
 }
 async function readAudio(id) {
@@ -2162,14 +2170,48 @@ const hashArr = a => { let h = 2166136261; for (let i = 0; i < a.length; i += Ma
 // Quelle in die genannten Worker laden – einmal dekodieren, jeder Worker bekommt seine Kopie
 async function ensureSrc(t, ks = [0]) {
   ks = ks.filter(k => !wsrcs[k].includes(t.id)); if (!ks.length) return;
-  const had = bufCache.has(t.id), buf = await decode(t.id);
-  if (!had) bufCache.delete(t.id); // nur für die Worker dekodiert: nicht zusätzlich im Speicher halten
+  const buf = await decode(t.id);
+  bufCache.delete(t.id); // die Worker haben jetzt ihre Kopie – das dekodierte Original (≈100 MB) sofort freigeben
   await Promise.all(ks.map(async k => {
     const chs = []; for (let c = 0; c < Math.min(2, buf.numberOfChannels); c++) chs.push(buf.getChannelData(c).slice());
     await wcall({ type: 'src', key: t.id, chs, sr: buf.sampleRate }, chs.map(c => c.buffer), null, k);
     const w = wsrcs[k]; w.push(t.id); while (w.length > 2) w.shift(); // je Worker höchstens 2 Quellen (laufender und nächster Track)
   }));
 }
+/* Zwischenspeicher auf der Platte (nur Desktop): fertig berechnete Tracks als 16-Bit-Audio.
+   Der Fingerabdruck enthält alles, was das Ergebnis bestimmt: Datei (Größe, Änderungszeit), Tempoverlauf (vollständig),
+   Bereich, Keylock, Schläge für den Kick-Anschlag (aus dem Beatgrid) und die Version des Verfahrens.
+   Ändert sich etwas davon (neue Analyse, Korrektur, anderer Übergang), passt der Fingerabdruck nicht mehr und es wird neu gerechnet. */
+const WC_V = 1;
+const WC = NATIVE && NATIVE.wcache ? NATIVE.wcache : null;
+function fnvHex(str) {
+  let a = 2166136261, b = 0x9747b28c;
+  for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); a ^= c; a = Math.imul(a, 16777619); b ^= c; b = Math.imul(b, 0x5bd1e995); b ^= b >>> 15; }
+  return (a >>> 0).toString(16).padStart(8, '0') + (b >>> 0).toString(16).padStart(8, '0') + (str.length >>> 0).toString(16).padStart(8, '0');
+}
+async function wcKey(e, kl, mapT, mapS, o0, o1, beats) {
+  const t = e.t; let st = null; if (t.path && NATIVE && NATIVE.fileStat) { try { st = await NATIVE.fileStat(t.path); } catch { } }
+  const r = x => Math.round(x * 1e6);
+  return fnvHex(JSON.stringify([WC_V, kl ? (SS_STATE.err ? 'w' : 's') : 'r', t.id, st ? st.size + ':' + st.mtime : (t.size || 0) + ':' + (t.dur || 0),
+    r(o0), r(o1), Array.from(mapT, r), Array.from(mapS, r), beats ? beats.map(r) : 0]));
+}
+// Puffer ↔ Datei: Kopf „D7W1“, Abtastrate, Kanäle, Länge, dann je Kanal 16-Bit-Werte
+function wcPack(out, sr) {
+  const n = out[0].length, buf = new ArrayBuffer(16 + out.length * n * 2), h = new DataView(buf);
+  h.setUint32(0, 0x44375731); h.setUint32(4, sr, true); h.setUint32(8, out.length, true); h.setUint32(12, n, true);
+  out.forEach((c, k) => { const d = new Int16Array(buf, 16 + k * n * 2, n); for (let i = 0; i < n; i++) { const v = c[i] * 32767; d[i] = v > 32767 ? 32767 : v < -32768 ? -32768 : Math.round(v); } });
+  return new Uint8Array(buf);
+}
+async function wcUnpack(u8) {
+  if (!u8 || u8.byteLength < 16) return null;
+  const ab = u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength), h = new DataView(ab);
+  if (h.getUint32(0) !== 0x44375731) return null;
+  const sr = h.getUint32(4, true), nch = h.getUint32(8, true), n = h.getUint32(12, true); if (!nch || nch > 2 || ab.byteLength < 16 + nch * n * 2) return null;
+  const nb = decodeCtx().createBuffer(nch, Math.max(1, n), sr), f = new Float32Array(Math.min(n, 1 << 20));
+  for (let k = 0; k < nch; k++) { const d = new Int16Array(ab, 16 + k * n * 2, n); for (let o = 0; o < n; o += f.length) { const m = Math.min(f.length, n - o); for (let i = 0; i < m; i++) f[i] = d[o + i] / 32768; nb.copyToChannel(m === f.length ? f : f.subarray(0, m), k, o); await new Promise(r => setTimeout(r, 0)); } }
+  return nb;
+}
+const WCS = { hit: 0, miss: 0 };
 // Liefert {buf, t0}: Puffer in Master-Zeit für Track e im Bereich [a, b] (Sekunden)
 const wKey = (e, kl, a, b) => { const { mapT, mapS } = e.map(); return [e.t.id, kl ? 1 : 0, hashArr(mapT), hashArr(mapS), (a - e.S).toFixed(3), (b - e.S).toFixed(3)].join('|'); };
 // Ganzer Track schon fertig (oder gerade in Arbeit)? Dann kann jede Startposition darin sofort spielen.
@@ -2185,6 +2227,9 @@ async function warpBuf(e, kl, a, b, onp) {
       const sr = 44100;
       // Schläge des Tracks (Quellzeit) im benötigten Bereich – dort werden die Kick-Anschläge 1:1 übernommen
       let beats = null; if (kl && e.t.bpm) { const g = gridOf(e.t), s0 = Math.min(...mapS), s1 = Math.max(...mapS); beats = []; for (let k = Math.ceil(g.bAt(Math.max(0, s0))); ; k++) { const x = g.bt(k); if (x > s1) break; if (x >= 0) beats.push(x); if (beats.length > 20000) break; } }
+      // Schon einmal berechnet? Dann von der Platte laden statt neu zu rechnen
+      const dk = WC && o1 - o0 > 5 ? await wcKey(e, kl, mapT, mapS, o0, o1, beats) : null;
+      if (dk) { try { const nb = await wcUnpack(await WC.get(dk)); if (nb && Math.abs(nb.length - Math.round((o1 - o0) * sr)) < 4) { WCS.hit++; if (onp) onp(1); wCache.set(key, nb); while (wCache.size > 3) wCache.delete(wCache.keys().next().value); return { buf: nb, t0: a }; } } catch { } WCS.miss++; }
       // Bereich [p0, p1] in Worker k rechnen (Quelle bei Bedarf nachladen)
       const piece = async (k, p0, p1, prg) => {
         for (let attempt = 0; attempt < 2; attempt++) {
@@ -2202,6 +2247,8 @@ async function warpBuf(e, kl, a, b, onp) {
       // In Häppchen kopieren und zwischendurch Luft lassen – ein ganzer Track auf einmal blockiert sonst kurz die Anzeige
       const CH = 1 << 20; for (let o = 0; o < out[0].length; o += CH) { out.forEach((c, i) => nb.copyToChannel(c.subarray(o, o + CH), i, o)); if (o + CH < out[0].length) await new Promise(r => setTimeout(r, 0)); }
       wCache.set(key, nb); while (wCache.size > 3) wCache.delete(wCache.keys().next().value);
+      // Im Hintergrund auf die Platte schreiben (blockiert nicht das Abspielen)
+      if (dk) setTimeout(() => { try { WC.put(dk, wcPack(out, sr)).catch(() => { }); } catch { } }, 50);
       return { buf: nb, t0: a };
     } finally { wPending.delete(key); }
   })();

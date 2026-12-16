@@ -1232,3 +1232,12 @@ Keylock/Tempo	Keylock/tempo
 Track laden	Loading track
 „{0}“ setzt {1} s zu spät ein – Vorausberechnung nicht rechtzeitig fertig	“{0}” starts {1} s late – precalculation not finished in time
 Verspätete Tracks	Late tracks
+Zwischenspeicher	Cache
+Fertig berechnete Tracks (Tempo und Keylock), damit ein schon gespielter Mix sofort startet. Ändert sich ein Beatgrid oder ein Übergang, wird der betroffene Track automatisch neu berechnet. Höchstens 2 GB, die am längsten nicht gespielten Tracks werden zuerst entfernt.	Finished tracks (tempo and keylock), so a mix you have played before starts right away. If a beatgrid or a transition changes, the affected track is recalculated automatically. At most 2 GB, the tracks not played for the longest time are removed first.
+Wird ermittelt …	Checking …
+Zwischenspeicher leeren	Clear cache
+{0} Tracks · {1} MB von {2} GB belegt	{0} tracks · {1} MB of {2} GB used
+Zwischenspeicher geleert	Cache cleared
+Zwischenspeicher (Sitzung)	Cache (session)
+{0} geladen, {1} neu berechnet	{0} loaded, {1} recalculated
+nicht verfügbar	not available

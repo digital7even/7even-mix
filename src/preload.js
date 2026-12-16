@@ -6,6 +6,8 @@ contextBridge.exposeInMainWorld('native', {
   platform: process.platform,
   version: () => ipcRenderer.invoke('app-version'),
   lang: { get: () => ipcRenderer.invoke('lang-get'), set: v => ipcRenderer.invoke('lang-set', v) },
+  fileStat: p => ipcRenderer.invoke('file-stat', p),
+  wcache: { get: k => ipcRenderer.invoke('wcache', 'get', k), put: (k, d) => ipcRenderer.invoke('wcache', 'put', k, d), stat: () => ipcRenderer.invoke('wcache', 'stat'), clear: () => ipcRenderer.invoke('wcache', 'clear') },
   pathFor: file => { try { return webUtils.getPathForFile(file) || ''; } catch { return ''; } },
   readFile: async p => {
     const u8 = await ipcRenderer.invoke('read-file', p);

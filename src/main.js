@@ -136,6 +136,43 @@ ipcMain.handle('read-file', async (_e, p) => {
   return fs.promises.readFile(p);
 });
 
+// Größe und Änderungszeit einer Audiodatei – Teil des Fingerabdrucks im Zwischenspeicher (ersetzte Datei → neu berechnen)
+ipcMain.handle('file-stat', async (_e, p) => {
+  if (typeof p !== 'string' || !AUDIO_EXT.test(p)) return null;
+  try { const s = await fs.promises.stat(p); return { size: s.size, mtime: Math.round(s.mtimeMs) }; } catch { return null; }
+});
+
+/* ---------- Zwischenspeicher für fertig berechnete Tracks (Tempo und Keylock) ----------
+   Ein Eintrag je Fingerabdruck (aus Datei, Beatgrid, Tempoverlauf, Keylock und Verfahren). Ändert sich etwas davon,
+   entsteht ein neuer Fingerabdruck; alte Einträge werden nie mehr gelesen und beim Aufräumen entfernt (zuletzt benutzte bleiben). */
+const WC_MAX = 2 * 1024 ** 3;
+const wcDir = () => path.join(app.getPath('userData'), 'render-cache');
+const wcFile = k => { if (typeof k !== 'string' || !/^[0-9a-f]{16,64}$/.test(k)) throw new Error(T('Ungültiger Pfad')); return path.join(wcDir(), k + '.pcm'); };
+async function wcList() {
+  let names = []; try { names = await fs.promises.readdir(wcDir()); } catch { return []; }
+  const out = [];
+  for (const n of names) { if (!n.endsWith('.pcm')) continue; try { const s = await fs.promises.stat(path.join(wcDir(), n)); out.push({ p: path.join(wcDir(), n), size: s.size, t: s.mtimeMs }); } catch { } }
+  return out;
+}
+async function wcPrune() {
+  const l = (await wcList()).sort((a, b) => a.t - b.t); let sum = l.reduce((a, x) => a + x.size, 0);
+  for (const x of l) { if (sum <= WC_MAX * 0.9) break; try { await fs.promises.rm(x.p, { force: true }); sum -= x.size; } catch { } }
+}
+ipcMain.handle('wcache', async (_e, op, key, data) => {
+  if (op === 'get') {
+    const f = wcFile(key); try { const b = await fs.promises.readFile(f); const now = new Date(); fs.promises.utimes(f, now, now).catch(() => { }); return b; } catch { return null; }
+  }
+  if (op === 'put') {
+    if (!(data instanceof Uint8Array) || data.length > WC_MAX / 4) return false;
+    const f = wcFile(key), tmp = f + '.tmp';
+    try { await fs.promises.mkdir(wcDir(), { recursive: true }); await fs.promises.writeFile(tmp, data); await fs.promises.rename(tmp, f); } catch (e) { try { fs.rmSync(tmp, { force: true }); } catch { } return false; }
+    wcPrune().catch(() => { }); return true;
+  }
+  if (op === 'stat') { const l = await wcList(); return { files: l.length, bytes: l.reduce((a, x) => a + x.size, 0), max: WC_MAX }; }
+  if (op === 'clear') { try { await fs.promises.rm(wcDir(), { recursive: true, force: true }); } catch { } return true; }
+  return null;
+});
+
 ipcMain.handle('show-in-folder', (_e, p) => { if (typeof p !== 'string' || !fs.existsSync(p)) return false; shell.showItemInFolder(p); return true; });
 
 const FILTERS = {
@@ -438,6 +475,7 @@ ipcMain.handle('audio', async (_e, op, mode, dir, rel, local, size) => {
 ipcMain.handle('reset-app', async () => {
   try { await session.defaultSession.clearStorageData(); await session.defaultSession.clearCache(); } catch (e) { mlog('Zurücksetzen', e.message); }
   for (const f of ['revoked.json', 'd7.json', 'lang.json']) { try { fs.rmSync(path.join(app.getPath('userData'), f), { force: true }); } catch { } }
+  try { fs.rmSync(wcDir(), { recursive: true, force: true }); } catch { }
   D7.sid = null; closeOk = true; app.relaunch(); app.exit(0); return true;
 });
 
