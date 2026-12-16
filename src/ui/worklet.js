@@ -3,10 +3,11 @@
    Start, Stopp und Sprünge sind nur Nachrichten – es wird nichts neu aufgebaut. */
 const TAU = Math.PI * 2;
 class Biq {
-  constructor() { this.b0 = 1; this.b1 = this.b2 = this.a1 = this.a2 = 0; this.z = [0, 0, 0, 0]; this.k = ''; }
+  constructor() { this.b0 = 1; this.b1 = this.b2 = this.a1 = this.a2 = 0; this.z = [0, 0, 0, 0]; this.kt = ''; this.kf = -1; this.kg = NaN; }
   // Koeffizienten wie im Web-Audio-Standard (gleicher Klang wie das bisherige Knoten-Gerüst)
   set(type, f, q, g, sr) {
-    f = Math.min(Math.max(f, 1), sr * 0.49); const key = type + f.toFixed(1) + '|' + g.toFixed(2); if (key === this.k) return; this.k = key;
+    // Nur neu rechnen, wenn sich etwas merklich ändert – ohne Zeichenketten, damit im Audio-Thread kein Müll für die Speicherbereinigung entsteht
+    f = Math.min(Math.max(f, 1), sr * 0.49); if (type === this.kt && Math.abs(f - this.kf) < 0.05 && Math.abs(g - this.kg) < 0.005) return; this.kt = type; this.kf = f; this.kg = g;
     const w = TAU * f / sr, c = Math.cos(w), s = Math.sin(w), A = Math.pow(10, g / 40);
     let b0, b1, b2, a0, a1, a2, al;
     if (type === 'lp' || type === 'hp') {
@@ -32,8 +33,8 @@ function at(c, T) {
 }
 class SevenAudio extends AudioWorkletProcessor {
   constructor() {
-    super(); this.tr = new Map(); this.on = false; this.T0 = 0; this.T1 = 0; this.at = 0; this.env = 0; this.dir = 0; this.next = null;
-    this.port.onmessage = e => this.msg(e.data);
+    super(); this.tr = new Map(); this.list = []; this.on = false; this.T0 = 0; this.T1 = 0; this.at = 0; this.env = 0; this.dir = 0; this.next = null;
+    this.port.onmessage = e => { this.msg(e.data); this.list = [...this.tr.values()]; }; // feste Liste: im Audio-Takt keine Iteratoren anlegen
   }
   msg(d) {
     if (d.type === 'track') {
@@ -55,7 +56,7 @@ class SevenAudio extends AudioWorkletProcessor {
     const t0 = currentFrame / sr, Tb = this.T0 + (t0 - this.at), dt = 1 / sr;
     const k0 = Math.max(0, Math.min(n, Math.ceil((this.at - t0) * sr)));
     const fadeStep = 1 / (0.004 * sr);
-    for (const t of this.tr.values()) {
+    for (let ti = 0; ti < this.list.length; ti++) { const t = this.list[ti];
       const bE = Math.min(t.b, this.T1), Te = Tb + n * dt;
       if (Te < t.a || Tb >= bE + (t.echo ? t.echo.tail : 0)) continue;
       const A = t.auto, f = t.f, live = Te > t.a && Tb < bE;

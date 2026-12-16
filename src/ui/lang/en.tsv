@@ -1221,3 +1221,14 @@ WAVEfmt	WAVEfmt
 Signalsmith:	Signalsmith:
 {0} T	{0} b
 Folge {0}	Episode {0}
+Aussetzer	Dropout
+(Treiber)	(driver)
+bei	at
+· Hintergrund:	· background:
+· Puffer im Speicher:	· buffers in memory:
+Aussetzer (Sitzung)	Dropouts (session)
+· zusammen	· total
+Keylock/Tempo	Keylock/tempo
+Track laden	Loading track
+„{0}“ setzt {1} s zu spät ein – Vorausberechnung nicht rechtzeitig fertig	“{0}” starts {1} s late – precalculation not finished in time
+Verspätete Tracks	Late tracks

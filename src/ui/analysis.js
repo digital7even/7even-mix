@@ -906,7 +906,7 @@ if (typeof self !== 'undefined' && typeof window === 'undefined' && typeof modul
     const { id, chs, sr, opt, type, rate } = e.data;
     try {
       if (type === 'drop') { SRC.delete(e.data.key); self.postMessage({ id, result: true }); return; }
-      if (type === 'src') { SRC.set(e.data.key, { chs, sr }); while (SRC.size > 4) SRC.delete(SRC.keys().next().value); self.postMessage({ id, result: true }); return; }
+      if (type === 'src') { SRC.set(e.data.key, { chs, sr }); while (SRC.size > 2) SRC.delete(SRC.keys().next().value); self.postMessage({ id, result: true }); return; }
       if (type === 'warp') {
         const src = SRC.get(e.data.key); if (!src) { self.postMessage({ id, error: 'nosrc' }); return; }
         const prog = p => self.postMessage({ id, progress: p }); let out = null, eng = 'old';

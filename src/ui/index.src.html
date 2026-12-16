@@ -1215,7 +1215,7 @@ async function buildReport(note) {
   h('Audio');
   let ctx = PB.ctx, tmp = false; if (!ctx) { try { ctx = new AudioContext({ latencyHint: setv('latHint') }); tmp = true; } catch { } }
   if (ctx) { kv('Abtastrate', ctx.sampleRate + ' Hz'); kv('Basis-Latenz', ctx.baseLatency != null ? (ctx.baseLatency * 1000).toFixed(1) + ' ms' : ''); kv('Ausgabe-Latenz', ctx.outputLatency != null ? (ctx.outputLatency * 1000).toFixed(1) + ' ms' : ''); kv('Zustand', ctx.state + (tmp ? ' (Testkontext)' : '')); if (tmp) try { ctx.close(); } catch { } }
-  kv('Audio-Engine', ENGINE === 'wl' ? '7evenAudio – Audio-Thread (Test)' + (PB.wl && PB.wl.err ? ', nicht verfügbar: ' + PB.wl.err : '') : 'Standard (Knoten)'); kv('Keylock-Verfahren', SS_STATE.err ? 'älteres Verfahren (' + SS_STATE.err + ')' : SS_STATE.eng === 'ss' ? 'Signalsmith Stretch + Kick 1:1' : SS_STATE.eng ? 'älteres Verfahren' : 'noch nicht benutzt'); kv('Latenz-Einstellung', setv('latHint')); kv('Ausgleich', setv('latMs') + ' ms'); kv('Wiedergabe läuft', PB.on ? 'ja' : 'nein');
+  kv('Aussetzer (Sitzung)', GLITCH.n ? `${GLITCH.n} · zusammen ${GLITCH.ms} ms` : 'keine'); kv('Verspätete Tracks', GLITCH.late || 'keine'); kv('Audio-Engine', ENGINE === 'wl' ? '7evenAudio – Audio-Thread (Test)' + (PB.wl && PB.wl.err ? ', nicht verfügbar: ' + PB.wl.err : '') : 'Standard (Knoten)'); kv('Keylock-Verfahren', SS_STATE.err ? 'älteres Verfahren (' + SS_STATE.err + ')' : SS_STATE.eng === 'ss' ? 'Signalsmith Stretch + Kick 1:1' : SS_STATE.eng ? 'älteres Verfahren' : 'noch nicht benutzt'); kv('Latenz-Einstellung', setv('latHint')); kv('Ausgleich', setv('latMs') + ' ms'); kv('Wiedergabe läuft', PB.on ? 'ja' : 'nein');
   try { const dv = await outDevices(), cur = setv('outDev'); kv('Gewähltes Ausgabegerät', cur ? ((dv.find(d => d.deviceId === cur) || {}).label || 'nicht mehr verfügbar') : 'Systemstandard'); dv.forEach(d => L.push(`  · ${d.label || '(ohne Namen)'}${d.deviceId === 'default' ? ' [Standard]' : ''}`)); } catch (e) { kv('Ausgabegeräte', 'nicht abfragbar: ' + e); }
   if (AS.sound) [].concat(AS.sound).forEach(d => kv('Soundgerät', `${d.Name} (${d.Manufacturer || '?'}) · ${d.Status || ''}`));
   if (AS.drivers) [].concat(AS.drivers).forEach(d => kv('Audiotreiber', `${d.DeviceName} · ${d.DriverProviderName || ''} ${d.DriverVersion || ''}${d.DriverDate ? ' · ' + String(d.DriverDate).slice(0, 10) : ''}`));
@@ -2145,23 +2145,30 @@ function laneTxt(lane, v) {
 }
 
 /* ---------- Zeitverzerrte Puffer (Tempo-Spur, Flex-Grid, Keylock) ---------- */
-let sworker = null; const sjobs = new Map(), wsrc = [], wCache = new Map(), wPending = new Map();
-function getSWorker() {
-  if (sworker) return sworker;
-  sworker = new Worker(URL.createObjectURL(new Blob([$('#wk').textContent], { type: 'text/javascript' })));
+// Bis zu zwei Rechen-Worker: der laufende und der nächste Track (oder zwei vorzubereitende) werden gleichzeitig berechnet
+const SW_N = (navigator.hardwareConcurrency || 2) >= 4 ? 2 : 1;
+const sworkers = [], sjobs = new Map(), wsrcs = Array.from({ length: SW_N }, () => []), wCache = new Map(), wPending = new Map();
+const wsrc = wsrcs[0]; // für Stellen, die nur wissen wollen, ob überhaupt eine Quelle geladen ist
+function getSWorker(k = 0) {
+  if (sworkers[k]) return sworkers[k];
+  const sworker = sworkers[k] = new Worker(URL.createObjectURL(new Blob([$('#wk').textContent], { type: 'text/javascript' })));
   sworker.onmessage = e => { const j = sjobs.get(e.data.id); if (!j) return; if (e.data.progress != null) { if (j.p) j.p(e.data.progress); return; }
     if (e.data.note) { if (!SS_STATE.err) { SS_STATE.err = e.data.note; slog('Fehler', e.data.note + ' – Keylock nutzt das ältere Verfahren'); } return; } if (e.data.eng) SS_STATE.eng = e.data.eng; sjobs.delete(e.data.id); e.data.error ? j.rej(new Error(e.data.error)) : j.res(e.data.result); };
   return sworker;
 }
 const SS_STATE = { eng: '', err: '' }; // welches Keylock-Verfahren zuletzt lief (für den Diagnosebericht)
-const wcall = (msg, tr, onp) => new Promise((res, rej) => { const id = uid(); sjobs.set(id, { res, rej, p: onp }); getSWorker().postMessage(Object.assign({ id }, msg), tr || []); });
+const wcall = (msg, tr, onp, k = 0) => new Promise((res, rej) => { const id = uid(); sjobs.set(id, { res, rej, p: onp, type: msg.type, k }); getSWorker(k).postMessage(Object.assign({ id }, msg), tr || []); });
 const hashArr = a => { let h = 2166136261; for (let i = 0; i < a.length; i += Math.max(1, a.length >> 9)) { h ^= Math.round(a[i] * 1e5) & 0xffffffff; h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + a.length + ':' + Math.round(a[a.length - 1] * 1e5); };
-async function ensureSrc(t) {
-  if (wsrc.includes(t.id)) return;
-  const buf = await decode(t.id), chs = [];
-  for (let c = 0; c < Math.min(2, buf.numberOfChannels); c++) chs.push(buf.getChannelData(c).slice());
-  await wcall({ type: 'src', key: t.id, chs, sr: buf.sampleRate }, chs.map(c => c.buffer));
-  wsrc.push(t.id); while (wsrc.length > 3) wsrc.shift(); // Worker hält bis zu 4
+// Quelle in die genannten Worker laden – einmal dekodieren, jeder Worker bekommt seine Kopie
+async function ensureSrc(t, ks = [0]) {
+  ks = ks.filter(k => !wsrcs[k].includes(t.id)); if (!ks.length) return;
+  const had = bufCache.has(t.id), buf = await decode(t.id);
+  if (!had) bufCache.delete(t.id); // nur für die Worker dekodiert: nicht zusätzlich im Speicher halten
+  await Promise.all(ks.map(async k => {
+    const chs = []; for (let c = 0; c < Math.min(2, buf.numberOfChannels); c++) chs.push(buf.getChannelData(c).slice());
+    await wcall({ type: 'src', key: t.id, chs, sr: buf.sampleRate }, chs.map(c => c.buffer), null, k);
+    const w = wsrcs[k]; w.push(t.id); while (w.length > 2) w.shift(); // je Worker höchstens 2 Quellen (laufender und nächster Track)
+  }));
 }
 // Liefert {buf, t0}: Puffer in Master-Zeit für Track e im Bereich [a, b] (Sekunden)
 const wKey = (e, kl, a, b) => { const { mapT, mapS } = e.map(); return [e.t.id, kl ? 1 : 0, hashArr(mapT), hashArr(mapS), (a - e.S).toFixed(3), (b - e.S).toFixed(3)].join('|'); };
@@ -2175,21 +2182,27 @@ async function warpBuf(e, kl, a, b, onp) {
   if (wPending.has(key)) return wPending.get(key);
   const pr = (async () => {
     try {
-      for (let attempt = 0; attempt < 2; attempt++) {
-        await ensureSrc(e.t);
-        try {
-          const sr = 44100;
-          // Schläge des Tracks (Quellzeit) im benötigten Bereich – dort werden die Kick-Anschläge 1:1 übernommen
-          let beats = null; if (kl && e.t.bpm) { const g = gridOf(e.t), s0 = Math.min(...mapS), s1 = Math.max(...mapS); beats = []; for (let k = Math.ceil(g.bAt(Math.max(0, s0))); ; k++) { const x = g.bt(k); if (x > s1) break; if (x >= 0) beats.push(x); if (beats.length > 20000) break; } }
-          const out = await wcall({ type: 'warp', key: e.t.id, mapT, mapS, o0, o1, kl, beats }, null, onp);
-          const nb = decodeCtx().createBuffer(out.length, out[0].length, sr);
-          // In Häppchen kopieren und zwischendurch Luft lassen – ein ganzer Track auf einmal blockiert sonst kurz die Anzeige
-          const CH = 1 << 20; for (let o = 0; o < out[0].length; o += CH) { out.forEach((c, i) => nb.copyToChannel(c.subarray(o, o + CH), i, o)); if (o + CH < out[0].length) await new Promise(r => setTimeout(r, 0)); }
-          wCache.set(key, nb); while (wCache.size > 4) wCache.delete(wCache.keys().next().value);
-          return { buf: nb, t0: a };
-        } catch (err) { if (String(err.message) !== 'nosrc') throw err; const k = wsrc.indexOf(e.t.id); if (k >= 0) wsrc.splice(k, 1); }
-      }
-      throw new Error('Track konnte nicht geladen werden');
+      const sr = 44100;
+      // Schläge des Tracks (Quellzeit) im benötigten Bereich – dort werden die Kick-Anschläge 1:1 übernommen
+      let beats = null; if (kl && e.t.bpm) { const g = gridOf(e.t), s0 = Math.min(...mapS), s1 = Math.max(...mapS); beats = []; for (let k = Math.ceil(g.bAt(Math.max(0, s0))); ; k++) { const x = g.bt(k); if (x > s1) break; if (x >= 0) beats.push(x); if (beats.length > 20000) break; } }
+      // Bereich [p0, p1] in Worker k rechnen (Quelle bei Bedarf nachladen)
+      const piece = async (k, p0, p1, prg) => {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          await ensureSrc(e.t, [k]);
+          try { return await wcall({ type: 'warp', key: e.t.id, mapT, mapS, o0: p0, o1: p1, kl, beats }, null, prg, k); }
+          catch (err) { if (String(err.message) !== 'nosrc') throw err; const w = wsrcs[k], j = w.indexOf(e.t.id); if (j >= 0) w.splice(j, 1); }
+        }
+        throw new Error('Track konnte nicht geladen werden');
+      };
+      // Freiesten Worker nehmen: so rechnen z. B. der laufende und der nächste Track gleichzeitig
+      const load = k => [...sjobs.values()].filter(j => j.k === k && j.type === 'warp').length;
+      let wk = 0; for (let k = 1; k < SW_N; k++) if (load(k) < load(wk)) wk = k;
+      const out = await piece(wk, o0, o1, onp);
+      const nb = decodeCtx().createBuffer(out.length, out[0].length, sr);
+      // In Häppchen kopieren und zwischendurch Luft lassen – ein ganzer Track auf einmal blockiert sonst kurz die Anzeige
+      const CH = 1 << 20; for (let o = 0; o < out[0].length; o += CH) { out.forEach((c, i) => nb.copyToChannel(c.subarray(o, o + CH), i, o)); if (o + CH < out[0].length) await new Promise(r => setTimeout(r, 0)); }
+      wCache.set(key, nb); while (wCache.size > 3) wCache.delete(wCache.keys().next().value);
+      return { buf: nb, t0: a };
     } finally { wPending.delete(key); }
   })();
   wPending.set(key, pr); return pr;
@@ -2309,7 +2322,7 @@ function ctxNow() {
 }
 const pbPos = () => PB.on ? PB.T0 + (ctxNow() - PB.base) - setv('latMs') / 1000 : PB.cursor;
 async function play(T0, T1) {
-  stop();
+  stop(); const gen = PB.gen = (PB.gen || 0) + 1; // wird zwischendurch gestoppt oder neu gestartet, bricht dieser Start ab
   const m = curMix(), L = layout(m); if (!L.ok) { toast('Mix ist leer oder noch nicht analysiert'); return; }
   try { if (!PB.ctx) { PB.ctx = new AudioContext({ latencyHint: setv('latHint') }); await applyAudioOut(); } clearTimeout(PB.sus); await PB.ctx.resume(); } catch { toast('Audio wird von diesem Browser blockiert'); return; }
   $('#aud').pause();
@@ -2318,13 +2331,18 @@ async function play(T0, T1) {
   const plan = podPlan(m, L); try { await podLoad(plan); } catch (err) { toast(err.message); }
   const t0 = plan ? plan.Tmin : 0, tEnd = plan ? plan.Tend : L.total;
   T0 = clamp(T0, t0, tEnd); const end = Math.min(T1 ?? tEnd, tEnd);
-  const kl = m.keylock !== false, first = L.T.filter(e => e.S <= T0 + 1 && e.E > T0 && !(W && wlHas(e, T0, end)));
+  // Alles, was in den nächsten 30 s einsetzt, vor dem Start fertig rechnen – sonst setzt der nächste Track zu spät ein
+  const kl = m.keylock !== false, first = L.T.filter(e => e.S <= Math.min(end, T0 + 30) && e.E > T0 && !(W && wlHas(e, T0, end)));
   // Erste Puffer vorbereiten, damit alles synchron startet
   $('#play').disabled = true; const info = $('#mInfo'), was = info.textContent;
   const pre = new Map();
   try { await Promise.all(first.map(async e => pre.set(e.i, await (warpFull(e, kl) || warpBuf(e, kl, Math.max(T0, e.S), Math.min(e.E, end), p => info.textContent = 'Bereite vor … ' + Math.round(p * 100) + ' %'))))); }
   catch (err) { console.error(err); toast('Track konnte nicht geladen werden'); }
   info.textContent = was; $('#play').disabled = false;
+  if (gen !== PB.gen) return; // während des Vorbereitens gestoppt oder neu gestartet
+  // Ausgabe sicher laufen lassen (ein Stopp während des Vorbereitens hätte sie sonst kurz danach schlafen gelegt)
+  clearTimeout(PB.sus); try { if (PB.ctx.state !== 'running') await PB.ctx.resume(); } catch { }
+  if (gen !== PB.gen) return;
   // Audio-Thread: braucht keinen Vorlauf zum Aufbauen, startet fast sofort
   Object.assign(PB, { on: true, T0, T1: end, base: PB.ctx.currentTime + (W ? 0.03 : 0.2), m: clone(m), L, srcs: [], done: new Set(), pre, prep: new Map() });
   if (W) { PB.master = PB.wl.master; PB.master.gain.setTargetAtTime(Math.pow(10, +$('#rGain').value / 20), PB.ctx.currentTime, 0.01); }
@@ -2337,8 +2355,22 @@ async function play(T0, T1) {
     W.port.postMessage({ type: 'play', T0, T1: end, at: PB.base });
   }
   $('#play').textContent = 'Pause';
-  tick(); PB.timer = setInterval(tick, 300);
+  tick(); PB.wd = null; PB.timer = setInterval(() => { watchAudio(); tick(); }, 300);
   const loop = () => { if (!PB.on) return; const p = pbPos(); $('#pos').textContent = fmtT(p - (PB.plan ? PB.plan.Tmin : 0)); const W = tlW(), xx = (p - VW.x0) * VW.pps; if (!tdrag && (xx > W * .92 || xx < 0)) VW.x0 = p - W * .08 / VW.pps; drawAll(); PB.raf = requestAnimationFrame(loop); }; loop();
+}
+// Wächter: stockt die Audio-Ausgabe (Audio-Uhr bleibt hinter der Wanduhr zurück oder der Treiber meldet Unterläufe),
+// wird das mit allem, was gerade im Hintergrund lief, ins Protokoll geschrieben – es landet so im Fehlerbericht.
+const GLITCH = { n: 0, ms: 0, last: 0, late: 0 };
+function watchAudio() {
+  const c = PB.ctx; if (!PB.on || !c || c.state !== 'running') { PB.wd = null; return; }
+  const now = performance.now(), ct = c.currentTime; let st = null; try { st = c.playbackStats ? c.playbackStats.underrunEvents : null; } catch { }
+  const w = PB.wd; PB.wd = { p: now, c: ct, u: st };
+  if (!w || ct < PB.base) return;
+  const lag = (now - w.p) / 1000 - (ct - w.c), under = st != null && w.u != null && st > w.u;
+  if (lag < 0.08 && !under) return;
+  GLITCH.n++; GLITCH.ms += Math.max(0, Math.round(lag * 1000)); if (now - GLITCH.last < 3000) return; GLITCH.last = now;
+  const busy = [...sjobs.values()].map(j => j.type === 'warp' ? 'Keylock/Tempo' : j.type === 'src' ? 'Track laden' : j.type).concat(qRun ? ['Analyse'] : []);
+  slog('Wiedergabe', `Aussetzer ${under && lag < 0.08 ? '(Treiber)' : Math.round(lag * 1000) + ' ms'} bei ${fmtT(pbPos())} · Hintergrund: ${busy.length ? busy.join(', ') : 'nichts'} · Puffer im Speicher: ${wCache.size}/${bufCache.size}/${wsrcs.map(w => w.length).join('+')}`);
 }
 // Jeder Track wird einmal ab Startposition bis zu seinem Ende vorbereitet (keine Nahtstellen)
 async function tick() {
@@ -2363,12 +2395,14 @@ async function tick() {
       const wb = PB.pre && PB.pre.has(e.i) ? PB.pre.get(e.i) : PB.prep.has(e.i) ? await PB.prep.get(e.i) : await (warpFull(e, kl) || warpBuf(e, kl, a, b));
       if (!PB.on) return;
       const from = Math.max(a, pbPos() + 0.05); // schedTrack schiebt zusätzlich auf „jetzt + 60 ms“ in Kontextzeit
+      if (from > a + 0.15) { GLITCH.late++; slog('Wiedergabe', fmtS('„{0}“ setzt {1} s zu spät ein – Vorausberechnung nicht rechtzeitig fertig', e.t.title || e.t.file, (from - a).toFixed(1))); }
       if (wlActive()) { wlLoad(PB.m, PB.L, e.i, wb); continue; }
       const s = schedTrack(PB.ctx, PB.m, PB.L, e.i, wb, from, b, T => PB.base + (T - PB.T0), PB.bus || PB.master); if (s) PB.srcs.push(s);
     } catch (err) { console.error(err); toast('Track konnte nicht geladen werden: ' + e.t.title); }
   }
 }
 function stop() {
+  PB.gen = (PB.gen || 0) + 1;
   if (PB.on) PB.cursor = pbPos();
   PB.on = false; clearInterval(PB.timer); cancelAnimationFrame(PB.raf);
   for (const s of PB.srcs) try { s.stop(); } catch { }
@@ -2479,7 +2513,8 @@ function restore(json) { const m = JSON.parse(json), i = S.mixes.findIndex(x => 
 function undo() { if (!hist.u.length) return; hist.r.push(JSON.stringify(curMix())); restore(hist.u.pop()); }
 function redo() { if (!hist.r.length) return; hist.u.push(JSON.stringify(curMix())); restore(hist.r.pop()); }
 let saveT = 0;
-function saveMixes() { clearTimeout(saveT); saveT = setTimeout(() => { DB.put('kv', { id: 'mixes', v: S.mixes }); DB.put('kv', { id: 'settings', v: S.set }); }, 300); }
+let MREV = 0; // Änderungszähler: Übersichtsleiste nur neu zeichnen, wenn sich am Mix etwas geändert hat
+function saveMixes() { MREV++; clearTimeout(saveT); saveT = setTimeout(() => { DB.put('kv', { id: 'mixes', v: S.mixes }); DB.put('kv', { id: 'settings', v: S.set }); }, 300); }
 function edit(fn, keep) { snap(); fn(curMix()); saveMixes(); if (!keep) renderMix(); }
 function addToMix(ids, at) {
   const ok = ids.map(trk).filter(t => t && t.bpm);
@@ -2557,7 +2592,7 @@ function covRGB(t, d) {
     if (dd) h = mx === R ? ((G - B) / dd) % 6 : mx === G ? (B - R) / dd + 2 : (R - G) / dd + 4; h *= 60; if (h < 0) h += 360;
     const sat = dd ? dd / (1 - Math.abs(2 * l0 - 1)) : 0, S2 = Math.max(0.55, Math.min(0.9, sat)), L2 = 0.55, C = (1 - Math.abs(2 * L2 - 1)) * S2, X = C * (1 - Math.abs((h / 60) % 2 - 1)), m0 = L2 - C / 2;
     const [r1, g1, b1] = h < 60 ? [C, X, 0] : h < 120 ? [X, C, 0] : h < 180 ? [0, C, X] : h < 240 ? [0, X, C] : h < 300 ? [X, 0, C] : [C, 0, X];
-    e.rgb = [r1, g1, b1].map(v => Math.round((v + m0) * 255)).join(',');
+    e.rgb = [r1, g1, b1].map(v => Math.round((v + m0) * 255)).join(','); MREV++;
     if (curView === 'mix') drawAll();
   } catch { } }; img.src = t.art; return DECKRGB[d];
 }
@@ -2823,7 +2858,22 @@ function drawTL() {
 }
 function drawMini() {
   const cv = $('#miniCv'); if (!cv || curView !== 'mix') return;
-  const { g, W, H } = setupCv(cv), m = PB.on ? PB.m : curMix(), L = PB.on ? PB.L : layout(m);
+  const { g: g0, W, H } = setupCv(cv), m = PB.on ? PB.m : curMix();
+  // Wellenformen, Übergänge und Energiekurve ändern sich beim Abspielen nicht: einmal zeichnen, dann nur noch Ansicht und Abspielkopf
+  const L = PB.on ? PB.L : layout(m), rg0 = rngOf(m, L), mk = [cv.width, cv.height, m.id, MREV, S.selT, rg0 ? rg0.a + '-' + rg0.b : '', L.ok ? L.total.toFixed(3) + ':' + L.X.map(x => x.Ts.toFixed(2)).join(',') : '-'].join('|');
+  if (!MINI.cv || MINI.key !== mk) {
+    if (!MINI.cv) MINI.cv = document.createElement('canvas');
+    MINI.cv.width = cv.width; MINI.cv.height = cv.height; const g = MINI.cv.getContext('2d'); g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+    miniStatic(g, W, H, m, L); MINI.key = mk; MINI.k = L.ok ? W / L.total : 0;
+  }
+  g0.setTransform(1, 0, 0, 1, 0, 0); g0.drawImage(MINI.cv, 0, 0); g0.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+  if (!MINI.k) return; const k = MINI.k, g = g0;
+  const W2 = tlW(), v0 = VW.x0 * k, vw = W2 / VW.pps * k;
+  g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1.2; g.strokeRect(Math.max(0, v0) + .5, .5, Math.min(W, vw), H - 1);
+  const pp = pbPos() * k; g.fillStyle = '#fff'; g.fillRect(pp - .75, 0, 1.5, H); g.beginPath(); g.moveTo(pp - 4, 0); g.lineTo(pp + 4, 0); g.lineTo(pp, 5); g.fill();
+}
+const MINI = { cv: null, key: '', k: 0 };
+function miniStatic(g, W, H, m, L) {
   g.fillStyle = '#141414'; g.fillRect(0, 0, W, H); if (!L.ok) return;
   const k = W / L.total, rh = (H - 4) / 2;
   // Übergänge: Band über beide Reihen
@@ -2851,9 +2901,6 @@ function drawMini() {
     for (let i = 0; i < en.length; i++) { acc += en[i]; q.push(en[i]); if (q.length > 2 * r + 1) acc -= q.shift(); sm[Math.max(0, i - r)] = acc / q.length; }
     let mx = 0; for (const v of sm) if (v > mx) mx = v; if (mx > 0) { g.beginPath(); for (let i = 0; i < W; i++) { const yy = H - 3 - Math.sqrt(sm[i] / mx) * (H - 8); i ? g.lineTo(i, yy) : g.moveTo(i, yy); } g.strokeStyle = 'rgba(255,214,102,.9)'; g.lineWidth = 1.3; g.stroke(); } }
   { const rg = rngOf(m, L); if (rg) { g.fillStyle = 'rgba(46,230,214,.25)'; g.fillRect(rg.a * k, 0, Math.max(2, (rg.b - rg.a) * k), H); g.fillStyle = '#2ee6d6'; g.fillRect(rg.a * k, 0, Math.max(2, (rg.b - rg.a) * k), 3); } }
-  const W2 = tlW(), v0 = VW.x0 * k, vw = W2 / VW.pps * k;
-  g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1.2; g.strokeRect(Math.max(0, v0) + .5, .5, Math.min(W, vw), H - 1);
-  const pp = pbPos() * k; g.fillStyle = '#fff'; g.fillRect(pp - .75, 0, 1.5, H); g.beginPath(); g.moveTo(pp - 4, 0); g.lineTo(pp + 4, 0); g.lineTo(pp, 5); g.fill();
 }
 function tlHit(ev) {
   if (!TG || !TG.L.ok) return null;
@@ -3474,7 +3521,7 @@ async function deleteTracks(ids) {
   for (const k of [...wCache.keys()]) if (set.has(k.split('|')[0])) wCache.delete(k);
   for (const id of ids) {
     await DB.del('tracks', id); await DB.del('blobs', id); bufCache.delete(id); S.picks.delete(id); delete S.prog[id]; partsOnly.delete(id); MEM.tracks.delete(id);
-    const w = wsrc.indexOf(id); if (w >= 0) { wsrc.splice(w, 1); if (sworker) wcall({ type: 'drop', key: id }).catch(() => {}); }
+    wsrcs.forEach((w, k) => { const j = w.indexOf(id); if (j >= 0) { w.splice(j, 1); if (sworkers[k]) wcall({ type: 'drop', key: id }, null, null, k).catch(() => {}); } });
   }
   if (S.clip) S.clip = null;
   if (S.mixes.some(m => m.items.some(it => set.has(it.tid)))) { hist.u = []; hist.r = []; }

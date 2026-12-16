@@ -1,11 +1,13 @@
 ## Neu in dieser Version
 
-- **7evenMIX auf Englisch:** Die ganze Anwendung gibt es jetzt auch auf Englisch. Beim ersten Start wählst du die Sprache, später jederzeit unter Einstellungen → Allgemeines. Nach dem Wechsel startet 7evenMIX neu. Bestehende Installationen bleiben auf Deutsch.
-- **Playlist auf der Mix-Seite passt sich an:** Die Liste zeigt so viele Tracks, wie ins Fenster passen, und lässt unten einen kleinen Rand frei. Die Seite selbst scrollt nicht mehr.
-- **Versionshinweise zweisprachig:** In der App erscheinen die Hinweise in deiner Sprache.
+- **Keine Lücken mehr beim Abspielen:** Startete die Wiedergabe kurz vor einem Übergang, konnte der nächste Track zu spät einsetzen, weil seine Tempo- und Keylock-Berechnung noch nicht fertig war. Jetzt wird alles, was in den nächsten 30 Sekunden einsetzt, vor dem Start fertig berechnet.
+- **Schnellere Vorbereitung:** Auf Computern mit vier oder mehr Threads werden zwei Tracks gleichzeitig berechnet.
+- **Weniger Arbeitsspeicher beim Abspielen:** 7evenMIX hält weniger Audiodaten gleichzeitig im Speicher. Das hilft vor allem bei langen Sets und Computern mit wenig Arbeitsspeicher.
+- **Aussetzer im Fehlerbericht:** Stockt die Wiedergabe oder setzt ein Track zu spät ein, steht das jetzt mit Uhrzeit und Ursache im Protokoll und damit im Fehlerbericht.
 
 ## New in this version
 
-- **7evenMIX in English:** The whole application is now available in English. You choose the language at the first start and can change it any time under Settings → General. 7evenMIX restarts after switching. Existing installations stay in German.
-- **Mix page playlist adapts:** The list shows as many tracks as fit into the window and leaves a small margin at the bottom. The page itself no longer scrolls.
-- **Bilingual release notes:** The app shows the notes in your language.
+- **No more gaps during playback:** If playback started shortly before a transition, the next track could come in late because its tempo and keylock calculation wasn't finished yet. Everything that starts within the next 30 seconds is now calculated before playback begins.
+- **Faster preparation:** On computers with four or more threads, two tracks are calculated at the same time.
+- **Less memory during playback:** 7evenMIX keeps less audio data in memory at once. This helps especially with long sets and computers with little memory.
+- **Dropouts in the error report:** If playback stutters or a track comes in late, this is now logged with time and cause and therefore appears in the error report.
