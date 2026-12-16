@@ -373,7 +373,7 @@ body.sheetOpen #insp .iacts{margin-top:4px!important;padding-top:6px}.iacts.itop
 .kn .k{width:24px;height:24px;border-radius:50%;background:conic-gradient(from 225deg,var(--kc) calc(var(--v)*270deg),#333 0 270deg,transparent 0);display:grid;place-items:center}
 .kn .k::after{content:"";width:17px;height:17px;border-radius:50%;background:#1d1d1d;box-shadow:inset 0 0 0 1px #3a3a3a}
 .kn b{font-weight:600;color:#ddd;font-size:9.5px}
-.tl{height:clamp(290px,36vh,400px);touch-action:none}
+.tl{height:clamp(290px,36vh,400px);touch-action:none}#tlHead{pointer-events:none}
 .studio{height:clamp(290px,36vh,400px)}
 .menu{position:relative}.menu>summary{list-style:none}.menu>summary::-webkit-details-marker{display:none}
 .menu .pop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:240px;background:var(--p1);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
@@ -472,7 +472,7 @@ table.pl{width:100%;border-collapse:collapse;font-size:14px}
   <div class="mini fig" id="miniW"><canvas id="miniCv"></canvas></div>
   <div class="studio">
     <aside class="decks" id="decks"></aside>
-    <div class="tl fig" id="tlW"><canvas id="tlCv"></canvas></div>
+    <div class="tl fig" id="tlW"><canvas id="tlCv"></canvas><canvas id="tlHead" aria-hidden="true"></canvas></div>
   </div>
   <div class="tabrow"><div class="tabs"><button class="on" data-tab="trans">Übergang</button><button data-tab="list">Playlist</button><button data-tab="pod" hidden>Podcast</button></div><span class="mute sm" id="mInfo"></span><div class="grp" style="padding:3px 6px"><button class="btn sm" id="zOut" title="Herauszoomen">−</button><button class="btn sm" id="zFit">Übergang</button><button class="btn sm" id="zAll">Alles</button><button class="btn sm" id="zIn" title="Hineinzoomen">+</button></div></div>
   <div id="park" hidden><button class="btn sm" id="pAdd">+ Tracks</button><details class="menu" id="autoMenu"><summary class="btn sm">Automix <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="pop"><span class="sm mute">Alle Übergänge auf ein Preset setzen</span><div style="display:flex;gap:6px"><button type="button" class="btn sm psel" data-pmenu="auto" id="aPreBtn"><span></span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><select id="aBars" aria-label="Takte"><option value="4">4 Takte</option><option value="8">8 Takte</option><option value="16" selected>16 Takte</option><option value="32">32 Takte</option></select></div><button class="btn sm pri" id="aGo">Auf alle Übergänge anwenden</button></div></details></div>
@@ -2356,7 +2356,19 @@ async function play(T0, T1) {
   }
   $('#play').textContent = 'Pause';
   tick(); PB.wd = null; PB.timer = setInterval(() => { watchAudio(); tick(); }, 300);
-  const loop = () => { if (!PB.on) return; const p = pbPos(); $('#pos').textContent = fmtT(p - (PB.plan ? PB.plan.Tmin : 0)); const W = tlW(), xx = (p - VW.x0) * VW.pps; if (!tdrag && (xx > W * .92 || xx < 0)) VW.x0 = p - W * .08 / VW.pps; drawAll(); PB.raf = requestAnimationFrame(loop); }; loop();
+  // Pro Bild: erst messen, dann schreiben (sonst rechnet der Browser jedes Mal das Layout neu). Die Zeitleiste wird nur gezeichnet,
+  // wenn sich die Ansicht geändert hat (Mitscrollen, Zoom, Bearbeiten) – sonst bewegt sich nur der Abspielkopf auf seiner Ebene.
+  let lastDeck = 0, lastPos = '';
+  const loop = () => {
+    if (!PB.on) return; const cvT = $('#tlCv'), cw = cvT ? cvT.clientWidth : 0, p = pbPos(), W = TG && TG.W || tlW(), xx = (p - VW.x0) * VW.pps;
+    if (!tdrag && (xx > W * .92 || xx < 0)) VW.x0 = p - W * .08 / VW.pps;
+    if (curView === 'mix') {
+      if (!TG || Math.abs(cw - TG.W) > 0.5 || [VW.x0, VW.pps, W, TG.H, cvT.width].join('|') !== TL_VIEW) drawTL(); else drawHead();
+      drawMini(); const now = performance.now(); if (now - lastDeck > 33) { lastDeck = now; updateDecks(); }
+    }
+    const pt = fmtT(p - (PB.plan ? PB.plan.Tmin : 0)); if (pt !== lastPos) { lastPos = pt; $('#pos').textContent = pt; }
+    PB.raf = requestAnimationFrame(loop);
+  }; loop();
 }
 // Wächter: stockt die Audio-Ausgabe (Audio-Uhr bleibt hinter der Wanduhr zurück oder der Treiber meldet Unterläufe),
 // wird das mit allem, was gerade im Hintergrund lief, ins Protokoll geschrieben – es landet so im Fehlerbericht.
@@ -2762,7 +2774,7 @@ function drawTL() {
   const { g, W, H } = setupCv(cv), m = PB.on ? PB.m : curMix(), L = PB.on ? PB.L : layout(m), G = geo(H);
   TG = { W, H, L, m, G };
   g.fillStyle = '#0b0b0b'; g.fillRect(0, 0, W, H);
-  if (!L.ok) { g.fillStyle = '#9a9a9a'; g.font = '14px Segoe UI, system-ui, sans-serif'; g.fillText(m.items.length ? 'Einige Tracks sind noch nicht analysiert.' : 'Füge Tracks hinzu, um den Mix zu bauen.', 16, H / 2); return; }
+  if (!L.ok) { g.fillStyle = '#9a9a9a'; g.font = '14px Segoe UI, system-ui, sans-serif'; g.fillText(m.items.length ? 'Einige Tracks sind noch nicht analysiert.' : 'Füge Tracks hinzu, um den Mix zu bauen.', 16, H / 2); TL_VIEW = ''; drawHead(); return; }
   if (!(VW.pps > 0.05) || !isFinite(VW.pps)) VW.pps = 10; if (!isFinite(VW.x0)) VW.x0 = 0;
   const plan = podPlan(m, L), t0 = plan ? plan.Tmin : 0, tEnd = plan ? plan.Tend : L.total; TG.t0 = t0;
   VW.x0 = clamp(VW.x0, t0 - W / VW.pps * .2, Math.max(t0, tEnd - W / VW.pps * .8));
@@ -2854,7 +2866,17 @@ function drawTL() {
       g.fillStyle = '#2ee6d6'; g.fillRect(a - 1, 0, 2, H); g.fillRect(b - 1, 0, 2, H); g.fillRect(a, 0, b - a, 2);
       if (b - a > 60) { g.font = '700 11px Segoe UI, system-ui, sans-serif'; g.fillStyle = '#0b0b0b'; g.fillRect(b - 18, 3, 15, 15); g.fillStyle = '#2ee6d6'; g.fillText('✕', b - 15, 15);
         const lb = 'Render-Bereich ' + fmtT(r.b - r.a); if (b - a > g.measureText(lb).width + 40) { g.fillStyle = '#0b0b0b'; g.fillRect(a + 3, 3, g.measureText(lb).width + 8, 15); g.fillStyle = '#2ee6d6'; g.fillText(lb, a + 7, 14); } } } }
-  const p = X(pbPos()); if (p >= 0 && p <= W) { g.fillStyle = '#fff'; g.fillRect(p - 1, 0, 2, H); g.beginPath(); g.moveTo(p - 6, 0); g.lineTo(p + 6, 0); g.lineTo(p, 8); g.fill(); }
+  TL_VIEW = [VW.x0, VW.pps, W, H, cv.width].join('|'); drawHead();
+}
+// Abspielkopf auf eigener, durchsichtiger Ebene: beim Abspielen wird nur er neu gezeichnet, die Zeitleiste darunter nur bei Scrollen, Zoomen oder Änderungen
+let TL_VIEW = '', HEAD_X = null;
+function drawHead() {
+  const cv = $('#tlHead'), base = $('#tlCv'); if (!cv || !base || !TG) return;
+  if (cv.width !== base.width || cv.height !== base.height) { cv.width = base.width; cv.height = base.height; HEAD_X = null; }
+  const { W, H } = TG, d = cv.width / Math.max(1, W), g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
+  if (HEAD_X != null) g.clearRect(HEAD_X - 8, 0, 16, H); else g.clearRect(0, 0, W, H);
+  const p = (pbPos() - VW.x0) * VW.pps; HEAD_X = null;
+  if (TG.L && TG.L.ok && p >= 0 && p <= W) { g.fillStyle = '#fff'; g.fillRect(p - 1, 0, 2, H); g.beginPath(); g.moveTo(p - 6, 0); g.lineTo(p + 6, 0); g.lineTo(p, 8); g.fill(); HEAD_X = p; }
 }
 function drawMini() {
   const cv = $('#miniCv'); if (!cv || curView !== 'mix') return;

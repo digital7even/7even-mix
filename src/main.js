@@ -44,7 +44,8 @@ function createWindow() {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
-      spellcheck: false
+      spellcheck: false,
+      backgroundThrottling: false // minimiert oder verdeckt weiterrechnen: sonst werden die nächsten Tracks zu spät vorbereitet
     }
   });
   win.once('ready-to-show', () => { win.maximize(); win.show(); }); // immer maximiert starten
