@@ -177,7 +177,7 @@ function segFold(env, rate, a, b, bpm) {
    3) Abschnitte mit abweichendem Tempo werden über ihre ganze Länge fein vermessen und nur behalten,
       wenn sie dort deutlich besser falten als im Grundtempo.
    4) Je Abschnitt Phase messen (wie bei der Grundanalyse); an den Übergängen das Ende des alten und den Anfang des neuen Rasters
-      per Beat-Tracking verbinden (Rampen, Versatz im Break); Ziel-Periode aus dem gemessenen Tempo im Übergang. */
+      per Beat-Tracking verbinden (Tempo-Ranges, Versatz im Break); Ziel-Periode aus dem gemessenen Tempo im Übergang. */
 function kickOnsets(mono, sr) {
   const R = 400, h = sr / R, m = Math.floor(mono.length / h), on = new Float32Array(m), k = 1 - Math.exp(-2 * Math.PI * 120 / sr);
   let y1 = 0, y2 = 0, pe = 0, j = 0, s = 0, c = 0, nx = h;
@@ -214,7 +214,7 @@ function tempoPath(on, R, bpm) {
   let k = 0; for (let i = 1; i < K; i++) if (sc[i] > sc[k]) k = i;
   const path = new Array(N); path[N - 1] = Ts[k];
   for (let w = N - 1; w > 0; w--) { k = bp[w - 1][k]; path[w - 1] = Ts[k]; }
-  // dazu je Fenster das beste Tempo ohne Glättung und wie deutlich es heraussticht (für Rampen in Übergängen)
+  // dazu je Fenster das beste Tempo ohne Glättung und wie deutlich es heraussticht (für Tempo-Ranges in Übergängen)
   const raw = v.map(r => { let bi = 0; for (let q = 1; q < K; q++) if (r[q] > r[bi]) bi = q; const srt = Array.from(r).sort((x, y) => x - y); return { T: Ts[bi], m: r[bi] - srt[K >> 1] }; });
   return { path, raw, t: path.map((_, i) => (i * S + W / 2) / R) };
 }
@@ -303,7 +303,7 @@ function flexGrid(mono, sr, env, rate, bpm, t0, dur, AE0) {
     let k = at, st = 0; while (st < 8 && sm[k % nb] < lo + 0.5 * (hi - lo)) { k++; st++; }
     return s0 / rate + (k % nb) / nb * 60 / T;
   };
-  // Kern je Abschnitt: von den Rändern her nur Fenster, deren eigenes Tempo wirklich passt (Rampen und Breaks fallen in den Übergang)
+  // Kern je Abschnitt: von den Rändern her nur Fenster, deren eigenes Tempo wirklich passt (Tempo-Ranges und Breaks fallen in den Übergang)
   const fits = (w, T) => Math.abs(tp.raw[w].T - T) <= 0.2;
   const grids = segs.map((sg, i) => {
     let s0 = sg.s, e0 = sg.e;
@@ -347,7 +347,7 @@ function flexGrid(mono, sr, env, rate, bpm, t0, dur, AE0) {
   grids.length = 0; grids.push(...pieces);
   if (grids.length < 2) return null;
   // Übergänge: zwischen sicherem Ende des alten und sicherem Anfang des neuen Rasters Schläge per DP verfolgen
-  // (Ziel-Periode gleitet vom alten zum neuen Tempo; so passen auch Rampen und Versatz in Breaks)
+  // (Ziel-Periode gleitet vom alten zum neuen Tempo; so passen auch Tempo-Ranges und Versatz in Breaks)
   let pk = []; for (let i = 0; i < on.length; i += 7) pk.push(on[i]); pk.sort((x, y) => x - y);
   const oRef = pk[Math.floor(pk.length * 0.97)] || 1; pk = null;
   const marks = [];
@@ -780,7 +780,7 @@ function stretch(chs, r, progress) {
   return out.map(y => y.subarray(0, nOut).slice());
 }
 
-// Zeitverzerrung entlang einer Zuordnung Ausgabezeit → Quellzeit (Tempo-Spur, Flex-Grid, Rampen).
+// Zeitverzerrung entlang einer Zuordnung Ausgabezeit → Quellzeit (Tempo-Spur, Flex-Grid, Tempo-Ranges).
 // keylock: WSOLA (Tonhöhe bleibt); sonst Resampling wie ein Plattenspieler (Tonhöhe folgt dem Tempo).
 // mapT/mapS: monotone Stützstellen in Sekunden; erzeugt wird der Ausgabebereich [o0, o1).
 function warp(chs, sr, mapT, mapS, o0, o1, keylock, progress) {

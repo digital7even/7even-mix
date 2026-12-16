@@ -57,7 +57,7 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .tsL{padding:10px 20px 4px 0;border-right:1px solid var(--line)}.tsR{padding:10px 0 4px 20px}
 .tsh{margin:0 0 8px;font:600 12px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:baseline}.tsh small{text-transform:none;letter-spacing:0;font:500 12px var(--body,inherit);color:var(--mute)}
 .tset{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px!important;align-items:end}.tset .ef select{width:100%}
-.tsL details.fold{margin-top:10px}.tsR .lanes6{grid-template-columns:repeat(3,minmax(0,1fr))}.tsR .hint{margin-top:4px}
+.tsL details.fold{margin-top:10px}.tsR .lanes6{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px}.tsR .hint{margin-top:4px}
 @media(max-width:1100px){.tsplit{grid-template-columns:minmax(0,1fr)}.tsL{border-right:0;padding-right:0}.tsR{padding-left:0;border-top:1px solid var(--line)}}
 .qhelp{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);font-size:11px;font-weight:700;cursor:help;margin-left:4px;vertical-align:1px}
 .okchk{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
@@ -209,7 +209,7 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
   <div>
     <h1>Komplette DJ-Mixe, <em>beatgenau</em> gerendert.</h1>
     <p>7evenMIX baut aus deinen Tracks einen kompletten, beatgenauen Mix – gemacht für DJs und Podcaster.</p>
-    <ul class="hfeat"><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Automatische Analyse</b> BPM, Beatgrid, Tonart und Lautheit – das Raster sitzt genau auf dem Kick.</span></li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Synchrone Übergänge</b> Tracks laufen beatgenau übereinander, das Tempo steigt in sauberen Rampen.</span></li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Kurven wie am Pult</b> Presets oder eigene Kurven für Lautstärke, Bass, Mitten, Höhen und Filter.</span></li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Keylock & Echo-Out</b> Tonhöhe bleibt beim Angleichen erhalten, harte Wechsel klingen mit Echo aus.</span></li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Fertiger Mix</b> Export als MP3 oder WAV mit Tracklist – alles läuft offline auf deinem Rechner.</span></li></ul>
+    <ul class="hfeat"><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Automatische Analyse</b> BPM, Beatgrid, Tonart und Lautheit – das Raster sitzt genau auf dem Kick.</span></li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Synchrone Übergänge</b> Tracks laufen beatgenau übereinander, das Tempo steigt in sauberen Tempo-Ranges.</span></li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Kurven wie am Pult</b> Presets oder eigene Kurven für Lautstärke, Bass, Mitten, Höhen und Filter.</span></li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Keylock & Echo-Out</b> Tonhöhe bleibt beim Angleichen erhalten, harte Wechsel klingen mit Echo aus.</span></li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Fertiger Mix</b> Export als MP3 oder WAV mit Tracklist – alles läuft offline auf deinem Rechner.</span></li></ul>
   </div>
   <div class="heroFig"><div class="heroShot fig"><canvas id="heroCv"></canvas></div></div>
 </section>
@@ -268,6 +268,13 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
 .empty{padding:30px 16px;text-align:center;color:var(--mute)}
 .insp{margin-top:16px;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:14px}
 .tscroll{max-height:calc(44px + 10 * 58px);overflow:auto;background:var(--p1);border:1px solid var(--line);border-radius:var(--r)}.tscroll table{margin:0}body.sheetOpen .tscroll{max-height:calc(44px + 5 * 58px)}.tscroll thead th{position:sticky;top:0;background:#141414;z-index:2}
+.art{display:block;object-fit:cover;background:#151515;border-radius:6px;flex:none}.art.sm{width:36px;height:36px;border-radius:5px}
+.dhead{display:flex;gap:8px;align-items:center;min-width:0}.dart .art{width:34px;height:34px;border-radius:5px}.art.lg{width:182px;height:182px;border-radius:8px}
+.noart{display:grid;place-items:center;border:1px solid #232323}.noart svg{width:42%;height:42%;fill:none;stroke:#4a4a4a;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+th.artc,td.artc{width:44px;padding-right:0!important}
+.iwrow{display:flex;gap:10px;align-items:flex-start}.iwcol{flex:1;min-width:0}
+body.sheetOpen .art.lg{width:156px;height:156px}
+@media(max-width:900px){.art.lg{display:none}}
 .ibody{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 28px;margin-top:8px}.ibody.one{grid-template-columns:minmax(0,1fr)}@media(max-width:900px){.ibody{grid-template-columns:minmax(0,1fr)}}
 .istats{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:6px!important;margin:8px 0 4px!important}.istats div{padding:6px 8px!important}.istats b{font-size:15px!important}.istats span{font-size:11px!important;line-height:1.25;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1100px){.istats{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
@@ -381,7 +388,10 @@ details.fold>summary small{color:var(--mute);font-weight:500}
 @media(max-width:900px){.podg{grid-template-columns:1fr}}
 .ln{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
 .ln.act{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}.ln h4{margin:0;font:600 13px var(--body);display:flex;align-items:center;gap:6px}.ln h4 i{width:10px;height:3px;border-radius:2px}.ln h4 small{margin-left:auto;color:var(--mute);font-weight:500}
-.ln select{min-height:32px;padding:3px 6px;font-size:13px;width:100%}.ln input[type=range]{width:100%;accent-color:var(--acc)}
+.ln select{min-height:30px;padding:2px 6px;font-size:13px;width:100%}.ln input[type=range]{width:100%;accent-color:var(--acc)}
+.tsR .ln{padding:5px 8px;gap:4px}.ln .lnr{display:flex;align-items:center;gap:8px;min-width:0}.ln .lnr select{flex:0 0 46%;width:46%}.ln .lnr input[type=range]{flex:1;min-width:40px}.ln .lnpc{flex:none;width:auto;min-width:36px;white-space:nowrap;text-align:right}
+.ln .spark{margin-left:auto;flex:none;fill:none;stroke-width:1.6;stroke-linecap:round;opacity:.95}.ln h4 small:empty{display:none}.ln h4 small+.spark{margin-left:8px}
+.ln.off{opacity:.5}.ln.off:hover,.ln.off.act{opacity:.85}.ln.off .spark{opacity:.4}
 @media(max-width:1100px){.lanes6{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px}.mL,.mC,.mR{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mR{justify-content:flex-end;flex-wrap:nowrap}.mC{flex-wrap:nowrap}.mL{flex-wrap:nowrap}
 .mL>*,.mC>*,.mR>*{flex:0 0 auto}.mbar .grp{flex-wrap:nowrap}.mbar .sw{white-space:nowrap}.mbar.m1 .mtx{display:none}.mbar.m2{grid-template-columns:minmax(0,1fr) auto}.mbar.m2 .mR{grid-column:1/-1}
@@ -414,7 +424,10 @@ details.fold>summary small{color:var(--mute);font-weight:500}
 table.pl{width:100%;border-collapse:collapse;font-size:14px}
 .pl th{text-align:left;color:var(--mute);font-weight:600;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 .pl td{padding:7px 8px;border-bottom:1px solid #232323;white-space:nowrap}
-.pl tr[draggable]{cursor:grab}.pl tr.dragging{opacity:.4}
+.pl tr[draggable]{cursor:grab}.pl tr.dragging{opacity:.35}
+.dndph td{padding:0!important;border:0!important;background:transparent!important}.dndph div{height:0;margin:0 4px;border-radius:8px;border:2px dashed transparent;transition:height .14s ease,border-color .14s}
+.dndph.open div{height:44px;border-color:var(--acc);background:rgba(155,44,255,.10)}
+#pList .scroll,#oList .scroll{overflow-y:auto}#pList thead th,#oList thead th{position:sticky;top:0;background:var(--p1);z-index:1}
 .pl .r{text-align:right}.pl .ttl{max-width:300px;overflow:hidden;text-overflow:ellipsis}
 .pl .tsum{font-size:12px;color:#cfcfcf;cursor:pointer}.pl .tsum:hover{color:#fff;text-decoration:underline}
 .pl .x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:17px;min-height:30px;min-width:30px}
@@ -426,7 +439,7 @@ table.pl{width:100%;border-collapse:collapse;font-size:14px}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
 .dlg>div{background:var(--p1);border:1px solid var(--line);border-radius:12px;width:min(720px,100%);max-height:86vh;display:flex;flex-direction:column;padding:14px}
 .dlg .list{overflow:auto;flex:1;margin:10px 0}
-.exbox{width:min(560px,100%)!important;gap:4px}.exbox h3{font-weight:500;font-size:19px;margin:0}
+.exbox{width:min(560px,100%)!important;gap:4px}.exbox h3{font-weight:500;font-size:19px;margin:0}.exhd{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .exsec{padding:12px 0;border-bottom:1px solid #232323}.exsec h4{margin:0 0 8px;font-size:13px;color:var(--mute);font-weight:600}
 .exdir{display:flex;gap:8px;align-items:center}.exdir span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
 .excb{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.excb input{margin-top:3px}.excb b{display:block;font-weight:600}.excb small{color:var(--mute);font-size:12px}
@@ -978,7 +991,7 @@ async function licLoad(fresh) {
 }
 let SPG = 'gen'; const SPANE_Y = {};
 async function showSettings() {
-  const host = $('#dlgHost'), devs = await outDevices(), cur = setv('outDev');
+  const host = dlgHost(), devs = await outDevices(), cur = setv('outDev');
   let d7s = null; if (featOn('cloud7') && NATIVE && NATIVE.d7) { try { d7s = await NATIVE.d7('status'); } catch { } }
   let ver = S.ver || ''; if (!ver && NATIVE) { try { ver = await NATIVE.version(); } catch { } }
   const pages = [['gen', 'Allgemeines'], ['snd', 'Sound & Wiedergabe'], ['pre', 'Eigene Presets'], ...(featOn('sync') ? [['sync', 'Cloud Backup']] : []), ['sys', 'System & Diagnose']];
@@ -1308,8 +1321,11 @@ async function readAudio(id) {
 const ANA_V = 9; // Stand der Analyse; bei älteren Ergebnissen wird beim Start gefragt, ob neu analysiert werden soll
 const queue = []; let qRun = false; const partsOnly = new Set(), waveOnly = new Set(), qDone = []; // waveOnly: nur die Wellenform neu berechnen (z. B. nach Sync)
 // Leiste beim Überfahren der Analyse-Anzeige: welcher Track gerade läuft und welche noch warten
+// Gemeinsamer Platz für alle Fenster: beim Öffnen eines Fensters die Handler des vorigen entfernen,
+// damit kein geschlossenes Fenster auf Klicks oder Änderungen in einem anderen reagiert
+function dlgHost() { const h = $('#dlgHost'); h.onclick = null; h.onchange = null; h.oninput = null; h.onkeydown = null; return h; }
 function askReanalyse(full, kept) {
-  const host = $('#dlgHost'), n = full.length + kept.length, tr = k => k === 1 ? '1 Track' : k + ' Tracks';
+  const host = dlgHost(), n = full.length + kept.length, tr = k => k === 1 ? '1 Track' : k + ' Tracks';
   slog('Analyse', `Neue Analyse verfügbar: ${full.length} unverändert, ${kept.length} mit Korrekturen`);
   host.innerHTML = `<div class="dlg"><div style="width:min(560px,100%)"><h3 style="font-weight:500;font-size:19px">Verbesserte Analyse verfügbar</h3>
     <p style="margin:10px 0">Seit dem letzten Update wurde an der Analyse gearbeitet – Tempo, Beatgrid und Taktmarker werden jetzt genauer erkannt.</p>
@@ -1356,25 +1372,95 @@ async function runQueue() {
 }
 
 /* ---------- Import ---------- */
-async function readID3(file) {
-  try {
-    const h = new Uint8Array(await file.slice(0, 10).arrayBuffer());
-    if (h[0] !== 73 || h[1] !== 68 || h[2] !== 51) return {};
-    const ver = h[3], size = (h[6] << 21) | (h[7] << 14) | (h[8] << 7) | h[9];
-    const d = new Uint8Array(await file.slice(10, 10 + Math.min(size, 262144)).arrayBuffer());
-    const out = {}; let p = 0;
-    while (p + 10 < d.length) {
-      const id = String.fromCharCode(d[p], d[p + 1], d[p + 2], d[p + 3]); if (!/^[A-Z0-9]{4}$/.test(id)) break;
-      const sz = ver === 4 ? (d[p + 4] << 21) | (d[p + 5] << 14) | (d[p + 6] << 7) | d[p + 7] : (d[p + 4] << 24 | d[p + 5] << 16 | d[p + 6] << 8 | d[p + 7]) >>> 0;
-      if (id === 'TIT2' || id === 'TPE1') {
-        const enc = d[p + 10], b = d.subarray(p + 11, p + 10 + sz);
-        const txt = new TextDecoder(enc === 0 ? 'latin1' : enc === 3 ? 'utf-8' : enc === 2 ? 'utf-16be' : 'utf-16').decode(b).replace(/\u0000/g, '').trim();
-        out[id === 'TIT2' ? 'title' : 'artist'] = txt;
-      }
-      p += 10 + sz;
+/* Tags lesen: Titel, Interpret und eingebettetes Cover (ID3v2 in MP3/WAV/AIFF, FLAC-PICTURE, MP4-„covr“) */
+const u32 = (d, p) => ((d[p] << 24) | (d[p + 1] << 16) | (d[p + 2] << 8) | d[p + 3]) >>> 0, u32le = (d, p) => (d[p] | (d[p + 1] << 8) | (d[p + 2] << 16) | (d[p + 3] << 24)) >>> 0;
+function parseID3(d) { // d beginnt mit "ID3"
+  const out = {}; if (d[0] !== 73 || d[1] !== 68 || d[2] !== 51) return out;
+  const ver = d[3], size = (d[6] << 21) | (d[7] << 14) | (d[8] << 7) | d[9]; let p = 10, end = Math.min(d.length, 10 + size);
+  if (d[5] & 0x40) p += ver === 4 ? ((d[10] << 21) | (d[11] << 14) | (d[12] << 7) | d[13]) : u32(d, 10) + 4; // erweiterter Header
+  while (p + 10 < end) {
+    const id = String.fromCharCode(d[p], d[p + 1], d[p + 2], d[p + 3]); if (!/^[A-Z0-9]{4}$/.test(id)) break;
+    const sz = ver === 4 ? (d[p + 4] << 21) | (d[p + 5] << 14) | (d[p + 6] << 7) | d[p + 7] : u32(d, p + 4);
+    const b = d.subarray(p + 10, Math.min(end, p + 10 + sz)), enc = b[0];
+    if (id === 'TIT2' || id === 'TPE1') {
+      const txt = new TextDecoder(enc === 0 ? 'latin1' : enc === 3 ? 'utf-8' : enc === 2 ? 'utf-16be' : 'utf-16').decode(b.subarray(1)).replace(/\u0000/g, '').trim();
+      out[id === 'TIT2' ? 'title' : 'artist'] = txt;
+    } else if (id === 'APIC') {
+      let q = b.indexOf(0, 1); const mime = new TextDecoder('latin1').decode(b.subarray(1, q)); const ptype = b[q + 1]; q += 2;
+      if (enc === 1 || enc === 2) { while (q + 1 < b.length && (b[q] || b[q + 1])) q += 2; q += 2; } else { while (q < b.length && b[q]) q++; q++; }
+      if (!out.pic || ptype === 3) out.pic = { mime: mime || 'image/jpeg', data: b.subarray(q) };
     }
-    return out;
-  } catch { return {}; }
+    p += 10 + sz;
+  }
+  return out;
+}
+function parseFLAC(d) {
+  const out = {}; let p = 4;
+  while (p + 4 <= d.length) {
+    const last = d[p] & 0x80, type = d[p] & 0x7f, len = (d[p + 1] << 16) | (d[p + 2] << 8) | d[p + 3], b = d.subarray(p + 4, p + 4 + len);
+    if (type === 4) { let q = 4 + u32le(b, 0); const n = u32le(b, q); q += 4; for (let i = 0; i < n && q < b.length; i++) { const l = u32le(b, q), c = new TextDecoder().decode(b.subarray(q + 4, q + 4 + l)), k = c.indexOf('='); q += 4 + l;
+        const key = c.slice(0, k).toUpperCase(), v = c.slice(k + 1); if (key === 'TITLE') out.title = v; if (key === 'ARTIST') out.artist = v; } }
+    if (type === 6 && !out.pic) { let q = 4; const ml = u32(b, q); const mime = new TextDecoder('latin1').decode(b.subarray(q + 4, q + 4 + ml)); q += 4 + ml; q += 4 + u32(b, q); q += 16; const dl = u32(b, q); out.pic = { mime, data: b.subarray(q + 4, q + 4 + dl) }; }
+    if (last) break; p += 4 + len;
+  }
+  return out;
+}
+function parseMP4(d) {
+  const out = {}, walk = (a, b, depth) => {
+    for (let p = a; p + 8 <= b;) {
+      let sz = u32(d, p); const ty = String.fromCharCode(d[p + 4], d[p + 5], d[p + 6], d[p + 7]); if (sz === 1) sz = u32(d, p + 12); if (sz < 8) break; const e = Math.min(b, p + sz);
+      if (ty === 'moov' || ty === 'udta' || ty === 'ilst') walk(p + 8, e, depth + 1);
+      else if (ty === 'meta') walk(p + 12, e, depth + 1);
+      else if (ty === 'covr' || ty === '©nam' || ty === '©ART') { const q = p + 8; if (q + 16 <= e && String.fromCharCode(d[q + 4], d[q + 5], d[q + 6], d[q + 7]) === 'data') { const dt = d.subarray(q + 16, q + u32(d, q));
+          if (ty === 'covr') { if (!out.pic) out.pic = { mime: d[q + 11] === 14 ? 'image/png' : 'image/jpeg', data: dt }; } else out[ty === '©nam' ? 'title' : 'artist'] = new TextDecoder().decode(dt); } }
+      p += sz;
+    }
+  };
+  walk(0, d.length, 0); return out;
+}
+// RIFF/WAV und AIFF: ID3v2 steckt in einem eigenen Chunk
+function parseChunks(d, le) {
+  for (let p = 12; p + 8 <= d.length;) { const id = String.fromCharCode(d[p], d[p + 1], d[p + 2], d[p + 3]).toLowerCase(), sz = le ? u32le(d, p + 4) : u32(d, p + 4); if (id === 'id3 ') return parseID3(d.subarray(p + 8, p + 8 + sz)); p += 8 + sz + (sz & 1); }
+  return {};
+}
+async function readTags(blob) {
+  try {
+    const head = new Uint8Array(await blob.slice(0, 12).arrayBuffer()), s4 = String.fromCharCode(...head.subarray(0, 4)), s8 = String.fromCharCode(...head.subarray(4, 8));
+    const all = async (max) => new Uint8Array(await blob.slice(0, Math.min(blob.size, max)).arrayBuffer());
+    if (s4.startsWith('ID3')) { const sz = (head[6] << 21) | (head[7] << 14) | (head[8] << 7) | head[9]; return parseID3(await all(10 + sz)); }
+    if (s4 === 'fLaC') return parseFLAC(await all(16 << 20));
+    if (s8 === 'ftyp') return parseMP4(await all(blob.size)); // moov kann am Ende liegen
+    if (s4 === 'RIFF' || s4 === 'FORM') return parseChunks(await all(blob.size), s4 === 'RIFF');
+  } catch { }
+  return {};
+}
+const readID3 = readTags; // alter Name
+// Cover verkleinern (max. 160 px, JPEG) – klein genug für Bibliothek und Sync
+async function artThumb(pic) {
+  if (!pic || !pic.data || pic.data.length < 100) return null;
+  try {
+    const bm = await createImageBitmap(new Blob([pic.data], { type: pic.mime })), S0 = 160, sc = Math.min(1, S0 / Math.min(bm.width, bm.height));
+    const w = Math.round(bm.width * sc), h = Math.round(bm.height * sc), c = document.createElement('canvas'); c.width = c.height = Math.min(S0, Math.min(w, h));
+    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(bm, (c.width - w) / 2, (c.height - h) / 2, w, h); bm.close && bm.close();
+    return c.toDataURL('image/jpeg', 0.82);
+  } catch { return null; }
+}
+// Cover für vorhandene Tracks einmalig nachlesen (im Hintergrund, ein Track nach dem anderen)
+let ART_RUN = false;
+async function artBackfill() {
+  if (ART_RUN) return; ART_RUN = true; let n = 0;
+  try {
+    for (const t of S.tracks.slice()) {
+      if (t.artChk || !trk(t.id)) continue;
+      let blob = null; try { if (t.path && NATIVE) blob = new Blob([await NATIVE.readFile(t.path)]); else { const r = await DB.get('blobs', t.id); if (r) blob = r.data; } } catch { }
+      if (!blob) continue; // Datei gerade nicht erreichbar: später erneut
+      const art = await artThumb((await readTags(blob)).pic); const cur = trk(t.id); if (!cur) continue;
+      cur.artChk = 1; if (art) { cur.art = art; n++; } await DB.put('tracks', cur);
+      if (art) { if (curView === 'lib' || curView === 'parts') { renderTable(); if (S.sel === cur.id) renderInsp(); } if (curView === 'order') renderOrder(); }
+      await new Promise(r => setTimeout(r, 30));
+    }
+  } finally { ART_RUN = false; }
+  if (n && curView === 'mix') renderMix();
 }
 /* Ein Track kann in mehreren Playlists/Folgen liegen (t.folders). Ordner: kind 'dj' (Playlist), 'series' (Podcast-Serie), 'episode' (Folge, parent = Serie). */
 const inF = (t, fid) => !!(t && t.folders && t.folders.includes(fid));
@@ -1395,9 +1481,9 @@ async function importFiles(files) {
   const ids = []; let linked = 0;
   for (const f of files) {
     if (!/^audio\//.test(f.type) && !/\.(mp3|wav|flac|aiff?|m4a|ogg|aac)$/i.test(f.name)) continue;
-    const id = uid(), tag = await readID3(f);
+    const id = uid(), tag = await readTags(f), art = await artThumb(tag.pic);
     const base = f.name.replace(/\.[^.]+$/, ''), m = base.split(' - ');
-    const t = { id, pos: nextPos(), file: f.name, size: f.size, title: tag.title || (m.length > 1 ? m.slice(1).join(' - ') : base), artist: tag.artist || (m.length > 1 ? m[0] : ''), folders: isPl(S.folder) ? [S.folder] : [], added: Date.now(), status: 'neu', rating: 0, comment: '', gain: 0 };
+    const t = { id, pos: nextPos(), file: f.name, size: f.size, title: tag.title || (m.length > 1 ? m.slice(1).join(' - ') : base), artist: tag.artist || (m.length > 1 ? m[0] : ''), folders: isPl(S.folder) ? [S.folder] : [], artChk: 1, ...(art ? { art } : {}), added: Date.now(), status: 'neu', rating: 0, comment: '', gain: 0 };
     const path = NATIVE && NATIVE.pathFor ? NATIVE.pathFor(f) : '';
     if (path) { const ex = S.tracks.find(x => x.path === path); if (ex) { if (isPl(S.folder) && !inF(ex, S.folder)) { (ex.folders = ex.folders || []).push(S.folder); await DB.put('tracks', ex); linked++; } continue; } t.path = path; } else await DB.put('blobs', { id, data: f });
     await DB.put('tracks', t); S.tracks.push(t); ids.push(id);
@@ -1451,10 +1537,10 @@ function renderSelBar() {
 }
 function renderTable() {
   renderWizLib(); renderSelBar();
-  $('#th').innerHTML = `<th style="width:28px"><input type="checkbox" id="pickAll" aria-label="Alle wählen" ${visibleTracks().length && visibleTracks().every(t => S.picks.has(t.id)) ? 'checked' : ''}></th>` + COLS.map(c => `<th class="${c.r ? 'r' : ''}" data-sort="${c.k}">${c.n}${S.sort.k === c.k ? (S.sort.d > 0 ? ' <svg class="ic" style="width:12px;height:12px" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 9.5 8 6l3.5 3.5"/></svg>' : ' <svg class="ic" style="width:12px;height:12px" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg>') : ''}</th>`).join('') + '<th></th>';
+  $('#th').innerHTML = `<th style="width:28px"><input type="checkbox" id="pickAll" aria-label="Alle wählen" ${visibleTracks().length && visibleTracks().every(t => S.picks.has(t.id)) ? 'checked' : ''}></th>` + '<th class="artc" aria-label="Artwork"></th>' + COLS.map(c => `<th class="${c.r ? 'r' : ''}" data-sort="${c.k}">${c.n}${S.sort.k === c.k ? (S.sort.d > 0 ? ' <svg class="ic" style="width:12px;height:12px" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 9.5 8 6l3.5 3.5"/></svg>' : ' <svg class="ic" style="width:12px;height:12px" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg>') : ''}</th>`).join('') + '<th></th>';
   const rows = visibleTracks();
   if (!rows.length) {
-    $('#tb').innerHTML = `<tr><td colspan="13"><div class="empty">${S.tracks.length ? 'Diese Playlist ist noch leer – zieh Audiodateien hierher.' : 'Noch keine Tracks. Zieh Audiodateien hierher oder wähle sie über „Tracks hinzufügen“.'}</div></td></tr>`;
+    $('#tb').innerHTML = `<tr><td colspan="14"><div class="empty">${S.tracks.length ? 'Diese Playlist ist noch leer – zieh Audiodateien hierher.' : 'Noch keine Tracks. Zieh Audiodateien hierher oder wähle sie über „Tracks hinzufügen“.'}</div></td></tr>`;
     return;
   }
   const plM = isPl(S.folder) ? S.mixes.find(m => m.pl === S.folder) : null, inM = new Set(plM ? plM.items.map(it => it.tid) : []);
@@ -1462,6 +1548,7 @@ function renderTable() {
     const st = t.status === 'läuft' ? Math.round((S.prog[t.id] || 0) * 100) + ' %' : t.status;
     return `<tr data-t="${t.id}" draggable="true" class="${S.sel === t.id ? 'sel' : ''}">
     <td><input type="checkbox" data-pick="${t.id}" ${S.picks.has(t.id) ? 'checked' : ''} aria-label="wählen"></td>
+    <td class="artc">${artImg(t, 'art sm')}</td>
     <td class="r mute" style="cursor:grab" title="Ziehen, um die Reihenfolge zu ändern">${rows.indexOf(t) + 1}</td>
     <td class="ti">${esc(t.title)}<span class="ar">${esc(t.artist || t.file)}</span></td>
     <td class="r" ${t.gm ? 'title="Flex-Grid: Tempo ändert sich im Track"' : ''}>${t.bpm ? (t.gm ? '<span class="fxt">~</span>' : '') + t.bpm.toFixed(2) : '–'}</td>
@@ -1476,6 +1563,8 @@ function renderTable() {
     <td>${isPl(S.folder) ? (inM.has(t.id) ? '<span class="inmix" title="Liegt bereits im Mix dieser Playlist"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h7M3 7.5h7M3 10.5h4.5"/><path d="M12.5 3.5v6.2"/><circle cx="11.2" cy="10.6" r="1.4"/></svg></span>' : '') : `<button class="btn sm" data-tomix="${t.id}" ${t.bpm ? '' : 'disabled'}>+ Mix</button>`}</td></tr>`;
   }).join('');
 }
+// Artwork: kleines Vorschaubild aus den Tags (t.art, Data-URL ~160 px). Ohne Bild ein neutrales Platzhalter-Feld.
+const artImg = (t, cls) => t && t.art ? `<img class="${cls}" src="${t.art}" alt="" loading="lazy" draggable="false">` : `<span class="${cls} noart" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 11.5V4l6-1.5v7.5"/><circle cx="4.5" cy="11.5" r="1.6"/><circle cx="10.5" cy="10" r="1.6"/></svg></span>`;
 function renderInsp() {
   const t = trk(S.sel); const el = $('#insp'); if (t && SIG[t.id] === undefined) SIG[t.id] = gridSig(t);
   if (!t || (curView === 'lib' && !visibleTracks().includes(t))) { el.innerHTML = ''; sheetState(false); return; } // nur Tracks der gewählten Playlist zeigen
@@ -1485,8 +1574,8 @@ function renderInsp() {
   ${curView === 'parts' ? `<div class="ihead" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px"><span class="sm ${gridUnsure(t) ? 'gwarn' : 'mute'}">${gridUnsure(t) ? (gridConf(t).few ? 'Wenige klare Kicks gefunden – bitte genau ansehen: ' : 'Die Analyse ist sich bei diesem Track nicht sicher – bitte genau ansehen: ') : ''}Liegen die roten Linien (Taktanfang) und die weißen Linien genau am Anfang der Kicks?</span><button class="btn pri" id="iGridOk">${t.gridOk ? 'Geprüft' : 'Grid stimmt'} <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg> – nächster Track</button></div>` : ''}
   <div class="ihead"><h3>${esc(t.title)} <span class="mute" style="font-weight:500">${esc(t.artist)}</span></h3>
     <button class="btn sm pri" id="iPlay">${(() => { const a = $('#aud'); return a && a.dataset.t === t.id && !a.paused ? 'Stopp' : 'Vorhören'; })()}</button><button class="btn sm" id="iCue">Ab Taktmarker</button><span class="sm mute" id="iPos"></span>${curView === 'lib' ? '<button class="btn sm iclose" id="iClose" title="Schließen (Esc)" aria-label="Schließen"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>' : ''}</div>
-  ${t.wave ? `<div class="fig" style="height:56px;background:#0b0b0b;border-radius:8px;cursor:pointer" id="iOvW"><canvas id="iOv"></canvas></div>
-  <div class="fig" style="height:120px;background:#0b0b0b;border-radius:8px;margin-top:6px;touch-action:none" ><canvas id="iZm"></canvas></div>
+  ${t.wave ? `<div class="iwrow">${artImg(t, 'art lg')}<div class="iwcol"><div class="fig" style="height:56px;background:#0b0b0b;border-radius:8px;cursor:pointer" id="iOvW"><canvas id="iOv"></canvas></div>
+  <div class="fig" style="height:120px;background:#0b0b0b;border-radius:8px;margin-top:6px;touch-action:none" ><canvas id="iZm"></canvas></div></div></div>
   <div class="ctl" style="margin:6px 0 0"><label>Zoom</label><button class="btn sm" data-zm="2">−</button><span class="sm" style="min-width:70px;text-align:center">${S.zSpan % 4 ? S.zSpan + ' Beats' : S.zSpan / 4 + (S.zSpan === 4 ? ' Takt' : ' Takte')}</span><button class="btn sm" data-zm="0.5">+</button><button class="btn sm" data-zs="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><button class="btn sm" data-zs="1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" data-zs="first">Takt 1</button>
     <span class="hint ihint" title="Mausrad zoomt, Umschalt + Mausrad blättert. Mit gedrückter Umschalttaste entsteht beim Ziehen ein Grid-Marker (Flex-Grid), Doppelklick entfernt ihn. Tempowechsel und Versatz nach einem Break am besten mit Flex In / Flex Out überbrücken.">${ed ? 'Klick: Vorhör-Punkt · Linie ziehen: Raster verschieben · Mausrad: Zoom' : 'Klick: Vorhör-Punkt · Mausrad: Zoom · Beatgrid bearbeiten im Schritt „Beatgrid“'}</span></div>` : `<p class="mute">${t.status === 'Fehler' ? 'Analyse fehlgeschlagen: ' + esc(t.err || '') : 'Noch nicht analysiert.'}</p>`}
   <div class="stats istats">
@@ -1669,7 +1758,7 @@ function removeMarker(t, b) {
   t.gm = t.gm.filter(m => m.b !== b);
   if (t.gm.length <= 1) { if (t.gm.length) t.t0 = t.gm[0].t - t.gm[0].b * P; t.gm = null; }
 }
-// Flex-Grid lesbar machen: Bereiche mit anderem Tempo (auch Rampen) und reine Versatz-Stellen aus den Markern
+// Flex-Grid lesbar machen: Bereiche mit anderem Tempo (auch Tempo-Ranges) und reine Versatz-Stellen aus den Markern
 function flexInfo(t) {
   const gm = t.gm && t.gm.length >= 2 ? t.gm : null; if (!gm) return null;
   const base = t.bpm, P = 60 / base, regs = [], shifts = [];
@@ -1941,7 +2030,7 @@ function autoOut(g, dur, minB, len, t, mult) {
 }
 /* Mix-Layout in Beats. β = Master-Schlag (Schlag 0 = Downbeat des ersten Tracks).
    Tempo-Spur: In Solo-Abschnitten läuft jeder Track in seinem eigenen Tempo; im Übergang
-   gleichen sich beide an, je nach Einstellung mit Rampe vor, im oder nach dem Übergang. */
+   gleichen sich beide an, je nach Einstellung mit Tempo-Range vor, im oder nach dem Übergang. */
 function layout(m) {
   const its = m.items.map(it => ({ t: trk(it.tid), mult: it.mult || 1 }));
   const ok = its.length && its.every(x => x.t && x.t.bpm && x.t.dur);
@@ -2380,7 +2469,7 @@ function addToMix(ids, at) {
 function chooseMix(ids) {
   const ok = [...new Set(ids)].map(trk).filter(t => t && t.bpm);
   if (!ok.length) { toast('Nur analysierte Tracks können in den Mix'); return; }
-  const host = $('#dlgHost'), cur = curMix(), tr = k => k === 1 ? '1 Track' : k + ' Tracks';
+  const host = dlgHost(), cur = curMix(), tr = k => k === 1 ? '1 Track' : k + ' Tracks';
   const kind = m => { const f = m.pl && fold(m.pl); return f ? (f.kind === 'episode' ? 'Podcast-Folge' : 'Playlist') : 'Mix'; };
   const opts = S.mixes.map(m => `<label class="row"><input type="radio" name="tgMix" value="${m.id}" ${cur && m.id === cur.id ? 'checked' : ''}><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.name || 'Mix')}</span><span class="sm mute">${kind(m)} · ${tr(m.items.length)}</span></label>`).join('');
   host.innerHTML = `<div class="dlg"><div style="width:min(520px,100%);max-height:80vh;display:flex;flex-direction:column"><h3 style="font-weight:500;font-size:19px">${tr(ok.length)} zum Mix hinzufügen</h3>
@@ -2432,6 +2521,24 @@ const plName = m => { const f = m && m.pl && fold(m.pl); return f ? fLabel(f) : 
 const transSum = tr => LANES.filter(l => tr.modes[l.k] && tr.modes[l.k].m !== 'none').map(l => { const md = tr.modes[l.k], M = modeOf(md.m); return l.s + ' ' + M.s + (md.m !== 'man' && M.v != null ? Math.round((md.v ?? M.v) * 100) : ''); }).join(' · ') || 'keine Kurven';
 const presetName = tr => (presetById(tr.preset) || { name: 'Eigene' }).name;
 const DECK = ['#ff2e93', '#14c9d6'], DECKRGB = ['255,46,147', '20,201,214'];
+// Farbton aus dem Cover (gemittelt, kräftige Pixel zählen mehr, auf gut sichtbare Helligkeit gebracht); ohne Cover die Deck-Farbe
+const COVC = new Map();
+function covRGB(t, d) {
+  if (!t || !t.art) return DECKRGB[d];
+  const c = COVC.get(t.id); if (c && c.src === t.art) return c.rgb || DECKRGB[d];
+  const e = { src: t.art, rgb: null }; COVC.set(t.id, e); const img = new Image();
+  img.onload = () => { try {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 16; const g = cv.getContext('2d'); g.drawImage(img, 0, 0, 16, 16); const px = g.getImageData(0, 0, 16, 16).data;
+    let r = 0, gg = 0, b = 0, wsum = 0; for (let i = 0; i < px.length; i += 4) { const R = px[i], G = px[i + 1], B = px[i + 2], mx = Math.max(R, G, B), mn = Math.min(R, G, B), w = 0.05 + (mx - mn) / 255 * (mx / 255); r += R * w; gg += G * w; b += B * w; wsum += w; }
+    r /= wsum; gg /= wsum; b /= wsum; // in HSL auf Sättigung ≥ 55 % und Helligkeit 55 % bringen
+    const R = r / 255, G = gg / 255, B = b / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B); let h = 0; const l0 = (mx + mn) / 2, dd = mx - mn;
+    if (dd) h = mx === R ? ((G - B) / dd) % 6 : mx === G ? (B - R) / dd + 2 : (R - G) / dd + 4; h *= 60; if (h < 0) h += 360;
+    const sat = dd ? dd / (1 - Math.abs(2 * l0 - 1)) : 0, S2 = Math.max(0.55, Math.min(0.9, sat)), L2 = 0.55, C = (1 - Math.abs(2 * L2 - 1)) * S2, X = C * (1 - Math.abs((h / 60) % 2 - 1)), m0 = L2 - C / 2;
+    const [r1, g1, b1] = h < 60 ? [C, X, 0] : h < 120 ? [X, C, 0] : h < 180 ? [0, C, X] : h < 240 ? [0, X, C] : h < 300 ? [X, 0, C] : [C, 0, X];
+    e.rgb = [r1, g1, b1].map(v => Math.round((v + m0) * 255)).join(',');
+    if (curView === 'mix') drawAll();
+  } catch { } }; img.src = t.art; return DECKRGB[d];
+}
 
 function renderMix() {
   requestAnimationFrame(fitMbar);
@@ -2468,16 +2575,19 @@ function prewarm() {
 const KNOBS = [['vol', 'Vol'], ['high', 'Höhen'], ['mid', 'Mitten'], ['low', 'Tiefen'], ['bass', 'Bass'], ['filter', 'Filter']];
 function renderDecks() {
   const m = curMix(), L = layout(m);
-  $('#decks').innerHTML = `<div class="deck" style="justify-content:center"><div class="sm" style="font-weight:700">${L.ok ? L.Bm.toFixed(2) + ' BPM' : '–'}</div><div class="sm mute">${m.keylock !== false ? 'Keylock an' : 'Keylock aus'}</div></div>` +
-    [0, 1].map(d => `<div class="deck"><div class="dn"><i style="background:${DECK[d]}"></i>Deck ${d + 1}</div><div class="tt2" id="dt${d}">–</div>
+  $('#decks').innerHTML = `<div class="deck" style="justify-content:center"><div class="sm" style="font-weight:700" id="dBpm" title="Tempo an der Abspielposition">${L.ok ? L.tempoAt(L.bOfT(pbPos())).toFixed(2) + ' BPM' : '–'}</div><div class="sm mute">${m.keylock !== false ? 'Keylock an' : 'Keylock aus'}</div></div>` +
+    [0, 1].map(d => `<div class="deck"><div class="dhead"><span class="dart" id="da${d}">${artImg(null, 'art')}</span><div style="min-width:0"><div class="dn"><i style="background:${DECK[d]}"></i>Deck ${d + 1}</div><div class="tt2" id="dt${d}">–</div></div></div>
       <div class="knobs">${KNOBS.map(([k, n]) => `<div class="kn"><div class="k" id="k${d}${k}" style="--v:.5;--kc:${laneOf(k).c}"></div><b id="kv${d}${k}">–</b>${n}</div>`).join('')}</div></div>`).join('<div></div>');
 }
 function updateDecks() {
   const m = PB.on ? PB.m : curMix(), L = PB.on ? PB.L : layout(m); if (!L.ok || !$('#dt0')) return;
   const T = pbPos();
+  // Tempo, mit dem gerade gespielt wird (folgt Tempo-Ranges und Tempowechseln an der Abspielposition)
+  const db = $('#dBpm'); if (db) { const v = L.tempoAt(L.bOfT(clamp(T, 0, L.total))).toFixed(2) + ' BPM'; if (db.textContent !== v) db.textContent = v; }
   for (let d = 0; d < 2; d++) {
     let i = -1; L.T.forEach((e, j) => { if (j % 2 === d && T >= e.S && T <= e.E) i = j; });
     const t = $('#dt' + d); t.textContent = i >= 0 ? (i + 1) + ' · ' + L.T[i].t.title : '–';
+    const da = $('#da' + d), aid = i >= 0 ? L.T[i].t.id + (L.T[i].t.art ? 1 : 0) : ''; if (da && da.dataset.a !== aid) { da.dataset.a = aid; da.innerHTML = artImg(i >= 0 ? L.T[i].t : null, 'art'); }
     for (const [k] of KNOBS) {
       const v = i >= 0 ? laneVal(m, L, i, k, T) : laneOf(k).d, el = $('#k' + d + k), tv = $('#kv' + d + k);
       el.style.setProperty('--v', i >= 0 ? v : 0);
@@ -2498,6 +2608,12 @@ function secRow(t, mult, kind, label, cur, len) {
     return `<button class="btn sm ${cur === b ? 'on' : ''}" data-sec="${kind}:${b}" style="box-shadow:inset 3px 0 0 ${PT[p.type].c}" title="Takt ${Math.floor(p.b / 4) + 1}–${Math.floor(p.e / 4)}">${esc(txt)}</button>`;
   }).join('');
   return `<div class="erow"><span class="lbl" style="margin-left:0">${label}</span>${chips}</div>`;
+}
+// Mini-Vorschau einer Spur: Kurve von Track A (raus) und Track B (rein) über die Länge des Übergangs
+function laneSpark(tr, l, i) {
+  const ln = tr.lanes && tr.lanes[l.k]; if (!ln) return '';
+  const W = 54, H = 16, path = pts => { let d = ''; for (let n = 0; n <= 27; n++) { const u = n / 27, v = curveVal(pts, u); d += (n ? 'L' : 'M') + (u * W).toFixed(1) + ',' + (1 + (1 - v) * (H - 2)).toFixed(1); } return d; };
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="${path(ln.A)}" stroke="${DECK[i % 2]}"/><path d="${path(ln.B)}" stroke="${DECK[(i + 1) % 2]}"/></svg>`;
 }
 function renderTrans(m, L) {
   const el = $('#pTrans'), am = $('#autoMenu'); if (am) { am.open = false; $('#park').appendChild(am); }
@@ -2523,12 +2639,12 @@ function renderTrans(m, L) {
     ${L.fixed ? '' : `<label class="ef"><span>Tempo-Wechsel</span><select data-sel="rpos">${[['before', 'Vor dem Übergang'], ['in', 'Im Übergang'], ['after', 'Nach dem Übergang']].map(([k, n]) => `<option value="${k}" ${tr.ramp.pos === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`}
     <div class="ef"><span>Echo-Out</span><label class="sw" style="min-height:34px"><input type="checkbox" id="eEcho" ${ec.on ? 'checked' : ''}>${ec.on ? 'an' : 'aus'}</label></div>
   </div>
-  <details class="fold" data-fold="fine" ${op('fine')}><summary>Feinabstimmung <small>Beat-genau, Phase, Tempo-Rampe, Echo</small></summary>
+  <details class="fold" data-fold="fine" ${op('fine')}><summary>Feinabstimmung <small>Beat-genau, Phase, Tempo-Range, Echo</small></summary>
     <div class="erow"><span class="lbl" style="margin-left:0">Start A</span><button class="btn sm" data-out="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Beat</button><button class="btn sm" data-out="1">Beat<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
       <span class="lbl">Einstieg B</span><button class="btn sm" data-in="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Beat</button><button class="btn sm" data-in="1">Beat<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
       <span class="lbl">Phase B</span><button class="btn sm" data-nud="-10">−10</button><button class="btn sm" data-nud="-1">−1</button><span class="val" style="min-width:64px">${(tr.nudge || 0) >= 0 ? '+' : ''}${tr.nudge || 0} ms</span><button class="btn sm" data-nud="1">+1</button><button class="btn sm" data-nud="10">+10</button>
       <span class="lbl">Grid B</span><button class="btn sm" data-gb="-0.005">−5 ms</button><button class="btn sm" data-gb="0.005">+5 ms</button></div>
-    ${L.fixed || tr.ramp.pos === 'in' ? '' : `<div class="erow"><span class="lbl" style="margin-left:0">Tempo-Rampe</span>${[4, 8, 16, 32].map(b => `<button class="btn sm ${tr.ramp.bars === b ? 'on' : ''}" data-rbars="${b}">${b}</button>`).join('')}<span class="sm mute">Takte</span></div>`}
+    ${L.fixed || tr.ramp.pos === 'in' ? '' : `<div class="erow"><span class="lbl" style="margin-left:0">Tempo-Range</span>${[4, 8, 16, 32].map(b => `<button class="btn sm ${tr.ramp.bars === b ? 'on' : ''}" data-rbars="${b}">${b}</button>`).join('')}<span class="sm mute">Takte</span></div>`}
     ${ec.on ? `<div class="erow"><span class="lbl" style="margin-left:0">Echo ab</span><input type="range" id="eEchoAt" min="0" max="100" value="${Math.round(ec.at * 100)}" style="width:110px;accent-color:var(--acc)"><span class="sm" id="eEchoAtV">${Math.round(ec.at * 100)} %</span>
       <span class="lbl">Länge</span>${[[.5, '1/2'], [.75, '3/4'], [1, '1'], [2, '2']].map(([v, n]) => `<button class="btn sm ${ec.len === v ? 'on' : ''}" data-elen="${v}">${n} Beat</button>`).join('')}
       <span class="lbl">Feedback</span><input type="range" id="eEchoFb" min="10" max="80" value="${Math.round(ec.fb * 100)}" style="width:110px;accent-color:var(--acc)"><span class="sm" id="eEchoFbV">${Math.round(ec.fb * 100)} %</span></div>` : ''}
@@ -2537,10 +2653,10 @@ function renderTrans(m, L) {
   </details>
   </div>
   <div class="tsR"><h5 class="tsh">Kurven je Spur <small>${esc(transSum(tr))}</small></h5>
-    <div class="lanes6">${LANES.map(l => { const md = tr.modes[l.k] || { m: 'none' }, M = modeOf(md.m), v = md.v ?? M.v;
-      return `<div class="ln ${S.lane === l.k ? 'act' : ''}" data-lane="${l.k}"><h4><i style="background:${l.c}"></i>${l.n}<small>${S.lane === l.k ? 'auf der Wellenform' : ''}</small></h4>
-        <select data-sel="mode:${l.k}" aria-label="${l.n}">${MODES.map(o => `<option value="${o.m}" ${md.m === o.m ? 'selected' : ''}>${o.n}</option>`).join('')}</select>
-        ${M.v != null ? `<input type="range" data-rng="${l.k}" min="${M.m.startsWith('swap') ? 1 : 5}" max="${M.m.startsWith('swap') ? 99 : 100}" value="${Math.round(v * 100)}" aria-label="${M.lbl}"><span class="sm mute" id="pc-${l.k}">${M.lbl} ${Math.round(v * 100)} %</span>` : ''}</div>`; }).join('')}</div>
+    <div class="lanes6">${['high', 'bass', 'mid', 'vol', 'low', 'filter'].map(laneOf).map(l => { const md = tr.modes[l.k] || { m: 'none' }, M = modeOf(md.m), v = md.v ?? M.v, off = md.m === 'none';
+      return `<div class="ln ${S.lane === l.k ? 'act' : ''}${off ? ' off' : ''}" data-lane="${l.k}"><h4><i style="background:${l.c}"></i>${l.n}<small>${S.lane === l.k ? 'auf der Wellenform' : ''}</small>${laneSpark(tr, l, i)}</h4>
+        <div class="lnr"><select data-sel="mode:${l.k}" aria-label="${l.n}">${MODES.map(o => `<option value="${o.m}" ${md.m === o.m ? 'selected' : ''}>${o.n}</option>`).join('')}</select>
+        ${M.v != null ? `<input type="range" data-rng="${l.k}" min="${M.m.startsWith('swap') ? 1 : 5}" max="${M.m.startsWith('swap') ? 99 : 100}" value="${Math.round(v * 100)}" aria-label="${M.lbl}"><span class="sm mute lnpc" id="pc-${l.k}" title="${M.lbl}">${Math.round(v * 100)} %</span>` : ''}</div></div>`; }).join('')}</div>
     <div class="hint">Punkte ziehen · Doppelklick setzt oder löscht einen Punkt · Raute biegt · Welle von Track B ziehen verschiebt seinen Einstieg · im Zeitlineal ziehen wählt einen Bereich zum Rendern <span class="qhelp" title="Auf der Wellenform: Punkte ziehen (rastet auf Beats, Umschalt = frei), Doppelklick setzt einen Punkt, Doppelklick auf einen Punkt löscht ihn, die Raute biegt die Kurve. Den lila Reiter ziehen verschiebt den Übergang in Track A, die Welle von Track B waagrecht ziehen verschiebt dessen Einstieg (taktweise, Umschalt = beatweise), seine rechte Kante ändert die Länge. Oben im Lineal ziehen verschiebt die Abspielposition.">?</span></div>
   </div></div>`;
   { const sl = $('#amSlot'), am = $('#autoMenu'); if (sl && am) sl.appendChild(am); }
@@ -2549,9 +2665,9 @@ function renderList(m, L) {
   const el = $('#pList'), pa = $('#pAdd'); if (pa) $('#park').appendChild(pa);
   const putAdd = () => { const sl = el.querySelector('.ltools'); if (sl && pa) sl.appendChild(pa); };
   if (!m.items.length) { el.innerHTML = '<div class="ltools"></div><div class="empty">Noch leer. Füge Tracks aus der Bibliothek hinzu.</div>'; putAdd(); return; }
-  el.innerHTML = `<div class="scroll"><table class="pl"><thead><tr><th></th><th>Titel</th><th>Artist</th><th>Übergang danach</th><th class="r">Takte</th><th class="r">Länge</th><th>Key</th><th>Match</th><th class="r">BPM</th><th>Faktor</th><th class="r">${m.keylock !== false ? 'Tempo' : 'Pitch'}</th><th class="ltools"></th></tr></thead><tbody>
+  el.innerHTML = `<div class="scroll"><table class="pl"><thead><tr><th class="artc"></th><th></th><th>Titel</th><th>Artist</th><th>Übergang danach</th><th class="r">Takte</th><th class="r">Länge</th><th>Key</th><th>Match</th><th class="r">BPM</th><th>Faktor</th><th class="r">${m.keylock !== false ? 'Tempo' : 'Pitch'}</th><th class="ltools"></th></tr></thead><tbody>
   ${m.items.map((it, i) => { const t = trk(it.tid) || { title: '(fehlt)' }, e = L.T[i], tr = m.trans[i], nx = i < m.items.length - 1 ? trk(m.items[i + 1].tid) : null, c = nx ? compat(t, nx) : -2, p0 = e ? (e.rMin - 1) * 100 : 0, p1 = e ? (e.rMax - 1) * 100 : 0, p = Math.abs(p1) > Math.abs(p0) ? p1 : p0;
-    return `<tr draggable="true" data-pi="${i}"><td class="mute">${i + 1}</td><td class="ttl">${esc(t.title)}</td><td class="mute ttl">${esc(t.artist || '')}</td>
+    return `<tr draggable="true" data-pi="${i}"><td class="artc">${artImg(t, 'art sm')}</td><td class="mute">${i + 1}</td><td class="ttl">${esc(t.title)}</td><td class="mute ttl">${esc(t.artist || '')}</td>
       <td>${tr ? `<span class="tsum" data-tj="${i}">${esc(presetName(tr))} · ${esc(transSum(tr))}</span>` : ''}</td><td class="r">${tr ? tr.bars : ''}</td>
       <td class="r">${t.dur ? fmtT(t.dur) : '–'}</td><td><span class="key" style="background:${keyCol(t)}">${camS(t)}</span></td>
       <td>${c > -2 ? `<span class="dot" style="background:${compatCol(c)}" title="${compatTxt(c)}"></span>` : ''}</td>
@@ -2560,6 +2676,15 @@ function renderList(m, L) {
       <td class="r" style="color:${Math.abs(p) > 8 ? 'var(--bad)' : 'inherit'}" title="Abweichung vom Originaltempo im Mix">${Math.abs(p1 - p0) > 0.05 ? `${p0 >= 0 ? '+' : ''}${p0.toFixed(1)} … ${p1 >= 0 ? '+' : ''}${p1.toFixed(1)} %` : `${p >= 0 ? '+' : ''}${p.toFixed(1)} %`}</td>
       <td><button class="x" data-rm="${i}" aria-label="Entfernen"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></td></tr>`; }).join('')}</tbody></table></div>`;
   putAdd();
+  fitList(); const sc = el.querySelector('.scroll'); if (sc) sc.scrollTop = LIST_TOP;
+}
+// höchstens 7 Einträge sichtbar, der Rest per Scrollen (nur messbar, wenn der Reiter sichtbar ist)
+let LIST_TOP = 0;
+function fitList() {
+  const sc = $('#pList .scroll'); if (!sc || $('#pList').hidden) return; const rs = sc.querySelectorAll('tbody tr[data-pi]'), hd = sc.querySelector('thead');
+  if (rs.length <= 7) { sc.style.maxHeight = ''; return; }
+  const h = hd.getBoundingClientRect().height + [...rs].slice(0, 7).reduce((a, r) => a + r.getBoundingClientRect().height, 0); if (h > 0) sc.style.maxHeight = Math.ceil(h) + 'px';
+  sc.onscroll = () => { LIST_TOP = sc.scrollTop; };
 }
 
 /* Zeitleiste */
@@ -2600,9 +2725,10 @@ function drawTL() {
   // Clips
   L.T.forEach((e, i) => {
     const d = i % 2, y = G.LY[d], a = X(e.S), b = X(e.E); if (b < 0 || a > W) return;
-    g.fillStyle = `rgba(${DECKRGB[d]},.07)`; g.fillRect(a, y, b - a, G.LH);
-    g.fillStyle = `rgba(${DECKRGB[d]},.38)`; g.fillRect(a, y, b - a, G.CH);
-    g.fillStyle = DECK[d]; g.fillRect(a, y, 2, G.LH);
+    const tc = covRGB(e.t, d);
+    g.fillStyle = `rgba(${tc},.07)`; g.fillRect(a, y, b - a, G.LH);
+    g.fillStyle = `rgba(${tc},.42)`; g.fillRect(a, y, b - a, G.CH);
+    g.fillStyle = `rgb(${tc})`; g.fillRect(a, y, 2, G.LH);
     const dpx = devicePixelRatio || 1, v0 = Math.round(Math.max(0, a) * dpx) / dpx, vw = Math.min(W, b) - v0; // Wellen auf ganze Gerätepixel
     drawWave(g, e.t, v0, vw, (G.cy0[d] + G.cy1[d]) / 2, (G.cy1[d] - G.cy0[d]) / 2, px => { const T = VW.x0 + (v0 + px) / VW.pps; return T < e.S || T > e.E ? null : e.tauAt(T); });
     // Taktnummern des Tracks (in seinen eigenen Schlägen)
@@ -2671,18 +2797,36 @@ function drawTL() {
 function drawMini() {
   const cv = $('#miniCv'); if (!cv || curView !== 'mix') return;
   const { g, W, H } = setupCv(cv), m = PB.on ? PB.m : curMix(), L = PB.on ? PB.L : layout(m);
-  g.fillStyle = '#181818'; g.fillRect(0, 0, W, H); if (!L.ok) return;
-  const k = W / L.total, rh = (H - 8) / 2;
-  g.font = '600 11px Segoe UI, system-ui, sans-serif'; g.textBaseline = 'middle';
-  L.T.forEach((e, i) => { const x0 = e.S * k, w = Math.max(1, (e.E - e.S) * k), y = 4 + (i % 2) * rh;
-    g.fillStyle = `rgba(${DECKRGB[i % 2]},.55)`; g.fillRect(x0, y, w, rh - 2);
-    // Titel in den Balken schreiben (abgeschnitten, wenn er nicht passt)
-    const name = (e.t && (e.t.title || e.t.file)) || ''; if (w > 24 && name) { g.save(); g.beginPath(); g.rect(x0 + 2, y, w - 4, rh - 2); g.clip(); g.fillStyle = 'rgba(255,255,255,.92)'; g.fillText(`${i + 1} ${name}`, x0 + 5, y + (rh - 2) / 2 + 0.5); g.restore(); } });
-  L.X.forEach((x, i) => { g.fillStyle = i === S.selT ? '#c77dff' : 'rgba(155,44,255,.7)'; g.fillRect(x.Ts * k, 0, Math.max(2, (x.Te - x.Ts) * k), 3); });
-  { const rg = rngOf(m, L); if (rg) { g.fillStyle = 'rgba(46,230,214,.35)'; g.fillRect(rg.a * k, 0, Math.max(2, (rg.b - rg.a) * k), H); g.fillStyle = '#2ee6d6'; g.fillRect(rg.a * k, 0, Math.max(2, (rg.b - rg.a) * k), 3); } }
+  g.fillStyle = '#141414'; g.fillRect(0, 0, W, H); if (!L.ok) return;
+  const k = W / L.total, rh = (H - 4) / 2;
+  // Übergänge: Band über beide Reihen
+  L.X.forEach((x, i) => { const a = x.Ts * k, w = Math.max(2, (x.Te - x.Ts) * k); g.fillStyle = i === S.selT ? 'rgba(199,125,255,.28)' : 'rgba(155,44,255,.14)'; g.fillRect(a, 0, w, H); });
+  // Spuren: getönter Balken mit Mini-Wellenform des Tracks (in Mix-Zeit)
+  const en = new Float32Array(Math.ceil(W) + 1);
+  L.T.forEach((e, i) => {
+    const d = i % 2, tc = covRGB(e.t, d), x0 = e.S * k, x1 = e.E * k, y = 2 + d * rh, mid = y + rh / 2, w = e.t.wave;
+    g.fillStyle = `rgba(${tc},.16)`; g.fillRect(x0, y, Math.max(1, x1 - x0), rh - 1);
+    if (w && w.pk && w.fr) {
+      g.fillStyle = `rgba(${tc},.85)`; const fr = w.fr, pk = w.pk, n = pk.length;
+      for (let px = Math.max(0, Math.floor(x0)); px < Math.min(W, x1); px++) {
+        const Ta = px / k, Tb = (px + 1) / k; if (Tb < e.S || Ta > e.E) continue;
+        let i0 = Math.floor(e.tauAt(Math.max(Ta, e.S)) * fr), i1 = Math.ceil(e.tauAt(Math.min(Tb, e.E)) * fr); if (i1 <= i0) i1 = i0 + 1;
+        let mx = 0; for (let j = Math.max(0, i0); j < Math.min(n, i1); j++) if (pk[j] > mx) mx = pk[j];
+        const v = mx / 255, hh = Math.max(1, v * (rh - 3)); g.fillRect(px, mid - hh / 2, 1, hh);
+        const vo = laneVal(m, L, i, 'vol', (Ta + Tb) / 2); en[px] += v * v * (vo > 0 ? vo : 0);
+      }
+    }
+    const name = (e.t && (e.t.title || e.t.file)) || ''; const wpx = x1 - x0;
+    if (wpx > 30 && name) { g.save(); g.beginPath(); g.rect(x0 + 2, y, wpx - 4, rh - 1); g.clip(); g.font = '600 10.5px Segoe UI, system-ui, sans-serif'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(0,0,0,.55)'; const tw = Math.min(g.measureText(`${i + 1} ${name}`).width + 8, wpx - 6); g.fillRect(x0 + 3, y + 2, tw, rh - 5); g.fillStyle = '#fff'; g.fillText(`${i + 1} ${name}`, x0 + 7, y + rh / 2); g.restore(); }
+  });
+  // Energiekurve über den ganzen Mix (geglättet über ~20 s)
+  { const r = Math.max(1, Math.round(20 * k)), sm = new Float32Array(en.length); let acc = 0; const q = [];
+    for (let i = 0; i < en.length; i++) { acc += en[i]; q.push(en[i]); if (q.length > 2 * r + 1) acc -= q.shift(); sm[Math.max(0, i - r)] = acc / q.length; }
+    let mx = 0; for (const v of sm) if (v > mx) mx = v; if (mx > 0) { g.beginPath(); for (let i = 0; i < W; i++) { const yy = H - 3 - Math.sqrt(sm[i] / mx) * (H - 8); i ? g.lineTo(i, yy) : g.moveTo(i, yy); } g.strokeStyle = 'rgba(255,214,102,.9)'; g.lineWidth = 1.3; g.stroke(); } }
+  { const rg = rngOf(m, L); if (rg) { g.fillStyle = 'rgba(46,230,214,.25)'; g.fillRect(rg.a * k, 0, Math.max(2, (rg.b - rg.a) * k), H); g.fillStyle = '#2ee6d6'; g.fillRect(rg.a * k, 0, Math.max(2, (rg.b - rg.a) * k), 3); } }
   const W2 = tlW(), v0 = VW.x0 * k, vw = W2 / VW.pps * k;
-  g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.strokeRect(Math.max(0, v0) + .5, 1, Math.min(W, vw), H - 2);
-  g.fillStyle = '#fff'; g.fillRect(pbPos() * k, 0, 1.5, H);
+  g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1.2; g.strokeRect(Math.max(0, v0) + .5, .5, Math.min(W, vw), H - 1);
+  const pp = pbPos() * k; g.fillStyle = '#fff'; g.fillRect(pp - .75, 0, 1.5, H); g.beginPath(); g.moveTo(pp - 4, 0); g.lineTo(pp + 4, 0); g.lineTo(pp, 5); g.fill();
 }
 function tlHit(ev) {
   if (!TG || !TG.L.ok) return null;
@@ -2900,10 +3044,12 @@ function tracklist(plat, file, warn) { const m = curMix(), L = layout(m); if (!L
 /* ---------- Export-Menü: Ordner, Mix rendern, Tracklist je Plattform ---------- */
 function exportDlg() {
   if (rendering) return; const m = curMix(), L = layout(m); if (!L.ok) { toast('Mix ist leer oder noch nicht analysiert'); return; }
-  const host = $('#dlgHost'), E = Object.assign({ mix: true, tl: false, plats: [] }, S.set.exp || {}), rg = rngOf(m, L);
+  const host = dlgHost(), E = Object.assign({ mix: true, tl: false, plats: [] }, S.set.exp || {}), rg = rngOf(m, L);
+  let open = true; const close = () => { open = false; if (host.contains(document.getElementById('exDlg'))) host.innerHTML = ''; host.onclick = null; host.onchange = null; };
   const draw = () => {
+    if (!open) return; // geschlossen: nie wieder zeichnen
     const dir = saveDir(), any = E.mix || E.tl, lbl = E.mix && E.tl ? 'Mix und Tracklist exportieren' : E.mix ? (rg ? 'Bereich rendern' : 'Mix rendern') : E.tl ? 'Nur Tracklist exportieren' : 'Nichts ausgewählt';
-    host.innerHTML = `<div class="dlg" id="exDlg"><div class="exbox"><h3>Exportieren</h3>
+    host.innerHTML = `<div class="dlg" id="exDlg"><div class="exbox"><div class="exhd"><h3>Exportieren</h3><button class="btn sm iclose" id="exX" title="Schließen (Esc)" aria-label="Schließen"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
       ${rg ? '<p class="hint" style="margin:4px 0 0">Es ist ein Bereich gewählt: Mix und Zeitmarken beziehen sich nur auf diesen Ausschnitt.</p>' : ''}
       ${NATIVE ? `<div class="exsec"><h4>Speicherort</h4><div class="exdir"><span title="${esc(dir)}">${dir ? esc(dir) : 'Jedes Mal fragen'}</span><button class="btn sm" id="exDir">Ordner wählen</button>${dir ? '<button class="btn sm" id="exAsk">Jedes Mal fragen</button>' : ''}</div></div>` : ''}
       <div class="exsec"><label class="excb"><input type="checkbox" id="exMix" ${E.mix ? 'checked' : ''}><span><b>Mix rendern</b><small>${esc($('#rFmt').selectedOptions[0].text)} · Master ${esc($('#rGain').selectedOptions[0].text)}</small></span></label></div>
@@ -2914,13 +3060,13 @@ function exportDlg() {
   const save = () => { S.set.exp = { mix: E.mix, tl: E.tl, plats: E.plats.slice() }; saveMixes(); };
   host.onclick = async ev => {
     const t = ev.target;
-    if (t.id === 'exDlg' || t.closest('#exNo')) { host.innerHTML = ''; host.onclick = null; return; }
+    if (t.id === 'exDlg' || t.closest('#exNo') || t.closest('#exX')) { close(); return; }
     if (t.closest('#exDir')) { const d = await NATIVE.pickFolder(setv('saveDir')); if (d) { S.set.saveDir = d; S.set.saveMode = 'dir'; saveMixes(); } draw(); return; }
     if (t.closest('#exAsk')) { S.set.saveMode = 'ask'; saveMixes(); draw(); return; }
     const pb = t.closest('[data-xp]'); if (pb) { const k = pb.dataset.xp, i = E.plats.indexOf(k); if (i < 0) { E.plats.push(k); E.tl = true; } else E.plats.splice(i, 1); save(); draw(); return; }
-    if (t.closest('#exGo')) { host.innerHTML = ''; host.onclick = null; await runExport(E); }
+    if (t.closest('#exGo')) { close(); await runExport(E); }
   };
-  host.onchange = ev => { if (ev.target.id === 'exMix') E.mix = ev.target.checked; if (ev.target.id === 'exTl') { E.tl = ev.target.checked; if (!E.tl) E.plats = []; } save(); draw(); };
+  host.onchange = ev => { if (!open) return; if (ev.target.id === 'exMix') E.mix = ev.target.checked; if (ev.target.id === 'exTl') { E.tl = ev.target.checked; if (!E.tl) E.plats = []; } save(); draw(); };
   draw();
 }
 async function runExport(E) {
@@ -2940,7 +3086,7 @@ async function runExport(E) {
 /* ---------- Track-Auswahl-Dialog ---------- */
 function picker() {
   const ana = S.tracks.filter(t => t.bpm);
-  const host = $('#dlgHost'); let f = 'all', q = '';
+  const host = dlgHost(); let f = 'all', q = '';
   const sel = new Set();
   const draw = () => {
     const list = ana.filter(t => (f === 'all' || inF(t, f)) && (!q || (t.title + ' ' + t.artist).toLowerCase().includes(q)));
@@ -3022,6 +3168,33 @@ function arrange(items, mode) {
   }
   return out;
 }
+/* Ziehen und Ablegen in Listen (Reihenfolge, Mix-Playlist): an der Stelle, an der der Track landen würde,
+   öffnet sich eine Lücke. Wird der Track losgelassen, kommt er genau dorthin. */
+let TB_DRAG = [];
+function dndList(box, attr, onDrop, opt = {}) { // onDrop(von, Einfügestelle vor Zeile k)
+  let from = null, at = null, ph = null, raf = 0, sy = 0, multi = false;
+  const rows = () => [...box.querySelectorAll(`tr[${attr}]`)];
+  const clear = () => { from = at = null; if (ph) ph.remove(); ph = null; cancelAnimationFrame(raf); raf = 0; box.querySelectorAll('tr.dragging').forEach(x => x.classList.remove('dragging')); };
+  const scroller = () => box.closest('.scroll') || box.querySelector('.scroll');
+  const auto = () => { raf = 0; const sc = scroller(); if (!sc || from == null) return; const r = sc.getBoundingClientRect(), edge = 44;
+    const v = sy < r.top + edge ? -Math.ceil((r.top + edge - sy) / 4) : sy > r.bottom - edge ? Math.ceil((sy - (r.bottom - edge)) / 4) : 0;
+    if (v) { sc.scrollTop += v; raf = requestAnimationFrame(auto); } };
+  box.addEventListener('dragstart', e => { const r = e.target.closest(`tr[${attr}]`); if (!r) return; from = rows().indexOf(r); e.dataTransfer.effectAllowed = 'move';
+    const many = opt.start ? opt.start(e, r) : (e.dataTransfer.setData('text/plain', 'x'), [r]); multi = many.length > 1; requestAnimationFrame(() => many.forEach(x => x.classList.add('dragging'))); });
+  box.addEventListener('dragover', e => {
+    if (from == null) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; sy = e.clientY; if (!raf) raf = requestAnimationFrame(auto);
+    if (ph && ph.contains(e.target)) return; // über der Lücke: Ziel bleibt
+    const rs = rows(); let k = rs.findIndex(r => { const b = r.getBoundingClientRect(); return e.clientY < b.top + b.height / 2; }); if (k < 0) k = rs.length;
+    if (!multi && (k === from || k === from + 1)) { if (ph) { ph.remove(); ph = null; } at = from; return; } // gleiche Stelle: keine Lücke
+    if (k === at && ph) return; at = k;
+    if (!ph) { ph = document.createElement('tr'); ph.className = 'dndph'; ph.innerHTML = '<td colspan="99"><div></div></td>'; }
+    const tb = rs[0].parentNode; if (k < rs.length) tb.insertBefore(ph, rs[k]); else tb.appendChild(ph);
+    ph.classList.remove('open'); void ph.offsetHeight; ph.classList.add('open');
+  });
+  box.addEventListener('drop', e => { if (from == null) return; e.preventDefault(); e.stopPropagation(); const f = from, a = at; clear(); if (a == null || (!multi && a === f)) return; onDrop(f, a, e); });
+  box.addEventListener('dragend', clear);
+}
+let ORD_TOP = 0;
 function renderOrder() {
   const m = curMix(), el = $('#oList');
   if (!m.items.length) { el.innerHTML = '<div class="empty">Der Mix ist noch leer. Füge in Schritt 1 Tracks hinzu oder nutze „Tracks hinzufügen“.</div>'; $('#oHint').textContent = ''; return; }
@@ -3029,7 +3202,7 @@ function renderOrder() {
   const rows = m.items.map((it, i) => {
     const t = trk(it.tid) || { title: '(fehlt)' }, pv = i ? m.items[i - 1] : null, d = pv ? itBpm(it) - itBpm(pv) : 0, c = pv ? compat(trk(pv.tid), t) : -2;
     if (c === 0) clash++; if (d < -0.5) drop++;
-    return `<tr draggable="true" data-oi="${i}"><td class="mute">${i + 1}</td><td class="ttl">${esc(t.title)}<span class="ar sm mute" style="display:block">${esc(t.artist || '')}</span></td>
+    return `<tr draggable="true" data-oi="${i}"><td class="artc">${artImg(t, 'art sm')}</td><td class="mute">${i + 1}</td><td class="ttl">${esc(t.title)}<span class="ar sm mute" style="display:block">${esc(t.artist || '')}</span></td>
       <td class="r">${t.bpm ? (t.gm ? '<span class="fxt">~</span>' : '') + itBpm(it).toFixed(1) : '–'}</td>
       <td class="r" style="color:${!pv ? 'inherit' : d < -0.5 ? 'var(--bad)' : d > 5 ? 'var(--mid)' : 'var(--ok)'}">${pv ? (d >= 0 ? '+' : '') + d.toFixed(1) : ''}</td>
       <td><span class="key" style="background:${keyCol(t)}">${camS(t)}</span> ${pv ? `<span class="dot" style="background:${compatCol(c)}" title="${compatTxt(c)} zum vorherigen Track"></span>` : ''}</td>
@@ -3037,8 +3210,10 @@ function renderOrder() {
       <td>${t.gridOk ? `<span class="sm" style="color:var(--ok);display:inline-flex;gap:4px;align-items:center">Grid <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>` : `<a class="sm" href="#beatgrid" data-opt="${t.id}" style="color:${gridUnsure(t) ? '#ffb547' : 'var(--mute)'}"${gridUnsure(t) ? ' title="Die Analyse ist sich beim Raster unsicher"' : ''}>${gridUnsure(t) ? '! ' : ''}Grid prüfen</a>`}</td>
       <td><button class="x" data-orm="${i}" aria-label="Aus dem Mix entfernen"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></td></tr>`;
   }).join('');
-  el.innerHTML = `<div class="scroll"><table class="pl"><thead><tr><th></th><th>Titel</th><th class="r">BPM</th><th class="r">Δ BPM</th><th>Key</th><th>Energie</th><th></th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  el.innerHTML = `<div class="scroll"><table class="pl"><thead><tr><th class="artc"></th><th></th><th>Titel</th><th class="r">BPM</th><th class="r">Δ BPM</th><th>Key</th><th>Energie</th><th></th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
   const b0 = itBpm(m.items[0]), b1 = itBpm(m.items[m.items.length - 1]);
+  { const sc = el.querySelector('.scroll'), rs = sc.querySelectorAll('tbody tr[data-oi]'), hd = sc.querySelector('thead'); sc.style.maxHeight = '';
+    if (rs.length > 11) { const h = hd.getBoundingClientRect().height + [...rs].slice(0, 11).reduce((a, r) => a + r.getBoundingClientRect().height, 0); if (h > 0) sc.style.maxHeight = Math.ceil(h) + 'px'; sc.scrollTop = ORD_TOP; sc.onscroll = () => { ORD_TOP = sc.scrollTop; }; } }
   $('#oHint').innerHTML = `${m.items.length} Tracks${plName(m) ? ' aus der Playlist „' + esc(plName(m)) + '“' : ''} · Tempo ${b0.toFixed(1)} → ${b1.toFixed(1)} BPM` + (drop ? ` · <span style="color:var(--bad)">${drop}× fällt das Tempo</span>` : '') + (clash ? ` · <span style="color:var(--bad)">${clash} Tonart-Clash${clash > 1 ? 'es' : ''}</span>` : ' · alle Übergänge harmonisch oder mit Spannung');
 }
 
@@ -3073,7 +3248,7 @@ function renderUpd() {
 const newerV = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
 async function loadReleases() { try { S.rel = await NATIVE.update.releases(); } catch { S.rel = S.rel || null; } return S.rel; }
 function showReleases(gh = true) { // gh: Link zu GitHub nur in der vollständigen Liste, nicht aus der Update-Meldung
-  const host = $('#dlgHost');
+  const host = dlgHost();
   host.innerHTML = `<div class="dlg"><div><h3 style="font-weight:500;font-size:18px">Versionshinweise</h3><div class="list rn" id="relList"><div class="empty">Lade Versionshinweise …</div></div>
     <div style="display:flex;gap:8px;justify-content:flex-end">${gh ? '<button class="btn" data-ext-url="https://github.com/digital7even/7even-mix/releases">Auf GitHub ansehen</button>' : ''}<button class="btn pri" id="relX">Schließen</button></div></div></div>`;
   host.querySelector('#relX').onclick = () => host.innerHTML = '';
@@ -3299,7 +3474,7 @@ $('#folders').addEventListener('submit', async e => {
 // Neue Folge: Intro/Outro der vorherigen Folge übernehmen, weitere Einstellungen auf Nachfrage
 function newEpisode(sid) {
   const sr = fold(sid); if (!sr) return; const eps = S.folders.filter(f => f.kind === 'episode' && f.parent === sid), prev = eps[eps.length - 1], pm = prev && S.mixes.find(m => m.pl === prev.id);
-  const host = $('#dlgHost'), hasIO = pm && pm.pod && (pm.pod.intro || pm.pod.outro);
+  const host = dlgHost(), hasIO = pm && pm.pod && (pm.pod.intro || pm.pod.outro);
   host.innerHTML = `<div class="dlg"><div style="width:min(520px,100%)"><h3 style="font-weight:500;font-size:19px">Neue Folge in „${esc(sr.name)}“</h3>
     <div class="row" style="display:flex;gap:8px;align-items:center;margin:12px 0"><label class="sm mute" style="min-width:60px">Name</label><input type="text" id="epName" value="Folge ${eps.length + 1}" style="flex:1"></div>
     ${prev ? `${hasIO ? `<p class="sm" style="margin:6px 0">Intro und Outro werden aus „${esc(prev.name)}“ übernommen – du kannst sie im Mix unter „Podcast“ jederzeit ändern.</p>` : ''}
@@ -3326,21 +3501,16 @@ function newEpisode(sid) {
 $('#folders').addEventListener('dragover', e => { const f = e.target.closest('[data-f]'); if (f && e.dataTransfer.types.includes('text/x-track')) { e.preventDefault(); f.classList.add('drop'); } });
 $('#folders').addEventListener('dragleave', e => { const f = e.target.closest('[data-f]'); if (f) f.classList.remove('drop'); });
 $('#folders').addEventListener('drop', async e => { const f = e.target.closest('[data-f]'); if (!f) return; e.preventDefault(); e.stopPropagation(); f.classList.remove('drop'); const to = f.dataset.f; if (!isPl(to)) return; const ids = e.dataTransfer.getData('text/x-track').split(','); await addToFolder(ids, to); toast(`${ids.length} zu „${fold(to).name}“ hinzugefügt`); });
-$('#tb').addEventListener('dragstart', e => { const r = e.target.closest('[data-t]'); if (!r) return; const ids = S.picks.has(r.dataset.t) ? [...S.picks] : [r.dataset.t]; e.dataTransfer.setData('text/x-track', ids.join(',')); r.classList.add('dragging'); });
-// Reihenfolge per Drag & Drop: Zeilen auf eine andere Zeile ziehen
-$('#tb').addEventListener('dragover', e => { const r = e.target.closest('[data-t]'); if (!r || !e.dataTransfer.types.includes('text/x-track')) return; e.preventDefault(); document.querySelectorAll('#tb tr.dropT').forEach(x => x !== r && x.classList.remove('dropT')); r.classList.add('dropT'); });
-$('#tb').addEventListener('dragleave', e => { const r = e.target.closest('[data-t]'); if (r && !r.contains(e.relatedTarget)) r.classList.remove('dropT'); });
-$('#tb').addEventListener('drop', async e => {
-  const r = e.target.closest('[data-t]'); if (!r || !e.dataTransfer.types.includes('text/x-track')) return; e.preventDefault(); e.stopPropagation();
-  const ids = e.dataTransfer.getData('text/x-track').split(','), list = visibleTracks(), moving = list.filter(t => ids.includes(t.id)); if (!moving.length || ids.includes(r.dataset.t)) return renderTable();
-  const rest = list.filter(t => !ids.includes(t.id)), to = rest.findIndex(t => t.id === r.dataset.t), from = list.findIndex(t => t.id === moving[0].id), tgt = list.findIndex(t => t.id === r.dataset.t);
-  rest.splice(to + (from < tgt ? 1 : 0), 0, ...moving);
+// Reihenfolge per Drag & Drop (auch mehrere markierte Tracks); auf eine Playlist links ziehen fügt sie dort hinzu
+dndList($('#tb'), 'data-t', async (_f, a) => {
+  const list = visibleTracks(), ids = TB_DRAG, moving = list.filter(t => ids.includes(t.id)); if (!moving.length) return renderTable();
+  const before = list[a] && !ids.includes(list[a].id) ? list[a].id : (list.slice(a).find(t => !ids.includes(t.id)) || {}).id;
+  const rest = list.filter(t => !ids.includes(t.id)), at = before ? rest.findIndex(t => t.id === before) : rest.length; rest.splice(at, 0, ...moving);
   // Positionen der sichtbaren Tracks neu vergeben (in den alten Positions-Slots, damit andere Playlists unberührt bleiben)
-  const slots = list.map(t => t.pos ?? t.added).sort((a, b) => a - b);
+  const slots = list.map(t => t.pos ?? t.added).sort((x, y) => x - y);
   rest.forEach((t, i) => t.pos = slots[i]); for (const t of rest) await DB.put('tracks', t);
   S.sort = { k: 'pos', d: 1 }; renderTable();
-});
-$('#tb').addEventListener('dragend', () => document.querySelectorAll('#tb tr.dropT,#tb tr.dragging').forEach(x => x.classList.remove('dropT', 'dragging')));
+}, { start: (e, r) => { TB_DRAG = S.picks.has(r.dataset.t) ? [...S.picks] : [r.dataset.t]; e.dataTransfer.setData('text/x-track', TB_DRAG.join(',')); return [...document.querySelectorAll('#tb tr[data-t]')].filter(x => TB_DRAG.includes(x.dataset.t)); } });
 $('#th').addEventListener('click', e => { if (e.target.id === 'pickAll') { const v = visibleTracks(); if (e.target.checked) v.forEach(t => S.picks.add(t.id)); else S.picks.clear(); renderTable(); return; } const k = e.target.closest('[data-sort]'); if (!k) return; S.sort = { k: k.dataset.sort, d: S.sort.k === k.dataset.sort ? -S.sort.d : 1 }; renderTable(); });
 $('#tb').addEventListener('click', e => {
   const pk = e.target.dataset.pick; if (pk) { e.target.checked ? S.picks.add(pk) : S.picks.delete(pk); renderSelBar(); return; }
@@ -3482,11 +3652,7 @@ document.querySelector('#v-order').addEventListener('click', e => {
   const op = e.target.dataset.opt; if (op) { S.sel = op; S.zoomT = null; }
   if (e.target.id === 'oAdd') picker();
 });
-let oDrag = null;
-$('#oList').addEventListener('dragstart', e => { const r = e.target.closest('[data-oi]'); if (!r) return; oDrag = +r.dataset.oi; r.classList.add('dragging'); e.dataTransfer.setData('text/plain', 'x'); });
-$('#oList').addEventListener('dragover', e => { if (oDrag != null) e.preventDefault(); });
-$('#oList').addEventListener('drop', e => { e.preventDefault(); const r = e.target.closest('[data-oi]'); if (oDrag == null || !r) return; const to = +r.dataset.oi, from = oDrag; oDrag = null; if (to === from) return renderOrder(); stop(); edit(m => { const [it] = m.items.splice(from, 1); m.items.splice(to, 0, it); syncTrans(m); }, true); renderOrder(); });
-$('#oList').addEventListener('dragend', () => { oDrag = null; renderOrder(); });
+dndList($('#oList'), 'data-oi', (from, a) => { const to = a > from ? a - 1 : a; stop(); edit(m => { const [it] = m.items.splice(from, 1); m.items.splice(to, 0, it); syncTrans(m); }, true); renderOrder(); });
 
 
 /* ---------- Podcast-Reiter ---------- */
@@ -3563,7 +3729,7 @@ function delPreset(id) {
   if (S.set.aPre === id) S.set.aPre = 'b-swap'; saveMixes(); slog('Preset', `Preset „${p ? p.name : id}“ gelöscht`); toast(`Preset „${p ? p.name : ''}“ gelöscht`); renderMix();
 }
 function askDelPreset(id) {
-  const p = presetById(id); if (!p) return; const host = $('#dlgHost');
+  const p = presetById(id); if (!p) return; const host = dlgHost();
   host.innerHTML = `<div class="dlg"><div style="width:min(440px,100%)"><h3 style="font-weight:500;font-size:19px">Preset löschen?</h3><p style="margin:10px 0 14px">„${esc(p.name)}“ wird endgültig gelöscht. Übergänge, die es nutzen, behalten ihre Kurven.</p>
     <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="pdNo">Abbrechen</button><button class="btn pri" id="pdYes" style="background:var(--bad);border-color:var(--bad)">Löschen</button></div></div></div>`;
   host.querySelector('#pdNo').onclick = () => { host.innerHTML = ''; }; host.querySelector('#pdYes').onclick = () => { host.innerHTML = ''; delPreset(id); };
@@ -3621,7 +3787,7 @@ $('#pAdd').onclick = picker;
 function podTabs() {
   const on = setv('podcast') || !!curMix().ep; document.querySelector('[data-tab="pod"]').hidden = !on; if (!on && S.tab === 'pod') S.tab = 'trans';
   const t = S.tab || 'trans'; document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-  $('#pTrans').hidden = t !== 'trans'; $('#pList').hidden = t !== 'list'; $('#pPod').hidden = t !== 'pod';
+  $('#pTrans').hidden = t !== 'trans'; $('#pList').hidden = t !== 'list'; if (t === 'list') fitList(); $('#pPod').hidden = t !== 'pod';
 }
 document.querySelector('.tabs').addEventListener('click', e => { const t = e.target.dataset.tab; if (!t) return; S.tab = t; podTabs(); if (t === 'pod') renderPod(); });
 // Zeitleiste
@@ -3685,7 +3851,7 @@ $('#pTrans').addEventListener('change', e => { if (e.target.id === 'eEchoAt' || 
 $('#pTrans').addEventListener('input', e => {
   const k = e.target.dataset.rng; if (!k) return;
   const tr = curMix().trans[S.selT]; tr.modes[k].v = +e.target.value / 100; tr.lanes[k] = genLane(k, tr.modes[k]); tr.preset = 'custom';
-  const pc = $('#pc-' + k); if (pc) pc.textContent = modeOf(tr.modes[k].m).lbl + ' ' + e.target.value + ' %'; S.lane = k; drawAll();
+  const pc = $('#pc-' + k); if (pc) pc.textContent = e.target.value + ' %'; S.lane = k; drawAll();
 });
 $('#pTrans').addEventListener('change', e => { if (e.target.dataset.rng) { saveMixes(); renderMix(); } });
 // Playlist
@@ -3694,11 +3860,7 @@ $('#pList').addEventListener('click', e => {
   const rm = e.target.dataset.rm; if (rm != null) { stop(); edit(m => { m.items.splice(+rm, 1); syncTrans(m); }); return; }
   const tj = e.target.closest('[data-tj]'); if (tj) { document.querySelector('[data-tab="trans"]').click(); selectTrans(+tj.dataset.tj); zoomFit(); }
 });
-let dragI = null;
-$('#pList').addEventListener('dragstart', e => { const p = e.target.closest('[data-pi]'); if (!p) return; dragI = +p.dataset.pi; p.classList.add('dragging'); e.dataTransfer.setData('text/plain', 'x'); });
-$('#pList').addEventListener('dragover', e => { if (dragI != null) e.preventDefault(); });
-$('#pList').addEventListener('drop', e => { e.preventDefault(); const p = e.target.closest('[data-pi]'); if (dragI == null || !p) return; const to = +p.dataset.pi, from = dragI; dragI = null; if (to === from) return renderMix(); stop(); edit(m => { const [it] = m.items.splice(from, 1); m.items.splice(to, 0, it); syncTrans(m); }); });
-$('#pList').addEventListener('dragend', () => { dragI = null; document.querySelectorAll('.pl tr.dragging').forEach(x => x.classList.remove('dragging')); });
+dndList($('#pList'), 'data-pi', (from, a) => { const to = a > from ? a - 1 : a; stop(); edit(m => { const [it] = m.items.splice(from, 1); m.items.splice(to, 0, it); syncTrans(m); }); });
 $('#rGo').onclick = exportDlg;
 $('#syBtn').onclick = () => syncNow(true);
 $('#rRngX').onclick = () => { delete curMix().rng; saveMixes(); drawAll(); };
@@ -3725,7 +3887,8 @@ ro.observe(document.body);
   await openDB();
   S.folders = await DB.all('folders'); S.tracks = (await DB.all('tracks')).sort((a, b) => a.added - b.added);
   { const miss = []; for (const t of S.tracks) { if (t.wave && !waveOk(t.wave)) { const w = waveFix(t.wave); if (w) { t.wave = w; DB.put('tracks', t, true); } else delete t.wave; } if (!t.wave && t.bpm && t.status === 'fertig') miss.push(t.id); }
-    if (miss.length) setTimeout(() => enqueue(miss, 'wave'), 3000); } // Wellenform fehlt (z. B. über Sync gekommen): im Hintergrund neu berechnen
+    if (miss.length) setTimeout(() => enqueue(miss, 'wave'), 3000); }
+  setTimeout(artBackfill, 6000); // Cover vorhandener Tracks einmalig nachlesen // Wellenform fehlt (z. B. über Sync gekommen): im Hintergrund neu berechnen
   for (const f of S.folders) if (!f.kind) f.kind = 'dj';
   for (const t of S.tracks) { if (!t.folders) { t.folders = t.folder ? [t.folder] : []; delete t.folder; DB.put('tracks', t); } }
   for (const t of S.tracks) { MEM.tracks.set(t.id, t); if (t.status === 'läuft' || t.status === 'wartet') t.status = t.bpm ? 'fertig' : 'neu'; }

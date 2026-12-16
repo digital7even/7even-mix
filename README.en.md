@@ -32,7 +32,7 @@ Made for **DJs and podcasters**: podcasts get series with episodes, a spoken int
 - Guided workflow in four steps: Tracks → Beatgrid → Order → Mix
 - Library with DJ sets (playlists) and podcast series with episodes
 - Studio timeline with two decks and curves drawn right on the waveform
-- Tempo track: the tempo moves from track to track in smooth ramps
+- Tempo track: the tempo moves from track to track in smooth tempo ranges
 - Keylock, flex grid, echo out, half/double time
 - Presets, automix, copy & paste, undo/redo
 - Podcast: intro, outro and voice clips with automatic ducking
@@ -194,7 +194,7 @@ By default, a transition starts at the end of the last climax of track A, lasts 
 
 - **Preset, length, start in track A, entry of track B** – the key settings at a glance. **Übergang vorhören** previews just this transition.
 - **Kopieren / Einfügen** (copy / paste, top right of the transition): put a finished transition onto another one – tick **mit Länge & Position** to carry over length and mix points as well.
-- **Tempo-Wechsel** (tempo change): the ramp happens *before*, *during* or *after* the transition.
+- **Tempo-Wechsel** (tempo change): the tempo range happens *before*, *during* or *after* the transition.
 - **Echo-Out:** track A fades out with a tempo-synced echo.
 - **Kurven je Spur** (curves per lane): for volume, bass, lows, mids, highs and filter, choose *Keine* (none), *Crossfade*, *Einblenden* (fade in), *Ausblenden* (fade out), *Swap*, *Swap-Fade* or *Manuell* (manual).
 - **Feinabstimmung** (fine-tuning): start and entry beat by beat, phase and grid of track B in milliseconds, **Auf alle Übergänge** (apply to all transitions) and your own presets.

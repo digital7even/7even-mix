@@ -32,7 +32,7 @@ Gemacht für **DJs und Podcaster**: Für Podcasts gibt es Serien mit Folgen, ein
 - Geführter Ablauf in vier Schritten: Tracks → Beatgrid → Reihenfolge → Mix
 - Bibliothek mit DJ-Sets (Playlists) und Podcast-Serien mit Folgen
 - Studio-Zeitleiste mit zwei Decks und Kurven direkt auf der Wellenform
-- Tempo-Spur: Das Tempo wandert in sauberen Rampen von Track zu Track
+- Tempo-Spur: Das Tempo wandert in sauberen Tempo-Ranges von Track zu Track
 - Keylock, Flex-Grid, Echo-Out, Half-/Double-Time
 - Presets, Automix, Kopieren & Einfügen, Rückgängig/Wiederholen
 - Podcast: Intro, Outro und Sprachclips mit automatischem Ducking
@@ -194,7 +194,7 @@ Standardmäßig beginnt ein Übergang am Ende des letzten Höhepunkts von Track 
 
 - **Preset, Länge, Start in Track A, Einstieg Track B** – die wichtigsten Einstellungen auf einen Blick. **Übergang vorhören** spielt nur diese Stelle.
 - **Kopieren / Einfügen** (oben rechts im Übergang): einen fertigen Übergang auf einen anderen legen – mit dem Häkchen **mit Länge & Position** auch Länge und Mixpunkte.
-- **Tempo-Wechsel:** Die Rampe läuft *vor*, *im* oder *nach* dem Übergang.
+- **Tempo-Wechsel:** Die Tempo-Range läuft *vor*, *im* oder *nach* dem Übergang.
 - **Echo-Out:** Track A klingt mit einem taktsynchronen Echo aus.
 - **Kurven je Spur:** Für Lautstärke, Bass, Tiefen, Mitten, Höhen und Filter wählst du *Keine*, *Crossfade*, *Einblenden*, *Ausblenden*, *Swap*, *Swap-Fade* oder *Manuell*.
 - **Feinabstimmung:** Start und Einstieg beatweise, Phase und Grid von Track B in Millisekunden, **Auf alle Übergänge** und eigene Presets.

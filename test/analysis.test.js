@@ -59,7 +59,7 @@ test('Keylock: Tempo ändert sich, Tonhöhe bleibt', () => {
   }
 });
 
-test('Flex-Grid: Tempo-Rampe 150 → 153 BPM wird erkannt und genau abgebildet', () => {
+test('Flex-Grid: Tempo-Range 150 → 153 BPM wird erkannt und genau abgebildet', () => {
   const sr = 44100, fn = b => b < 160 ? 150 : b < 288 ? 150 + 3 * (b - 160) / 128 : 153, beats = [];
   let t = 0.1; for (let b = 0; b < 480; b++) { beats.push(t); t += 60 / fn(b); }
   const n = Math.ceil((t + 2) * sr), L = new Float32Array(n);
