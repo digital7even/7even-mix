@@ -1,9 +1,11 @@
 ## Neu in dieser Version
 
-- **Mixe starten sofort:** Fertig berechnete Tracks (Tempo und Keylock) werden auf der Festplatte zwischengespeichert. Ein schon gespielter Mix startet dadurch auch nach einem Neustart ohne Wartezeit. Ändert sich ein Beatgrid oder ein Übergang, wird nur der betroffene Track neu berechnet. Belegung und „Zwischenspeicher leeren“ findest du unter Einstellungen → System & Diagnose.
-- **Weniger Arbeitsspeicher:** Dekodierte Originaldateien werden nach der Übergabe an die Berechnung sofort freigegeben.
+- **Tempo-Wechsel selbst festlegen:** In der Tempo-Kurve der Zeitleiste haben Beginn und Ende jedes Tempo-Wechsels jetzt Griffe. Ein Klick klappt die Tempo-Spur zum Bearbeiten auf, ziehen rastet auf Takte ein (mit Umschalt auf Schläge). Nach dem Verlassen klappt sie nach 3 Sekunden wieder zu. Unter „Ablauf“ gibt es dazu „Eigener Bereich“ mit Beginn und Ende zum taktgenauen Verschieben.
+- **Verlauf des Tempo-Wechsels:** gleichmäßig, weich oder in Stufen alle 4 Takte.
+- **Aufgeräumte Mix-Seite:** Abspielen, Stopp und die Übergangs-Sprünge sitzen jetzt mittig in der Zeile mit „Übergang“ und „Playlist“. Rendern ist in die Mix-Leiste gewandert, die Kopfleiste zeigt nur noch die Navigation.
 
 ## New in this version
 
-- **Mixes start right away:** Finished tracks (tempo and keylock) are cached on disk. A mix you have played before now starts without waiting, even after a restart. If a beatgrid or a transition changes, only the affected track is recalculated. Usage and “Clear cache” are under Settings → System & Diagnostics.
-- **Less memory:** Decoded original files are released right after they are handed to the calculation.
+- **Set the tempo change yourself:** In the tempo curve of the timeline, the start and end of each tempo change now have handles. A click opens the tempo track for editing, dragging snaps to bars (with Shift to beats). After leaving it, it closes again after 3 seconds. Under “Flow” there is “Custom range” with start and end for moving them bar by bar.
+- **Shape of the tempo change:** even, smooth or in steps every 4 bars.
+- **Tidier mix page:** Play, Stop and the transition jumps now sit centered in the row with “Transition” and “Playlist”. Render has moved into the mix bar, the header only shows the navigation.

@@ -1241,3 +1241,20 @@ Zwischenspeicher geleert	Cache cleared
 Zwischenspeicher (Sitzung)	Cache (session)
 {0} geladen, {1} neu berechnet	{0} loaded, {1} recalculated
 nicht verfügbar	not available
+Eigener Bereich	Custom range
+Verlauf	Curve
+Gleichmäßig	Even
+Weich	Smooth
+In Stufen (alle 4 Takte)	In steps (every 4 bars)
+Tempo-Wechsel Beginn	Tempo change start
+Tempo-Wechsel Ende	Tempo change end
+{0} Takte vorher	{0} bars before
+{0} Takte danach	{0} bars after
+Takt {0} im Übergang	Bar {0} in the transition
+{0}: {1} · {2} → {3} BPM über {4} Takte	{0}: {1} · {2} → {3} BPM over {4} bars
+Beginn	Start
+Ende	End
+1 Takt früher (mit Umschalt: 1 Beat)	1 bar earlier (with Shift: 1 beat)
+1 Takt später (mit Umschalt: 1 Beat)	1 bar later (with Shift: 1 beat)
+Beginn des Übergangs	Start of the transition
+Ende des Übergangs	End of the transition
