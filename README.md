@@ -344,3 +344,4 @@ Verwendete Komponenten:
 - [electron-updater](https://github.com/electron-userland/electron-builder) – MIT-Lizenz
 - [Poppins](https://github.com/itfoundry/Poppins) – SIL Open Font License 1.1 (`assets/fonts/OFL.txt`)
 - [lamejs](https://github.com/zhuker/lamejs) (MP3-Encoder) – LGPL 3.0, als eigenständige Datei eingebunden
+- [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch) (Keylock) – MIT-Lizenz

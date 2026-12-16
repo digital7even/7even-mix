@@ -1197,7 +1197,7 @@ async function buildReport(note) {
   h('Audio');
   let ctx = PB.ctx, tmp = false; if (!ctx) { try { ctx = new AudioContext({ latencyHint: setv('latHint') }); tmp = true; } catch { } }
   if (ctx) { kv('Abtastrate', ctx.sampleRate + ' Hz'); kv('Basis-Latenz', ctx.baseLatency != null ? (ctx.baseLatency * 1000).toFixed(1) + ' ms' : ''); kv('Ausgabe-Latenz', ctx.outputLatency != null ? (ctx.outputLatency * 1000).toFixed(1) + ' ms' : ''); kv('Zustand', ctx.state + (tmp ? ' (Testkontext)' : '')); if (tmp) try { ctx.close(); } catch { } }
-  kv('Audio-Engine', ENGINE === 'wl' ? '7evenAudio – Audio-Thread (Test)' + (PB.wl && PB.wl.err ? ', nicht verfügbar: ' + PB.wl.err : '') : 'Standard (Knoten)'); kv('Latenz-Einstellung', setv('latHint')); kv('Ausgleich', setv('latMs') + ' ms'); kv('Wiedergabe läuft', PB.on ? 'ja' : 'nein');
+  kv('Audio-Engine', ENGINE === 'wl' ? '7evenAudio – Audio-Thread (Test)' + (PB.wl && PB.wl.err ? ', nicht verfügbar: ' + PB.wl.err : '') : 'Standard (Knoten)'); kv('Keylock-Verfahren', SS_STATE.err ? 'älteres Verfahren (' + SS_STATE.err + ')' : SS_STATE.eng === 'ss' ? 'Signalsmith Stretch + Kick 1:1' : SS_STATE.eng ? 'älteres Verfahren' : 'noch nicht benutzt'); kv('Latenz-Einstellung', setv('latHint')); kv('Ausgleich', setv('latMs') + ' ms'); kv('Wiedergabe läuft', PB.on ? 'ja' : 'nein');
   try { const dv = await outDevices(), cur = setv('outDev'); kv('Gewähltes Ausgabegerät', cur ? ((dv.find(d => d.deviceId === cur) || {}).label || 'nicht mehr verfügbar') : 'Systemstandard'); dv.forEach(d => L.push(`  · ${d.label || '(ohne Namen)'}${d.deviceId === 'default' ? ' [Standard]' : ''}`)); } catch (e) { kv('Ausgabegeräte', 'nicht abfragbar: ' + e); }
   if (AS.sound) [].concat(AS.sound).forEach(d => kv('Soundgerät', `${d.Name} (${d.Manufacturer || '?'}) · ${d.Status || ''}`));
   if (AS.drivers) [].concat(AS.drivers).forEach(d => kv('Audiotreiber', `${d.DeviceName} · ${d.DriverProviderName || ''} ${d.DriverVersion || ''}${d.DriverDate ? ' · ' + String(d.DriverDate).slice(0, 10) : ''}`));
@@ -2131,9 +2131,11 @@ let sworker = null; const sjobs = new Map(), wsrc = [], wCache = new Map(), wPen
 function getSWorker() {
   if (sworker) return sworker;
   sworker = new Worker(URL.createObjectURL(new Blob([$('#wk').textContent], { type: 'text/javascript' })));
-  sworker.onmessage = e => { const j = sjobs.get(e.data.id); if (!j) return; if (e.data.progress != null) { if (j.p) j.p(e.data.progress); return; } sjobs.delete(e.data.id); e.data.error ? j.rej(new Error(e.data.error)) : j.res(e.data.result); };
+  sworker.onmessage = e => { const j = sjobs.get(e.data.id); if (!j) return; if (e.data.progress != null) { if (j.p) j.p(e.data.progress); return; }
+    if (e.data.note) { if (!SS_STATE.err) { SS_STATE.err = e.data.note; slog('Fehler', e.data.note + ' – Keylock nutzt das ältere Verfahren'); } return; } if (e.data.eng) SS_STATE.eng = e.data.eng; sjobs.delete(e.data.id); e.data.error ? j.rej(new Error(e.data.error)) : j.res(e.data.result); };
   return sworker;
 }
+const SS_STATE = { eng: '', err: '' }; // welches Keylock-Verfahren zuletzt lief (für den Diagnosebericht)
 const wcall = (msg, tr, onp) => new Promise((res, rej) => { const id = uid(); sjobs.set(id, { res, rej, p: onp }); getSWorker().postMessage(Object.assign({ id }, msg), tr || []); });
 const hashArr = a => { let h = 2166136261; for (let i = 0; i < a.length; i += Math.max(1, a.length >> 9)) { h ^= Math.round(a[i] * 1e5) & 0xffffffff; h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + a.length + ':' + Math.round(a[a.length - 1] * 1e5); };
 async function ensureSrc(t) {
@@ -2159,7 +2161,9 @@ async function warpBuf(e, kl, a, b, onp) {
         await ensureSrc(e.t);
         try {
           const sr = 44100;
-          const out = await wcall({ type: 'warp', key: e.t.id, mapT, mapS, o0, o1, kl }, null, onp);
+          // Schläge des Tracks (Quellzeit) im benötigten Bereich – dort werden die Kick-Anschläge 1:1 übernommen
+          let beats = null; if (kl && e.t.bpm) { const g = gridOf(e.t), s0 = Math.min(...mapS), s1 = Math.max(...mapS); beats = []; for (let k = Math.ceil(g.bAt(Math.max(0, s0))); ; k++) { const x = g.bt(k); if (x > s1) break; if (x >= 0) beats.push(x); if (beats.length > 20000) break; } }
+          const out = await wcall({ type: 'warp', key: e.t.id, mapT, mapS, o0, o1, kl, beats }, null, onp);
           const nb = decodeCtx().createBuffer(out.length, out[0].length, sr);
           // In Häppchen kopieren und zwischendurch Luft lassen – ein ganzer Track auf einmal blockiert sonst kurz die Anzeige
           const CH = 1 << 20; for (let o = 0; o < out[0].length; o += CH) { out.forEach((c, i) => nb.copyToChannel(c.subarray(o, o + CH), i, o)); if (o + CH < out[0].length) await new Promise(r => setTimeout(r, 0)); }
@@ -2971,9 +2975,9 @@ async function renderMixFile() {
         stat(`Rendere ${fmtT(c - tA)} / ${fmtT(total)}`);
         schedTrack(ctx, m, L, e.i, wb, Math.max(0, w0), Math.min(w1, plan ? plan.Mend : w1), T2 => T2 - w0, bus);
       }
-      const out = await ctx.startRendering();
-      const s0 = Math.round(pre * sr), cnt = Math.min(Math.round(CH * sr), N - written, out.length - s0);
-      const l = out.getChannelData(0), r = out.getChannelData(1);
+      const rb = await ctx.startRendering();
+      const s0 = Math.round(pre * sr), cnt = Math.min(Math.round(CH * sr), N - written, rb.length - s0);
+      const l = rb.getChannelData(0), r = rb.getChannelData(1);
       if (enc) {
         const li = new Int16Array(cnt), ri = new Int16Array(cnt);
         for (let j = 0; j < cnt; j++) { li[j] = sc(l[s0 + j]) * 32767; ri[j] = sc(r[s0 + j]) * 32767; }

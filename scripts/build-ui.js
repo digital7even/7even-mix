@@ -7,7 +7,7 @@ const R = path.join(__dirname, '..');
 const UI = path.join(R, 'src', 'ui');
 const APP = path.join(R, 'src', 'app');
 
-const worker = fs.readFileSync(path.join(UI, 'analysis.js'), 'utf8');
+const worker = fs.readFileSync(path.join(UI, 'vendor', 'signalsmith-stretch.js'), 'utf8') + '\n' + fs.readFileSync(path.join(UI, 'analysis.js'), 'utf8');
 if (worker.includes('</script')) throw new Error('analysis.js darf kein </script enthalten');
 const worklet = fs.readFileSync(path.join(UI, 'worklet.js'), 'utf8');
 if (worklet.includes('</script')) throw new Error('worklet.js darf kein </script enthalten');

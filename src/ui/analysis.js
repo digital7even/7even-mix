@@ -842,17 +842,77 @@ function warp(chs, sr, mapT, mapS, o0, o1, keylock, progress) {
   progress(1); return out;
 }
 
+
+/* Keylock mit Signalsmith Stretch (Klang) + Kick-Anschläge 1:1 aus dem Original (Beatgrid).
+   Wo der Track im Originaltempo läuft, wird nicht gestreckt, sondern exakt kopiert; Übergänge dazwischen werden kurz überblendet.
+   Signalsmith wird blockweise direkt angesteuert: jeder Block bekommt genau die Quellposition aus der Tempo-Zuordnung (taktgenau auch in Tempo-Ranges). */
+let SSM = null;
+function ssModule() {
+  if (SSM) return SSM;
+  const F = typeof SignalsmithStretch === 'function' ? SignalsmithStretch : (typeof require === 'function' ? (() => { try { return require('./vendor/signalsmith-stretch.js'); } catch { return null; } })() : null);
+  SSM = F ? F().then(M => { if (M._main) M._main(); return M; }) : Promise.reject(new Error('Signalsmith nicht verfügbar'));
+  return SSM;
+}
+async function warpKeylock(chs, sr, mapT, mapS, o0, o1, beats, progress) {
+  progress = progress || (() => {});
+  const M = await ssModule(), C = chs.length, n = chs[0].length, nOut = Math.max(1, Math.round((o1 - o0) * sr)), K = mapT.length;
+  const srcAt = o => { let lo = 0, hi = K - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (mapT[m] <= o) lo = m; else hi = m; } const a = mapT[lo], b = mapT[hi], f = b > a ? Math.min(1, Math.max(0, (o - a) / (b - a))) : 0; return mapS[lo] + f * (mapS[hi] - mapS[lo]); };
+  const rateAt = o => { let lo = 0, hi = K - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (mapT[m] <= o) lo = m; else hi = m; } const dt = mapT[hi] - mapT[lo]; return dt > 0 ? (mapS[hi] - mapS[lo]) / dt : 1; };
+  const tOf = x => { let lo = 0, hi = K - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (mapS[m] <= x) lo = m; else hi = m; } const a = mapS[lo], b = mapS[hi], f = b > a ? (x - a) / (b - a) : 0; return mapT[lo] + f * (mapT[hi] - mapT[lo]); };
+  const out = chs.map(() => new Float32Array(nOut));
+  // 1) überall exakt kopieren (kubische Interpolation, Tonhöhe bleibt bei Rate 1 ohnehin gleich)
+  for (let k = 0; k < nOut; k++) {
+    const s = srcAt(o0 + k / sr) * sr, i = Math.floor(s), f = s - i;
+    for (let c = 0; c < C; c++) { const x = chs[c], xm = x[i - 1] || 0, x0 = x[i] || 0, x1 = x[i + 1] || 0, x2 = x[i + 2] || 0; out[c][k] = x0 + 0.5 * f * (x1 - xm + f * (2 * xm - 5 * x0 + 4 * x1 - x2 + f * (3 * (x0 - x1) + x2 - xm))); }
+  }
+  // 2) Bereiche mit anderem Tempo finden (Ausgabezeit), mit Rand
+  const spans = []; const step = Math.round(0.01 * sr);
+  for (let k = 0; k < nOut; k += step) { const r = rateAt(o0 + k / sr); if (Math.abs(r - 1) > 1e-5) { const a = Math.max(0, k - Math.round(0.15 * sr)), b = Math.min(nOut, k + step + Math.round(0.15 * sr)); if (spans.length && a <= spans[spans.length - 1][1]) spans[spans.length - 1][1] = b; else spans.push([a, b]); } }
+  if (!spans.length) { progress(1); return out; }
+  M._presetDefault(C, sr);
+  const inL = M._inputLatency(), outL = M._outputLatency(), BL = inL + outL, ptr = M._setBuffers(C, BL), bytes = BL * 4, mem = () => (M.exports ? M.exports.memory.buffer : M.HEAP8.buffer);
+  const inP = [], outP = []; for (let c = 0; c < C; c++) { inP.push(ptr + bytes * c); outP.push(ptr + bytes * (c + C)); }
+  const B = 512, X = Math.round(0.02 * sr), total = spans.reduce((a, [p, q]) => a + q - p, 0); let done = 0;
+  for (const [a, b] of spans) {
+    M._reset(); const len = b - a, buf = chs.map(() => new Float32Array(len + B));
+    for (let o = -B * 8; o < len; o += B) { // vor dem Bereich einschwingen lassen
+      // ein Block, der jetzt entsteht, gehört (Latenz des Verfahrens) zur Quellstelle etwas weiter vorn – so liegt das Ergebnis taktgenau
+      const T = o0 + (a + o + 2 * outL) / sr, end = Math.round(srcAt(T) * sr), st = end - BL, m1 = mem();
+      for (let c = 0; c < C; c++) { const dst = new Float32Array(m1, inP[c], BL), x = chs[c]; for (let i = 0; i < BL; i++) { const k = st + i; dst[i] = k >= 0 && k < n ? x[k] : 0; } }
+      M._seek(BL, rateAt(T)); M._process(0, B);
+      if (o >= 0) { const m2 = mem(); for (let c = 0; c < C; c++) buf[c].set(new Float32Array(m2, outP[c], B).subarray(0, Math.min(B, len - o)), o); }
+      done += o >= 0 ? B : 0; if (((o / B) & 63) === 0) progress(Math.min(0.99, done / total));
+    }
+    // Kick-Anschläge 1:1 aus dem Original: ~45 ms ab jedem Schlag, fein ausgerichtet, weich eingeblendet
+    const pre = Math.round(0.003 * sr), hold = Math.round(0.025 * sr), fade = Math.round(0.02 * sr), L = pre + hold + fade, srch = Math.round(0.004 * sr);
+    for (const bs of beats || []) {
+      const ok = (o0 + a / sr) - 0, oc = Math.round((tOf(bs) - o0) * sr) - a - pre, so = Math.round(bs * sr) - pre;
+      if (oc - srch < X || oc + L + srch > len - X || so < 0 || so + L >= n) continue;
+      let best = -Infinity, bd = 0;
+      for (let d = -srch; d <= srch; d++) { let q = 0; for (let i = 0; i < L; i += 2) { let u = 0, v = 0; for (let c = 0; c < C; c++) { u += chs[c][so + i]; v += buf[c][oc + d + i]; } q += u * v; } if (q > best) { best = q; bd = d; } }
+      for (let i = 0; i < L; i++) { const w = i < pre ? 0.5 - 0.5 * Math.cos(Math.PI * i / pre) : i < pre + hold ? 1 : 0.5 + 0.5 * Math.cos(Math.PI * (i - pre - hold) / fade), k = oc + bd + i;
+        for (let c = 0; c < C; c++) buf[c][k] = buf[c][k] * (1 - w) + chs[c][so + i] * w; }
+    }
+    // Bereich einsetzen; an den Rändern (wo vorher kopiert wurde) 20 ms überblenden
+    for (let i = 0; i < len; i++) { const k = a + i; let w = 1; if (a > 0 && i < X) w = 0.5 - 0.5 * Math.cos(Math.PI * i / X); if (b < nOut && i > len - X) w = Math.min(w, 0.5 - 0.5 * Math.cos(Math.PI * (len - i) / X));
+      for (let c = 0; c < C; c++) out[c][k] = out[c][k] * (1 - w) + buf[c][i] * w; }
+  }
+  progress(1); return out;
+}
+
 if (typeof self !== 'undefined' && typeof window === 'undefined' && typeof module === 'undefined') {
   const SRC = new Map(); // dekodierte Quellen für die Zeitverzerrung
-  self.onmessage = e => {
+  self.onmessage = async e => {
     const { id, chs, sr, opt, type, rate } = e.data;
     try {
       if (type === 'drop') { SRC.delete(e.data.key); self.postMessage({ id, result: true }); return; }
       if (type === 'src') { SRC.set(e.data.key, { chs, sr }); while (SRC.size > 4) SRC.delete(SRC.keys().next().value); self.postMessage({ id, result: true }); return; }
       if (type === 'warp') {
         const src = SRC.get(e.data.key); if (!src) { self.postMessage({ id, error: 'nosrc' }); return; }
-        const out = warp(src.chs, src.sr, e.data.mapT, e.data.mapS, e.data.o0, e.data.o1, e.data.kl, p => self.postMessage({ id, progress: p }));
-        self.postMessage({ id, result: out }, out.map(c => c.buffer));
+        const prog = p => self.postMessage({ id, progress: p }); let out = null, eng = 'old';
+        if (e.data.kl) { try { out = await warpKeylock(src.chs, src.sr, e.data.mapT, e.data.mapS, e.data.o0, e.data.o1, e.data.beats, prog); eng = 'ss'; } catch (err) { out = null; self.postMessage({ id, note: 'Signalsmith: ' + String(err && err.message || err) }); } }
+        if (!out) out = warp(src.chs, src.sr, e.data.mapT, e.data.mapS, e.data.o0, e.data.o1, e.data.kl, prog);
+        self.postMessage({ id, result: out, eng }, out.map(c => c.buffer));
         return;
       }
       if (type === 'stretch') {
@@ -865,5 +925,5 @@ if (typeof self !== 'undefined' && typeof window === 'undefined' && typeof modul
     } catch (err) { self.postMessage({ id, error: String(err && err.message || err) }); }
   };
 }
-if (typeof module !== 'undefined') module.exports = { analyze, stretch, warp, sections, beatTimeFn, beatAtFn, attackEnv };
+if (typeof module !== 'undefined') module.exports = { analyze, stretch, warp, warpKeylock, sections, beatTimeFn, beatAtFn, attackEnv };
 
