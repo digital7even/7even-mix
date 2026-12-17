@@ -1,9 +1,11 @@
 ## Neu in dieser Version
 
-- **Vocal-Drop:** Ein kurzes Stück des nächsten Tracks schon im Track davor anteasern, zum Beispiel eine Vocal-Zeile mitten im Übergang. Rechtsklick auf die Wellenform von Track A, dann „Vocal-Drop hier setzen“. Im Fenster wählst du den Ausschnitt aus Track B, passende Vocal-Stellen werden vorgeschlagen. Der Ausschnitt läuft im Takt, im Tempo an dieser Stelle und ohne Bass. Track A wird für diese Zeit gedrosselt: Lautstärke und Filter mit eigener Stärke, eigenem Ein- und Ausblenden und eigener Kurve. Vocal-Drops lassen sich auf der Zeitleiste verschieben, in der Länge ziehen, kopieren, duplizieren und an anderer Stelle einfügen.
-- **Cloud Backup für alle:** Der Abgleich über einen Cloud-Ordner wie Dropbox, OneDrive, Google Drive oder Nextcloud braucht keinen Key mehr. Beim Einrichten erklärt eine kurze Anleitung, wie es funktioniert.
+- **Vocal-Drop: Ausschnitt frei wählen:** In der Übersicht von Track B setzt Klicken oder Ziehen die Auswahl an jede Stelle des Tracks. In der Detailansicht scrollst du mit dem Mausrad durch den ganzen Track, ohne dass sich die Auswahl verschiebt. Die automatischen Vorschläge sind entfallen.
+- **Vocal-Drop im Übergang:** Ein Rechtsklick irgendwo im Übergang, egal auf welcher Spur, nimmt den Ausschnitt jetzt immer aus dem Track, in den übergeleitet wird.
+- **Vocal-Drop-Presets:** Im Vocal-Drop-Fenster speicherst du deine Einstellungen als eigenes Preset und rufst sie mit einem Klick wieder ab: Lautstärke, Vocal-Filter, Echo und die Kurven für Track A. Der gewählte Ausschnitt wird nicht gespeichert. Presets lassen sich dort auch löschen.
 
 ## New in this version
 
-- **Vocal-Drop:** Tease a short part of the next track while the previous one is still playing, for example a vocal line in the middle of a transition. Right-click the waveform of track A, then "Add Vocal-Drop here". In the window you pick the section of track B, matching vocal parts are suggested. The section plays on the beat, at the tempo of that spot and without bass. Track A is turned down for that time: volume and filter with their own amount, fade in and out and curve. Vocal-Drops can be moved on the timeline, resized, copied, duplicated and pasted elsewhere.
-- **Cloud Backup for everyone:** Syncing through a cloud folder such as Dropbox, OneDrive, Google Drive or Nextcloud no longer needs a key. When you set it up, a short guide explains how it works.
+- **Vocal-Drop: pick any section:** In the overview of track B, clicking or dragging moves the selection to any spot in the track. In the detail view, the mouse wheel scrolls through the whole track without moving the selection. The automatic suggestions have been removed.
+- **Vocal-Drop in a transition:** A right-click anywhere in a transition, on either lane, now always takes the section from the track the transition leads into.
+- **Vocal-Drop presets:** In the Vocal-Drop window you save your settings as your own preset and recall them with one click: volume, vocal filter, echo and the curves for track A. The chosen section is not saved. Presets can be deleted there as well.

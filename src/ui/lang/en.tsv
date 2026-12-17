@@ -1310,7 +1310,6 @@ Bass raus	Bass cut
 Stärke	Amount
 Übernehmen	Apply
 Vocal-Drop setzen	Add Vocal-Drop
-Vorschlag	Suggestion
 Vocal-Drop bearbeiten …	Edit Vocal-Drop …
 Vocal-Drop kopiert	Vocal-Drop copied
 Duplizieren	Duplicate
@@ -1319,3 +1318,10 @@ Dahinter ist in Track A kein Platz mehr	There is no more room in track A after i
 Vocal-Drop · Takt {0} · {1} Schläge	Vocal-Drop · bar {0} · {1} beats
 Takt {0}	Bar {0}
 {0} Takte	{0} bars
+„{0}“ löschen?	Delete “{0}”?
+Eigene Vocal-Drop-Presets	Own Vocal-Drop presets
+Noch keine eigenen Presets. Stell den Vocal-Drop ein und speichere die Einstellungen unten als Preset.	No own presets yet. Set up the Vocal-Drop and save the settings below as a preset.
+Name für neues Preset	Name for new preset
+Als Preset speichern	Save as preset
+Gespeichert werden Lautstärke, Vocal-Filter, Echo und die Kurven für Track A, nicht der Ausschnitt und nicht die Länge.	Saved are volume, vocal filter, echo and the curves for track A, not the section and not the length.
+Preset „{0}“ gespeichert	Preset “{0}” saved

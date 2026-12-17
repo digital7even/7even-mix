@@ -79,6 +79,8 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .xbadge{display:inline-block;vertical-align:2px;margin-left:6px;padding:1px 7px;border-radius:6px;font:700 11px var(--body,inherit);letter-spacing:.03em;color:#111;background:#ffb547}
 .xwarn{margin:8px 0 0;padding:8px 10px;border:1px solid rgba(255,181,71,.5);background:rgba(255,181,71,.08);border-radius:8px;color:#ffd59a;font-size:13px}
 .ptm button.bad{color:#ff7b7b}.ptm .ptmr{float:right;margin-left:18px;color:var(--mute);font-size:12px;font-weight:400}.ptm .ptms{height:1px;background:var(--line);margin:5px 4px}.ptm .ptmi{width:15px;height:15px;fill:none;stroke:#ff4fb0;stroke-width:2.2;vertical-align:-3px;margin-right:8px}
+.vdp .vdpb{display:inline-flex;align-items:center;gap:6px;max-width:260px}.vdp .vdpb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vdp .vdpb .ic{width:14px;height:14px;flex:none}
+.vdpm{z-index:8100;width:360px}.vdpm .vdpmh{grid-template-columns:1fr}.vdpm .vdps{display:flex;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.vdpm .vdps input{flex:1;min-width:0}
 .vdp{position:fixed;z-index:8000;width:min(720px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;background:#1b1b1b;border:1px solid #3a3a3a;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.7);padding:14px 18px 16px;font-size:13px;color:var(--ink)}
 .vdp .vdh{display:flex;align-items:center;gap:10px;font-size:15px}.vdp .vdmic{width:18px;height:18px;fill:none;stroke:#ff4fb0;stroke-width:2.2;flex:none}
 .vdp .vdx{margin-left:auto;background:none;border:0;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:0 4px}.vdp .vdx:hover{color:#fff}
@@ -3146,7 +3148,9 @@ let DCLIP = null, VD = null;
 function dropLane(h) {
   if (!h || !TG || !TG.L.ok) return null; const { L, G } = TG;
   if (h.py < G.LY[0] || h.py >= G.TLY) return null; const d = h.py < G.LY[1] ? 0 : 1;
-  const e = L.T.find(q => q.i % 2 === d && h.T >= q.S && h.T <= q.E && L.T[q.i + 1]); if (!e) return null;
+  // Im Übergang gehört der Vocal-Drop immer zu diesem Übergang: Ausschnitt aus dem Track, in den übergeleitet wird (egal auf welcher Spur geklickt)
+  const k = L.X.findIndex(xx => h.T >= xx.Ts && h.T <= xx.Te);
+  const e = k >= 0 ? L.T[k] : L.T.find(q => q.i % 2 === d && h.T >= q.S && h.T <= q.E && L.T[q.i + 1]); if (!e) return null;
   const x = L.X[e.i], bl = Math.round(L.bOfT(h.T) - e.off), P = clamp(bl + e.off, Math.ceil(e.bS - e.off - 1e-6) + e.off, e.bE - 1);
   return { i: e.i, P, bl: Math.round(P - e.off), x };
 }
@@ -3160,22 +3164,11 @@ function dropItems(lt, ev) {
 function vdPaste(lt) {
   edit(m => { const L = layout(m), x = L.X[lt.i], eA = L.T[lt.i], eB = L.T[lt.i + 1], d = clone(DCLIP.d);
     d.len = Math.min(d.len, Math.max(1, Math.floor(eA.bE - lt.P)));
-    if (DCLIP.bid !== eB.t.id) { const sg = dropSuggest(eB, d.len); d.src = sg.length ? sg[0].src : Math.max(0, Math.round(eB.g.bAt(eB.t.dur) / 2 / 4) * 4); }
+    d.src = clamp(d.src || 0, 0, Math.max(0, Math.floor(eB.g.bAt(eB.t.dur)) - d.len));
     d.at = lt.P - x.bTs; (m.trans[lt.i].drops = m.trans[lt.i].drops || []).push(d); });
 }
-// Vorschläge für Vocals in Track B: Breaks und Midintros; darin das Fenster mit viel Mitten und wenig Bass
-function dropSuggest(eB, len) {
-  const t = eB.t, W = t.wave, gB = eB.g, nB = gB.bAt(t.dur);
-  return partsOf(t, eB.mult).filter(p => p.type === 'break' || p.type === 'midintro').map(p => {
-    let best = Math.ceil(p.b / 4) * 4, bs = -1;
-    if (W && W.lo) for (let b = Math.ceil(p.b / 4) * 4; b + len <= Math.min(p.e, nB); b += 4) {
-      const i0 = Math.max(0, Math.floor(gB.bt(b) * W.fr)), i1 = Math.min(W.lo.length, Math.floor(gB.bt(b + len) * W.fr)); let lo = 0, mi = 0;
-      for (let k = i0; k < i1; k++) { lo += W.lo[k]; mi += W.mi[k]; } const sc = mi / (lo + mi + 1); if (sc > bs) { bs = sc; best = b; } }
-    return { a: p.b, e: p.e, label: p.label, src: best };
-  });
-}
 function vdClose(commit) {
-  const v = VD; if (!v) return; VD = null; const el = $('#vdPop'); if (el) el.remove();
+  const v = VD; if (!v) return; VD = null; const el = $('#vdPop'); if (el) el.remove(); vdPmClose();
   removeEventListener('pointerdown', vdOut, true); removeEventListener('keydown', vdKey, true);
   if (PB.on && v.preview) stop();
   const m = curMix(), tr = m.trans[v.i];
@@ -3183,16 +3176,16 @@ function vdClose(commit) {
   if (commit) edit(m2 => { const t2 = m2.trans[v.i], d = clone(v.d); delete d.draft; t2.drops = t2.drops || []; if (v.j != null && t2.drops[v.j]) t2.drops[v.j] = d; else t2.drops.push(d); });
   else if (curView === 'mix') { if (v.j != null && tr.drops[v.j]) tr.drops[v.j].hide = false; drawAll(); }
 }
-const vdOut = e => { if (!e.target.closest('#vdPop') && !e.target.closest('#ptMenu')) vdClose(false); };
+const vdOut = e => { if (!e.target.closest('#vdPop') && !e.target.closest('#ptMenu') && !e.target.closest('#vdPm')) vdClose(false); };
 const vdKey = e => { if (e.key === 'Escape') { e.preventDefault(); vdClose(false); } };
 function vdOpen(i, P, j, cx, cy) {
   vdClose(false); closePtMenu(); if (PB.on) stop();
   const m = curMix(), L = layout(m), x = L.X[i], eA = L.T[i], eB = L.T[i + 1]; if (!x || !eB) return;
   let d;
   if (j != null) d = clone(m.trans[i].drops[j]);
-  else { d = DROP_DEF(); d.len = Math.min(d.len, Math.max(1, Math.floor(eA.bE - P))); d.at = P - x.bTs; const sg = dropSuggest(eB, d.len); d.src = sg.length ? sg[0].src : Math.max(0, Math.round(eB.g.bAt(eB.t.dur) / 2 / 4) * 4); }
+  else { d = DROP_DEF(); d.len = Math.min(d.len, Math.max(1, Math.floor(eA.bE - P))); d.at = P - x.bTs; d.src = 0; }
   delete d.draft; delete d.hide;
-  VD = { i, j, d, eA, eB, nB: Math.floor(eB.g.bAt(eB.t.dur)), sg: dropSuggest(eB, d.len) };
+  VD = { i, j, d, eA, eB, nB: Math.floor(eB.g.bAt(eB.t.dur)), follow: true };
   const el = document.createElement('div'); el.id = 'vdPop'; el.className = 'vdp'; document.body.appendChild(el);
   vdRender(); const r = el.getBoundingClientRect();
   el.style.left = clamp(cx - r.width / 2, 8, innerWidth - r.width - 8) + 'px'; el.style.top = clamp(cy + 14, 8, Math.max(8, innerHeight - r.height - 8)) + 'px';
@@ -3225,14 +3218,15 @@ function vdRender() {
         ${row('Ausblenden', `<input type="range" id="vdFfo" min="0" max="16" step="1" value="${Math.round(fl.fo * 4)}">`, esc(beatsTxt(fl.fo)))}
         <div class="vdr"><span class="vdl">Kurve</span>${segC('vdFcv', fl.cv)}</div></div>
     </div>
-    <div class="vdf"><button type="button" class="btn" id="vdPlay">${PB.on && v.preview ? 'Stopp' : '▶ Vorhören'}</button><button type="button" class="btn pri" id="vdGo">${v.j != null ? 'Übernehmen' : 'Vocal-Drop setzen'}</button></div>`;
+    <div class="vdf"><button type="button" class="btn vdpb" id="vdPre" aria-haspopup="true"><span>${esc(vdPreName())}</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><span style="flex:1"></span><button type="button" class="btn" id="vdPlay">${PB.on && v.preview ? 'Stopp' : '▶ Vorhören'}</button><button type="button" class="btn pri" id="vdGo">${v.j != null ? 'Übernehmen' : 'Vocal-Drop setzen'}</button></div>`;
   vdDraw();
   const upd = fn => e => { fn(e.target); vdChanged(); };
   const on = (id, ev, fn) => { const n = el.querySelector(id); if (n) n[ev] = upd(fn); };
   el.querySelector('#vdX').onclick = () => vdClose(false);
   el.querySelector('#vdGo').onclick = () => vdClose(true);
   el.querySelector('#vdPlay').onclick = () => vdPreview();
-  el.querySelectorAll('[name=vdLen]').forEach(n => n.onchange = () => { d.len = +n.value; d.src = clamp(d.src, 0, Math.max(0, v.nB - d.len)); vdFit(); vdChanged(true); });
+  el.querySelector('#vdPre').onclick = e => { e.stopPropagation(); vdPresetMenu(); };
+  el.querySelectorAll('[name=vdLen]').forEach(n => n.onchange = () => { d.len = +n.value; d.src = clamp(d.src, 0, Math.max(0, v.nB - d.len)); vdFit(); v.follow = true; vdChanged(true); });
   on('#vdVf', 'onchange', n => d.vf = n.checked); on('#vdEc', 'onchange', n => d.echo = n.checked);
   on('#vdGain', 'oninput', n => d.gain = +n.value / 100);
   on('#vdVo', 'onchange', n => vo.on = n.checked); on('#vdFo', 'onchange', n => fl.on = n.checked);
@@ -3242,6 +3236,41 @@ function vdRender() {
   el.querySelectorAll('[name=vdFcv]').forEach(n => n.onchange = () => { fl.cv = n.value; vdChanged(); });
   vdDetailEvents();
 }
+/* Vocal-Drop-Presets: nur eigene. Gespeichert werden die Einstellungen (Lautstärke, Vocal-Filter, Echo, Kurven für Track A),
+   nicht der gewählte Ausschnitt und nicht die Länge. Liegen in den Einstellungen und wandern so beim Abgleich mit. */
+const vdCfg = d => clone({ gain: d.gain ?? 1, vf: d.vf !== false, echo: !!d.echo, vol: d.vol, flt: d.flt });
+const vdPresets = () => S.set.vdPre || (S.set.vdPre = []);
+function vdPreName() { const c = JSON.stringify(vdCfg(VD.d)), p = vdPresets().find(q => JSON.stringify(q.cfg) === c); return p ? p.name : 'Presets'; }
+function vdPmClose() { const m = $('#vdPm'); if (m) m.remove(); removeEventListener('pointerdown', vdPmOut, true); }
+const vdPmOut = e => { if (!e.target.closest('#vdPm') && !e.target.closest('#vdPre')) vdPmClose(); };
+function vdPresetMenu() {
+  if ($('#vdPm')) { vdPmClose(); return; }
+  const btn = $('#vdPre'), el = document.createElement('div'); el.id = 'vdPm'; el.classList.add('pmenu', 'vdpm'); document.body.appendChild(el); let ask = null;
+  const draw = () => {
+    const list = vdPresets(), cfgNow = JSON.stringify(vdCfg(VD.d)), curP = list.find(q => JSON.stringify(q.cfg) === cfgNow), chk = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+    const item = p => ask === p.id ? `<div class="pi ask"><span>${esc(fmtS('„{0}“ löschen?', p.name))}</span><span style="display:flex;gap:6px"><button type="button" class="btn sm" data-vno>Abbrechen</button><button type="button" class="btn sm pdel" data-vyes="${p.id}">Löschen</button></span></div>`
+      : `<div class="pi own${curP === p ? ' on' : ''}" data-vpid="${p.id}"><span>${esc(p.name)}</span><span class="pr">${curP === p ? chk : ''}<button type="button" class="ptrash" data-vdel="${p.id}" title="Preset löschen" aria-label="Preset löschen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M7 7v4M9 7v4"/></svg></button></span></div>`;
+    el.innerHTML = `<div class="pmtabs vdpmh"><button type="button" class="on">${esc('Eigene Vocal-Drop-Presets')}${list.length ? ` <small>${list.length}</small>` : ''}</button></div>
+      <div class="pmlist">${list.length ? list.map(item).join('') : `<p class="hint" style="margin:8px 10px">Noch keine eigenen Presets. Stell den Vocal-Drop ein und speichere die Einstellungen unten als Preset.</p>`}</div>
+      <div class="vdps"><input type="text" id="vdPn" maxlength="40" placeholder="${esc('Name für neues Preset')}" spellcheck="false"><button type="button" class="btn sm pri" id="vdPs">Als Preset speichern</button></div>
+      <p class="hint" style="margin:6px 10px 2px">Gespeichert werden Lautstärke, Vocal-Filter, Echo und die Kurven für Track A, nicht der Ausschnitt und nicht die Länge.</p>`;
+    const r = btn.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+    el.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px'; el.style.top = Math.max(8, r.top - h - 6) + 'px';
+    const inp = el.querySelector('#vdPn'), save = () => { const n = inp.value.trim(); if (!n) { inp.focus(); return; }
+      const list2 = vdPresets(), ex = list2.find(p => p.name.toLowerCase() === n.toLowerCase());
+      if (ex) ex.cfg = vdCfg(VD.d); else list2.push({ id: 'vd-' + uid(), name: n, cfg: vdCfg(VD.d) });
+      saveMixes(); toast(fmtS('Preset „{0}“ gespeichert', n)); draw(); const pb = $('#vdPre span'); if (pb) pb.textContent = vdPreName(); };
+    el.querySelector('#vdPs').onclick = save; inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); save(); } if (e.key === 'Escape') { e.stopPropagation(); vdPmClose(); } };
+  };
+  el.addEventListener('click', e => {
+    const dl = e.target.closest('[data-vdel]'), yes = e.target.closest('[data-vyes]'), it = e.target.closest('[data-vpid]');
+    if (dl) { ask = dl.dataset.vdel; draw(); return; }
+    if (e.target.closest('[data-vno]')) { ask = null; draw(); return; }
+    if (yes) { S.set.vdPre = vdPresets().filter(p => p.id !== yes.dataset.vyes); ask = null; saveMixes(); draw(); const pb = $('#vdPre span'); if (pb) pb.textContent = vdPreName(); return; }
+    if (it) { const p = vdPresets().find(q => q.id === it.dataset.vpid); if (!p) return; Object.assign(VD.d, clone(p.cfg)); vdPmClose(); vdChanged(true); }
+  });
+  draw(); setTimeout(() => addEventListener('pointerdown', vdPmOut, true), 0);
+}
 // Länge an Track A anpassen (Drop darf nicht über das Ende von A hinaus)
 function vdFit() { const v = VD, L = layout(curMix()), x = L.X[v.i]; const room = Math.floor(v.eA.bE - (x.bTs + v.d.at)); if (v.d.len > room) v.d.len = Math.max(1, room); }
 // Nach jeder Änderung: Werte neu anzeigen (ohne die Regler zu ersetzen, damit Ziehen weiterläuft) und Vorschau auf der Zeitleiste
@@ -3249,6 +3278,7 @@ function vdChanged(full) {
   if (full) { vdRender(); } else { const el = $('#vdPop'), d = VD.d, vo = d.vol, fl = d.flt; const set = (id, t) => { const n = el.querySelector(id); if (n) n.closest('.vdr').querySelector('.vdv').textContent = t; };
     set('#vdGain', Math.round((d.gain ?? 1) * 100) + ' %'); set('#vdDb', vo.db <= -60 ? 'stumm' : vo.db + ' dB'); set('#vdVfi', vo.fi + ' ms'); set('#vdVfo', vo.fo + ' ms');
     set('#vdAmt', Math.round(fl.amt * 100) + ' %'); set('#vdFfi', beatsTxt(fl.fi)); set('#vdFfo', beatsTxt(fl.fo)); vdDraw(); }
+  { const pb = $('#vdPre span'); if (pb) pb.textContent = vdPreName(); }
   if (VD.preview && PB.on) { clearTimeout(VD.pt); VD.pt = setTimeout(vdPreview, 350, true); }
 }
 function vdDraw() {
@@ -3256,16 +3286,15 @@ function vdDraw() {
   // Übersicht: ganzer Track B mit Abschnitten, Vocal-Vorschläge pink
   { const cv = $('#vdOv'); if (!cv) return; const { g, W, H } = setupCv(cv); g.fillStyle = '#141414'; g.fillRect(0, 0, W, H);
     const xb = b => b / Math.max(1, v.nB) * W;
-    for (const p of partsOf(t, v.eB.mult)) { const a = xb(p.b), b = xb(p.e), voc = p.type === 'break' || p.type === 'midintro';
-      if (voc) { g.fillStyle = 'rgba(255,79,176,.13)'; g.fillRect(a, 0, b - a, H); }
+    for (const p of partsOf(t, v.eB.mult)) { const a = xb(p.b), b = xb(p.e);
       g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(a, 0, 1, H);
-      g.save(); g.beginPath(); g.rect(a, 0, b - a, H); g.clip(); g.font = '600 10px Segoe UI, system-ui, sans-serif'; g.fillStyle = voc ? '#ffd0ea' : '#aaa'; g.fillText(p.label, a + 4, 11);
-      if (voc) { g.fillStyle = '#ff4fb0'; g.fillText('🎤 ' + T_('Vorschlag'), a + 4, H - 4); } g.restore(); }
+      g.save(); g.beginPath(); g.rect(a, 0, b - a, H); g.clip(); g.font = '600 10px Segoe UI, system-ui, sans-serif'; g.fillStyle = '#aaa'; g.fillText(p.label, a + 4, 11); g.restore(); }
     drawWave(g, t, 0, W, H / 2 + 2, H / 2 - 12, px => gB.bt(px / W * v.nB));
     g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(xb(src), 1, Math.max(3, xb(src + d.len) - xb(src)), H - 2); }
   // Detail: Taktraster rund um die Auswahl
   { const cv = $('#vdDt'); const { g, W, H } = setupCv(cv), span = Math.max(32, Math.ceil((d.len + 16) / 4) * 4);
-    if (v.w0 == null || src < v.w0 + 2 || src + d.len > v.w0 + span - 2) v.w0 = clamp(Math.floor(src / 4) * 4 - Math.floor((span - d.len) / 8) * 4, 0, Math.max(0, v.nB - span));
+    if (v.w0 == null || (v.follow && (src < v.w0 || src + d.len > v.w0 + span))) v.w0 = clamp(Math.floor(src / 4) * 4 - Math.floor((span - d.len) / 8) * 4, 0, Math.max(0, v.nB - span));
+    v.w0 = clamp(v.w0, 0, Math.max(0, v.nB - span)); v.follow = false;
     v.span = span; const w0 = v.w0, xb = b => (b - w0) / span * W, top = 16;
     g.fillStyle = '#141414'; g.fillRect(0, 0, W, H);
     g.fillStyle = 'rgba(255,79,176,.18)'; g.fillRect(xb(src), top, xb(src + d.len) - xb(src), H - top);
@@ -3283,7 +3312,6 @@ function vdDraw() {
     for (const [ok, col, fn] of lines) { if (!ok) continue; g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); for (let px = 0; px <= W; px++) { const b = px / W * tot - 4, yy = y(fn(b)); px ? g.lineTo(px, yy) : g.moveTo(px, yy); } g.stroke(); } }
 }
 function L_tempo() { const L = layout(curMix()), x = L.X[VD.i]; return L.tempoAt(x.bTs + VD.d.at); }
-const T_ = s => s; // Text wird beim Bauen übersetzt
 function vdDetailEvents() {
   const cv = $('#vdDt'), v = VD; if (!cv) return; let drag = null;
   const beatAt = e => { const r = cv.getBoundingClientRect(); return v.w0 + (e.clientX - r.left) / r.width * v.span; };
@@ -3291,16 +3319,26 @@ function vdDetailEvents() {
     cv.setPointerCapture(e.pointerId);
     if (Math.abs(e.clientX - pxOf(src)) < 8) drag = { k: 'l' }; else if (Math.abs(e.clientX - pxOf(src + d.len)) < 8) drag = { k: 'r' };
     else if (b >= src && b <= src + d.len) drag = { k: 'm', off: b - src };
-    else { d.src = clamp(Math.round(b - d.len / 2), 0, Math.max(0, v.nB - d.len)); drag = { k: 'm', off: b - d.src }; vdChanged(true); } };
+    else { d.src = clamp(Math.round(b - d.len / 2), 0, Math.max(0, v.nB - d.len)); drag = { k: 'm', off: b - d.src }; vdDrawKeep(); } };
   cv.onpointermove = e => { if (!drag) { const r = cv.getBoundingClientRect(), d = v.d, pxOf = bb => (bb - v.w0) / v.span * r.width + r.left; cv.style.cursor = Math.abs(e.clientX - pxOf(d.src)) < 8 || Math.abs(e.clientX - pxOf(d.src + d.len)) < 8 ? 'ew-resize' : 'pointer'; return; }
     const b = Math.round(beatAt(e)), d = v.d, end = d.src + d.len;
     if (drag.k === 'm') d.src = clamp(Math.round(beatAt(e) - drag.off), 0, Math.max(0, v.nB - d.len));
     else if (drag.k === 'l') { const ns = clamp(b, 0, end - 1); d.len = end - ns; d.src = ns; vdFit(); }
     else { d.len = clamp(b - d.src, 1, 64); vdFit(); }
+    { const lo = d.src, hi = d.src + d.len; if (lo < v.w0) v.w0 = Math.max(0, lo); else if (hi > v.w0 + v.span) v.w0 = Math.min(Math.max(0, v.nB - v.span), hi - v.span); }
     vdDrawKeep(); };
   cv.onpointerup = () => { if (drag) { drag = null; vdChanged(true); } };
-  $('#vdOv').onpointerdown = e => { const r = e.currentTarget.getBoundingClientRect(), b = (e.clientX - r.left) / r.width * v.nB, d = v.d;
-    const sg = v.sg.find(q => b >= q.a && b < q.e); d.src = sg ? clamp(sg.src, 0, Math.max(0, v.nB - d.len)) : clamp(Math.round((b - d.len / 2) / 4) * 4, 0, Math.max(0, v.nB - d.len)); v.w0 = null; vdChanged(true); };
+  // Übersicht: Klicken oder Ziehen setzt die Auswahl an jede Stelle des Tracks (auf Takte gerastet, mit Umschalt auf Schläge)
+  const ov = $('#vdOv'); let ovd = false;
+  const ovSet = e => { const r = ov.getBoundingClientRect(), b = clamp((e.clientX - r.left) / r.width, 0, 1) * v.nB, d = v.d, st = e.shiftKey ? 1 : 4;
+    d.src = clamp(Math.round((b - d.len / 2) / st) * st, 0, Math.max(0, v.nB - d.len)); v.follow = true; vdDrawKeep(); };
+  ov.style.cursor = 'pointer';
+  ov.onpointerdown = e => { ovd = true; ov.setPointerCapture(e.pointerId); ovSet(e); };
+  ov.onpointermove = e => { if (ovd) ovSet(e); };
+  ov.onpointerup = () => { if (ovd) { ovd = false; vdChanged(true); } };
+  // Detail: Mausrad scrollt durch den ganzen Track (senkrecht oder waagrecht), ohne die Auswahl zu verändern
+  cv.onwheel = e => { e.preventDefault(); const dl = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, step = Math.max(1, Math.round(v.span / 8));
+    v.w0 = clamp((v.w0 || 0) + Math.sign(dl) * step * Math.max(1, Math.round(Math.abs(dl) / 100)), 0, Math.max(0, v.nB - v.span)); vdDraw(); };
 }
 function vdDrawKeep() { const el = $('#vdPop'); if (!el) return; vdDraw(); const d = VD.d, n = el.querySelector('.vdw'); if (n) n.textContent = vdRangeTxt(d.src, d.len) + (d.len % 4 ? ' · ' + fmtS('{0} Schläge', d.len) : ''); el.querySelectorAll('[name=vdLen]').forEach(r => r.checked = +r.value === d.len); }
 // Vorhören: den Entwurf vorübergehend in den Mix legen (nicht gespeichert) und ab einem Takt davor bis einen Takt danach spielen
