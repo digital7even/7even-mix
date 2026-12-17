@@ -17,7 +17,7 @@ const icon = 'data:image/png;base64,' + fs.readFileSync(path.join(R, 'assets', '
 
 // Wörterbuch für die englische Oberfläche: Zeilen „Deutsch<TAB>English“, beides so, wie es im Quelltext steht (\n bleibt \n)
 const dict = {};
-for (const l of fs.readFileSync(path.join(UI, 'lang', 'en.tsv'), 'utf8').split('\n')) { if (!l || l.startsWith('#')) continue; const i = l.indexOf('\t'); if (i > 0) dict[l.slice(0, i)] = l.slice(i + 1); }
+for (const l of fs.readFileSync(path.join(UI, 'lang', 'en.tsv'), 'utf8').split(/\r?\n/)) { if (!l || l.startsWith('#')) continue; const i = l.indexOf('\t'); if (i > 0) dict[l.slice(0, i)] = l.slice(i + 1); }
 const missing = new Set();
 const en = (t, kind) => I18N.translate(t, kind, dict, missing, x => x.replace(/“/g, '”').replace(/„/g, '“'));
 const page = (html, w, wl) => html.replace('/*WORKER*/', () => vendor + '\n' + w).replace('/*WORKLET*/', () => wl).split('/*ICON*/').join(icon);
