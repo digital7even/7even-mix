@@ -2017,8 +2017,8 @@ const tailOf = tr => (tr && tr.fx && tr.fx.tail) || { len: 0, cv: 'soft' };
 for (const p of BUILTIN) { for (const l of LANES) p.modes[l.k] = p.modes[l.k] || MD('none'); p.lanes = lanesFromModes(p.modes); }
 // Vorgefertigt: Hardstyle (Kurven von Hand gezeichnet, deshalb mit festen Spuren statt aus Modi berechnet)
 const BUILTIN_HS = [
-  {"id":"b-hs-climax","name":"Climax zu Intro","genre":"hs","sub":"Hardstyle","modes":{"vol":{"m":"man"},"bass":{"m":"man"},"low":{"m":"none"},"mid":{"m":"none"},"high":{"m":"none"},"filter":{"m":"man"}},"lanes":{"vol":{"A":[[0,1],[0.9999,0.9071006348974677,0.55],[1,0,0]],"B":[[0,0],[0.46875,0.19667226154856599,0.5888888888888889],[0.5,0.4955849084142159,0],[1,1,0.8944444444444444],[1,1,0]]},"bass":{"A":[[0,0.5],[0.25,0.5],[0.75,0.5,1],[0.953125,0.5,0],[1,0,0]],"B":[[0,0],[0.25,0],[0.953125,0,1],[1,0.5,0]]},"low":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"mid":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"high":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"filter":{"A":[[0,0.5],[0.9375,0.5,0],[1,0.7015981901773334,0]],"B":[[0,0.5],[1,0.5,0]]}},"fx":{"echo":{"on":false,"at":0.75,"len":0.75,"fb":0.45}},"bars":16},
-  {"id":"b-hs-climax-s","name":"Climax zu Intro (Short)","genre":"hs","sub":"Hardstyle","modes":{"vol":{"m":"man"},"bass":{"m":"man"},"low":{"m":"none"},"mid":{"m":"none"},"high":{"m":"none"},"filter":{"m":"man"}},"lanes":{"vol":{"A":[[0,1],[0.9999,0.9071006348974677,0.55],[1,0,0]],"B":[[0,0],[0.46875,0.19667226154856599,0.5888888888888889],[0.5,0.4955849084142159,0],[1,1,0.8944444444444444],[1,1,0]]},"bass":{"A":[[0,0.5],[0.25,0.5],[0.75,0.5,1],[0.953125,0.5,0],[1,0,0]],"B":[[0,0],[0.25,0],[0.953125,0,1],[1,0.5,0]]},"low":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"mid":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"high":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"filter":{"A":[[0,0.5],[0.9375,0.5,0],[1,0.7015981901773334,0]],"B":[[0,0.5],[1,0.5,0]]}},"fx":{"echo":{"on":false,"at":0.75,"len":0.75,"fb":0.45}},"bars":8},
+  {"id":"b-hs-climax","name":"Climax zu Intro","genre":"hs","sub":"Hardstyle","modes":{"vol":{"m":"man"},"bass":{"m":"man"},"low":{"m":"man"},"mid":{"m":"none"},"high":{"m":"none"},"filter":{"m":"man"}},"lanes":{"vol":{"A":[[0,1],[0.9999,0.9071006348974677,0.55],[1,0,0]],"B":[[0,0],[0.46875,0.19667226154856599,0.5888888888888889],[0.5,0.4955849084142159,0],[1,1,0.8944444444444444],[1,1,0]]},"bass":{"A":[[0,0.5],[0.25,0.5],[0.75,0.5,1],[0.953125,0.5,0],[1,0,0]],"B":[[0,0],[0.25,0],[0.953125,0,1],[1,0.5,0]]},"low":{"A":[[0,0.5],[0.90625,0.5,0],[1,0.37415164562504566,0.6]],"B":[[0,0.5],[1,0.5,0]]},"mid":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"high":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"filter":{"A":[[0,0.5],[0.9375,0.5,0],[1,0.7015981901773334,0]],"B":[[0,0.5],[1,0.5,0]]}},"fx":{"echo":{"on":false,"at":0.75,"len":0.75,"fb":0.45}},"bars":16},
+  {"id":"b-hs-climax-s","name":"Climax zu Intro (Short)","genre":"hs","sub":"Hardstyle","modes":{"vol":{"m":"man"},"bass":{"m":"man"},"low":{"m":"man"},"mid":{"m":"none"},"high":{"m":"none"},"filter":{"m":"man"}},"lanes":{"vol":{"A":[[0,1],[0.9999,0.9071006348974677,0.55],[1,0,0]],"B":[[0,0],[0.46875,0.19667226154856599,0.5888888888888889],[0.5,0.4955849084142159,0],[1,1,0.8944444444444444],[1,1,0]]},"bass":{"A":[[0,0.5],[0.25,0.5],[0.75,0.5,1],[0.953125,0.5,0],[1,0,0]],"B":[[0,0],[0.25,0],[0.953125,0,1],[1,0.5,0]]},"low":{"A":[[0,0.5],[0.90625,0.5,0],[1,0.37415164562504566,0.6]],"B":[[0,0.5],[1,0.5,0]]},"mid":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"high":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"filter":{"A":[[0,0.5],[0.9375,0.5,0],[1,0.7015981901773334,0]],"B":[[0,0.5],[1,0.5,0]]}},"fx":{"echo":{"on":false,"at":0.75,"len":0.75,"fb":0.45}},"bars":8},
   {"id":"b-hs-midintro","name":"Midintro zu Intro","genre":"hs","sub":"Hardstyle","modes":{"vol":{"m":"man"},"bass":{"m":"man"},"low":{"m":"none"},"mid":{"m":"none"},"high":{"m":"none"},"filter":{"m":"none"}},"lanes":{"vol":{"A":[[0,1],[0.9999,0.9538057359702254,0.55],[1,0,0]],"B":[[0,0],[0.46875,0.19667226154856599,0.5888888888888889],[0.5,0.4955849084142159,0],[1,1,1],[1,1,0]]},"bass":{"A":[[0,0.5],[0.25,0.5],[0.75,0.5,1],[0.953125,0.5,0],[1,0,0]],"B":[[0,0],[0.25,0],[0.953125,0,1],[1,0.5,0]]},"low":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"mid":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"high":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]},"filter":{"A":[[0,0.5],[1,0.5,0]],"B":[[0,0.5],[1,0.5,0]]}},"fx":{"echo":{"on":false,"at":0.75,"len":0.75,"fb":0.45}},"bars":16}
 ];
 const allPresets = () => BUILTIN.concat(BUILTIN_HS, S.presets);
@@ -2198,9 +2198,14 @@ function curveVal(pts, u) {
   for (let i = 1; i < pts.length; i++) if (u <= pts[i][0]) { const [a, va] = pts[i - 1], [b, vb, c] = pts[i]; return b - a < 1e-9 ? vb : va + (vb - va) * bend((u - a) / (b - a), c || 0); }
   return pts[pts.length - 1][1];
 }
+// Wirksame Kurvenpunkte: Mit Nachlauf sitzt der letzte Lautstärkepunkt von Track A am Ende des Nachlaufs (gespeichert bleibt u = 1)
+function effPts(pts, lane, side, x) {
+  if (lane !== 'vol' || side !== 'A' || !x || !(x.tail > 0) || !pts.length) return pts;
+  const q = pts.slice(), k = q.length - 1; q[k] = [1 + x.tail / x.len, q[k][1], q[k][2]]; return q;
+}
 function laneVal(m, L, i, lane, T) {
   const xo = L.X[i], xi = i > 0 ? L.X[i - 1] : null, d = LANES.find(l => l.k === lane).d;
-  if (xo && T >= xo.Ts) return curveVal(m.trans[i].lanes[lane].A, clamp((T - xo.Ts) / (xo.Te - xo.Ts), 0, 1));
+  if (xo && T >= xo.Ts) { const pts = effPts(m.trans[i].lanes[lane].A, lane, 'A', xo); return curveVal(pts, clamp((T - xo.Ts) / (xo.Te - xo.Ts), 0, Math.max(1, pts[pts.length - 1][0]))); }
   if (xi) return curveVal(m.trans[i - 1].lanes[lane].B, clamp((T - xi.Ts) / (xi.Te - xi.Ts), 0, 1));
   return d;
 }
@@ -2357,7 +2362,6 @@ function laneValD(m, L, i, lane, T, DG) {
     return v;
   }
   let v = laneVal(m, L, i, lane, T);
-  if (lane === 'vol') { const x = L.X[i]; if (x && x.tail > 0 && T > x.Te) v *= 1 - dShape(tailOf(m.trans[i]).cv, (T - x.Te) / Math.max(1e-3, x.Tt - x.Te)); }
   if (lane === 'vol') for (const g of DG) { const vo = g.d.vol; if (!vo || !vo.on || g.i !== i) continue; const w = duckW(T, g.T0, g.T1, (vo.fi || 0) / 1000, (vo.fo || 0) / 1000, vo.cv); if (w > 0) v *= 1 - w * (1 - duckGain(vo.db)); }
   return v;
 }
@@ -2552,7 +2556,7 @@ async function play(T0, T1) {
   if (W) { const sg = wlSig(m, L); if (sg !== PB.wl.sig) { PB.wl.sig = sg; PB.wl.have.clear(); W.port.postMessage({ type: 'clear' }); } }
   const plan = podPlan(m, L); try { await podLoad(plan); } catch (err) { toast(err.message); }
   const t0 = plan ? plan.Tmin : 0, tEnd = plan ? plan.Tend : L.total;
-  T0 = clamp(T0, t0, tEnd); const end = Math.min(T1 ?? tEnd, tEnd);
+  T0 = clamp(T0, t0, tEnd); const end = Math.min(T1 ?? tEnd, tEnd); PB.startAt = T0; PB.pauseAt = null;
   // Alles, was in den nächsten 30 s einsetzt, vor dem Start fertig rechnen – sonst setzt der nächste Track zu spät ein
   const kl = m.keylock !== false, first = L.T.filter(e => e.S <= Math.min(end, T0 + 30) && e.E > T0 && !(W && wlHas(e, T0, end)));
   // Erste Puffer vorbereiten, damit alles synchron startet
@@ -2610,7 +2614,7 @@ function watchAudio() {
 // Jeder Track wird einmal ab Startposition bis zu seinem Ende vorbereitet (keine Nahtstellen)
 async function tick() {
   if (!PB.on) return; const now = pbPos();
-  if (now >= PB.T1) { PB.cursor = PB.T1; stop(); return; }
+  if (now >= PB.T1) { PB.cursor = PB.T1; stop(); PB.pauseAt = PB.cursor; return; }
   // Audio-Thread: längst gespielte Tracks freigeben (Speicher)
   if (wlActive()) for (const [i, h] of PB.wl.have) if (h.b + 15 < now) { PB.wl.have.delete(i); PB.wl.node.port.postMessage({ type: 'drop', i }); }
   const kl = PB.m.keylock !== false;
@@ -2942,10 +2946,9 @@ function renderTrans(m, L) {
     <div class="ef"><span>Echo-Out</span><label class="sw" style="min-height:34px"><input type="checkbox" id="eEcho" ${ec.on ? 'checked' : ''}>${ec.on ? 'an' : 'aus'}</label></div>
     ${(() => { const tl = tailOf(tr), opts = [[0, 'Mit dem Übergang'], [8, '+2 Takte'], [16, '+4 Takte'], [32, '+8 Takte'], [64, '+16 Takte'], [-1, 'Bis zum Trackende']];
       if (!opts.some(o => o[0] === tl.len)) opts.splice(opts.findIndex(o => o[0] > tl.len || o[0] < 0), 0, [tl.len, '+' + qTxt(tl.len) + ' ' + (tl.len === 4 ? 'Takt' : 'Takte')]);
-      const v0 = curveVal(tr.lanes.vol.A, 1);
+      const pv = tr.lanes.vol.A, v0 = Math.max(pv.length > 1 ? pv[pv.length - 2][1] : 0, pv[pv.length - 1][1]);
       return `<label class="ef"><span>Ende Track A</span><select data-sel="tail">${opts.map(([v, n]) => `<option value="${v}" ${tl.len === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-      <div class="ef"><span>Ausklingen</span>${tl.len ? `<div class="seg" style="margin:0">${[['lin', 'Linear'], ['soft', 'Weich'], ['steep', 'Steil']].map(([k, n]) => `<label><input type="radio" name="tcv" data-sel="tcv" value="${k}" ${tl.cv === k ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div>` : '<span class="sm mute" style="min-height:34px;display:flex;align-items:center">Track A endet mit dem Übergang</span>'}</div>
-      <div class="ef"></div>
+      <div class="ef" style="grid-column:span 2"><span>&nbsp;</span><span class="sm mute" style="min-height:34px;display:flex;align-items:center">${tl.len ? 'Der letzte Lautstärkepunkt von Track A liegt am Ende des Nachlaufs. Die Kurve davor biegst du an der Raute.' : 'Track A endet mit dem Übergang'}</span></div>
       ${tl.len && v0 < 0.03 ? `<div class="tailhint"><span>Track A ist am Ende des Übergangs schon bei 0 % Lautstärke. Der Nachlauf wäre deshalb nicht zu hören.</span><button type="button" class="btn sm" data-tailfix>Lautstärke-Ende anheben</button></div>` : ''}`; })()}
     ${!L.fixed && tr.ramp.pos === 'custom' && x.r0 != null ? ['a', 'b'].map(k => `<div class="ef"><span>${k === 'a' ? 'Tempo-Wechsel Beginn' : 'Tempo-Wechsel Ende'}</span><div class="stp"><button class="btn sm" data-ramp="${k}:-4" title="1 Takt früher (mit Umschalt: 1 Beat)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><b>${rampTxt((k === 'a' ? x.r0 : x.r1) - x.bTs, x.bTe - x.bTs)}</b><button class="btn sm" data-ramp="${k}:4" title="1 Takt später (mit Umschalt: 1 Beat)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button></div></div>`).join('') : ''}
   </div>
@@ -3078,7 +3081,7 @@ function drawTL() {
     g.fillText(`${i + 1}  ${presetName(tr)} · ${fmtS('{0} T', tr.bars)}${x.warn ? '  !' : ''}`, a + 6, G.RUL + 15); g.restore();
     const order = LANES.filter(l => l.k !== S.lane).concat(sel ? [laneOf(S.lane)] : []);
     for (const l of order) for (const [side, d] of [['A', dA], ['B', dB]]) {
-      const pts = tr.lanes[l.k][side], act = sel && l.k === S.lane, md = tr.modes[l.k];
+      const pts = effPts(tr.lanes[l.k][side], l.k, side, x), act = sel && l.k === S.lane, md = tr.modes[l.k];
       if (!act && md && md.m === 'none') continue;
       g.strokeStyle = l.c; g.globalAlpha = act ? 1 : sel ? .55 : .3; g.lineWidth = act ? 2.4 : 1.3;
       g.beginPath();
@@ -3106,11 +3109,9 @@ function drawTL() {
   L.X.forEach((x, i) => { if (!(x.tail > 0)) return; const d = i % 2, y = G.LY[d], a = X(x.Te), b = X(x.Tt); if (b < -10 || a > W + 10) return;
     const on = tdrag && tdrag.k === 'tail' && tdrag.i === i, gr = g.createLinearGradient(a, 0, b, 0); gr.addColorStop(0, 'rgba(11,11,11,0)'); gr.addColorStop(1, 'rgba(11,11,11,.6)');
     g.fillStyle = gr; g.fillRect(a, y + G.CH, b - a, G.LH - G.CH);
-    const cy = v => G.cy0[d] + (1 - v) * (G.cy1[d] - G.cy0[d]); g.strokeStyle = '#fff'; g.globalAlpha = .9; g.lineWidth = 2; g.beginPath();
-    for (let px = Math.max(a, 0); px <= Math.min(b, W); px++) { const T = VW.x0 + px / VW.pps, v = laneValD(m, L, i, 'vol', T, []); px === Math.max(a, 0) ? g.moveTo(px, cy(v)) : g.lineTo(px, cy(v)); } g.stroke(); g.globalAlpha = 1;
     const hy = y + G.CH + (G.LH - G.CH) / 2; g.fillStyle = on ? '#fff' : 'rgba(255,255,255,.85)'; g.fillRect(b - 1, y + G.CH, 2, G.LH - G.CH);
     g.beginPath(); g.roundRect ? g.roundRect(b - 6, hy - 13, 12, 26, 4) : g.rect(b - 6, hy - 13, 12, 26); g.fill(); g.fillStyle = '#0b0b0b'; g.fillRect(b - 2.5, hy - 6, 1.5, 12); g.fillRect(b + 1, hy - 6, 1.5, 12);
-    if (b - a > 90) { const tl = tailOf(m.trans[i]), lb = fmtS('Nachlauf +{0} Takte', qTxt(x.tail)); g.font = '600 11px Segoe UI, system-ui, sans-serif'; const tw = g.measureText(lb).width; g.fillStyle = 'rgba(14,14,14,.85)'; g.fillRect(a + 6, y + G.CH + 6, tw + 10, 17); g.fillStyle = '#fff'; g.fillText(lb, a + 11, y + G.CH + 18); }
+    if (b - a > 90) { const lb = fmtS('Nachlauf +{0} Takte', qTxt(x.tail)); g.font = '600 11px Segoe UI, system-ui, sans-serif'; const tw = g.measureText(lb).width; g.fillStyle = 'rgba(14,14,14,.85)'; g.fillRect(a + 6, y + G.CH + 6, tw + 10, 17); g.fillStyle = '#fff'; g.fillText(lb, a + 11, y + G.CH + 18); }
   });
   // Vocal-Drops über Track A: Block mit Ausschnitt, darunter die gedrosselte Lautstärke (weiß) und der Hochpass (lila)
   TG.DG = dropGeo(m, L);
@@ -3522,7 +3523,7 @@ function tlHit(ev) {
   if (x && m.trans[i]) {
     const a = X(x.Ts), b = X(x.Te), tr = m.trans[i];
     for (const [side, d] of [['A', i % 2], ['B', (i + 1) % 2]]) {
-      const pts = tr.lanes[S.lane][side], cy = v => G.cy0[d] + (1 - v) * (G.cy1[d] - G.cy0[d]);
+      const pts = effPts(tr.lanes[S.lane][side], S.lane, side, x), cy = v => G.cy0[d] + (1 - v) * (G.cy1[d] - G.cy0[d]);
       for (let n = 0; n < pts.length; n++) {
         const [u, v] = pts[n]; if (Math.hypot(a + u * (b - a) - px, cy(v) - py) < 9) return { k: 'pt', i, side, n, px, py, T };
         if (n > 0 && Math.abs(v - pts[n - 1][1]) > .02) { const um = (pts[n - 1][0] + u) / 2; if (Math.hypot(a + um * (b - a) - px, cy(curveVal(pts, um)) - py) < 8) return { k: 'bend', i, side, n, px, py, T }; }
@@ -4520,8 +4521,13 @@ document.addEventListener('click', e => {
 $('#aBars').onchange = e => { S.set.aBars = +e.target.value; saveMixes(); };
 $('#aGo').onclick = () => { const p = presetById(S.set.aPre); edit(m => { m.trans = m.trans.map(t => Object.assign(defTrans(p, +S.set.aBars), { key: t.key })); }); toast('Alle Übergänge: ' + p.name + ', ' + S.set.aBars + ' Takte'); };
 $('#undo').onclick = undo; $('#redo').onclick = redo;
-$('#play').onclick = () => { if (PB.on) return stop(); const m = curMix(), L = layout(m), t0 = podT0(m, L); play(PB.cursor >= podEnd(m, L) - 0.5 || (PB.cursor <= 0 && t0 < 0 && !PB.moved) ? t0 : PB.cursor); };
-$('#stop').onclick = () => { stop(); const m = curMix(); PB.cursor = podT0(m, layout(m)); PB.moved = false; $('#pos').textContent = fmtT(0); drawAll(); };
+$('#play').onclick = () => { if (PB.on) { stop(); PB.pauseAt = PB.cursor; return; } const m = curMix(), L = layout(m), t0 = podT0(m, L); play(PB.cursor >= podEnd(m, L) - 0.5 || (PB.cursor <= 0 && t0 < 0 && !PB.moved) ? t0 : PB.cursor); };
+// Stopp: zurück zur Stelle, an der zuletzt gestartet wurde (auch nach Pause oder am Ende); ein zweiter Klick springt ganz an den Anfang
+$('#stop').onclick = () => {
+  const was = PB.on; stop(); const m = curMix(), a0 = podT0(m, layout(m)), back = PB.startAt != null && Math.abs(PB.cursor - PB.startAt) > 0.05 && (was || PB.pauseAt === PB.cursor);
+  if (back) { PB.cursor = PB.startAt; PB.moved = true; PB.pauseAt = null; $('#pos').textContent = fmtT(PB.cursor - a0); }
+  else { PB.cursor = a0; PB.moved = false; PB.startAt = null; PB.pauseAt = null; $('#pos').textContent = fmtT(0); }
+  drawAll(); };
 // Vorheriger / nächster Übergang: Abspielmarker 4 Takte vor den Übergang setzen. Läuft die Wiedergabe, geht sie dort weiter.
 // Bezugspunkt ist die aktuelle Position, nicht die Auswahl – so springt man vom Abspielmarker aus zum nächsten Übergang.
 function jumpTrans(dir) {
@@ -4604,7 +4610,7 @@ $('#pTrans').addEventListener('change', e => {
 });
 // Nachlauf hörbar machen: die Punkte am Ende der Lautstärke von Track A, die auf 0 stehen, auf 70 % anheben
 $('#pTrans').addEventListener('click', e => { if (!e.target.closest('[data-tailfix]')) return; const i = S.selT; stop(); S.lane = 'vol';
-  edit(m => { const tr = m.trans[i], pts = tr.lanes.vol.A; for (let k = pts.length - 1; k >= 0 && pts[k][1] < 0.03; k--) pts[k][1] = 0.7; markManual(tr); }); });
+  edit(m => { const tr = m.trans[i], pts = tr.lanes.vol.A; for (let k = pts.length - 2; k >= 0 && pts[k][1] < 0.03; k--) pts[k][1] = 0.7; if (pts.length < 2 || pts[pts.length - 2][1] < 0.03) pts[pts.length - 1][1] = 0.7; markManual(tr); }); });
 $('#pTrans').addEventListener('toggle', e => { const f = e.target.dataset && e.target.dataset.fold; if (f) { S.open = S.open || {}; S.open[f] = e.target.open; } }, true);
 $('#pTrans').addEventListener('pointerdown', e => { if (e.target.dataset.rng || e.target.id === 'eEchoAt' || e.target.id === 'eEchoFb') snap(); });
 $('#pTrans').addEventListener('input', e => {

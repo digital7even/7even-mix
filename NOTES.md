@@ -1,11 +1,11 @@
 ## Neu in dieser Version
 
-- **Nachlauf für Track A:** Track A muss am Ende eines Übergangs nicht mehr abrupt aufhören. Unter „Ende Track A“ lässt du ihn 2, 4, 8 oder 16 Takte oder bis zum Trackende weiterlaufen und wählst unter „Ausklingen“ die Kurve. Auf der Zeitleiste ziehst du die Länge direkt am Griff. Steht die Lautstärke am Übergangsende auf 0 %, hebt ein Klick sie für den Nachlauf an. Eigene Presets und kopierte Übergänge nehmen den Nachlauf mit.
-- **Vocal-Drop verständlicher:** Beim ersten Öffnen erklärt ein kurzer Hinweis, was ein Vocal-Drop ist und wofür er da ist. Mit „Nicht wieder anzeigen“ blendest du ihn dauerhaft aus.
-- **Klarere Beschriftungen:** Bei Lautstärke und Filter heißen die Regler jetzt „Leiser werden in“ und „Wieder laut in“ beziehungsweise „Bass raus in“ und „Bass zurück in“. Die Kurvengrafik zeigt, welche Seite vor und welche nach dem Drop liegt.
+- **Nachlauf mit eigener Kurve:** Schaltest du den Nachlauf ein, rückt der letzte Lautstärkepunkt von Track A automatisch ans Ende des Nachlaufs bzw. ans Trackende, beim Zurückstellen wieder ans Übergangsende. Die Form des Ausklingens biegst du jetzt direkt an der Kurve, die eigene Auswahl dafür entfällt.
+- **Stopp springt zurück zum Startpunkt:** Stopp setzt den Abspielmarker auf die Stelle, an der du zuletzt gestartet hast, auch nach einer Pause. Ein zweiter Klick auf Stopp springt wie bisher ganz an den Anfang.
+- **Richtiger Name im Task-Manager:** Unter Windows heißen alle Prozesse von 7evenMIX jetzt auch im Task-Manager „7evenMIX“ statt eines langen Beschreibungstexts.
 
 ## New in this version
 
-- **Tail for track A:** Track A no longer has to stop abruptly at the end of a transition. Under "End of track A" you let it play on for 2, 4, 8 or 16 bars or to the end of the track and pick the curve under "Fade-out". On the timeline you drag the length right at the handle. If the volume is at 0 % at the end of the transition, one click raises it for the tail. Own presets and copied transitions keep the tail.
-- **Vocal-Drop easier to understand:** When you first open it, a short note explains what a Vocal-Drop is and what it is for. With "Don't show again" you hide it for good.
-- **Clearer labels:** For volume and filter, the sliders are now called "Fade down in" and "Back up in", and "Bass out in" and "Bass back in". The curve graphic shows which side lies before and which after the drop.
+- **Tail with its own curve:** When you turn on the tail, the last volume point of track A moves to the end of the tail or the end of the track automatically, and back to the end of the transition when you reset it. You now shape the fade-out directly on the curve, the separate setting for it is gone.
+- **Stop jumps back to the start point:** Stop puts the playhead back where you last started, also after a pause. A second click on Stop jumps to the very beginning as before.
+- **Correct name in Task Manager:** On Windows, all 7evenMIX processes are now called "7evenMIX" in Task Manager instead of a long description text.

@@ -2,7 +2,7 @@
   "name": "7even-mix",
   "productName": "7evenMIX",
   "version": "1.3.0",
-  "description": "Komplette DJ-Mixe planen, beatgenau überblenden und als MP3 oder WAV rendern – für Windows und Linux.",
+  "description": "7evenMIX",
   "main": "src/main.js",
   "author": {
     "name": "Digital7even",
@@ -91,7 +91,8 @@
         "Comment": "DJ-Mixe planen und rendern",
         "StartupWMClass": "7evenMIX"
       },
-      "vendor": "Digital7even"
+      "vendor": "Digital7even",
+      "description": "Komplette DJ-Mixe planen, beatgenau überblenden und als MP3 oder WAV rendern – für Windows und Linux."
     },
     "appImage": {
       "artifactName": "7evenMIX-${version}-x86_64.${ext}"

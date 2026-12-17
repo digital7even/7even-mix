@@ -1348,3 +1348,4 @@ Track A endet mit dem Übergang	Track A ends with the transition
 Track A ist am Ende des Übergangs schon bei 0 % Lautstärke. Der Nachlauf wäre deshalb nicht zu hören.	Track A is already at 0 % volume at the end of the transition, so the tail would not be audible.
 Lautstärke-Ende anheben	Raise end volume
 Nachlauf +{0} Takte	Tail +{0} bars
+Der letzte Lautstärkepunkt von Track A liegt am Ende des Nachlaufs. Die Kurve davor biegst du an der Raute.	The last volume point of track A sits at the end of the tail. Bend the curve before it at the diamond.
