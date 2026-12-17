@@ -78,6 +78,7 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .feat .keys{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.kcard{border:1px solid var(--line);border-radius:10px;background:var(--p2);padding:10px 12px}.kcard.bad{border-color:rgba(255,90,95,.45)}.kcard.bad .kt span{color:var(--bad)}.kh{display:flex;gap:10px;align-items:center}.kt{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13.5px}.kt span{color:var(--mute)}.kf{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{padding:2px 10px;border-radius:999px;background:rgba(155,92,255,.16);color:#d6bfff;font-size:12.5px;font-weight:600}
 .xbadge{display:inline-block;vertical-align:2px;margin-left:6px;padding:1px 7px;border-radius:6px;font:700 11px var(--body,inherit);letter-spacing:.03em;color:#111;background:#ffb547}
 .xwarn{margin:8px 0 0;padding:8px 10px;border:1px solid rgba(255,181,71,.5);background:rgba(255,181,71,.08);border-radius:8px;color:#ffd59a;font-size:13px}
+.ptm{position:fixed;z-index:9000;min-width:210px;padding:5px;background:#1c1c1c;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.55)}.ptm button{display:block;width:100%;text-align:left;padding:8px 12px;background:none;border:0;border-radius:8px;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.ptm button:hover:not(:disabled){background:rgba(255,255,255,.08)}.ptm button:disabled{color:var(--mute);cursor:default}.ptmh{padding:6px 12px 4px;font-size:12px;color:var(--mute)}
 .langpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lp{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border-radius:var(--r);border:1px solid var(--line);background:var(--p2);color:var(--ink);cursor:pointer;font:inherit;text-align:left}.lp b{font-size:17px;font-weight:600}.lp span{font-size:12.5px;color:var(--mute)}.lp:hover{border-color:#555}.lp.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:rgba(155,44,255,.10)}
 .xrst{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.xrst[hidden]{display:none}.xrst span{flex:1;font-size:13px}
 .frow{margin:8px 0}.frow .hint{margin:2px 0 0 52px}.seg{display:inline-flex;background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;margin:2px 0 10px}.seg label{cursor:pointer}.seg input{position:absolute;opacity:0;pointer-events:none}.seg span{display:block;padding:6px 14px;border-radius:7px;font-weight:600;font-size:13.5px;color:var(--mute)}.seg input:checked+span{background:var(--p3);color:#fff}.seg input:focus-visible+span{outline:2px solid var(--acc)}
@@ -353,7 +354,15 @@ body.sheetOpen #insp .iacts{margin-top:4px!important;padding-top:6px}.iacts.itop
 .sw input{appearance:none;width:38px;height:22px;border-radius:11px;background:var(--p3);position:relative;cursor:pointer;margin:0;transition:background .15s}
 .sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#bbb;transition:left .15s}
 .sw input:checked{background:var(--acc)}.sw input:checked::after{left:19px;background:#fff}
-.mini{height:52px;background:var(--p1);border:1px solid var(--line);border-radius:8px 8px 0 0;cursor:pointer;overflow:hidden}
+.mini{height:52px;background:var(--p1);cursor:pointer;overflow:hidden;border-left:1px solid var(--line)}
+.miniRow{display:grid;grid-template-columns:168px minmax(0,1fr);border:1px solid var(--line);border-radius:8px 8px 0 0;overflow:hidden;background:var(--p1)}
+.miniSw{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:5px 10px}
+.miniSw button{height:19px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--mute);font:600 11.5px var(--body);letter-spacing:.02em;text-align:left;cursor:pointer;display:flex;align-items:center;gap:7px}
+.miniSw button::before{content:'';width:12px;height:2px;border-radius:2px;background:currentColor;opacity:.55}
+.miniSw button:hover{color:var(--ink)}
+.miniSw button.on[data-mm="tempo"]{color:#ffb547;border-color:rgba(255,181,71,.55);background:rgba(255,181,71,.10)}
+.miniSw button.on[data-mm="energy"]{color:#5cc8ff;border-color:rgba(92,200,255,.55);background:rgba(92,200,255,.10)}
+.miniSw button.on::before{opacity:1}
 .studio{display:grid;grid-template-columns:168px minmax(0,1fr);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;overflow:hidden;background:#0b0b0b}
 .decks{background:var(--p1);border-right:1px solid var(--line);display:grid;grid-template-rows:40px 1fr 1px 1fr;overflow:hidden}
 .deck{padding:6px 8px;display:flex;flex-direction:column;gap:3px;min-height:0;overflow:hidden}
@@ -455,7 +464,7 @@ table.pl{width:100%;border-collapse:collapse;font-size:14px}
 .dlg label.row{display:flex;gap:10px;align-items:center;padding:7px 6px;border-bottom:1px solid #232323;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--p2);border:1px solid var(--line);color:#fff;padding:10px 16px;border-radius:9px;font-weight:600;z-index:60;max-width:90vw}
 @media(max-width:1250px){.cols{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.studio{grid-template-columns:minmax(0,1fr)}.decks{display:none}}
+@media(max-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.studio{grid-template-columns:minmax(0,1fr)}.decks{display:none}.miniRow{grid-template-columns:minmax(0,1fr)}.miniSw{display:none}.mini{border-left:0}}
 </style>
 <div class="mx">
   <div class="mbar"><div class="mL">
@@ -476,15 +485,15 @@ table.pl{width:100%;border-collapse:collapse;font-size:14px}
     <label class="sw" title="Tonhöhe bleibt beim Tempo-Angleichen erhalten"><input type="checkbox" id="mKey">Keylock</label>
     <button class="btn sm" id="undo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 3 6.5l3 3"/><path d="M3 6.5h6.5a3.5 3.5 0 0 1 0 7H7"/></svg></button><button class="btn sm" id="redo" title="Wiederholen (Strg+Y)" aria-label="Wiederholen"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3.5 3 3-3 3"/><path d="M13 6.5H6.5a3.5 3.5 0 0 0 0 7H9"/></svg></button><a class="btn sm" href="#reihenfolge" title="Zurück zur Reihenfolge"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 4 3.5 8l4 4"/></svg><span class="mtx">Reihenfolge</span></a>
   </div></div>
-  <div class="mini fig" id="miniW"><canvas id="miniCv"></canvas></div>
+  <div class="miniRow"><div class="miniSw" role="group" aria-label="Übersicht"><button type="button" data-mm="tempo">Tempo</button><button type="button" data-mm="energy">Energie</button></div><div class="mini fig" id="miniW"><canvas id="miniCv"></canvas></div></div>
   <div class="studio">
     <aside class="decks" id="decks"></aside>
     <div class="tl fig" id="tlW"><canvas id="tlCv"></canvas><canvas id="tlHead" aria-hidden="true"></canvas></div>
   </div>
   <div class="tabrow"><div class="tl3"><div class="tabs"><button class="on" data-tab="trans">Übergang</button><button data-tab="list">Playlist</button><button data-tab="pod" hidden>Podcast</button></div></div>
-    <div class="mC"><button class="btn sm" id="prevT" title="Vorheriger Übergang"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3.5v9M12.5 3.5 8 8l4.5 4.5"/></svg></button>
+    <div class="mC"><button class="btn sm" id="prevT" title="Zum vorherigen Übergang (läuft die Wiedergabe, geht sie dort weiter)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3.5v9M12.5 3.5 8 8l4.5 4.5"/></svg></button>
     <button class="btn pri" id="play" style="min-width:110px">Abspielen</button><button class="btn" id="stop">Stopp</button>
-    <button class="btn sm" id="nextT" title="Nächster Übergang"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M12 3.5v9M3.5 3.5 8 8l-4.5 4.5"/></svg></button>
+    <button class="btn sm" id="nextT" title="Zum nächsten Übergang (läuft die Wiedergabe, geht sie dort weiter)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M12 3.5v9M3.5 3.5 8 8l-4.5 4.5"/></svg></button>
     <span class="pos" id="pos">0:00</span></div>
     <div class="tr3"><span class="mute sm" id="mInfo"></span><div class="grp" style="padding:3px 6px"><button class="btn sm" id="zOut" title="Herauszoomen">−</button><button class="btn sm" id="zFit">Übergang</button><button class="btn sm" id="zAll">Alles</button><button class="btn sm" id="zIn" title="Hineinzoomen">+</button></div></div></div>
   <div id="park" hidden><button class="btn sm" id="pAdd">+ Tracks</button><details class="menu" id="autoMenu"><summary class="btn sm">Automix <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="pop"><span class="sm mute">Alle Übergänge auf ein Preset setzen</span><div style="display:flex;gap:6px"><button type="button" class="btn sm psel" data-pmenu="auto" id="aPreBtn"><span></span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><select id="aBars" aria-label="Takte"><option value="4">4 Takte</option><option value="8">8 Takte</option><option value="16" selected>16 Takte</option><option value="32">32 Takte</option></select></div><button class="btn sm pri" id="aGo">Auf alle Übergänge anwenden</button></div></details></div>
@@ -595,7 +604,7 @@ function partsOf(t, mult) {
 const needsCheck = () => false; // Abschnitte sind vorerst nur intern (Standard-Übergang am Ende des letzten Climax)
 const partsState = t => !t || !t.bpm ? 'none' : !t.parts ? 'missing' : needsCheck(t) ? 'check' : 'ok';
 /* ---------- Einstellungen ---------- */
-const SETD = { syncWhen: 'live', syncAudio: true, audioDir: '', musicRoots: [], syncDir: '', syncMode: 'folder', d7On: false, d7User: '', featOff: {}, autoAna: true, outDev: '', latHint: 'balanced', latMs: 0, saveMode: 'ask', saveDir: '', beta: false, podcast: false, engine: 'nodes' };
+const SETD = { miniMode: 'energy', syncWhen: 'live', syncAudio: true, audioDir: '', musicRoots: [], syncDir: '', syncMode: 'folder', d7On: false, d7User: '', featOff: {}, autoAna: true, outDev: '', latHint: 'balanced', latMs: 0, saveMode: 'ask', saveDir: '', beta: false, podcast: false, engine: 'nodes' };
 const setv = k => S.set[k] ?? SETD[k];
 async function outDevices() {
   try { const l = await navigator.mediaDevices.enumerateDevices(); return l.filter(d => d.kind === 'audiooutput' && d.deviceId !== 'communications'); } catch { return []; }
@@ -2840,9 +2849,9 @@ function zoomFit() { const L = layout(curMix()), x = L.X[S.selT]; if (!x) return
 function zoomAll() { const L = layout(curMix()), W = tlW(); if (W < 50 || !L.ok) return; VW.pps = W / Math.max(10, L.total * 1.02); VW.x0 = 0; drawAll(); }
 function geo(H) { const RUL = 22, HB = 22, gap = 6, TLH = 30 + Math.round(TEX.k * 84), LH = (H - RUL - HB - gap - TLH - 4) / 2, LY = [RUL + HB, RUL + HB + LH + gap], CH = 18; return { RUL, HB, LH, LY, CH, TLY: LY[1] + LH + 4, TLH, cy0: LY.map(y => y + CH + 6), cy1: LY.map(y => y + LH - 10) }; }
 // Tempo-Spur zum Bearbeiten vergrößern: Klick auf einen Griff klappt sie auf, 3 s nach Verlassen klappt sie wieder zu
-const TEX = { on: false, k: 0, tm: 0, raf: 0 };
+const TEX = { on: false, k: 0, tm: 0, ht: 0, raf: 0 };
 function texSet(on) {
-  clearTimeout(TEX.tm); TEX.tm = 0; if (TEX.on === on) return; TEX.on = on;
+  clearTimeout(TEX.tm); TEX.tm = 0; clearTimeout(TEX.ht); TEX.ht = 0; if (TEX.on === on) return; TEX.on = on;
   if (TEX.raf) return; let last = performance.now();
   const step = now => { const tgt = TEX.on ? 1 : 0, dt = Math.min(50, now - last); last = now; TEX.k += (tgt - TEX.k) * Math.min(1, dt / 70);
     if (Math.abs(tgt - TEX.k) < 0.01) TEX.k = tgt; drawTL(); TEX.raf = TEX.k === tgt ? 0 : requestAnimationFrame(step); };
@@ -2911,7 +2920,13 @@ function drawTL() {
       if (!act && md && md.m === 'none') continue;
       g.strokeStyle = l.c; g.globalAlpha = act ? 1 : sel ? .55 : .3; g.lineWidth = act ? 2.4 : 1.3;
       g.beginPath();
-      for (let s = 0; s <= 160; s++) { const u = s / 160, px = a + u * (b - a), py = curveY(d, curveVal(pts, u)); s ? g.lineTo(px, py) : g.moveTo(px, py); }
+      // Genau durch jeden Punkt zeichnen (auch senkrechte Sprünge und eng beieinander liegende Punkte), dazwischen etwa alle 2 px
+      g.moveTo(a + pts[0][0] * (b - a), curveY(d, pts[0][1])); if (pts[0][0] > 0) { g.moveTo(a, curveY(d, pts[0][1])); g.lineTo(a + pts[0][0] * (b - a), curveY(d, pts[0][1])); }
+      for (let k = 1; k < pts.length; k++) {
+        const [u0, v0] = pts[k - 1], [u1, v1, c] = pts[k], n = c ? Math.max(1, Math.ceil((u1 - u0) * (b - a) / 2)) : 1;
+        for (let q = 1; q <= n; q++) { const w = q / n; g.lineTo(a + (u0 + (u1 - u0) * w) * (b - a), curveY(d, u1 - u0 < 1e-9 ? v1 : v0 + (v1 - v0) * bend(w, c || 0))); }
+      }
+      { const [ul, vl] = pts[pts.length - 1]; if (ul < 1) g.lineTo(b, curveY(d, vl)); }
       g.stroke(); g.globalAlpha = 1;
       if (act) {
         pts.forEach(([u, v], n) => {
@@ -2932,8 +2947,6 @@ function drawTL() {
     const ty = v => y0 + h - 5 - (v - lo) / (hi - lo) * (h - 12);
     g.strokeStyle = '#ffb547'; g.lineWidth = 1.6; g.beginPath();
     for (let px = 0; px <= W; px += 2) { const T = clamp(VW.x0 + px / VW.pps, 0, L.total), yy = ty(L.tempoAt(L.bOfT(T))); px ? g.lineTo(px, yy) : g.moveTo(px, yy); } g.stroke();
-    g.font = '600 10.5px Segoe UI, system-ui, sans-serif'; g.fillStyle = '#ffb547';
-    for (const e of L.T) { const T = Math.max(e.S, VW.x0) + 0.5; if (T > Math.min(e.E, vEnd) - 1) continue; const v = L.tempoAt(L.bOfT(T)); g.fillText(v.toFixed(1), X(T) + 4, y0 + 11); }
     for (const x of L.X) if (x.Tr0 != null && x.Tr1 > x.Tr0) { const a = X(x.Tr0), b = X(x.Tr1); if (b < 0 || a > W) continue; g.fillStyle = 'rgba(255,181,71,.12)'; g.fillRect(a, y0, b - a, h); }
     g.fillStyle = '#666'; g.fillText('BPM', W - 30, y0 + h - 6);
     // Griffe für Beginn und Ende jedes Tempo-Wechsels (aufgeklappt größer, mit Hilfslinien über die Wellen)
@@ -2941,7 +2954,11 @@ function drawTL() {
       for (const [end, T, v] of [['a', x.Tr0, x.tA], ['b', x.Tr1, x.tB]]) { const px = X(T); if (px < -10 || px > W + 10) continue; const on = tdrag && tdrag.k === 'ramp' && tdrag.i === j && tdrag.end === end, py = ty(v);
         if (TEX.k > 0.05 || on) { g.globalAlpha = 0.5 * Math.max(TEX.k, on ? 1 : 0); g.fillStyle = '#ffb547'; for (let yy = G.LY[0]; yy < y0; yy += 7) g.fillRect(px - .5, yy, 1, 4); g.globalAlpha = 1; }
         g.fillStyle = on ? '#fff' : '#ffb547'; g.beginPath(); g.arc(px, py, rr, 0, 7); g.fill(); g.strokeStyle = '#0b0b0b'; g.lineWidth = 2; g.stroke();
-        if (TEX.k > 0.5) { g.font = '600 11px Segoe UI, system-ui, sans-serif'; g.fillStyle = '#ffd08a'; const lb = v.toFixed(1); g.fillText(lb, end === 'a' ? px - g.measureText(lb).width - 9 : px + 9, py + 4); } } }); } }
+        if (TEX.k > 0.5) { g.font = '600 11px Segoe UI, system-ui, sans-serif'; const lb = v.toFixed(1), tw = g.measureText(lb).width, lx = end === 'a' ? px - tw - 9 : px + 9; g.fillStyle = 'rgba(14,14,14,.85)'; g.fillRect(lx - 3, py - 7, tw + 6, 14); g.fillStyle = '#ffd08a'; g.fillText(lb, lx, py + 4); } } }); }
+    // Tempo-Zahlen je Track zuletzt und mit dunklem Hintergrund: immer vor der Linie lesbar
+    g.font = '600 10.5px Segoe UI, system-ui, sans-serif';
+    for (const e of L.T) { const T = Math.max(e.S, VW.x0) + 0.5; if (T > Math.min(e.E, vEnd) - 1) continue; const v = L.tempoAt(L.bOfT(T)), lb = v.toFixed(1), tw = g.measureText(lb).width, lx = X(T) + 4;
+      g.fillStyle = 'rgba(14,14,14,.85)'; g.fillRect(lx - 3, y0 + 2, tw + 6, 13); g.fillStyle = '#ffb547'; g.fillText(lb, lx, y0 + 11); } }
   // Echo-Out-Markierung
   L.X.forEach((x, i) => { const ec = m.trans[i].fx && m.trans[i].fx.echo; if (!ec || !ec.on) return; const T = x.Ts + ec.at * (x.Te - x.Ts), px = X(T); if (px < 0 || px > W) return; const y = G.LY[i % 2]; g.fillStyle = '#c77dff'; g.fillRect(px - 1, y + G.CH, 2, G.LH - G.CH); g.font = '700 10px Segoe UI, system-ui, sans-serif'; g.fillText('ECHO', px + 4, y + G.CH + 26); });
   if (tdrag && tdrag.lbl) { g.font = '600 12px Segoe UI, system-ui, sans-serif'; const tw = g.measureText(tdrag.lbl).width, lx = clamp(tdrag.px + 12, 4, W - tw - 12), ly = Math.max(16, tdrag.py - 14); g.fillStyle = 'rgba(14,14,14,.9)'; g.fillRect(lx - 5, ly - 14, tw + 10, 20); g.fillStyle = '#fff'; g.fillText(tdrag.lbl, lx, ly); }
@@ -2955,20 +2972,62 @@ function drawTL() {
   TL_VIEW = [VW.x0, VW.pps, W, H, cv.width].join('|'); drawHead();
 }
 // Abspielkopf auf eigener, durchsichtiger Ebene: beim Abspielen wird nur er neu gezeichnet, die Zeitleiste darunter nur bei Scrollen, Zoomen oder Änderungen
-let TL_VIEW = '', HEAD_X = null;
+let TL_VIEW = '', HEAD_X = null, PVP = null, PTCLIP = null;
+// Wo würde ein neuer Punkt landen? (Schlag-Raster wie beim Ziehen, mit Umschalt frei); null, wenn dort schon ein Punkt liegt
+function newPt(h, ev) {
+  if (!h || h.k !== 'add' || !TG || !TG.L.X[S.selT]) return null;
+  const x = TG.L.X[S.selT], G = TG.G, n = x.len, u = snapU(h.u, ev, 1e-4, 1 - 1e-4), v = snapV(h.v, ev), d = h.side === 'A' ? S.selT % 2 : (S.selT + 1) % 2;
+  const pts = curMix().trans[S.selT].lanes[S.lane][h.side];
+  if (pts.some(q => Math.abs(q[0] - u) < 1e-6 || (!ev.shiftKey && Math.round(q[0] * n) === Math.round(u * n)))) return null;
+  const a = (x.Ts - VW.x0) * VW.pps, b = (x.Te - VW.x0) * VW.pps;
+  return { side: h.side, u, v, x: a + u * (b - a), y: G.cy0[d] + (1 - v) * (G.cy1[d] - G.cy0[d]), c: (LANES.find(l => l.k === S.lane) || {}).c || '#fff' };
+}
+function addPt(np, v) { edit(m => { const tr = m.trans[S.selT], pts = tr.lanes[S.lane][np.side]; let k = pts.findIndex(q => q[0] > np.u); if (k < 0) k = pts.length - 1; pts.splice(k, 0, [np.u, v, 0]); markManual(tr); }); }
+// Kleines Menü am Mauszeiger (Rechtsklick auf Kurvenpunkt oder Wellenform)
+function ptMenu(cx, cy, items) {
+  closePtMenu(); const el = document.createElement('div'); el.className = 'ptm'; el.id = 'ptMenu';
+  el.innerHTML = items.map((it, k) => it.hint ? `<div class="ptmh">${esc(it.hint)}</div>` : `<button type="button" data-k="${k}" ${it.off ? 'disabled' : ''}>${esc(it.t)}</button>`).join('');
+  document.body.appendChild(el); const r = el.getBoundingClientRect();
+  el.style.left = Math.min(cx + 4, innerWidth - r.width - 8) + 'px'; el.style.top = Math.min(cy + 4, innerHeight - r.height - 8) + 'px';
+  el.onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; closePtMenu(); items[+b.dataset.k].fn(); };
+  setTimeout(() => { addEventListener('pointerdown', ptOut, true); addEventListener('keydown', ptKey, true); addEventListener('wheel', closePtMenu, { once: true, capture: true }); }, 0);
+}
+const ptOut = e => { if (!e.target.closest('#ptMenu')) closePtMenu(); };
+const ptKey = e => { if (e.key === 'Escape') closePtMenu(); };
+function closePtMenu() { const el = $('#ptMenu'); if (el) el.remove(); removeEventListener('pointerdown', ptOut, true); removeEventListener('keydown', ptKey, true); }
+function tlCtx(ev) {
+  ev.preventDefault(); if (!TG || !TG.L.ok) return; const h = tlHit(ev); PVP = null; drawHead();
+  const pct = v => Math.round(v * 100) + ' %';
+  if (h && h.k === 'pt') {
+    const pts = curMix().trans[S.selT].lanes[S.lane][h.side], v = pts[h.n][1];
+    ptMenu(ev.clientX, ev.clientY, [
+      { t: fmtS('Punkt kopieren ({0})', pct(v)), fn: () => { PTCLIP = { v }; toast(fmtS('Punkt kopiert ({0})', pct(v))); } },
+      { t: PTCLIP ? fmtS('Punkt einfügen ({0})', pct(PTCLIP.v)) : 'Punkt einfügen', off: !PTCLIP, fn: () => edit(m => { const tr = m.trans[S.selT]; tr.lanes[S.lane][h.side][h.n][1] = PTCLIP.v; markManual(tr); }) }]);
+    return;
+  }
+  if (h && h.k === 'add') {
+    const np = newPt(h, ev);
+    ptMenu(ev.clientX, ev.clientY, [
+      { t: np ? fmtS('Punkt hinzufügen ({0})', pct(np.v)) : 'Punkt hinzufügen', off: !np, fn: () => addPt(np, np.v) },
+      { t: PTCLIP ? fmtS('Punkt hier einfügen ({0})', pct(PTCLIP.v)) : 'Punkt hier einfügen', off: !np || !PTCLIP, fn: () => addPt(np, PTCLIP.v) }]
+      .concat(np ? [] : [{ hint: 'Auf diesem Schlag liegt schon ein Punkt' }]));
+  }
+}
 function drawHead() {
   const cv = $('#tlHead'), base = $('#tlCv'); if (!cv || !base || !TG) return;
   if (cv.width !== base.width || cv.height !== base.height) { cv.width = base.width; cv.height = base.height; HEAD_X = null; }
   const { W, H } = TG, d = cv.width / Math.max(1, W), g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
-  if (HEAD_X != null) g.clearRect(HEAD_X - 8, 0, 16, H); else g.clearRect(0, 0, W, H);
+  g.clearRect(0, 0, W, H);
   const p = (pbPos() - VW.x0) * VW.pps; HEAD_X = null;
   if (TG.L && TG.L.ok && p >= 0 && p <= W) { g.fillStyle = '#fff'; g.fillRect(p - 1, 0, 2, H); g.beginPath(); g.moveTo(p - 6, 0); g.lineTo(p + 6, 0); g.lineTo(p, 8); g.fill(); HEAD_X = p; }
+  // Vorschaupunkt: zeigt, wo ein neuer Kurvenpunkt landen würde
+  if (PVP && !tdrag) { g.globalAlpha = .55; g.fillStyle = '#0b0b0b'; g.beginPath(); g.arc(PVP.x, PVP.y, 7, 0, 7); g.fill(); g.fillStyle = PVP.c; g.globalAlpha = .5; g.fill(); g.globalAlpha = 1; g.strokeStyle = '#fff'; g.lineWidth = 1.6; g.setLineDash([3, 2.5]); g.stroke(); g.setLineDash([]); }
 }
 function drawMini() {
   const cv = $('#miniCv'); if (!cv || curView !== 'mix') return;
   const { g: g0, W, H } = setupCv(cv), m = PB.on ? PB.m : curMix();
   // Wellenformen, Übergänge und Energiekurve ändern sich beim Abspielen nicht: einmal zeichnen, dann nur noch Ansicht und Abspielkopf
-  const L = PB.on ? PB.L : layout(m), rg0 = rngOf(m, L), mk = [cv.width, cv.height, m.id, MREV, S.selT, rg0 ? rg0.a + '-' + rg0.b : '', L.ok ? L.total.toFixed(3) + ':' + L.X.map(x => x.Ts.toFixed(2)).join(',') : '-'].join('|');
+  const L = PB.on ? PB.L : layout(m), rg0 = rngOf(m, L), mk = [setv('miniMode'), cv.width, cv.height, m.id, MREV, S.selT, rg0 ? rg0.a + '-' + rg0.b : '', L.ok ? L.total.toFixed(3) + ':' + L.X.map(x => x.Ts.toFixed(2)).join(',') : '-'].join('|');
   if (!MINI.cv || MINI.key !== mk) {
     if (!MINI.cv) MINI.cv = document.createElement('canvas');
     MINI.cv.width = cv.width; MINI.cv.height = cv.height; const g = MINI.cv.getContext('2d'); g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
@@ -3004,10 +3063,21 @@ function miniStatic(g, W, H, m, L) {
     const name = (e.t && (e.t.title || e.t.file)) || ''; const wpx = x1 - x0;
     if (wpx > 30 && name) { g.save(); g.beginPath(); g.rect(x0 + 2, y, wpx - 4, rh - 1); g.clip(); g.font = '600 10.5px Segoe UI, system-ui, sans-serif'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(0,0,0,.55)'; const tw = Math.min(g.measureText(`${i + 1} ${name}`).width + 8, wpx - 6); g.fillRect(x0 + 3, y + 2, tw, rh - 5); g.fillStyle = '#fff'; g.fillText(`${i + 1} ${name}`, x0 + 7, y + rh / 2); g.restore(); }
   });
+  // Tempo-Verlauf über den ganzen Mix (wie die Tempo-Spur unten, aber für das ganze Set)
+  if (setv('miniMode') === 'tempo') {
+    let lo = Infinity, hi = -Infinity; const tv = new Float32Array(Math.ceil(W) + 1);
+    for (let i = 0; i <= W; i++) { const v = L.tempoAt(L.bOfT(clamp(i / k, 0, L.total))); tv[i] = v; if (v < lo) lo = v; if (v > hi) hi = v; }
+    if (hi - lo < 2) { const c = (hi + lo) / 2; lo = c - 1; hi = c + 1; }
+    const ty = v => H - 5 - (v - lo) / (hi - lo) * (H - 12);
+    g.beginPath(); for (let i = 0; i <= W; i++) i ? g.lineTo(i, ty(tv[i])) : g.moveTo(i, ty(tv[i])); g.strokeStyle = '#ffb547'; g.lineWidth = 1.6; g.stroke();
+    g.font = '600 10px Segoe UI, system-ui, sans-serif'; g.textBaseline = 'middle';
+    const lbl = (txt, y) => { const w = g.measureText(txt).width + 8; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(W - w - 3, y - 7, w, 14); g.fillStyle = '#ffd08a'; g.fillText(txt, W - w + 1, y); };
+    lbl(hi.toFixed(1) + ' BPM', 9); if (hi - lo > 2.01) lbl(lo.toFixed(1) + ' BPM', H - 9);
+  } else
   // Energiekurve über den ganzen Mix (geglättet über ~20 s)
   { const r = Math.max(1, Math.round(20 * k)), sm = new Float32Array(en.length); let acc = 0; const q = [];
     for (let i = 0; i < en.length; i++) { acc += en[i]; q.push(en[i]); if (q.length > 2 * r + 1) acc -= q.shift(); sm[Math.max(0, i - r)] = acc / q.length; }
-    let mx = 0; for (const v of sm) if (v > mx) mx = v; if (mx > 0) { g.beginPath(); for (let i = 0; i < W; i++) { const yy = H - 3 - Math.sqrt(sm[i] / mx) * (H - 8); i ? g.lineTo(i, yy) : g.moveTo(i, yy); } g.strokeStyle = 'rgba(255,214,102,.9)'; g.lineWidth = 1.3; g.stroke(); } }
+    let mx = 0; for (const v of sm) if (v > mx) mx = v; if (mx > 0) { g.beginPath(); for (let i = 0; i < W; i++) { const yy = H - 3 - Math.sqrt(sm[i] / mx) * (H - 8); i ? g.lineTo(i, yy) : g.moveTo(i, yy); } g.strokeStyle = 'rgba(92,200,255,.95)'; g.lineWidth = 1.3; g.stroke(); } }
   { const rg = rngOf(m, L); if (rg) { g.fillStyle = 'rgba(46,230,214,.25)'; g.fillRect(rg.a * k, 0, Math.max(2, (rg.b - rg.a) * k), H); g.fillStyle = '#2ee6d6'; g.fillRect(rg.a * k, 0, Math.max(2, (rg.b - rg.a) * k), 3); } }
 }
 function tlHit(ev) {
@@ -3032,7 +3102,7 @@ function tlHit(ev) {
     }
   }
   if (py >= G.RUL && py < G.RUL + G.HB) for (let j = 0; j < L.X.length; j++) { const a = X(L.X[j].Ts), b = X(L.X[j].Te); if (px >= a && px <= b + 3) return { k: Math.abs(px - b) < 8 ? 'len' : 'move', i: j, px, py, T }; }
-  if (x && py >= G.LY[0]) { const a = X(x.Ts), b = X(x.Te); if (px >= a && px <= b) { const d = py < G.LY[1] ? 0 : 1, side = d === i % 2 ? 'A' : 'B', u = (px - a) / (b - a), v = clamp(1 - (py - G.cy0[d]) / (G.cy1[d] - G.cy0[d]), 0, 1); return { k: 'add', i, side, u, v, px, py, T }; } }
+  if (x && py >= G.LY[0] && py < G.TLY) { const a = X(x.Ts), b = X(x.Te); if (px >= a && px <= b) { const d = py < G.LY[1] ? 0 : 1, side = d === i % 2 ? 'A' : 'B', u = (px - a) / (b - a), v = clamp(1 - (py - G.cy0[d]) / (G.cy1[d] - G.cy0[d]), 0, 1); return { k: 'add', i, side, u, v, px, py, T }; } }
   for (let j = 0; j < L.X.length; j++) { const a = X(L.X[j].Ts), b = X(L.X[j].Te); if (py >= G.LY[0] && px >= a && px <= b) return { k: 'sel', i: j, px, py, T }; }
   return { k: 'empty', px, py, T };
 }
@@ -3088,8 +3158,12 @@ function tlDown(ev) {
   if (h.k === 'bend') { markManual(tr); const p = tr.lanes[S.lane][h.side][h.n]; tdrag = { k: 'bend', side: h.side, n: h.n, y: ev.clientY, c0: p[2] || 0, px: h.px, py: h.py }; }
 }
 function tlMove(ev) {
-  if (TEX.on && TG && TG.G) { const r = $('#tlCv').getBoundingClientRect(), py = ev.clientY - r.top; if (py >= TG.G.TLY - 8) { clearTimeout(TEX.tm); TEX.tm = 0; } else texLeave(); }
-  if (!tdrag) { const hh = tlHit(ev); if (hh && hh.k === 'ramp') { $('#tlCv').style.cursor = 'ew-resize'; return; } }
+  if (TG && TG.G) { const r = $('#tlCv').getBoundingClientRect(), py = ev.clientY - r.top, inT = py >= TG.G.TLY - 8;
+    if (TEX.on) { if (inT) { clearTimeout(TEX.tm); TEX.tm = 0; } else texLeave(); }
+    // Verweilt die Maus 2 s in der Tempo-Spur, klappt sie von selbst auf (Klick auf einen Griff weiterhin sofort)
+    else if (inT && TG.L && TG.L.ok && !TG.L.fixed && !tdrag) { if (!TEX.ht) TEX.ht = setTimeout(() => { TEX.ht = 0; texSet(true); }, 2000); }
+    else { clearTimeout(TEX.ht); TEX.ht = 0; } }
+  if (!tdrag) { const hh = tlHit(ev), np = newPt(hh, ev); if ((np ? np.x + ',' + np.y : '') !== (PVP ? PVP.x + ',' + PVP.y : '')) { PVP = np; drawHead(); } if (hh && hh.k === 'ramp') { $('#tlCv').style.cursor = 'ew-resize'; return; } }
   if (!tdrag) { const h = tlHit(ev), c = $('#tlCv'); if (c && ev.clientY - c.getBoundingClientRect().top < 22) { const px = ev.clientX - c.getBoundingClientRect().left, X = T2 => (T2 - VW.x0) * VW.pps, rg = TG && TG.rng; c.style.cursor = Math.abs(px - X(pbPos())) <= 6 || (rg && (Math.abs(px - X(rg.a)) <= 6 || Math.abs(px - X(rg.b)) <= 6)) ? 'col-resize' : rg && X(rg.b) - X(rg.a) > 60 && px >= X(rg.b) - 19 && px <= X(rg.b) - 2 ? 'pointer' : 'crosshair'; return; } if (c && bGrab(ev, h)) { c.style.cursor = 'grab'; return; } if (c) c.style.cursor = !h ? 'default' : h.k === 'pt' || h.k === 'bend' ? 'grab' : h.k === 'len' ? 'ew-resize' : h.k === 'move' ? 'grab' : h.k === 'add' ? 'crosshair' : h.k === 'sel' ? 'pointer' : 'default'; return; }
   const m = curMix(), r = $('#tlCv').getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top, T = VW.x0 + px / VW.pps;
   if (tdrag.k === 'none') return;
@@ -3130,7 +3204,7 @@ function tlUp(ev) {
 }
 function tlDbl(ev) {
   const h = tlHit(ev);
-  if (h && h.k === 'add') { edit(m => { const tr = m.trans[S.selT], pts = tr.lanes[S.lane][h.side], u = snapU(h.u, ev, 1e-4, 1 - 1e-4); let n = pts.findIndex(p => p[0] > u); if (n < 0) n = pts.length - 1; pts.splice(n, 0, [u, snapV(h.v, ev), 0]); markManual(tr); }); return; }
+  if (h && h.k === 'add') { const np = newPt(h, ev); if (np) { PVP = null; addPt(np, np.v); } return; }
   if (h && h.k === 'pt') { const pts = curMix().trans[S.selT].lanes[S.lane][h.side]; if (h.n > 0 && h.n < pts.length - 1) edit(m => { m.trans[S.selT].lanes[S.lane][h.side].splice(h.n, 1); markManual(m.trans[S.selT]); }); } }
 function selectTrans(i) { const m = curMix(); S.selT = clamp(i, 0, Math.max(0, m.trans.length - 1)); const L = layout(m), x = L.X[S.selT]; if (x) { const W = tlW(); if ((x.Ts - VW.x0) * VW.pps < 0 || (x.Te - VW.x0) * VW.pps > W) VW.x0 = x.Ts - (W / VW.pps - (x.Te - x.Ts)) / 2; } renderMix(); }
 
@@ -4000,8 +4074,20 @@ $('#aGo').onclick = () => { const p = presetById(S.set.aPre); edit(m => { m.tran
 $('#undo').onclick = undo; $('#redo').onclick = redo;
 $('#play').onclick = () => { if (PB.on) return stop(); const m = curMix(), L = layout(m), t0 = podT0(m, L); play(PB.cursor >= podEnd(m, L) - 0.5 || (PB.cursor <= 0 && t0 < 0 && !PB.moved) ? t0 : PB.cursor); };
 $('#stop').onclick = () => { stop(); const m = curMix(); PB.cursor = podT0(m, layout(m)); PB.moved = false; $('#pos').textContent = fmtT(0); drawAll(); };
-$('#prevT').onclick = () => selectTrans(S.selT - 1);
-$('#nextT').onclick = () => selectTrans(S.selT + 1);
+// Vorheriger / nächster Übergang: Abspielmarker 4 Takte vor den Übergang setzen. Läuft die Wiedergabe, geht sie dort weiter.
+// Bezugspunkt ist die aktuelle Position, nicht die Auswahl – so springt man vom Abspielmarker aus zum nächsten Übergang.
+function jumpTrans(dir) {
+  const L = layout(curMix()); if (!L.ok || !L.X.length) return;
+  const at = x => Math.max(0, L.tOfB(x.bTs - 16)), now = PB.on ? pbPos() : PB.cursor || 0;
+  let i = -1;
+  if (dir > 0) i = L.X.findIndex(x => at(x) > now + 0.5);
+  else for (let k = L.X.length - 1; k >= 0; k--) if (at(L.X[k]) < now - (PB.on ? 2 : 0.5)) { i = k; break; }
+  if (i < 0) return;
+  const T = at(L.X[i]); selectTrans(i);
+  if (PB.on) play(T); else { const m = curMix(); PB.cursor = T; PB.moved = true; $('#pos').textContent = fmtT(T - podT0(m, L)); const W = tlW(); if ((T - VW.x0) * VW.pps < 0) VW.x0 = T - W * .08 / VW.pps; drawAll(); }
+}
+$('#prevT').onclick = () => jumpTrans(-1);
+$('#nextT').onclick = () => jumpTrans(1);
 $('#zIn').onclick = () => zoomAt(1.5, tlW() / 2); $('#zOut').onclick = () => zoomAt(1 / 1.5, tlW() / 2);
 $('#zFit').onclick = zoomFit; $('#zAll').onclick = zoomAll;
 $('#pAdd').onclick = picker;
@@ -4014,13 +4100,17 @@ document.querySelector('.tabs').addEventListener('click', e => { const t = e.tar
 // Zeitleiste
 const tlc = $('#tlCv');
 tlc.addEventListener('pointerdown', tlDown); tlc.addEventListener('pointermove', tlMove);
-tlc.addEventListener('pointerup', tlUp); tlc.addEventListener('pointerleave', texLeave); tlc.addEventListener('pointercancel', tlUp); tlc.addEventListener('dblclick', tlDbl);
+tlc.addEventListener('pointerup', tlUp); tlc.addEventListener('pointerleave', () => { clearTimeout(TEX.ht); TEX.ht = 0; texLeave(); if (PVP) { PVP = null; drawHead(); } }); tlc.addEventListener('contextmenu', tlCtx); tlc.addEventListener('pointercancel', tlUp); tlc.addEventListener('dblclick', tlDbl);
 // Mausrad zoomt an der Stelle unter dem Mauszeiger; Umschalt + Mausrad (oder seitliches Wischen) blättert
 tlc.addEventListener('wheel', e => { e.preventDefault(); const r = tlc.getBoundingClientRect(), sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
   if (e.shiftKey || sideways) { VW.x0 += (sideways ? e.deltaX : e.deltaY) / VW.pps; drawAll(); return; }
   const d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY; zoomAt(Math.exp(-clamp(d, -300, 300) * 0.0018), e.clientX - r.left); }, { passive: false });
 // Minimap
 let miniDrag = false;
+// Übersicht: Tempo oder Energie anzeigen
+function miniSw() { document.querySelectorAll('.miniSw button').forEach(b => { const on = b.dataset.mm === setv('miniMode'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
+document.querySelector('.miniSw').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.set.miniMode = b.dataset.mm; saveMixes(); miniSw(); drawMini(); });
+miniSw();
 const miniGo = e => { const L = layout(curMix()); if (!L.ok) return; const r = $('#miniCv').getBoundingClientRect(), T = (e.clientX - r.left) / r.width * L.total; VW.x0 = T - tlW() / VW.pps / 2; drawAll(); };
 $('#miniCv').addEventListener('pointerdown', e => { miniDrag = true; $('#miniCv').setPointerCapture(e.pointerId); miniGo(e); });
 $('#miniCv').addEventListener('pointermove', e => { if (miniDrag) miniGo(e); });

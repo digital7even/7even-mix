@@ -1258,3 +1258,17 @@ Ende	End
 1 Takt später (mit Umschalt: 1 Beat)	1 bar later (with Shift: 1 beat)
 Beginn des Übergangs	Start of the transition
 Ende des Übergangs	End of the transition
+Punkt kopieren ({0})	Copy point ({0})
+Punkt kopiert ({0})	Point copied ({0})
+Punkt einfügen ({0})	Paste point ({0})
+Punkt einfügen	Paste point
+Punkt hinzufügen ({0})	Add point ({0})
+Punkt hinzufügen	Add point
+Punkt hier einfügen ({0})	Paste point here ({0})
+Punkt hier einfügen	Paste point here
+Auf diesem Schlag liegt schon ein Punkt	There is already a point on this beat
+Zum vorherigen Übergang (läuft die Wiedergabe, geht sie dort weiter)	To the previous transition (if playing, playback continues there)
+Zum nächsten Übergang (läuft die Wiedergabe, geht sie dort weiter)	To the next transition (if playing, playback continues there)
+Übersicht	Overview
+.miniSw button	.miniSw button
+Energie	Energy
