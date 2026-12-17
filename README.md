@@ -253,7 +253,7 @@ Open them with the **gear icon** at the top right; a side menu groups them:
 - **General:** language, analysis, save location for mixes (ask every time or a fixed folder – existing files are never overwritten), podcast features for DJ sets and **Unlock features** with a key
 - **Sound & Playback:** output device, latency/buffer and an offset in milliseconds (e.g. for Bluetooth headphones)
 - **Custom presets:** all your transition presets, export and import them one by one or all together
-- **Cloud Backup:** sync via a cloud folder such as Dropbox, OneDrive, Google Drive or Nextcloud (visible once unlocked)
+- **Cloud Backup:** sync via a cloud folder such as Dropbox, OneDrive, Google Drive or Nextcloud
 - **System & Diagnostics:** diagnostic test, error report, reset the app, version number
 
 ### Diagnostic test

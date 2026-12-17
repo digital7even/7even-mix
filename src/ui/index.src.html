@@ -78,14 +78,28 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .feat .keys{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.kcard{border:1px solid var(--line);border-radius:10px;background:var(--p2);padding:10px 12px}.kcard.bad{border-color:rgba(255,90,95,.45)}.kcard.bad .kt span{color:var(--bad)}.kh{display:flex;gap:10px;align-items:center}.kt{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13.5px}.kt span{color:var(--mute)}.kf{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{padding:2px 10px;border-radius:999px;background:rgba(155,92,255,.16);color:#d6bfff;font-size:12.5px;font-weight:600}
 .xbadge{display:inline-block;vertical-align:2px;margin-left:6px;padding:1px 7px;border-radius:6px;font:700 11px var(--body,inherit);letter-spacing:.03em;color:#111;background:#ffb547}
 .xwarn{margin:8px 0 0;padding:8px 10px;border:1px solid rgba(255,181,71,.5);background:rgba(255,181,71,.08);border-radius:8px;color:#ffd59a;font-size:13px}
+.ptm button.bad{color:#ff7b7b}.ptm .ptmr{float:right;margin-left:18px;color:var(--mute);font-size:12px;font-weight:400}.ptm .ptms{height:1px;background:var(--line);margin:5px 4px}.ptm .ptmi{width:15px;height:15px;fill:none;stroke:#ff4fb0;stroke-width:2.2;vertical-align:-3px;margin-right:8px}
+.vdp{position:fixed;z-index:8000;width:min(720px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;background:#1b1b1b;border:1px solid #3a3a3a;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.7);padding:14px 18px 16px;font-size:13px;color:var(--ink)}
+.vdp .vdh{display:flex;align-items:center;gap:10px;font-size:15px}.vdp .vdmic{width:18px;height:18px;fill:none;stroke:#ff4fb0;stroke-width:2.2;flex:none}
+.vdp .vdx{margin-left:auto;background:none;border:0;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:0 4px}.vdp .vdx:hover{color:#fff}
+.vdp .vdm{color:var(--mute);font-size:13px;font-weight:400}.vdp .vdsub{margin:10px 0 6px}.vdp .vdb{color:#ff4fb0}
+.vdp .vdcv{display:block;width:100%;border-radius:6px;background:#141414}
+.vdp .vdr{display:flex;align-items:center;gap:10px;margin-top:9px;min-height:30px}.vdp .vdr .seg{margin:0}.vdp .vdr .seg span{padding:5px 11px;font-size:12.5px}
+.vdp .vdl{width:96px;flex:none;color:var(--mute)}.vdp .vdv{min-width:70px;text-align:right;white-space:nowrap}.vdp .vdw{margin-left:auto;color:var(--mute)}.vdp .vdr input[type=range]{flex:1;margin:0}
+.vdp .vdt{display:flex;align-items:baseline;gap:10px;margin:16px 0 6px}
+.vdp .vdcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.vdp .vdcard{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px}
+.vdp .vdcard .vdl{width:84px}.vdp .vdch{display:flex;align-items:center;gap:8px}.vdp .vdch i{width:10px;height:3px;border-radius:2px;display:inline-block}
+.vdp .vdf{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+@media (max-width:760px){.vdp .vdcards{grid-template-columns:1fr}}
 .ptm{position:fixed;z-index:9000;min-width:210px;padding:5px;background:#1c1c1c;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.55)}.ptm button{display:block;width:100%;text-align:left;padding:8px 12px;background:none;border:0;border-radius:8px;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.ptm button:hover:not(:disabled){background:rgba(255,255,255,.08)}.ptm button:disabled{color:var(--mute);cursor:default}.ptmh{padding:6px 12px 4px;font-size:12px;color:var(--mute)}
 .langpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lp{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border-radius:var(--r);border:1px solid var(--line);background:var(--p2);color:var(--ink);cursor:pointer;font:inherit;text-align:left}.lp b{font-size:17px;font-weight:600}.lp span{font-size:12.5px;color:var(--mute)}.lp:hover{border-color:#555}.lp.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:rgba(155,44,255,.10)}
 .xrst{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.xrst[hidden]{display:none}.xrst span{flex:1;font-size:13px}
 .frow{margin:8px 0}.frow .hint{margin:2px 0 0 52px}.seg{display:inline-flex;background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;margin:2px 0 10px}.seg label{cursor:pointer}.seg input{position:absolute;opacity:0;pointer-events:none}.seg span{display:block;padding:6px 14px;border-radius:7px;font-weight:600;font-size:13.5px;color:var(--mute)}.seg input:checked+span{background:var(--p3);color:#fff}.seg input:focus-visible+span{outline:2px solid var(--acc)}
-.d7grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}.d7grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.d7grid input{min-height:34px}
+.d7grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}.d7grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.d7grid label[hidden]{display:none}.d7grid input{min-height:34px}
 .btag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:rgba(155,92,255,.18);color:#c9a6ff;font-size:11px;font-weight:700;letter-spacing:.04em;vertical-align:2px;text-transform:uppercase}
 .sync .row{gap:8px;align-items:center;margin:6px 0}.sy-path{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px ui-monospace,Consolas,monospace;color:#cfcfcf;background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
-.sy-stat{flex:1;font-size:13.5px;color:var(--mute)}.sy-stat.bad{color:var(--bad)}.sy-h{margin:14px 0 4px;font-size:13px;font-weight:600;color:#ddd}
+.sy-stat{flex:1;font-size:13.5px;color:var(--mute)}.sy-stat.bad{color:var(--bad)}.syguide{border:1px solid var(--line,#333);border-radius:10px;padding:12px 14px;margin:0 0 10px;background:rgba(255,255,255,.03);font-size:13px;line-height:1.5}.syguide ol{margin:8px 0 8px 18px;padding:0}.syguide li{margin:0 0 6px}.syguide p{margin:0;color:var(--mute)}
+.sy-h{margin:14px 0 4px;font-size:13px;font-weight:600;color:#ddd}
 .plist{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}.pg{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:8px 0 2px}.prow{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}.prow .pn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
@@ -623,7 +637,7 @@ const SYNC_FMT = 1;
 const SYNC_SET = ['lufs', 'bpmLo', 'bpmHi', 'aPre', 'aBars', 'autoAna', 'podcast', 'pastePos'];
 const SY = { busy: false, again: false, timer: 0, poll: 0, stat: null, host: '', at: 0, err: '', applying: false, edit: 0, n: 0 };
 const syncMode = () => featOn('cloud7') && S.set.syncMode === 'cloud7' ? 'cloud7' : 'folder';
-const syncOn = () => !!(featOn('sync') && NATIVE && (syncMode() === 'cloud7' ? (NATIVE.d7 && S.set.d7On) : (S.set.syncDir && NATIVE.sync)));
+const syncOn = () => !!(NATIVE && (syncMode() === 'cloud7' ? (NATIVE.d7 && S.set.d7On) : (S.set.syncDir && NATIVE.sync)));
 const syncKey = () => syncMode() === 'cloud7' ? 'd7:' + (S.set.d7User || '') : S.set.syncDir;
 async function sio(op, rel, data) { const r = syncMode() === 'cloud7' ? await NATIVE.d7(op, rel, data) : await NATIVE.sync(op, S.set.syncDir, rel, data); if (r && r.error) throw new Error(r.error); return r; }
 function fnv(s) { let a = 0x811c9dc5, b = 0x1b873593; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b ^ c, 2246822519); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }
@@ -703,7 +717,7 @@ async function syncNow(manual) {
   if (PB.on && !manual) { scheduleSync(15000); return; } // während der Wiedergabe nichts unter den Füßen wegziehen
   SY.busy = true; const wasDirty = SY.dirty; SY.dirty = false; syncUi();
   try {
-    if (syncMode() === 'cloud7') { if (!(await NATIVE.d7('resume'))) throw new Error('Nicht beim Cloud-Server angemeldet – bitte in den Einstellungen unter „Cloud Backup“ anmelden.'); }
+    if (syncMode() === 'cloud7') { if (!(await NATIVE.d7('resume'))) throw new Error('Nicht bei der 7evenCloud angemeldet – bitte in den Einstellungen unter „Cloud Backup“ anmelden.'); }
     else if (!(await NATIVE.sync('ok', S.set.syncDir))) throw new Error('Sync-Ordner nicht erreichbar – ist das Laufwerk verbunden?');
     if (!SY.host) SY.host = (await NATIVE.sync('host')) || 'PC';
     const txt = await sio('read', 'index.json'); let idx = { format: SYNC_FMT, recs: {} };
@@ -972,8 +986,8 @@ async function runDiag(onStep) {
   // 11) Cloud
   if (syncOn()) { step('Cloud-Verbindung messen …', 0.9);
     try { const ms = []; for (let i = 0; i < 3; i++) { const a = performance.now(); await sio('stat', 'index.json'); ms.push(performance.now() - a); } const m = ms.reduce((a, b) => a + b, 0) / ms.length;
-      add('Cloud Backup', syncMode() === 'cloud7' ? 'Cloud-Server erreichbar' : 'Sync-Ordner erreichbar', m < 1500 ? 'ok' : 'warn', `Antwortzeit ${Math.round(m)} ms${SY.at ? ' · zuletzt abgeglichen ' + new Date(SY.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : ''}`, m < 1500 ? '' : 'Langsame Verbindung – der Abgleich dauert länger.'); }
-    catch (e) { add('Cloud Backup', syncMode() === 'cloud7' ? 'Cloud-Server erreichbar' : 'Sync-Ordner erreichbar', 'fail', e.message || String(e)); } }
+      add('Cloud Backup', syncMode() === 'cloud7' ? '7evenCloud erreichbar' : 'Sync-Ordner erreichbar', m < 1500 ? 'ok' : 'warn', `Antwortzeit ${Math.round(m)} ms${SY.at ? ' · zuletzt abgeglichen ' + new Date(SY.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : ''}`, m < 1500 ? '' : 'Langsame Verbindung – der Abgleich dauert länger.'); }
+    catch (e) { add('Cloud Backup', syncMode() === 'cloud7' ? '7evenCloud erreichbar' : 'Sync-Ordner erreichbar', 'fail', e.message || String(e)); } }
   // 12) Fehler in letzter Zeit
   const day = Date.now() - 864e5, errs = SLOG.filter(e => /Fehler/.test(e.k) && Date.parse(e.t) > day);
   add('Protokoll', 'Fehler in den letzten 24 h', errs.length ? 'warn' : 'ok', errs.length ? `${errs.length}` : 'keine', errs.length ? 'Zuletzt: ' + errs.slice(-2).map(e => e.m.slice(0, 120)).join(' | ') : '');
@@ -994,10 +1008,10 @@ function diagText(r) {
 }
 /* ---------- Funktionen freischalten (Keys, geprüft im Hauptprozess, siehe main.js) ----------
    Jeder Key schaltet einzelne Funktionen frei; mehrere Keys ergänzen sich. Freigeschaltete Funktionen kann der Nutzer
-   selbst ausschalten (S.set.featOff). Wird eine Funktion später allgemein verfügbar, hier einfach aus FEATS nehmen. */
+   selbst ausschalten (S.set.featOff). Wird eine Funktion später allgemein verfügbar, hier einfach aus FEATS nehmen.
+   Der Sync-Ordner ist inzwischen für alle frei; ältere Keys enthalten „sync“ noch, das wird einfach übergangen. */
 const FEATS = {
-  sync: { n: 'Sync-Ordner', d: 'Bibliothek, Mixe, Presets und Einstellungen über einen Cloud-Ordner auf mehreren Computern gleich halten.' },
-  cloud7: { n: 'Cloud-Server', d: 'Abgleich direkt über den Cloud-Server – ohne Cloud-Programm auf dem Computer.', needs: 'sync' },
+  cloud7: { n: '7evenCloud', d: 'Abgleich direkt über die 7evenCloud – ohne Cloud-Programm auf dem Computer.' },
   beta: { n: 'Beta-Updates', d: 'Neue Versionen schon testen, bevor sie für alle erscheinen. Beta-Versionen können noch Fehler enthalten.' }
 };
 const featsOf = d => [...new Set((d && d.f) || [])].filter(x => FEATS[x]);
@@ -1026,7 +1040,7 @@ async function showSettings() {
   const host = dlgHost(), devs = await outDevices(), cur = setv('outDev');
   let d7s = null; if (featOn('cloud7') && NATIVE && NATIVE.d7) { try { d7s = await NATIVE.d7('status'); } catch { } }
   let ver = S.ver || ''; if (!ver && NATIVE) { try { ver = await NATIVE.version(); } catch { } }
-  const pages = [['gen', 'Allgemeines'], ['snd', 'Sound & Wiedergabe'], ['pre', 'Eigene Presets'], ...(featOn('sync') ? [['sync', 'Cloud Backup']] : []), ['sys', 'System & Diagnose']];
+  const pages = [['gen', 'Allgemeines'], ['snd', 'Sound & Wiedergabe'], ['pre', 'Eigene Presets'], ['sync', 'Cloud Backup'], ['sys', 'System & Diagnose']];
   if (!pages.some(p => p[0] === SPG)) SPG = 'gen';
   host.innerHTML = `<div class="dlg"><div class="sset"><h3 style="font-weight:500;font-size:20px;margin-bottom:10px">Einstellungen</h3><div class="sgrid"><nav class="snav" role="tablist" aria-label="Bereiche">${pages.map(([k, n]) => `<button type="button" role="tab" data-spg="${k}" class="${k === SPG ? 'on' : ''}" aria-selected="${k === SPG}">${esc(n)}</button>`).join('')}</nav><div class="list spane" style="margin:0">
     <section data-pg="gen"><h4>Sprache · Language</h4>
@@ -1058,18 +1072,23 @@ async function showSettings() {
     </section>
     <section class="feat" data-pg="gen"><h4>Funktionen freischalten</h4>
       <p class="hint" style="margin:0 0 8px">Mit einem Key schaltest du zusätzliche Funktionen frei. Freigeschaltete Funktionen kannst du jederzeit selbst ein- und ausschalten.</p>
-      ${LICS.length ? `<div class="keys">${LICS.map((l, i) => `<div class="kcard${l.ok ? '' : ' bad'}"><div class="kh"><div class="kt"><b>Key-Nr. ${esc(l.data ? l.data.i : '–')}</b><span>${l.ok ? `für ${esc(l.data.n || '–')} · ${l.data.x ? 'gültig bis ' + fmtDate(l.data.x) : 'unbegrenzt gültig'}` : esc(licMsg(l))}</span></div><button class="btn sm" data-kdel="${i}">Entfernen</button></div>${featsOf(l.data).length ? `<div class="kf">${featsOf(l.data).map(f => `<span class="chip">${esc(FEATS[f].n)}</span>`).join('')}</div>` : ''}</div>`).join('')}</div>` : ''}
+      ${LICS.length ? `<div class="keys">${LICS.map((l, i) => `<div class="kcard${l.ok ? '' : ' bad'}"><div class="kh"><div class="kt"><b>Key-Nr. ${esc(l.data ? l.data.i : '–')}</b><span>${l.ok ? `für ${esc(l.data.n || '–')} · ${l.data.x ? 'gültig bis ' + fmtDate(l.data.x) : 'unbegrenzt gültig'}` : esc(licMsg(l))}</span></div><button class="btn sm" data-kdel="${i}">Entfernen</button></div>${featsOf(l.data).length ? `<div class="kf">${featsOf(l.data).map(f => `<span class="chip">${esc(FEATS[f].n)}</span>`).join('')}</div>` : l.ok && ((l.data && l.data.f) || []).includes('sync') ? '<div class="hint" style="margin:6px 0 0">Wird nicht mehr gebraucht: Der Sync-Ordner ist jetzt für alle frei.</div>' : ''}</div>`).join('')}</div>` : ''}
       <div class="lic"><label for="sLicKey">Key hinzufügen</label><textarea id="sLicKey" rows="2" spellcheck="false" placeholder="7MIX-…"></textarea><div class="lic-row"><span class="lic-err" id="sLicErr"></span><button class="btn pri" id="sLicGo">Freischalten</button></div></div>
       ${Object.keys(FEATS).filter(featHas).length ? `<h5 class="sy-h">Freigeschaltete Funktionen</h5>${Object.keys(FEATS).filter(featHas).map(f => { const nd = FEATS[f].needs; return `<div class="frow"><label class="sw"><input type="checkbox" data-feat="${f}" ${(S.set.featOff || {})[f] ? '' : 'checked'}>${esc(FEATS[f].n)}</label><div class="hint">${esc(FEATS[f].d)}${nd && !featHas(nd) ? ` Braucht zusätzlich „${esc(FEATS[nd].n)}“.` : nd && !featOn(nd) ? ` Wirkt nur, wenn „${esc(FEATS[nd].n)}“ eingeschaltet ist.` : ''}</div></div>`; }).join('')}` : ''}
     </section>
-    ${featOn('sync') ? `<section class="sync" data-pg="sync"><h4>Cloud Backup</h4>
+    <section class="sync" data-pg="sync"><h4>Cloud Backup</h4>
       <p class="hint" style="margin:0 0 8px">Hält Tracks samt Analyse und Korrekturen, Playlists, Mixe, Presets und Einstellungen auf allen deinen Computern gleich${setv('syncAudio') ? ' – auf Wunsch auch die Audiodateien selbst' : '. Audiodateien werden nicht kopiert'}.</p>
-      ${featOn('cloud7') ? `<div class="seg" role="radiogroup"><label><input type="radio" name="syMode" value="folder" ${syncMode() === 'folder' ? 'checked' : ''}><span>Cloud-Ordner</span></label><label><input type="radio" name="syMode" value="cloud7" ${syncMode() === 'cloud7' ? 'checked' : ''}><span>Cloud-Server</span></label></div>` : ''}
+      ${featOn('cloud7') ? `<div class="seg" role="radiogroup"><label><input type="radio" name="syMode" value="folder" ${syncMode() === 'folder' ? 'checked' : ''}><span>Cloud-Ordner</span></label><label><input type="radio" name="syMode" value="cloud7" ${syncMode() === 'cloud7' ? 'checked' : ''}><span>7evenCloud</span></label></div>` : ''}
       ${syncMode() === 'cloud7' ? (d7s && d7s.account && S.set.d7On ? `<div class="row sy-dir"><span class="sy-path">Angemeldet als <b>${esc(d7s.account)}</b> · Eigene Dateien › 7evenMix</span><button class="btn sm" id="d7Out">Abmelden</button></div>`
-        : `<div class="d7login"><p class="hint" style="margin:0 0 6px">Melde dich mit deinen Zugangsdaten für den Cloud-Server an. 7evenMIX legt in „Eigene Dateien“ den Ordner „7evenMix“ an und gleicht darüber ab.</p>
+        : `<div class="d7login"><p class="hint" style="margin:0 0 6px">Melde dich mit deinen Zugangsdaten für die 7evenCloud an. 7evenMIX legt in „Eigene Dateien“ den Ordner „7evenMix“ an und gleicht darüber ab.</p>
           <div class="d7grid"><label>Benutzername<input id="d7User" autocomplete="username" value="${esc((d7s && d7s.user) || S.set.d7User || '')}"></label><label>Passwort<input id="d7Pass" type="password" autocomplete="current-password"></label><label id="d7OtpL" hidden>2-Faktor-Code<input id="d7Otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label></div>
           <div class="lic-row"><label class="sw" style="margin-right:auto"><input type="checkbox" id="d7Rem" checked>Angemeldet bleiben</label><span class="lic-err" id="d7Err"></span><button class="btn pri" id="d7Go">Anmelden</button></div></div>`)
-      : `<p class="hint" style="margin:0 0 6px">Wähle einen Ordner in deinem Cloud-Speicher, z. B. Dropbox, OneDrive, Google Drive oder Nextcloud. 7evenMIX legt dort „7evenMIX-Sync“ an, den Abgleich übernimmt dein Cloud-Programm.</p>
+      : `${S.set.syncDir ? `<p class="hint" style="margin:0 0 6px">Wähle einen Ordner in deinem Cloud-Speicher, z. B. Dropbox, OneDrive, Google Drive oder Nextcloud. 7evenMIX legt dort „7evenMIX-Sync“ an, den Abgleich übernimmt dein Cloud-Programm.</p>`
+        : `<div class="syguide"><b>So richtest du den Abgleich ein</b><ol>
+          <li>Installiere ein Cloud-Programm wie Dropbox, OneDrive, Google Drive oder Nextcloud und melde dich an. Es muss auf jedem Computer laufen, der abgleichen soll.</li>
+          <li>Klicke auf „Ordner wählen …“ und wähle einen Ordner in deinem Cloud-Speicher, z. B. den Dropbox-Ordner. 7evenMIX legt darin „7evenMIX-Sync“ an.</li>
+          <li>Auf jedem weiteren Computer: 7evenMIX öffnen und hier denselben Ordner wählen. Bibliothek, Playlists, Mixe, Presets und Einstellungen werden dann übernommen.</li></ol>
+          <p>Den Transport zwischen den Computern übernimmt dein Cloud-Programm, 7evenMIX braucht dafür kein eigenes Konto. Vor jeder Übernahme von einem anderen Computer sichert 7evenMIX deinen bisherigen Stand.</p></div>`}
       <div class="row sy-dir"><span class="sy-path" id="syDir" title="${esc(S.set.syncDir || '')}">${S.set.syncDir ? esc(S.set.syncDir) : 'Kein Ordner gewählt'}</span><button class="btn sm" id="syPick">${S.set.syncDir ? 'Ändern …' : 'Ordner wählen …'}</button>${S.set.syncDir ? '<button class="btn sm" id="syOff">Trennen</button>' : ''}</div>`}
       ${syncOn() ? `<div class="row"><span class="sy-stat" id="syStat"></span><button class="btn sm" id="syNow">Jetzt abgleichen</button></div>
       <h5 class="sy-h">Abgleich</h5>
@@ -1077,14 +1096,14 @@ async function showSettings() {
       <p class="hint" style="margin:0 0 6px">${{ live: 'Jede Änderung wird nach wenigen Sekunden abgeglichen, Änderungen anderer Computer kommen sofort an.', auto: 'Abgleich beim Start, alle 5 Minuten und beim Beenden – spart Leistung.', quit: 'Abgleich nur beim Start und beim Beenden – ideal, wenn du gerade nur an einem Computer arbeitest.', manual: 'Abgeglichen wird nur, wenn du auf „Jetzt abgleichen“ oder das Wolken-Symbol oben klickst.' }[syncWhen()]}${syncWhen() !== 'live' ? ' Oben rechts zeigt ein Wolken-Symbol mit Punkt, dass Änderungen noch nicht abgeglichen sind.' : ''}</p>` : ''}
       <h5 class="sy-h">Audiodateien</h5>
       <div class="row"><label class="sw"><input type="checkbox" id="syAudio" ${setv('syncAudio') ? 'checked' : ''}>Audiodateien mit abgleichen</label></div>
-      <p class="hint" style="margin:0 0 6px">Deine Tracks werden in die Cloud hochgeladen und auf anderen Computern automatisch heruntergeladen, wenn sie dort fehlen. Das braucht entsprechend Speicherplatz${syncMode() === 'cloud7' ? ' auf dem Cloud-Server' : ' in deinem Cloud-Ordner'}.</p>
+      <p class="hint" style="margin:0 0 6px">Deine Tracks werden in die Cloud hochgeladen und auf anderen Computern automatisch heruntergeladen, wenn sie dort fehlen. Das braucht entsprechend Speicherplatz${syncMode() === 'cloud7' ? ' in der 7evenCloud' : ' in deinem Cloud-Ordner'}.</p>
       ${setv('syncAudio') ? `<div class="row sy-dir"><span class="sy-path" title="${esc(S.set.audioDir || '')}">Ablage hier: ${esc(S.set.audioDir || 'Musik › 7evenMIX')}</span><button class="btn sm" id="syAudioDir">Ändern …</button></div>` : ''}
       <h5 class="sy-h">Musikordner auf diesem Computer</h5>
       <p class="hint" style="margin:0 0 6px">Liegen deine Tracks hier unter einem anderen Laufwerk oder Pfad als auf dem anderen Computer, findet 7evenMIX sie in diesen Ordnern wieder.</p>
       <div class="sy-roots">${(setv('musicRoots') || []).map((r, i) => `<div class="row"><span class="sy-path" title="${esc(r)}">${esc(r)}</span><button class="btn sm" data-syroot="${i}">Entfernen</button></div>`).join('') || '<div class="hint">Noch kein Musikordner eingetragen.</div>'}</div>
       <div class="row"><button class="btn sm" id="syRootAdd">+ Musikordner</button></div>
       ${syncOn() ? `<h5 class="sy-h">Schnappschüsse</h5><p class="hint" style="margin:0 0 6px">Vor jeder Übernahme von einem anderen Computer wird der bisherige Stand gesichert (die letzten 20).</p><div class="row"><select id="sySnap" style="flex:1;min-width:0"><option value="">Wird geladen …</option></select><button class="btn sm" id="syRestore" disabled>Wiederherstellen</button></div>` : ''}
-    </section>` : ''}
+    </section>
     <section class="pres" data-pg="pre"><h4>Eigene Presets</h4>
       ${S.presets.length ? `<div class="plist">${GENRES.map(g => { const ps = S.presets.filter(p => pGenre(p) === g.k); return ps.length ? `<div class="pg">${esc(g.n)}</div>${ps.map(p => `<div class="prow"><span class="pn">${esc(p.name)}</span><span class="hint" style="margin:0">${p.bars ? p.bars + ' Takte' : ''}</span><button class="btn sm" data-pexp="${p.id}">Exportieren</button><button class="btn sm" data-pdel2="${p.id}" title="Preset löschen">Löschen</button></div>`).join('')}` : ''; }).join('')}</div>` : '<div class="hint">Noch keine eigenen Presets. Stell einen Übergang ein und sichere ihn unter „Feinabstimmung → Als Preset“.</div>'}
       <div class="row" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="sPreImp">Importieren …</button><button class="btn" id="sPreExp"${S.presets.length ? '' : ' disabled'}>Alle exportieren</button><input type="file" id="sPreFile" accept=".json,application/json" multiple hidden></div>
@@ -1106,7 +1125,7 @@ async function showSettings() {
       <div class="hint">Speichert eine Textdatei mit Version, Computer, Grafik, Audio-Geräten und -Treibern, deiner Bibliothek (nur Namen und Werte, keine Audiodateien), dem aktuellen Mix und deinen letzten Schritten. Dein Benutzerordner wird dabei unkenntlich gemacht. Mit dem Häkchen entsteht ein kurzer Bericht nur zum zuletzt korrigierten Track – mit Analyse- und korrigierten Werten. Hänge am besten die Audiodatei mit an.</div>
     </section>
     <section data-pg="sys"><h4>Anwendung zurücksetzen</h4>
-      <div class="hint" style="margin-bottom:8px">Setzt 7evenMIX auf den Stand einer frischen Installation zurück: Bibliothek mit allen Analysen, Playlists, Mixe, Presets, Keys, Einstellungen und die Anmeldung am Cloud-Server werden auf diesem Computer gelöscht. Deine Audiodateien, gespeicherte Mixe auf der Festplatte und die Daten im Sync-Ordner bzw. auf dem Cloud-Server bleiben erhalten.</div>
+      <div class="hint" style="margin-bottom:8px">Setzt 7evenMIX auf den Stand einer frischen Installation zurück: Bibliothek mit allen Analysen, Playlists, Mixe, Presets, Keys, Einstellungen und die Anmeldung an der 7evenCloud werden auf diesem Computer gelöscht. Deine Audiodateien, gespeicherte Mixe auf der Festplatte und die Daten im Sync-Ordner bzw. in der 7evenCloud bleiben erhalten.</div>
       <button class="btn" id="sReset">Anwendung zurücksetzen …</button>
     </section>
     <section data-pg="sys" class="sm mute" style="text-align:center">7evenMIX ${esc(ver)}${NATIVE ? ' für ' + (NATIVE.platform === 'linux' ? 'Linux' : 'Windows') : ''}<br>Entwickelt von <b style="color:#ddd">Digital7even</b> · Open Source unter der MIT-Lizenz<br><a href="#" data-ext-url="https://github.com/digital7even/7even-mix" style="color:#c9a7ff">github.com/digital7even/7even-mix</a></section>
@@ -1166,7 +1185,7 @@ async function showSettings() {
       if ((S.set.licKeys || []).includes(key)) { err.textContent = 'Dieser Key ist schon eingetragen.'; return; }
       err.textContent = 'Wird geprüft …'; const r = await NATIVE.lic.check(key, true);
       if (!r.ok) { err.textContent = licMsg(r); slog('Freischaltung', 'Key abgelehnt: ' + r.reason); return; }
-      const fs = featsOf(r.data); if (!fs.length) { err.textContent = 'Dieser Key schaltet in dieser Version noch nichts frei – bitte 7evenMIX aktualisieren.'; return; }
+      const fs = featsOf(r.data); if (!fs.length) { err.textContent = ((r.data && r.data.f) || []).every(x => x === 'sync') ? 'Diesen Key brauchst du nicht mehr: Der Sync-Ordner ist jetzt für alle frei, du findest ihn unter „Cloud Backup“.' : 'Dieser Key schaltet in dieser Version noch nichts frei – bitte 7evenMIX aktualisieren.'; return; }
       if (LICS.some(l => l.ok && l.data.i === r.data.i)) { err.textContent = 'Dieser Key ist schon eingetragen.'; return; }
       S.set.licKeys = [...(S.set.licKeys || []), key]; LICS.push({ key, ok: true, data: r.data }); const off = S.set.featOff || {}; fs.forEach(f => delete off[f]); S.set.featOff = off; saveMixes();
       slog('Freischaltung', `Key-Nr. ${r.data.i} hinzugefügt: ${fs.join(', ')}`); toast('Freigeschaltet: ' + fs.map(f => FEATS[f].n).join(', ')); showSettings(); syncStart(); updChannel();
@@ -1192,11 +1211,11 @@ async function showSettings() {
         if (!account || !password) { err.textContent = 'Bitte Benutzername und Passwort eingeben.'; return; }
         go.disabled = true; err.textContent = 'Melde an …';
         const r = await NATIVE.d7('login', '', { account, password, otp, remember: host.querySelector('#d7Rem').checked }); go.disabled = false;
-        if (r && r.error) { err.textContent = r.error; if (r.code === 403 || r.code === 404) { otpL.hidden = false; host.querySelector('#d7Otp').focus(); } slog('Cloud-Server', 'Anmeldung fehlgeschlagen: ' + r.code); return; }
-        S.set.d7On = true; S.set.d7User = account; saveMixes(); slog('Cloud-Server', 'Angemeldet'); toast('Mit dem Cloud-Server verbunden'); showSettings(); syncStart(); updChannel();
+        if (r && r.error) { err.textContent = r.error; if (r.code === 403 || r.code === 404) { otpL.hidden = false; host.querySelector('#d7Otp').focus(); } slog('7evenCloud', 'Anmeldung fehlgeschlagen: ' + r.code); return; }
+        S.set.d7On = true; S.set.d7User = account; saveMixes(); slog('7evenCloud', 'Angemeldet'); toast('Mit der 7evenCloud verbunden'); showSettings(); syncStart(); updChannel();
       };
     }
-    const out = host.querySelector('#d7Out'); if (out) out.onclick = async () => { if (out.dataset.sure !== '1') { out.dataset.sure = '1'; out.textContent = 'Wirklich abmelden?'; return; } await NATIVE.d7('logout'); S.set.d7On = false; saveMixes(); clearInterval(SY.poll); slog('Cloud-Server', 'Abgemeldet'); showSettings(); };
+    const out = host.querySelector('#d7Out'); if (out) out.onclick = async () => { if (out.dataset.sure !== '1') { out.dataset.sure = '1'; out.textContent = 'Wirklich abmelden?'; return; } await NATIVE.d7('logout'); S.set.d7On = false; saveMixes(); clearInterval(SY.poll); slog('7evenCloud', 'Abgemeldet'); showSettings(); };
     const now = host.querySelector('#syNow'); if (now) now.onclick = () => syncNow(true);
     host.querySelectorAll('[name="syWhen"]').forEach(r => r.onchange = () => { S.set.syncWhen = r.value; saveMixes(); slog('Sync', 'Abgleich: ' + SYNC_WHEN[r.value]); syncStart(); showSettings(); });
     host.querySelector('#syAudio').onchange = e => { S.set.syncAudio = e.target.checked; saveMixes(); slog('Sync', 'Audiodateien ' + (e.target.checked ? 'an' : 'aus')); showSettings(); if (e.target.checked) audioSync(); };
@@ -1260,7 +1279,7 @@ async function buildReport(note) {
     (m.trans || []).slice(0, 60).forEach((tr, i) => L.push(`  Übergang ${i + 1}: ${JSON.stringify(Object.fromEntries(Object.entries(tr).filter(([k]) => k !== 'key')))}`)); }
   h('Einstellungen'); Object.keys(SETD).forEach(k => kv(k, setv(k)));
   kv('Freischaltung', LICS.length ? LICS.map(l => `Key-Nr. ${l.data ? l.data.i : '?'} ${l.ok ? '(' + featsOf(l.data).join(', ') + (l.data.x ? ', bis ' + l.data.x : '') + ')' : '– ' + l.reason}`).join(' · ') + ` · aktiv: ${Object.keys(FEATS).filter(featOn).join(', ') || 'nichts'}` : 'keine');
-  kv('Sync', syncOn() ? `${syncMode() === 'cloud7' ? 'Cloud-Server' : 'Cloud-Ordner'} · ${SY.err ? 'Fehler: ' + SY.err : SY.at ? 'zuletzt ' + new Date(SY.at).toLocaleTimeString('de-DE') : 'noch nicht abgeglichen'}` : 'aus');
+  kv('Sync', syncOn() ? `${syncMode() === 'cloud7' ? '7evenCloud' : 'Cloud-Ordner'} · ${SY.err ? 'Fehler: ' + SY.err : SY.at ? 'zuletzt ' + new Date(SY.at).toLocaleTimeString('de-DE') : 'noch nicht abgeglichen'}` : 'aus');
   h('Letzte Schritte (neueste unten)'); SLOG.slice(-250).forEach(e => L.push(`${lt(e.t)}  ${e.k.padEnd(16)} ${e.m}`));
   if ((D.hauptprozessLog || []).length) { h('Hauptprozess'); D.hauptprozessLog.forEach(e => L.push(`${lt(e.t)}  ${e.k}: ${e.m}`)); }
   if (D.prozesse) { h('Prozesse'); D.prozesse.forEach(p => L.push(`  ${p.typ.padEnd(10)} CPU ${p.cpu} %  RAM ${p.speicherMB} MB`)); }
@@ -2021,6 +2040,7 @@ function fixTrans(t) { // ältere Übergänge ohne Modi gelten als „Manuell“
 function fixMix(m) { // ältere Mixe: festes Master-Tempo → Tempo-Einstellung
   if (!m.tempo) m.tempo = m.bpm ? { mode: 'fixed', bpm: m.bpm } : { mode: 'track', bpm: 155 };
   delete m.bpm; if (m.keylock == null) m.keylock = true;
+  for (const t of m.trans || []) if (t.drops) { t.drops = t.drops.filter(d => !d.draft); t.drops.forEach(d => delete d.hide); } // nicht übernommene Vorhör-Entwürfe
   for (const it of m.items) if (!it.mult) it.mult = 1;
 }
 /* Übergänge an Paare von Einträgen binden. Nicht mehr benachbarte Paare wandern ins Archiv (m.tarch) und kommen
@@ -2030,7 +2050,7 @@ function syncTrans(m) {
   for (const t of m.trans) if (t.key) { arch[t.key] = t; outOf[t.key.split('>')[0]] = t; }
   m.trans = m.items.slice(0, -1).map((it, i) => {
     const key = it.u + '>' + m.items[i + 1].u; let t = arch[key];
-    if (!t) { const base = outOf[it.u]; t = base ? Object.assign(clone(base), { key, in: 0, nudge: 0 }) : m.tpl ? Object.assign(clone(m.tpl), { key }) : Object.assign(defTrans(), { key }); }
+    if (!t) { const base = outOf[it.u]; t = base ? Object.assign(clone(base), { key, in: 0, nudge: 0 }) : m.tpl ? Object.assign(clone(m.tpl), { key }) : Object.assign(defTrans(), { key }); delete t.drops; } // Vocal-Drops gehören zu genau diesem Track B
     return fixTrans(t);
   });
   const us = new Set(m.items.map(x => x.u));
@@ -2287,18 +2307,131 @@ async function warpBuf(e, kl, a, b, onp) {
 // Wie lange ein Echo-Out nachklingt (Sekunden)
 const echoTail = (L, x, ec) => { const d = ec.len * 60 / L.tempoAt(x.bTe - 0.5); return Math.min(10, d * Math.log(0.001) / Math.log(Math.max(0.05, ec.fb))); };
 
+/* ---------- Vocal-Drop: kurzer Ausschnitt aus Track B, schon in Track A eingeblendet ----------
+   Gespeichert am Übergang i (A = Track i, B = Track i+1): tr.drops = [{ at: Beginn in Schlägen ab Übergangsbeginn (auch davor),
+   src: Beginn im Track B (seine eigenen Schläge), len: Länge in Schlägen, gain, vf: Vocal-Filter, echo,
+   vol: { on, db, fi, fo (ms), cv }, flt: { on, amt (0–1), fi, fo (Schläge), cv } }].
+   Der Ausschnitt wird wie ein Track zeitverzerrt (Tempo an dieser Stelle, Keylock), dann gefiltert und fertig in einen Puffer gerechnet.
+   Track A wird für die Dauer gedrosselt: Lautstärke und Hochpass (Bass raus) mit eigenem Ein- und Ausblenden. */
+const DROP_DEF = () => ({ len: 8, gain: 1, vf: true, echo: false, vol: { on: true, db: -18, fi: 5, fo: 5, cv: 'lin' }, flt: { on: true, amt: 0.7, fi: 0.5, fo: 1, cv: 'soft' } });
+const dropsOf = tr => (tr && tr.drops) || [];
+function dropGeo(m, L) {
+  const out = []; if (!L || !L.ok) return out;
+  L.X.forEach((x, i) => {
+    const eA = L.T[i], eB = L.T[i + 1]; if (!eB) return;
+    dropsOf(m.trans[i]).forEach((d, j) => {
+      if (d.hide) return;
+      const len = Math.max(1, d.len || 8), P0 = clamp(x.bTs + (d.at || 0), eA.bS, Math.max(eA.bS, eA.bE - len)), P1 = P0 + len;
+      const T0 = L.tOfB(P0), T1 = L.tOfB(P1), bl = 60 / L.tempoAt(P0);
+      const v = d.vol || {}, fl = d.flt || {};
+      const pre = Math.max(v.on ? (v.fi || 0) / 1000 : 0, fl.on ? (fl.fi || 0) * bl : 0), post = Math.max(v.on ? (v.fo || 0) / 1000 : 0, fl.on ? (fl.fo || 0) * bl : 0);
+      out.push({ i, j, d, eB, P0, P1, T0, T1, bl, pre, post, tOf: L.tOfB });
+    });
+  });
+  return out;
+}
+const dShape = (cv, u) => { u = clamp(u, 0, 1); return cv === 'soft' ? u * u * (3 - 2 * u) : cv === 'steep' ? 1 - Math.pow(1 - u, 3) : u; };
+function duckW(T, T0, T1, fi, fo, cv) {
+  if (T < T0 - fi || T > T1 + fo) return 0;
+  if (T < T0) return fi > 0 ? dShape(cv, (T - (T0 - fi)) / fi) : 1;
+  if (T <= T1) return 1;
+  return fo > 0 ? 1 - dShape(cv, (T - T1) / fo) : 0;
+}
+const duckGain = db => db <= -60 ? 0 : Math.pow(10, db / 20);
+// Kurvenwert von Track i einschließlich Vocal-Drops: 'vol' wird gedrosselt, 'filterHP' (nur der Hochpass) angehoben
+function laneValD(m, L, i, lane, T, DG) {
+  if (lane === 'filterHP') {
+    let v = laneVal(m, L, i, 'filter', T);
+    for (const g of DG) { const fl = g.d.flt; if (!fl || !fl.on || g.i !== i) continue; const w = duckW(T, g.T0, g.T1, (fl.fi || 0) * g.bl, (fl.fo || 0) * g.bl, fl.cv); if (w > 0) v = Math.max(v, 0.5 + w * clamp(fl.amt, 0, 1) * 0.35); }
+    return v;
+  }
+  let v = laneVal(m, L, i, lane, T);
+  if (lane === 'vol') for (const g of DG) { const vo = g.d.vol; if (!vo || !vo.on || g.i !== i) continue; const w = duckW(T, g.T0, g.T1, (vo.fi || 0) / 1000, (vo.fo || 0) / 1000, vo.cv); if (w > 0) v *= 1 - w * (1 - duckGain(vo.db)); }
+  return v;
+}
+// Abschnitte, in denen Kurven abgetastet werden: Übergänge (120/s) und Vocal-Drops (fein, für kurze Blenden); ohne Überlappung
+function trackSegs(L, i, DG) {
+  const raw = []; if (i > 0) raw.push([L.X[i - 1].Ts, L.X[i - 1].Te, 120]); if (L.X[i]) raw.push([L.X[i].Ts, L.X[i].Te, 120]);
+  for (const g of DG) if (g.i === i) raw.push([g.T0 - g.pre - 0.01, g.T1 + g.post + 0.01, 1000]);
+  const pts = [...new Set(raw.flatMap(r => [r[0], r[1]]))].sort((a, b) => a - b), out = [];
+  for (let k = 0; k < pts.length - 1; k++) {
+    const a = pts[k], b = pts[k + 1], mid = (a + b) / 2; let dens = 0;
+    for (const r of raw) if (mid > r[0] && mid < r[1]) dens = Math.max(dens, r[2]);
+    if (!dens) continue; const last = out[out.length - 1];
+    if (last && Math.abs(last[1] - a) < 1e-9 && last[2] === dens) last[1] = b; else out.push([a, b, dens]);
+  }
+  return out;
+}
+// Biquad (RBJ) in JS – für die paar Sekunden eines Vocal-Drops schnell genug
+function bq(type, f, q, gainDb, sr) {
+  const w = 2 * Math.PI * f / sr, cs = Math.cos(w), sn = Math.sin(w), al = sn / (2 * q), A = Math.pow(10, (gainDb || 0) / 40);
+  let b0, b1, b2, a0, a1, a2;
+  if (type === 'hp') { b0 = (1 + cs) / 2; b1 = -(1 + cs); b2 = b0; a0 = 1 + al; a1 = -2 * cs; a2 = 1 - al; }
+  else { b0 = 1 + al * A; b1 = -2 * cs; b2 = 1 - al * A; a0 = 1 + al / A; a1 = -2 * cs; a2 = 1 - al / A; } // peaking
+  return { b0: b0 / a0, b1: b1 / a0, b2: b2 / a0, a1: a1 / a0, a2: a2 / a0 };
+}
+function bqRun(x, c) { let x1 = 0, x2 = 0, y1 = 0, y2 = 0; for (let n = 0; n < x.length; n++) { const v = x[n], y = c.b0 * v + c.b1 * x1 + c.b2 * x2 - c.a1 * y1 - c.a2 * y2; x2 = x1; x1 = v; y2 = y1; y1 = y; x[n] = y; } }
+const DROPC = new Map(), DROPP = new Map();
+const dropKey = (g, kl) => JSON.stringify([g.eB.t.id, g.eB.mult, kl, g.d.src, g.d.len, g.d.gain, g.d.vf, g.d.echo, Math.round(g.T0 * 1e4), Math.round(g.T1 * 1e4), Math.round(g.bl * 1e5)]);
+// Fertiger Puffer eines Vocal-Drops (beginnt bei g.T0, enthält bei Echo die Fahne)
+async function dropBuf(g, kl) {
+  const key = dropKey(g, kl);
+  if (DROPC.has(key)) return DROPC.get(key); if (DROPP.has(key)) return DROPP.get(key);
+  const pr = (async () => {
+    const e = g.eB, gB = e.g, sr = 44100, len = g.P1 - g.P0, src = Math.max(0, g.d.src || 0);
+    const mt = [], ms = [];
+    for (let k = 0; k <= Math.round(len * 4); k++) { const b = k / 4; mt.push(g.tOf(g.P0 + b) - g.T0); ms.push(gB.bt(src + b)); }
+    const mapT = Float64Array.from(mt), mapS = Float64Array.from(ms), dur = g.T1 - g.T0;
+    let out = null;
+    for (let attempt = 0; attempt < 2 && !out; attempt++) {
+      await ensureSrc(e.t, [0]);
+      try { out = await wcall({ type: 'warp', key: e.t.id, mapT, mapS, o0: 0, o1: dur, kl, beats: null }, null, null, 0); }
+      catch (err) { if (String(err.message) !== 'nosrc') throw err; const w = wsrcs[0], j = w.indexOf(e.t.id); if (j >= 0) w.splice(j, 1); }
+    }
+    if (!out) throw new Error('Track konnte nicht geladen werden');
+    let l = out[0].slice(), r = (out[1] || out[0]).slice(); const n = l.length;
+    if (g.d.vf !== false) { // Vocal-Filter: Mitte betonen (Stimmen liegen fast immer in der Mitte), Bass und Kick raus, Stimmbereich etwas anheben
+      for (let k = 0; k < n; k++) { const M = (l[k] + r[k]) / 2, S2 = (l[k] - r[k]) / 2 * 0.35; l[k] = M + S2; r[k] = M - S2; }
+      for (const x of [l, r]) { bqRun(x, bq('hp', 190, 0.707, 0, sr)); bqRun(x, bq('hp', 190, 0.707, 0, sr)); bqRun(x, bq('pk', 2800, 1, 3, sr)); }
+    }
+    const gn = clamp(g.d.gain == null ? 1 : g.d.gain, 0, 2) * Math.pow(10, autoGain(e.t) / 20), fd = Math.round(0.005 * sr); // gleiche Lautheits-Angleichung wie der Track selbst
+    for (let k = 0; k < n; k++) { const f = Math.min(1, k / fd, (n - 1 - k) / fd); l[k] *= gn * f; r[k] *= gn * f; }
+    let tail = 0; const dl = Math.round(0.5 * g.bl * sr), fb = 0.45;
+    if (g.d.echo) tail = Math.ceil(Math.log(0.001) / Math.log(fb)) * dl;
+    const nb = decodeCtx().createBuffer(2, n + tail, sr), L2 = new Float32Array(n + tail), R2 = new Float32Array(n + tail);
+    L2.set(l); R2.set(r);
+    if (g.d.echo) { // Echo am Ende: der letzte Schlag geht (ohne Bass) in ein Delay von einem halben Schlag und klingt nach
+      const s0 = Math.max(0, n - Math.round(g.bl * sr));
+      for (const [x, y] of [[l, L2], [r, R2]]) {
+        const sendv = new Float32Array(n + tail); sendv.set(x.subarray(s0, n), s0); bqRun(sendv, bq('hp', 180, 0.7, 0, sr));
+        const wet = new Float32Array(n + tail); for (let k = dl; k < n + tail; k++) wet[k] = sendv[k - dl] + fb * wet[k - dl];
+        for (let k = 0; k < n + tail; k++) y[k] += wet[k] * 0.8;
+      }
+    }
+    nb.copyToChannel(L2, 0); nb.copyToChannel(R2, 1);
+    DROPC.set(key, nb); while (DROPC.size > 24) DROPC.delete(DROPC.keys().next().value);
+    return nb;
+  })();
+  DROPP.set(key, pr); try { return await pr; } finally { DROPP.delete(key); }
+}
+function schedDrop(ctx, g, buf, a, b, toC, dest) {
+  const s0 = Math.max(a, g.T0), s1 = Math.min(b, g.T0 + buf.duration); if (s1 - s0 < 0.01) return null;
+  if (!(ctx instanceof OfflineAudioContext) && toC(s0) < ctx.currentTime + 0.02) return null;
+  const s = ctx.createBufferSource(); s.buffer = buf; s.connect(dest); s.start(toC(s0), s0 - g.T0); s.stop(toC(s1)); return s;
+}
+
 /* ---------- Audio-Graph je Track (Vorhören und Rendern) ---------- */
 function auto(p, map, f, a, b, segs, toC) {
   p.setValueAtTime(map(f(a)), toC(a));
   let last = toC(a), hold = null;
-  for (const [s0, s1] of segs) {
-    const s = Math.max(s0, a), e = Math.min(s1, b); if (e - s < 0.01) continue;
+  for (const seg of segs) {
+    const [s0, s1] = seg, s = Math.max(s0, a), e = Math.min(s1, b); if (e - s < 0.002) continue;
     let cs = toC(s);
     if (hold != null && cs > last + 0.004) { p.setValueAtTime(hold, last + 0.002); last += 0.002; }
     if (cs <= last + 1e-4) cs = last + 2e-4;
-    const n = Math.max(2, Math.ceil((e - s) * 120)), arr = new Float32Array(n);
+    const n = Math.max(2, Math.ceil((e - s) * (seg[2] || 120))), arr = new Float32Array(n);
     for (let j = 0; j < n; j++) arr[j] = map(f(s + (e - s) * j / (n - 1)));
-    const ce = toC(e); if (ce - cs < 0.005) continue;
+    const ce = toC(e); if (ce - cs < 0.002) continue;
     p.setValueCurveAtTime(arr, cs, ce - cs); last = ce; hold = map(f(e + 0.01));
   }
   if (hold != null) p.setValueAtTime(hold, last + 0.002);
@@ -2314,14 +2447,14 @@ function schedTrack(ctx, m, L, i, wb, a, b, toC, dest) {
   const g = ctx.createGain(); g.gain.value = Math.pow(10, autoGain(e.t) / 20);
   const bass = mk('lowshelf', 110, 0, 0), low = mk('peaking', 330, 1, 0), mid = mk('peaking', 1500, .9, 0), high = mk('highshelf', 5200, 0, 0), hp = mk('highpass', 10, .75), lp = mk('lowpass', 20000, .75), vol = ctx.createGain();
   src.connect(g); g.connect(bass); bass.connect(low); low.connect(mid); mid.connect(high); high.connect(hp); hp.connect(lp); lp.connect(vol); vol.connect(dest);
-  const segs = []; if (i > 0) segs.push([L.X[i - 1].Ts, L.X[i - 1].Te]); if (L.X[i]) segs.push([L.X[i].Ts, L.X[i].Te]);
-  const f = lane => T => laneVal(m, L, i, lane, T);
+  const DG = dropGeo(m, L).filter(g => g.i === i), segs = trackSegs(L, i, DG);
+  const f = lane => T => laneValD(m, L, i, lane, T, DG);
   // Jede Kurve einzeln absichern: scheitert eine, läuft der Track trotzdem (dann ohne diese eine Automation) statt ganz zu fehlen
   const safe = (prm, map, fn) => { try { auto(prm, map, fn, a, b, segs, toC); } catch (err) { slog('Fehler', 'Automation übersprungen: ' + err.message); try { prm.cancelScheduledValues(0); prm.setValueAtTime(map(fn(a)), toC(a)); } catch { } } };
   safe(vol.gain, v => v, f('vol'));
   safe(bass.gain, dbOf, f('bass')); safe(low.gain, dbOf, f('low'));
   safe(mid.gain, dbOf, f('mid')); safe(high.gain, dbOf, f('high'));
-  safe(hp.frequency, hpF, f('filter')); safe(lp.frequency, lpF, f('filter'));
+  safe(hp.frequency, hpF, f('filterHP')); safe(lp.frequency, lpF, f('filter'));
   // Echo-Out: Signal nach dem Fader in ein Delay mit Rückkopplung – klingt nach, wenn der Track endet
   const x = L.X[i], ec = x && m.trans[i].fx && m.trans[i].fx.echo;
   if (ec && ec.on) {
@@ -2357,10 +2490,10 @@ function wlSig(m, L) {
 // Kurve als Stützpunkte – genauso gehalten und abgetastet wie auto() es für die Knoten plant
 function wlCurve(fn, map, a, b, segs) {
   const t = [a], v = [map(fn(a))]; let hold = v[0];
-  for (const [s0, s1] of segs) {
-    const s = Math.max(s0, a), e = Math.min(s1, b); if (e - s < 0.01) continue;
+  for (const seg of segs) {
+    const [s0, s1] = seg, s = Math.max(s0, a), e = Math.min(s1, b); if (e - s < 0.002) continue;
     if (s > t[t.length - 1] + 1e-4) { t.push(s); v.push(hold); }
-    const n = Math.max(2, Math.ceil((e - s) * 120));
+    const n = Math.max(2, Math.ceil((e - s) * (seg[2] || 120)));
     for (let j = 0; j < n; j++) { const T = s + (e - s) * j / (n - 1); t.push(Math.max(T, t[t.length - 1] + 1e-5)); v.push(map(fn(T))); }
     hold = map(fn(e + 0.01)); t.push(e + 2e-3); v.push(hold);
   }
@@ -2368,9 +2501,9 @@ function wlCurve(fn, map, a, b, segs) {
 }
 function wlLoad(m, L, i, wb) {
   const W = PB.wl, e = L.T[i], a = Math.max(e.S, wb.t0), b = Math.min(e.E, wb.t0 + wb.buf.duration); if (b - a < 0.01) return;
-  const segs = []; if (i > 0) segs.push([L.X[i - 1].Ts, L.X[i - 1].Te]); if (L.X[i]) segs.push([L.X[i].Ts, L.X[i].Te]);
-  const f = lane => T => laneVal(m, L, i, lane, T), auto = {};
-  const lanes = { vol: ['vol', v => v], bass: ['bass', dbOf], low: ['low', dbOf], mid: ['mid', dbOf], high: ['high', dbOf], hp: ['filter', hpF], lp: ['filter', lpF] };
+  const DG = dropGeo(m, L).filter(g => g.i === i), segs = trackSegs(L, i, DG);
+  const f = lane => T => laneValD(m, L, i, lane, T, DG), auto = {};
+  const lanes = { vol: ['vol', v => v], bass: ['bass', dbOf], low: ['low', dbOf], mid: ['mid', dbOf], high: ['high', dbOf], hp: ['filterHP', hpF], lp: ['filter', lpF] };
   for (const [k, [ln, mp]] of Object.entries(lanes)) { try { auto[k] = wlCurve(f(ln), mp, a, b, segs); } catch (err) { slog('Fehler', 'Automation übersprungen: ' + err.message); auto[k] = { t: Float64Array.of(a), v: Float32Array.of(mp(.5)), i: 0 }; } }
   const x = L.X[i], ec = x && m.trans[i].fx && m.trans[i].fx.echo; let echo = null;
   if (ec && ec.on) {
@@ -2415,13 +2548,14 @@ async function play(T0, T1) {
   const pre = new Map();
   try { await Promise.all(first.map(async e => pre.set(e.i, await (warpFull(e, kl) || warpBuf(e, kl, Math.max(T0, e.S), Math.min(e.E, end), p => info.textContent = 'Bereite vor … ' + Math.round(p * 100) + ' %'))))); }
   catch (err) { console.error(err); toast('Track konnte nicht geladen werden'); }
+  const DG = dropGeo(m, L); try { await Promise.all(DG.filter(g => g.T0 < Math.min(end, T0 + 30) && g.T1 + 4 > T0).map(g => dropBuf(g, kl))); } catch (err) { console.error(err); slog('Fehler', 'Vocal-Drop: ' + (err.message || err)); }
   info.textContent = was; $('#play').disabled = false;
   if (gen !== PB.gen) return; // während des Vorbereitens gestoppt oder neu gestartet
   // Ausgabe sicher laufen lassen (ein Stopp während des Vorbereitens hätte sie sonst kurz danach schlafen gelegt)
   clearTimeout(PB.sus); try { if (PB.ctx.state !== 'running') await PB.ctx.resume(); } catch { }
   if (gen !== PB.gen) return;
   // Audio-Thread: braucht keinen Vorlauf zum Aufbauen, startet fast sofort
-  Object.assign(PB, { on: true, T0, T1: end, base: PB.ctx.currentTime + (W ? 0.03 : 0.2), m: clone(m), L, srcs: [], done: new Set(), pre, prep: new Map() });
+  Object.assign(PB, { on: true, T0, T1: end, base: PB.ctx.currentTime + (W ? 0.03 : 0.2), m: clone(m), L, srcs: [], done: new Set(), pre, prep: new Map(), dg: DG, ddone: new Set() });
   if (W) { PB.master = PB.wl.master; PB.master.gain.setTargetAtTime(Math.pow(10, +$('#rGain').value / 20), PB.ctx.currentTime, 0.01); }
   else { PB.master = PB.ctx.createGain(); PB.master.gain.value = Math.pow(10, +$('#rGain').value / 20); PB.master.connect(PB.ctx.destination); }
   const toC = T => PB.base + (T - PB.T0); PB.plan = plan; PB.bus = podBus(PB.ctx, plan, toC, T0, end, PB.master); PB.srcs.push(...podVoices(PB.ctx, plan, toC, T0, end, PB.master));
@@ -2489,6 +2623,14 @@ async function tick() {
       const s = schedTrack(PB.ctx, PB.m, PB.L, e.i, wb, from, b, T => PB.base + (T - PB.T0), PB.bus || PB.master); if (s) PB.srcs.push(s);
     } catch (err) { console.error(err); toast('Track konnte nicht geladen werden: ' + e.t.title); }
   }
+  // Vocal-Drops: früh vorbereiten, 25 s vorher einplanen
+  for (let k = 0; k < (PB.dg || []).length; k++) {
+    const g = PB.dg[k]; if (PB.ddone.has(k) || g.T1 + 4 <= PB.T0 || g.T0 >= PB.T1 || g.T1 + 4 <= now) continue;
+    if (g.T0 > now + 25) { if (g.T0 < now + 60) dropBuf(g, kl).catch(() => { }); continue; }
+    PB.ddone.add(k);
+    try { const buf = await dropBuf(g, kl); if (!PB.on) return; const s = schedDrop(PB.ctx, g, buf, Math.max(PB.T0, pbPos() + 0.05), PB.T1, T => PB.base + (T - PB.T0), PB.bus || PB.master); if (s) PB.srcs.push(s); }
+    catch (err) { console.error(err); slog('Fehler', 'Vocal-Drop: ' + (err.message || err)); }
+  }
 }
 function stop() {
   PB.gen = (PB.gen || 0) + 1;
@@ -2499,6 +2641,7 @@ function stop() {
     if (W.tgt && W.tgt !== W.master) { const tg = W.tgt; W.tgt = null; setTimeout(() => { if (W.tgt !== tg) try { W.node.disconnect(tg); } catch { } }, 30); } }
   else if (PB.master) try { PB.master.disconnect(); } catch { }
   PB.srcs = []; PB.pre = null; PB.prep = new Map(); PB.bus = null; const b = $('#play'); if (b) b.textContent = 'Abspielen';
+  if (VD && VD.preview) { VD.preview = false; const vb = $('#vdPlay'); if (vb) vb.textContent = '▶ Vorhören'; }
   // Audio-Ausgabe ruhen lassen, solange nichts spielt – sie läuft sonst im Hintergrund mit und kann das Vorhören stören
   clearTimeout(PB.sus); PB.sus = setTimeout(() => { if (!PB.on && PB.ctx && PB.ctx.state === 'running') PB.ctx.suspend().catch(() => { }); }, 600);
   if (curView === 'mix') drawAll();
@@ -2940,6 +3083,30 @@ function drawTL() {
       }
     }
   });
+  // Vocal-Drops über Track A: Block mit Ausschnitt, darunter die gedrosselte Lautstärke (weiß) und der Hochpass (lila)
+  TG.DG = dropGeo(m, L);
+  for (const dg of TG.DG) {
+    const d = dg.i % 2, y = G.LY[d], a = X(dg.T0), b = X(dg.T1), pa = X(dg.T0 - dg.pre), pb = X(dg.T1 + dg.post); if (pb < -20 || pa > W + 20) continue;
+    const on = tdrag && tdrag.k === 'drop' && tdrag.g && tdrag.g.i === dg.i && tdrag.g.j === dg.j, by0 = y + G.CH + 18, by1 = y + G.LH - 2;
+    g.fillStyle = 'rgba(8,8,10,.74)'; g.fillRect(a, by0, b - a, by1 - by0);
+    const Wv = dg.eB.t.wave, gB = dg.eB.g, src = Math.max(0, dg.d.src || 0), yc = (by0 + by1) / 2, hh = (by1 - by0) / 2 - 3;
+    if (Wv && Wv.pk) { g.fillStyle = '#ff7cc5'; for (let px = Math.max(a, 0); px < Math.min(b, W); px += 2) { const T = VW.x0 + px / VW.pps, tau = gB.bt(src + L.bOfT(T) - dg.P0), k = Math.floor(tau * Wv.fr); if (k < 0 || k >= Wv.pk.length) continue; const v = Wv.pk[k] / 255 * hh * Math.min(1, (px - a) / 4, (b - px) / 4); g.fillRect(px, yc - v, 1.4, 2 * v); } }
+    const cy = v => G.cy0[d] + (1 - v) * (G.cy1[d] - G.cy0[d]), DGi = TG.DG.filter(q => q.i === dg.i);
+    for (const [lane, col, ok] of [['vol', '#ffffff', dg.d.vol && dg.d.vol.on], ['filterHP', '#b05cff', dg.d.flt && dg.d.flt.on]]) {
+      if (!ok) continue; g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); let first = true;
+      for (let px = Math.max(pa - 6, 0); px <= Math.min(pb + 6, W); px += 1) { const T = VW.x0 + px / VW.pps, v = laneValD(m, L, dg.i, lane, T, DGi), yy = cy(lane === 'vol' ? Math.min(1, v) : v); first ? g.moveTo(px, yy) : g.lineTo(px, yy); first = false; }
+      g.stroke();
+    }
+    const ph = 16, py = y + G.CH + 1, gr = g.createLinearGradient(a, 0, b, 0); gr.addColorStop(0, '#ff2d95'); gr.addColorStop(1, '#c13bff');
+    g.fillStyle = gr; g.globalAlpha = on ? 1 : .95; g.beginPath(); g.roundRect ? g.roundRect(a, py, Math.max(6, b - a), ph, 4) : g.rect(a, py, b - a, ph); g.fill(); g.globalAlpha = 1;
+    if (on) { g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); }
+    g.fillStyle = 'rgba(255,255,255,.9)'; g.fillRect(a + 2, py + 4, 2, ph - 8); g.fillRect(b - 4, py + 4, 2, ph - 8);
+    g.save(); g.beginPath(); g.rect(a + 6, py, Math.max(0, b - a - 12), ph); g.clip(); g.fillStyle = '#fff'; g.font = '600 11px Segoe UI, system-ui, sans-serif';
+    const bA = Math.floor(src / 4) + 1, bE = Math.floor((src + dg.P1 - dg.P0 - 1) / 4) + 1;
+    g.fillText(fmtS('Vocal-Drop · B Takt {0}', bA === bE ? bA : bA + '–' + bE), a + 9, py + 12);
+    const vo = dg.d.vol || {}, fl = dg.d.flt || {}, info = [vo.on ? 'A ' + (vo.db <= -60 ? 'stumm' : Math.round(vo.db) + ' dB') : '', fl.on ? fmtS('Bass raus {0} %', Math.round((fl.amt || 0) * 100)) : ''].filter(Boolean).join(' · ');
+    g.restore(); if (info && b - a > 50) { g.save(); g.beginPath(); g.rect(a, by1 - 16, b - a, 16); g.clip(); g.font = '600 10px Segoe UI, system-ui, sans-serif'; g.fillStyle = 'rgba(255,255,255,.8)'; g.fillText(info, a + 5, by1 - 5); g.restore(); }
+  }
   // Tempo-Spur
   { const y0 = G.TLY, h = G.TLH; g.fillStyle = '#121212'; g.fillRect(0, y0, W, h);
     let lo = Infinity, hi = -Infinity; for (let px = 0; px <= W; px += 4) { const T = clamp(VW.x0 + px / VW.pps, 0, L.total), v = L.tempoAt(L.bOfT(T)); lo = Math.min(lo, v); hi = Math.max(hi, v); }
@@ -2973,6 +3140,180 @@ function drawTL() {
 }
 // Abspielkopf auf eigener, durchsichtiger Ebene: beim Abspielen wird nur er neu gezeichnet, die Zeitleiste darunter nur bei Scrollen, Zoomen oder Änderungen
 let TL_VIEW = '', HEAD_X = null, PVP = null, PTCLIP = null;
+/* ---------- Vocal-Drop setzen und bearbeiten ---------- */
+let DCLIP = null, VD = null;
+// Welcher Track liegt unter dem Mauszeiger (Wellen-Bereich) und hat einen Nachfolger? → Stelle auf seinem Beatgrid
+function dropLane(h) {
+  if (!h || !TG || !TG.L.ok) return null; const { L, G } = TG;
+  if (h.py < G.LY[0] || h.py >= G.TLY) return null; const d = h.py < G.LY[1] ? 0 : 1;
+  const e = L.T.find(q => q.i % 2 === d && h.T >= q.S && h.T <= q.E && L.T[q.i + 1]); if (!e) return null;
+  const x = L.X[e.i], bl = Math.round(L.bOfT(h.T) - e.off), P = clamp(bl + e.off, Math.ceil(e.bS - e.off - 1e-6) + e.off, e.bE - 1);
+  return { i: e.i, P, bl: Math.round(P - e.off), x };
+}
+const vdRangeTxt = (src, len) => { const last = src % 4 === 0 && len % 4 === 0 ? String(Math.floor((src + len - 1) / 4) + 1) : barTxt(src + len - 1); return len <= 4 && src % 4 === 0 && len % 4 === 0 ? fmtS('Takt {0}', barTxt(src)) : fmtS('Takt {0} bis {1}', barTxt(src), last); };
+const barTxt = bl => Math.floor(bl / 4) + 1 + (((bl % 4) + 4) % 4 ? '.' + ((((bl % 4) + 4) % 4) + 1) : '');
+function dropItems(lt, ev) {
+  const mic = '<svg class="ptmi" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>';
+  return [{ t: 'Vocal-Drop hier setzen', ic: mic, r: fmtS('Takt {0}', barTxt(lt.bl)), fn: () => vdOpen(lt.i, lt.P, null, ev.clientX, ev.clientY) },
+    { t: 'Vocal-Drop einfügen', off: !DCLIP, r: DCLIP ? fmtS('B Takt {0}', Math.floor((DCLIP.d.src || 0) / 4) + 1) : '', fn: () => vdPaste(lt) }];
+}
+function vdPaste(lt) {
+  edit(m => { const L = layout(m), x = L.X[lt.i], eA = L.T[lt.i], eB = L.T[lt.i + 1], d = clone(DCLIP.d);
+    d.len = Math.min(d.len, Math.max(1, Math.floor(eA.bE - lt.P)));
+    if (DCLIP.bid !== eB.t.id) { const sg = dropSuggest(eB, d.len); d.src = sg.length ? sg[0].src : Math.max(0, Math.round(eB.g.bAt(eB.t.dur) / 2 / 4) * 4); }
+    d.at = lt.P - x.bTs; (m.trans[lt.i].drops = m.trans[lt.i].drops || []).push(d); });
+}
+// Vorschläge für Vocals in Track B: Breaks und Midintros; darin das Fenster mit viel Mitten und wenig Bass
+function dropSuggest(eB, len) {
+  const t = eB.t, W = t.wave, gB = eB.g, nB = gB.bAt(t.dur);
+  return partsOf(t, eB.mult).filter(p => p.type === 'break' || p.type === 'midintro').map(p => {
+    let best = Math.ceil(p.b / 4) * 4, bs = -1;
+    if (W && W.lo) for (let b = Math.ceil(p.b / 4) * 4; b + len <= Math.min(p.e, nB); b += 4) {
+      const i0 = Math.max(0, Math.floor(gB.bt(b) * W.fr)), i1 = Math.min(W.lo.length, Math.floor(gB.bt(b + len) * W.fr)); let lo = 0, mi = 0;
+      for (let k = i0; k < i1; k++) { lo += W.lo[k]; mi += W.mi[k]; } const sc = mi / (lo + mi + 1); if (sc > bs) { bs = sc; best = b; } }
+    return { a: p.b, e: p.e, label: p.label, src: best };
+  });
+}
+function vdClose(commit) {
+  const v = VD; if (!v) return; VD = null; const el = $('#vdPop'); if (el) el.remove();
+  removeEventListener('pointerdown', vdOut, true); removeEventListener('keydown', vdKey, true);
+  if (PB.on && v.preview) stop();
+  const m = curMix(), tr = m.trans[v.i];
+  if (tr && tr.drops) { const k = tr.drops.findIndex(d => d.draft); if (k >= 0) tr.drops.splice(k, 1); }
+  if (commit) edit(m2 => { const t2 = m2.trans[v.i], d = clone(v.d); delete d.draft; t2.drops = t2.drops || []; if (v.j != null && t2.drops[v.j]) t2.drops[v.j] = d; else t2.drops.push(d); });
+  else if (curView === 'mix') { if (v.j != null && tr.drops[v.j]) tr.drops[v.j].hide = false; drawAll(); }
+}
+const vdOut = e => { if (!e.target.closest('#vdPop') && !e.target.closest('#ptMenu')) vdClose(false); };
+const vdKey = e => { if (e.key === 'Escape') { e.preventDefault(); vdClose(false); } };
+function vdOpen(i, P, j, cx, cy) {
+  vdClose(false); closePtMenu(); if (PB.on) stop();
+  const m = curMix(), L = layout(m), x = L.X[i], eA = L.T[i], eB = L.T[i + 1]; if (!x || !eB) return;
+  let d;
+  if (j != null) d = clone(m.trans[i].drops[j]);
+  else { d = DROP_DEF(); d.len = Math.min(d.len, Math.max(1, Math.floor(eA.bE - P))); d.at = P - x.bTs; const sg = dropSuggest(eB, d.len); d.src = sg.length ? sg[0].src : Math.max(0, Math.round(eB.g.bAt(eB.t.dur) / 2 / 4) * 4); }
+  delete d.draft; delete d.hide;
+  VD = { i, j, d, eA, eB, nB: Math.floor(eB.g.bAt(eB.t.dur)), sg: dropSuggest(eB, d.len) };
+  const el = document.createElement('div'); el.id = 'vdPop'; el.className = 'vdp'; document.body.appendChild(el);
+  vdRender(); const r = el.getBoundingClientRect();
+  el.style.left = clamp(cx - r.width / 2, 8, innerWidth - r.width - 8) + 'px'; el.style.top = clamp(cy + 14, 8, Math.max(8, innerHeight - r.height - 8)) + 'px';
+  setTimeout(() => { addEventListener('pointerdown', vdOut, true); addEventListener('keydown', vdKey, true); }, 0);
+}
+const beatsTxt = b => b === 0 ? 'aus' : b === 0.25 ? '¼ Schlag' : b === 0.5 ? '½ Schlag' : b === 0.75 ? '¾ Schlag' : b === 1 ? '1 Schlag' : b === 4 ? '1 Takt' : b % 4 === 0 ? fmtS('{0} Takte', b / 4) : fmtS('{0} Schläge', b);
+function vdRender() {
+  const el = $('#vdPop'), v = VD; if (!el || !v) return; const d = v.d, m = curMix(), L = layout(m), x = L.X[v.i], blA = Math.round(x.bTs + d.at - v.eA.off);
+  const vo = d.vol, fl = d.flt, src = d.src || 0, b1 = src + d.len;
+  const segC = (k, cur) => `<div class="seg">${[['lin', 'Linear'], ['soft', 'Weich'], ['steep', 'Steil']].map(([vv, n]) => `<label><input type="radio" name="${k}" value="${vv}" ${cur === vv ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div>`;
+  const row = (lab, inp, val) => `<div class="vdr"><span class="vdl">${lab}</span>${inp}<span class="vdv">${val}</span></div>`;
+  el.innerHTML = `<div class="vdh"><svg class="vdmic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><b>Vocal-Drop</b><span class="vdm">${esc(fmtS('in {0} ab Takt {1}', v.eA.t.title, barTxt(blA)))}</span><button type="button" class="vdx" id="vdX" aria-label="Schließen">×</button></div>
+    <div class="vdm vdsub">${fmtS('Ausschnitt aus {0} wählen', `<b class="vdb">${esc(v.eB.t.title)}</b>`)}</div>
+    <canvas id="vdOv" class="vdcv" style="height:48px"></canvas>
+    <canvas id="vdDt" class="vdcv" style="height:84px;margin-top:8px;cursor:pointer"></canvas>
+    <div class="vdr"><span class="vdl">Länge</span><div class="seg">${[[4, '1 Takt'], [8, '2 Takte'], [16, '4 Takte']].map(([n, t]) => `<label><input type="radio" name="vdLen" value="${n}" ${d.len === n ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div><span class="vdv vdw">${esc(vdRangeTxt(src, d.len))}${d.len % 4 ? ' · ' + esc(fmtS('{0} Schläge', d.len)) : ''}</span></div>
+    <div class="vdr"><span class="vdl">Vocal-Filter</span><label class="sw"><input type="checkbox" id="vdVf" ${d.vf !== false ? 'checked' : ''}><span class="vdm">Bass und Kick raus, Stimme betont</span></label><span style="margin-left:auto" class="vdm">Echo am Ende</span><label class="sw"><input type="checkbox" id="vdEc" ${d.echo ? 'checked' : ''}></label></div>
+    ${row('Lautstärke', `<input type="range" id="vdGain" min="0" max="150" step="1" value="${Math.round((d.gain ?? 1) * 100)}">`, Math.round((d.gain ?? 1) * 100) + ' %')}
+    <div class="vdt"><b>Track A während des Vocal-Drops</b><span class="vdm">weiß = Lautstärke · lila = Filter</span></div>
+    <canvas id="vdCu" class="vdcv" style="height:58px"></canvas>
+    <div class="vdcards">
+      <div class="vdcard"><div class="vdch"><i style="background:#fff"></i><b>Lautstärke</b><label class="sw" style="margin-left:auto"><input type="checkbox" id="vdVo" ${vo.on ? 'checked' : ''}></label></div>
+        ${row('Absenken', `<input type="range" id="vdDb" min="-60" max="0" step="1" value="${vo.db}">`, vo.db <= -60 ? 'stumm' : vo.db + ' dB')}
+        ${row('Einblenden', `<input type="range" id="vdVfi" min="0" max="500" step="1" value="${vo.fi}">`, vo.fi + ' ms')}
+        ${row('Ausblenden', `<input type="range" id="vdVfo" min="0" max="500" step="1" value="${vo.fo}">`, vo.fo + ' ms')}
+        <div class="vdr"><span class="vdl">Kurve</span>${segC('vdVcv', vo.cv)}</div></div>
+      <div class="vdcard"><div class="vdch"><i style="background:#b05cff"></i><b>Filter</b><span class="vdm">Bass raus</span><label class="sw" style="margin-left:auto"><input type="checkbox" id="vdFo" ${fl.on ? 'checked' : ''}></label></div>
+        ${row('Stärke', `<input type="range" id="vdAmt" min="0" max="100" step="1" value="${Math.round(fl.amt * 100)}">`, Math.round(fl.amt * 100) + ' %')}
+        ${row('Einblenden', `<input type="range" id="vdFfi" min="0" max="16" step="1" value="${Math.round(fl.fi * 4)}">`, esc(beatsTxt(fl.fi)))}
+        ${row('Ausblenden', `<input type="range" id="vdFfo" min="0" max="16" step="1" value="${Math.round(fl.fo * 4)}">`, esc(beatsTxt(fl.fo)))}
+        <div class="vdr"><span class="vdl">Kurve</span>${segC('vdFcv', fl.cv)}</div></div>
+    </div>
+    <div class="vdf"><button type="button" class="btn" id="vdPlay">${PB.on && v.preview ? 'Stopp' : '▶ Vorhören'}</button><button type="button" class="btn pri" id="vdGo">${v.j != null ? 'Übernehmen' : 'Vocal-Drop setzen'}</button></div>`;
+  vdDraw();
+  const upd = fn => e => { fn(e.target); vdChanged(); };
+  const on = (id, ev, fn) => { const n = el.querySelector(id); if (n) n[ev] = upd(fn); };
+  el.querySelector('#vdX').onclick = () => vdClose(false);
+  el.querySelector('#vdGo').onclick = () => vdClose(true);
+  el.querySelector('#vdPlay').onclick = () => vdPreview();
+  el.querySelectorAll('[name=vdLen]').forEach(n => n.onchange = () => { d.len = +n.value; d.src = clamp(d.src, 0, Math.max(0, v.nB - d.len)); vdFit(); vdChanged(true); });
+  on('#vdVf', 'onchange', n => d.vf = n.checked); on('#vdEc', 'onchange', n => d.echo = n.checked);
+  on('#vdGain', 'oninput', n => d.gain = +n.value / 100);
+  on('#vdVo', 'onchange', n => vo.on = n.checked); on('#vdFo', 'onchange', n => fl.on = n.checked);
+  on('#vdDb', 'oninput', n => vo.db = +n.value); on('#vdVfi', 'oninput', n => vo.fi = +n.value); on('#vdVfo', 'oninput', n => vo.fo = +n.value);
+  on('#vdAmt', 'oninput', n => fl.amt = +n.value / 100); on('#vdFfi', 'oninput', n => fl.fi = +n.value / 4); on('#vdFfo', 'oninput', n => fl.fo = +n.value / 4);
+  el.querySelectorAll('[name=vdVcv]').forEach(n => n.onchange = () => { vo.cv = n.value; vdChanged(); });
+  el.querySelectorAll('[name=vdFcv]').forEach(n => n.onchange = () => { fl.cv = n.value; vdChanged(); });
+  vdDetailEvents();
+}
+// Länge an Track A anpassen (Drop darf nicht über das Ende von A hinaus)
+function vdFit() { const v = VD, L = layout(curMix()), x = L.X[v.i]; const room = Math.floor(v.eA.bE - (x.bTs + v.d.at)); if (v.d.len > room) v.d.len = Math.max(1, room); }
+// Nach jeder Änderung: Werte neu anzeigen (ohne die Regler zu ersetzen, damit Ziehen weiterläuft) und Vorschau auf der Zeitleiste
+function vdChanged(full) {
+  if (full) { vdRender(); } else { const el = $('#vdPop'), d = VD.d, vo = d.vol, fl = d.flt; const set = (id, t) => { const n = el.querySelector(id); if (n) n.closest('.vdr').querySelector('.vdv').textContent = t; };
+    set('#vdGain', Math.round((d.gain ?? 1) * 100) + ' %'); set('#vdDb', vo.db <= -60 ? 'stumm' : vo.db + ' dB'); set('#vdVfi', vo.fi + ' ms'); set('#vdVfo', vo.fo + ' ms');
+    set('#vdAmt', Math.round(fl.amt * 100) + ' %'); set('#vdFfi', beatsTxt(fl.fi)); set('#vdFfo', beatsTxt(fl.fo)); vdDraw(); }
+  if (VD.preview && PB.on) { clearTimeout(VD.pt); VD.pt = setTimeout(vdPreview, 350, true); }
+}
+function vdDraw() {
+  const v = VD, d = v.d, t = v.eB.t, gB = v.eB.g, src = d.src || 0;
+  // Übersicht: ganzer Track B mit Abschnitten, Vocal-Vorschläge pink
+  { const cv = $('#vdOv'); if (!cv) return; const { g, W, H } = setupCv(cv); g.fillStyle = '#141414'; g.fillRect(0, 0, W, H);
+    const xb = b => b / Math.max(1, v.nB) * W;
+    for (const p of partsOf(t, v.eB.mult)) { const a = xb(p.b), b = xb(p.e), voc = p.type === 'break' || p.type === 'midintro';
+      if (voc) { g.fillStyle = 'rgba(255,79,176,.13)'; g.fillRect(a, 0, b - a, H); }
+      g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(a, 0, 1, H);
+      g.save(); g.beginPath(); g.rect(a, 0, b - a, H); g.clip(); g.font = '600 10px Segoe UI, system-ui, sans-serif'; g.fillStyle = voc ? '#ffd0ea' : '#aaa'; g.fillText(p.label, a + 4, 11);
+      if (voc) { g.fillStyle = '#ff4fb0'; g.fillText('🎤 ' + T_('Vorschlag'), a + 4, H - 4); } g.restore(); }
+    drawWave(g, t, 0, W, H / 2 + 2, H / 2 - 12, px => gB.bt(px / W * v.nB));
+    g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(xb(src), 1, Math.max(3, xb(src + d.len) - xb(src)), H - 2); }
+  // Detail: Taktraster rund um die Auswahl
+  { const cv = $('#vdDt'); const { g, W, H } = setupCv(cv), span = Math.max(32, Math.ceil((d.len + 16) / 4) * 4);
+    if (v.w0 == null || src < v.w0 + 2 || src + d.len > v.w0 + span - 2) v.w0 = clamp(Math.floor(src / 4) * 4 - Math.floor((span - d.len) / 8) * 4, 0, Math.max(0, v.nB - span));
+    v.span = span; const w0 = v.w0, xb = b => (b - w0) / span * W, top = 16;
+    g.fillStyle = '#141414'; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(255,79,176,.18)'; g.fillRect(xb(src), top, xb(src + d.len) - xb(src), H - top);
+    for (let b = Math.ceil(w0); b <= w0 + span; b++) { const px = xb(b), bar = b % 4 === 0; g.fillStyle = bar ? 'rgba(255,255,255,.2)' : 'rgba(255,255,255,.06)'; g.fillRect(px, bar ? 0 : top, 1, H); if (bar) { g.fillStyle = '#9a9a9a'; g.font = '10px Segoe UI, system-ui, sans-serif'; g.fillText(String(b / 4 + 1), px + 3, 11); } }
+    drawWave(g, t, 0, W, (top + H) / 2, (H - top) / 2 - 2, px => gB.bt(w0 + px / W * span), px => { const b = w0 + px / W * span; return b >= src && b < src + d.len ? 1 : .35; });
+    g.fillStyle = '#fff'; for (const b of [src, src + d.len]) { const px = xb(b); g.fillRect(px - 1.5, top, 3, H - top); g.beginPath(); g.arc(px, H - 7, 5, 0, 7); g.fill(); } }
+  // Kurven von Track A: 1 Takt davor, der Drop, 1 Takt danach
+  { const cv = $('#vdCu'); const { g, W, H } = setupCv(cv), tot = d.len + 8, xb = b => (b + 4) / tot * W, bl = 1, vo = d.vol, fl = d.flt;
+    g.fillStyle = '#141414'; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(255,79,176,.16)'; g.fillRect(xb(0), 0, xb(d.len) - xb(0), H);
+    for (let b = -4; b <= d.len + 4; b++) { g.fillStyle = b % 4 ? 'rgba(255,255,255,.05)' : 'rgba(255,255,255,.16)'; g.fillRect(xb(b), 0, 1, H); }
+    g.fillStyle = '#ff7cc5'; g.font = '600 10px Segoe UI, system-ui, sans-serif'; g.fillText('Vocal-Drop', xb(0) + 4, 11);
+    const sec = 60 / L_tempo(), y = (v2) => 6 + (1 - v2) * (H - 12);
+    const lines = [[vo.on, '#fff', b => 1 - duckW(b * sec, 0, d.len * sec, vo.fi / 1000, vo.fo / 1000, vo.cv) * (1 - duckGain(vo.db))],
+      [fl.on, '#b05cff', b => 1 - duckW(b, 0, d.len, fl.fi, fl.fo, fl.cv) * fl.amt]];
+    for (const [ok, col, fn] of lines) { if (!ok) continue; g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); for (let px = 0; px <= W; px++) { const b = px / W * tot - 4, yy = y(fn(b)); px ? g.lineTo(px, yy) : g.moveTo(px, yy); } g.stroke(); } }
+}
+function L_tempo() { const L = layout(curMix()), x = L.X[VD.i]; return L.tempoAt(x.bTs + VD.d.at); }
+const T_ = s => s; // Text wird beim Bauen übersetzt
+function vdDetailEvents() {
+  const cv = $('#vdDt'), v = VD; if (!cv) return; let drag = null;
+  const beatAt = e => { const r = cv.getBoundingClientRect(); return v.w0 + (e.clientX - r.left) / r.width * v.span; };
+  cv.onpointerdown = e => { const b = beatAt(e), d = v.d, src = d.src || 0, r = cv.getBoundingClientRect(), pxOf = bb => (bb - v.w0) / v.span * r.width + r.left;
+    cv.setPointerCapture(e.pointerId);
+    if (Math.abs(e.clientX - pxOf(src)) < 8) drag = { k: 'l' }; else if (Math.abs(e.clientX - pxOf(src + d.len)) < 8) drag = { k: 'r' };
+    else if (b >= src && b <= src + d.len) drag = { k: 'm', off: b - src };
+    else { d.src = clamp(Math.round(b - d.len / 2), 0, Math.max(0, v.nB - d.len)); drag = { k: 'm', off: b - d.src }; vdChanged(true); } };
+  cv.onpointermove = e => { if (!drag) { const r = cv.getBoundingClientRect(), d = v.d, pxOf = bb => (bb - v.w0) / v.span * r.width + r.left; cv.style.cursor = Math.abs(e.clientX - pxOf(d.src)) < 8 || Math.abs(e.clientX - pxOf(d.src + d.len)) < 8 ? 'ew-resize' : 'pointer'; return; }
+    const b = Math.round(beatAt(e)), d = v.d, end = d.src + d.len;
+    if (drag.k === 'm') d.src = clamp(Math.round(beatAt(e) - drag.off), 0, Math.max(0, v.nB - d.len));
+    else if (drag.k === 'l') { const ns = clamp(b, 0, end - 1); d.len = end - ns; d.src = ns; vdFit(); }
+    else { d.len = clamp(b - d.src, 1, 64); vdFit(); }
+    vdDrawKeep(); };
+  cv.onpointerup = () => { if (drag) { drag = null; vdChanged(true); } };
+  $('#vdOv').onpointerdown = e => { const r = e.currentTarget.getBoundingClientRect(), b = (e.clientX - r.left) / r.width * v.nB, d = v.d;
+    const sg = v.sg.find(q => b >= q.a && b < q.e); d.src = sg ? clamp(sg.src, 0, Math.max(0, v.nB - d.len)) : clamp(Math.round((b - d.len / 2) / 4) * 4, 0, Math.max(0, v.nB - d.len)); v.w0 = null; vdChanged(true); };
+}
+function vdDrawKeep() { const el = $('#vdPop'); if (!el) return; vdDraw(); const d = VD.d, n = el.querySelector('.vdw'); if (n) n.textContent = vdRangeTxt(d.src, d.len) + (d.len % 4 ? ' · ' + fmtS('{0} Schläge', d.len) : ''); el.querySelectorAll('[name=vdLen]').forEach(r => r.checked = +r.value === d.len); }
+// Vorhören: den Entwurf vorübergehend in den Mix legen (nicht gespeichert) und ab einem Takt davor bis einen Takt danach spielen
+async function vdPreview(again) {
+  const v = VD; if (!v) return;
+  if (PB.on && v.preview && !again) { stop(); return; }
+  const m = curMix(), tr = m.trans[v.i]; tr.drops = (tr.drops || []).filter(d => !d.draft);
+  const dd = clone(v.d); dd.draft = true; if (v.j != null && tr.drops[v.j]) { tr.drops[v.j].hide = true; }
+  tr.drops.push(dd); const L = layout(m), x = L.X[v.i], P0 = x.bTs + v.d.at;
+  await play(L.tOfB(P0 - 4), L.tOfB(P0 + v.d.len + 4));
+  if (VD === v && PB.on) { v.preview = true; const b = $('#vdPlay'); if (b) b.textContent = 'Stopp'; }
+}
+
 // Wo würde ein neuer Punkt landen? (Schlag-Raster wie beim Ziehen, mit Umschalt frei); null, wenn dort schon ein Punkt liegt
 function newPt(h, ev) {
   if (!h || h.k !== 'add' || !TG || !TG.L.X[S.selT]) return null;
@@ -2986,7 +3327,7 @@ function addPt(np, v) { edit(m => { const tr = m.trans[S.selT], pts = tr.lanes[S
 // Kleines Menü am Mauszeiger (Rechtsklick auf Kurvenpunkt oder Wellenform)
 function ptMenu(cx, cy, items) {
   closePtMenu(); const el = document.createElement('div'); el.className = 'ptm'; el.id = 'ptMenu';
-  el.innerHTML = items.map((it, k) => it.hint ? `<div class="ptmh">${esc(it.hint)}</div>` : `<button type="button" data-k="${k}" ${it.off ? 'disabled' : ''}>${esc(it.t)}</button>`).join('');
+  el.innerHTML = items.map((it, k) => it.sep ? '<div class="ptms"></div>' : it.hint ? `<div class="ptmh">${esc(it.hint)}</div>` : `<button type="button" data-k="${k}" ${it.off ? 'disabled' : ''}${it.bad ? ' class="bad"' : ''}>${it.ic || ''}${esc(it.t)}${it.r ? `<span class="ptmr">${esc(it.r)}</span>` : ''}</button>`).join('');
   document.body.appendChild(el); const r = el.getBoundingClientRect();
   el.style.left = Math.min(cx + 4, innerWidth - r.width - 8) + 'px'; el.style.top = Math.min(cy + 4, innerHeight - r.height - 8) + 'px';
   el.onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; closePtMenu(); items[+b.dataset.k].fn(); };
@@ -3005,11 +3346,22 @@ function tlCtx(ev) {
       { t: PTCLIP ? fmtS('Punkt einfügen ({0})', pct(PTCLIP.v)) : 'Punkt einfügen', off: !PTCLIP, fn: () => edit(m => { const tr = m.trans[S.selT]; tr.lanes[S.lane][h.side][h.n][1] = PTCLIP.v; markManual(tr); }) }]);
     return;
   }
+  if (h && h.k === 'drop') {
+    const { i, j } = h.g;
+    ptMenu(ev.clientX, ev.clientY, [
+      { t: 'Vocal-Drop bearbeiten …', fn: () => vdOpen(i, null, j, ev.clientX, ev.clientY) },
+      { t: 'Kopieren', fn: () => { const m = curMix(); DCLIP = { d: clone(m.trans[i].drops[j]), bid: layout(m).T[i + 1].t.id }; delete DCLIP.d.draft; toast('Vocal-Drop kopiert'); } },
+      { t: 'Duplizieren', r: 'direkt dahinter', fn: () => edit(m => { const L = layout(m), d = clone(m.trans[i].drops[j]), x = L.X[i], eA = L.T[i]; d.at += d.len; if (x.bTs + d.at + d.len > eA.bE + 1e-6) { toast('Dahinter ist in Track A kein Platz mehr'); return; } m.trans[i].drops.push(d); }) },
+      { t: 'Löschen', bad: true, fn: () => edit(m => { m.trans[i].drops.splice(j, 1); }) }]);
+    return;
+  }
+  const lt = dropLane(h);
+  if (lt && !(h && h.k === 'add')) { ptMenu(ev.clientX, ev.clientY, dropItems(lt, ev)); return; }
   if (h && h.k === 'add') {
     const np = newPt(h, ev);
-    ptMenu(ev.clientX, ev.clientY, [
-      { t: np ? fmtS('Punkt hinzufügen ({0})', pct(np.v)) : 'Punkt hinzufügen', off: !np, fn: () => addPt(np, np.v) },
-      { t: PTCLIP ? fmtS('Punkt hier einfügen ({0})', pct(PTCLIP.v)) : 'Punkt hier einfügen', off: !np || !PTCLIP, fn: () => addPt(np, PTCLIP.v) }]
+    ptMenu(ev.clientX, ev.clientY, (lt ? dropItems(lt, ev).concat([{ sep: 1 }]) : []).concat([
+      { t: np ? fmtS('Neuen Punkt einfügen ({0})', pct(np.v)) : 'Neuen Punkt einfügen', off: !np, fn: () => addPt(np, np.v) },
+      { t: PTCLIP ? fmtS('Kopierten Punkt hier einfügen ({0})', pct(PTCLIP.v)) : 'Kopierten Punkt hier einfügen', off: !np || !PTCLIP, fn: () => addPt(np, PTCLIP.v) }])
       .concat(np ? [] : [{ hint: 'Auf diesem Schlag liegt schon ein Punkt' }]));
   }
 }
@@ -3091,6 +3443,10 @@ function tlHit(ev) {
     L.X.forEach((xx, j) => { if (xx.Tr0 == null) return; for (const [end, T2, v] of [['a', xx.Tr0, xx.tA], ['b', xx.Tr1, xx.tB]]) { const d = Math.hypot(X(T2) - px, (ty(v) - py) * 0.6); if (d < bd) { bd = d; best = { k: 'ramp', i: j, end, px, py, T }; } } });
     if (best) return best;
   }
+  const DG = TG.DG || [], dHit = body => { for (const dg of DG) { const y = G.LY[dg.i % 2], a = X(dg.T0), b = X(dg.T1);
+      if (!body && py >= y + G.CH && py <= y + G.CH + 18 && px >= a - 4 && px <= b + 4) return { k: 'drop', g: dg, part: px < a + 7 ? 'l' : px > b - 7 ? 'r' : 'move', px, py, T };
+      if (body && py > y + G.CH + 18 && py <= y + G.LH && px >= a && px <= b) return { k: 'drop', g: dg, part: 'move', px, py, T }; } return null; };
+  { const hd = dHit(false); if (hd) return hd; }
   if (x && m.trans[i]) {
     const a = X(x.Ts), b = X(x.Te), tr = m.trans[i];
     for (const [side, d] of [['A', i % 2], ['B', (i + 1) % 2]]) {
@@ -3101,6 +3457,7 @@ function tlHit(ev) {
       }
     }
   }
+  { const hd = dHit(true); if (hd) return hd; }
   if (py >= G.RUL && py < G.RUL + G.HB) for (let j = 0; j < L.X.length; j++) { const a = X(L.X[j].Ts), b = X(L.X[j].Te); if (px >= a && px <= b + 3) return { k: Math.abs(px - b) < 8 ? 'len' : 'move', i: j, px, py, T }; }
   if (x && py >= G.LY[0] && py < G.TLY) { const a = X(x.Ts), b = X(x.Te); if (px >= a && px <= b) { const d = py < G.LY[1] ? 0 : 1, side = d === i % 2 ? 'A' : 'B', u = (px - a) / (b - a), v = clamp(1 - (py - G.cy0[d]) / (G.cy1[d] - G.cy0[d]), 0, 1); return { k: 'add', i, side, u, v, px, py, T }; } }
   for (let j = 0; j < L.X.length; j++) { const a = X(L.X[j].Ts), b = X(L.X[j].Te); if (py >= G.LY[0] && px >= a && px <= b) return { k: 'sel', i: j, px, py, T }; }
@@ -3145,6 +3502,7 @@ function tlDown(ev) {
     if (h.i !== S.selT) S.selT = h.i;
     tdrag = { k: 'ramp', i: h.i, end: h.end, L, bTs: x.bTs, len: x.bTe - x.bTs, px: h.px, py: h.py }; drawTL(); return;
   }
+  if (h.k === 'drop') { const L = layout(m), d = m.trans[h.g.i].drops[h.g.j]; snap(); tdrag = { k: 'drop', g: h.g, part: h.part, b0: L.bOfT(h.T), at0: d.at, len0: d.len, src0: d.src || 0, L, moved: false, x0: h.px, px: h.px, py: h.py }; return; }
   if (h.k === 'sel') { S.selT = h.i; renderMix(); return; }
   if (h.k === 'empty') { tdrag = { k: 'pan', x: ev.clientX, x0: VW.x0, moved: false, T: h.T }; return; }
   if (PB.on) stop();
@@ -3164,7 +3522,7 @@ function tlMove(ev) {
     else if (inT && TG.L && TG.L.ok && !TG.L.fixed && !tdrag) { if (!TEX.ht) TEX.ht = setTimeout(() => { TEX.ht = 0; texSet(true); }, 2000); }
     else { clearTimeout(TEX.ht); TEX.ht = 0; } }
   if (!tdrag) { const hh = tlHit(ev), np = newPt(hh, ev); if ((np ? np.x + ',' + np.y : '') !== (PVP ? PVP.x + ',' + PVP.y : '')) { PVP = np; drawHead(); } if (hh && hh.k === 'ramp') { $('#tlCv').style.cursor = 'ew-resize'; return; } }
-  if (!tdrag) { const h = tlHit(ev), c = $('#tlCv'); if (c && ev.clientY - c.getBoundingClientRect().top < 22) { const px = ev.clientX - c.getBoundingClientRect().left, X = T2 => (T2 - VW.x0) * VW.pps, rg = TG && TG.rng; c.style.cursor = Math.abs(px - X(pbPos())) <= 6 || (rg && (Math.abs(px - X(rg.a)) <= 6 || Math.abs(px - X(rg.b)) <= 6)) ? 'col-resize' : rg && X(rg.b) - X(rg.a) > 60 && px >= X(rg.b) - 19 && px <= X(rg.b) - 2 ? 'pointer' : 'crosshair'; return; } if (c && bGrab(ev, h)) { c.style.cursor = 'grab'; return; } if (c) c.style.cursor = !h ? 'default' : h.k === 'pt' || h.k === 'bend' ? 'grab' : h.k === 'len' ? 'ew-resize' : h.k === 'move' ? 'grab' : h.k === 'add' ? 'crosshair' : h.k === 'sel' ? 'pointer' : 'default'; return; }
+  if (!tdrag) { const h = tlHit(ev), c = $('#tlCv'); if (c && ev.clientY - c.getBoundingClientRect().top < 22) { const px = ev.clientX - c.getBoundingClientRect().left, X = T2 => (T2 - VW.x0) * VW.pps, rg = TG && TG.rng; c.style.cursor = Math.abs(px - X(pbPos())) <= 6 || (rg && (Math.abs(px - X(rg.a)) <= 6 || Math.abs(px - X(rg.b)) <= 6)) ? 'col-resize' : rg && X(rg.b) - X(rg.a) > 60 && px >= X(rg.b) - 19 && px <= X(rg.b) - 2 ? 'pointer' : 'crosshair'; return; } if (c && h && h.k === 'drop') { c.style.cursor = h.part === 'move' ? 'grab' : 'ew-resize'; return; } if (c && bGrab(ev, h)) { c.style.cursor = 'grab'; return; } if (c) c.style.cursor = !h ? 'default' : h.k === 'pt' || h.k === 'bend' ? 'grab' : h.k === 'len' ? 'ew-resize' : h.k === 'move' ? 'grab' : h.k === 'add' ? 'crosshair' : h.k === 'sel' ? 'pointer' : 'default'; return; }
   const m = curMix(), r = $('#tlCv').getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top, T = VW.x0 + px / VW.pps;
   if (tdrag.k === 'none') return;
   if (tdrag.k === 'rsel' || tdrag.k === 'redge') {
@@ -3174,6 +3532,15 @@ function tlMove(ev) {
   if (tdrag.k === 'scrub') { const L2 = layout(m), a0 = podT0(m, L2); PB.cursor = clamp(T, a0, podEnd(m, L2)); PB.moved = true; $('#pos').textContent = fmtT(PB.cursor - a0); drawAll(); return; }
   if (tdrag.k === 'pan') { if (Math.abs(ev.clientX - tdrag.x) > 3) tdrag.moved = true; VW.x0 = tdrag.x0 - (ev.clientX - tdrag.x) / VW.pps; drawAll(); return; }
   if (tdrag.k === 'bin') { if (!tdrag.moved && Math.abs(px - tdrag.x0) > 3) { tdrag.moved = true; if (PB.on) stop(); $('#tlCv').style.cursor = 'grabbing'; } if (!tdrag.moved) return; const step = ev.shiftKey ? 1 : 4, db = Math.round((tdrag.L.bOfT(T) - tdrag.b0) / step) * step, v = tdrag.in0 - db; m.trans[tdrag.i].in = v; tdrag.lbl = `Einstieg Track B: ${bTxt(v)}`; tdrag.px = px; tdrag.py = py; drawAll(); return; }
+  if (tdrag.k === 'drop') {
+    if (!tdrag.moved) { if (Math.abs(px - tdrag.x0) <= 3) return; tdrag.moved = true; if (PB.on) stop(); }
+    const dg = tdrag.g, d = m.trans[dg.i].drops[dg.j], L2 = tdrag.L, x = L2.X[dg.i], eA = L2.T[dg.i], st = ev.shiftKey ? 1 : 4, db = Math.round((L2.bOfT(T) - tdrag.b0) / st) * st;
+    const lo = eA.bS - x.bTs, hi = eA.bE - x.bTs;
+    if (tdrag.part === 'move') d.at = clamp(tdrag.at0 + db, lo, hi - d.len);
+    else if (tdrag.part === 'r') d.len = clamp(tdrag.len0 + db, 1, Math.min(64, hi - d.at));
+    else { const dd = clamp(db, Math.max(lo - tdrag.at0, -tdrag.src0), tdrag.len0 - 1); d.at = tdrag.at0 + dd; d.len = tdrag.len0 - dd; d.src = tdrag.src0 + dd; }
+    const bl = Math.round(x.bTs + d.at - eA.off);
+    tdrag.lbl = fmtS('Vocal-Drop · Takt {0} · {1} Schläge', Math.floor(bl / 4) + 1 + (bl % 4 ? '.' + (bl % 4 + 1) : ''), d.len); tdrag.px = px; tdrag.py = py; drawAll(); return; }
   if (tdrag.k === 'ramp') {
     const r = m.trans[tdrag.i].ramp, st = ev.shiftKey ? 1 : 4, rel = Math.round((tdrag.L.bOfT(T) - tdrag.bTs) / st) * st;
     if (tdrag.end === 'a') r.a = Math.min(rel, r.b - 1); else r.b = Math.max(rel, r.a + 1);
@@ -3198,12 +3565,14 @@ function tlUp(ev) {
   if (t.k === 'scrub') { if (t.was) play(PB.cursor); return; }
   if (t.k === 'rsel' && !t.moved) { const a0 = TG.t0 || 0; PB.moved = true; PB.on ? play(t.T0) : (PB.cursor = Math.max(a0, t.T0), $('#pos').textContent = fmtT(PB.cursor - a0), drawAll()); return; }
   if (t.k === 'rsel' || t.k === 'redge') { const m = curMix(); if (!rngOf(m, layout(m))) delete m.rng; saveMixes(); drawAll(); return; }
+  if (t.k === 'drop' && !t.moved) { hist.u.pop(); return; }
   if (t.k === 'bin' && !t.moved) { hist.u.pop(); if (t.h.k === 'sel') { S.selT = t.h.i; renderMix(); return; } if (t.h.k !== 'empty') return; t.k = 'pan'; t.T = t.h.T; }
   if (t.k === 'pan') { if (!t.moved) { const a0 = TG.t0 || 0; PB.moved = true; PB.on ? play(t.T) : (PB.cursor = Math.max(a0, t.T), $('#pos').textContent = fmtT(PB.cursor - a0), drawAll()); } return; }
   saveMixes(); renderMix();
 }
 function tlDbl(ev) {
   const h = tlHit(ev);
+  if (h && h.k === 'drop') { vdOpen(h.g.i, null, h.g.j, ev.clientX, ev.clientY); return; }
   if (h && h.k === 'add') { const np = newPt(h, ev); if (np) { PVP = null; addPt(np, np.v); } return; }
   if (h && h.k === 'pt') { const pts = curMix().trans[S.selT].lanes[S.lane][h.side]; if (h.n > 0 && h.n < pts.length - 1) edit(m => { m.trans[S.selT].lanes[S.lane][h.side].splice(h.n, 1); markManual(m.trans[S.selT]); }); } }
 function selectTrans(i) { const m = curMix(); S.selT = clamp(i, 0, Math.max(0, m.trans.length - 1)); const L = layout(m), x = L.X[S.selT]; if (x) { const W = tlW(); if ((x.Ts - VW.x0) * VW.pps < 0 || (x.Te - VW.x0) * VW.pps > W) VW.x0 = x.Ts - (W / VW.pps - (x.Te - x.Ts)) / 2; } renderMix(); }
@@ -3245,6 +3614,7 @@ async function renderMixFile() {
     let written = 0;
     const T = 0.891, sc = x => { const a = Math.abs(x); if (a <= T) return x; return Math.sign(x) * (T + (1 - T) * Math.tanh((a - T) / (1 - T))); };
     // Echo-Fahnen über Abschnittsgrenzen: Vorlauf so wählen, dass das Delay ab Echo-Start mitläuft
+    const DGR = dropGeo(m, L);
     const echoes = L.X.map((x, k) => { const ec = m.trans[k].fx && m.trans[k].fx.echo; return ec && ec.on ? { st: x.Ts + ec.at * (x.Te - x.Ts), end: x.Te + echoTail(L, x, ec) } : null; }).filter(Boolean);
     for (let c = tA; c < tB; c += CH) {
       stat(`Rendere ${fmtT(c - tA)} / ${fmtT(total)}`);
@@ -3258,6 +3628,8 @@ async function renderMixFile() {
         stat(`Rendere ${fmtT(c - tA)} / ${fmtT(total)}`);
         schedTrack(ctx, m, L, e.i, wb, Math.max(0, w0), Math.min(w1, plan ? plan.Mend : w1), T2 => T2 - w0, bus);
       }
+      for (const g of DGR) { if (g.T0 >= w1 || g.T1 + 4 <= Math.max(0, w0) || (plan && g.T0 >= plan.Mend)) continue;
+        const buf = await dropBuf(g, m.keylock !== false); schedDrop(ctx, g, buf, Math.max(0, w0), Math.min(w1, plan ? plan.Mend : w1), T2 => T2 - w0, bus); }
       const rb = await ctx.startRendering();
       const s0 = Math.round(pre * sr), cnt = Math.min(Math.round(CH * sr), N - written, rb.length - s0);
       const l = rb.getChannelData(0), r = rb.getChannelData(1);

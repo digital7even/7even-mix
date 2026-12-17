@@ -1,15 +1,9 @@
 ## Neu in dieser Version
 
-- **Kurvenpunkte bequemer setzen:** Auf der Wellenform zeigt ein Vorschaupunkt, wo ein neuer Punkt landet. Ein Doppelklick setzt ihn dort. Mit Rechtsklick öffnet sich ein Menü: Punkte kopieren und ihren Wert auf andere Punkte übertragen, oder an einer freien Stelle einen Punkt hinzufügen oder mit dem kopierten Wert einfügen.
-- **Tempo-Spur klappt von selbst auf:** Bleibt die Maus 2 Sekunden in der Tempo-Spur, wird sie zum Bearbeiten vergrößert. Ein Klick auf einen Griff öffnet sie weiterhin sofort.
-- **Von Übergang zu Übergang springen:** Die Pfeile neben Abspielen und Stopp setzen den Abspielmarker 4 Takte vor den vorherigen oder nächsten Übergang. Läuft die Wiedergabe gerade, geht sie direkt dort weiter.
-- **Übersicht mit Tempo oder Energie:** Links neben der Übersicht aller Tracks schaltest du zwischen dem Tempo-Verlauf über das ganze Set und der Energiekurve um. Die Übersicht beginnt jetzt bündig mit den Wellenformen darunter.
-- **Genaue Kurvendarstellung:** Eng beieinander liegende Punkte und senkrechte Sprünge werden auf der Wellenform jetzt exakt gezeichnet, die Tempo-Zahlen bleiben vor der Tempo-Linie immer lesbar.
+- **Vocal-Drop:** Ein kurzes Stück des nächsten Tracks schon im Track davor anteasern, zum Beispiel eine Vocal-Zeile mitten im Übergang. Rechtsklick auf die Wellenform von Track A, dann „Vocal-Drop hier setzen“. Im Fenster wählst du den Ausschnitt aus Track B, passende Vocal-Stellen werden vorgeschlagen. Der Ausschnitt läuft im Takt, im Tempo an dieser Stelle und ohne Bass. Track A wird für diese Zeit gedrosselt: Lautstärke und Filter mit eigener Stärke, eigenem Ein- und Ausblenden und eigener Kurve. Vocal-Drops lassen sich auf der Zeitleiste verschieben, in der Länge ziehen, kopieren, duplizieren und an anderer Stelle einfügen.
+- **Cloud Backup für alle:** Der Abgleich über einen Cloud-Ordner wie Dropbox, OneDrive, Google Drive oder Nextcloud braucht keinen Key mehr. Beim Einrichten erklärt eine kurze Anleitung, wie es funktioniert.
 
 ## New in this version
 
-- **Easier curve points:** On the waveform, a preview point shows where a new point will land. A double-click sets it there. A right-click opens a menu: copy points and apply their value to other points, or add a point at a free spot or paste it with the copied value.
-- **Tempo track opens by itself:** If the mouse stays in the tempo track for 2 seconds, it gets bigger for editing. A click on a handle still opens it right away.
-- **Jump from transition to transition:** The arrows next to Play and Stop put the playhead 4 bars before the previous or next transition. If playback is running, it continues right there.
-- **Overview with tempo or energy:** Next to the overview of all tracks you switch between the tempo course of the whole set and the energy curve. The overview now lines up with the waveforms below.
-- **Exact curve display:** Points close together and vertical jumps are now drawn exactly on the waveform, and the tempo numbers always stay readable in front of the tempo line.
+- **Vocal-Drop:** Tease a short part of the next track while the previous one is still playing, for example a vocal line in the middle of a transition. Right-click the waveform of track A, then "Add Vocal-Drop here". In the window you pick the section of track B, matching vocal parts are suggested. The section plays on the beat, at the tempo of that spot and without bass. Track A is turned down for that time: volume and filter with their own amount, fade in and out and curve. Vocal-Drops can be moved on the timeline, resized, copied, duplicated and pasted elsewhere.
+- **Cloud Backup for everyone:** Syncing through a cloud folder such as Dropbox, OneDrive, Google Drive or Nextcloud no longer needs a key. When you set it up, a short guide explains how it works.

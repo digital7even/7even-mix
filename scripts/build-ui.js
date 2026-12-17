@@ -29,6 +29,13 @@ const htmlEn = page(en(src.replace(SRC_LANG, "const UI_LANG = 'en';"), 'html'), 
 fs.rmSync(APP, { recursive: true, force: true });
 fs.mkdirSync(path.join(APP, 'fonts'), { recursive: true });
 fs.mkdirSync(path.join(APP, 'vendor'), { recursive: true });
+// Jede Fassung muss gültiges JavaScript ergeben – eine Übersetzung mit falschem Anführungszeichen legt sonst die ganze Oberfläche lahm
+{ const vm = require('vm');
+  for (const [name, h] of [['index.html', html], ['index.en.html', htmlEn]]) {
+    const re = /<script(\s[^>]*)?>([\s\S]*?)<\/script>/g; let mm, k = 0;
+    while ((mm = re.exec(h))) { k++;
+      try { new vm.Script(mm[2], { filename: name + ' #' + k }); } catch (e) { console.error(`Fehler: ${name}, Skript ${k}: ${e.message}`); process.exit(1); } }
+  } }
 fs.writeFileSync(path.join(APP, 'index.html'), html);
 fs.writeFileSync(path.join(APP, 'index.en.html'), htmlEn);
 for (const f of fs.readdirSync(path.join(R, 'assets', 'fonts'))) fs.copyFileSync(path.join(R, 'assets', 'fonts', f), path.join(APP, 'fonts', f));

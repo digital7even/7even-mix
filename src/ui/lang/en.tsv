@@ -151,7 +151,7 @@ Automatisch	Automatic
 Beim Beenden	On exit
 Nur von Hand	Manual only
 snapshots/	snapshots/
-Nicht beim Cloud-Server angemeldet – bitte in den Einstellungen unter „Cloud Backup“ anmelden.	Not signed in to the cloud server – please sign in under Settings → “Cloud Backup”.
+Nicht bei der 7evenCloud angemeldet – bitte in den Einstellungen unter „Cloud Backup“ anmelden.	Not signed in to 7evenCloud – please sign in under Settings → “Cloud Backup”.
 Sync-Ordner nicht erreichbar – ist das Laufwerk verbunden?	Sync folder not reachable – is the drive connected?
 Die Sync-Daten werden gerade vom Cloud-Dienst übertragen – nächster Versuch gleich.	The sync data is being transferred by the cloud service right now – next attempt shortly.
 Dieser Sync-Ordner stammt von einer neueren 7evenMIX-Version. Bitte zuerst aktualisieren.	This sync folder comes from a newer 7evenMIX version. Please update first.
@@ -273,7 +273,7 @@ Wiedergabe unter Last	Playback under load
 übersprungen – Audioausgabe läuft nicht	skipped – audio output is not running
 Cloud-Verbindung messen …	Measuring cloud connection …
 Cloud Backup	Cloud Backup
-Cloud-Server erreichbar	Cloud server reachable
+7evenCloud erreichbar	7evenCloud reachable
 Sync-Ordner erreichbar	Sync folder reachable
 Antwortzeit	Response time
 · zuletzt abgeglichen	· last synced
@@ -300,8 +300,8 @@ Ende des Berichts.	End of report.
 \r\n	\r\n
 Sync-Ordner	Sync folder
 Bibliothek, Mixe, Presets und Einstellungen über einen Cloud-Ordner auf mehreren Computern gleich halten.	Keep library, mixes, presets and settings the same on several computers via a cloud folder.
-Cloud-Server	Cloud server
-Abgleich direkt über den Cloud-Server – ohne Cloud-Programm auf dem Computer.	Sync directly via the cloud server – no cloud program needed on the computer.
+7evenCloud	7evenCloud
+Abgleich direkt über die 7evenCloud – ohne Cloud-Programm auf dem Computer.	Sync directly via 7evenCloud – no cloud program needed on the computer.
 Beta-Updates	Beta updates
 Neue Versionen schon testen, bevor sie für alle erscheinen. Beta-Versionen können noch Fehler enthalten.	Try new versions before they are released for everyone. Beta versions may still contain bugs.
 Abgelaufen am	Expired on
@@ -361,7 +361,7 @@ Cloud-Ordner	Cloud folder
 Angemeldet als	Signed in as
 · Eigene Dateien › 7evenMix	· My Files › 7evenMix
 Abmelden	Sign out
-Melde dich mit deinen Zugangsdaten für den Cloud-Server an. 7evenMIX legt in „Eigene Dateien“ den Ordner „7evenMix“ an und gleicht darüber ab.	Sign in with your credentials for the cloud server. 7evenMIX creates the folder “7evenMix” in “My Files” and syncs through it.
+Melde dich mit deinen Zugangsdaten für die 7evenCloud an. 7evenMIX legt in „Eigene Dateien“ den Ordner „7evenMix“ an und gleicht darüber ab.	Sign in with your credentials for 7evenCloud. 7evenMIX creates the folder “7evenMix” in “My Files” and syncs through it.
 Benutzername	Username
 Passwort	Password
 Angemeldet bleiben	Stay signed in
@@ -380,7 +380,7 @@ Oben rechts zeigt ein Wolken-Symbol mit Punkt, dass Änderungen noch nicht abgeg
 Audiodateien	Audio files
 Audiodateien mit abgleichen	Sync audio files too
 Deine Tracks werden in die Cloud hochgeladen und auf anderen Computern automatisch heruntergeladen, wenn sie dort fehlen. Das braucht entsprechend Speicherplatz	Your tracks are uploaded to the cloud and downloaded automatically on other computers if they’re missing there. This needs storage space accordingly
-auf dem Cloud-Server	on the cloud server
+in der 7evenCloud	on 7evenCloud
 in deinem Cloud-Ordner	in your cloud folder
 Ablage hier:	Stored here:
 Musik › 7evenMIX	Music › 7evenMIX
@@ -413,7 +413,7 @@ Nur letzten Track protokollieren	Log last track only
 Fehlerbericht exportieren	Export error report
 Speichert eine Textdatei mit Version, Computer, Grafik, Audio-Geräten und -Treibern, deiner Bibliothek (nur Namen und Werte, keine Audiodateien), dem aktuellen Mix und deinen letzten Schritten. Dein Benutzerordner wird dabei unkenntlich gemacht. Mit dem Häkchen entsteht ein kurzer Bericht nur zum zuletzt korrigierten Track – mit Analyse- und korrigierten Werten. Hänge am besten die Audiodatei mit an.	Saves a text file with version, computer, graphics, audio devices and drivers, your library (names and values only, no audio files), the current mix and your last steps. Your user folder is anonymized. With the checkbox you get a short report only for the last corrected track – with analyzed and corrected values. Ideally attach the audio file too.
 Anwendung zurücksetzen	Reset application
-Setzt 7evenMIX auf den Stand einer frischen Installation zurück: Bibliothek mit allen Analysen, Playlists, Mixe, Presets, Keys, Einstellungen und die Anmeldung am Cloud-Server werden auf diesem Computer gelöscht. Deine Audiodateien, gespeicherte Mixe auf der Festplatte und die Daten im Sync-Ordner bzw. auf dem Cloud-Server bleiben erhalten.	Resets 7evenMIX to the state of a fresh installation: library with all analyses, playlists, mixes, presets, keys, settings and the cloud server sign-in are deleted on this computer. Your audio files, mixes saved on disk and the data in the sync folder or on the cloud server are kept.
+Setzt 7evenMIX auf den Stand einer frischen Installation zurück: Bibliothek mit allen Analysen, Playlists, Mixe, Presets, Keys, Einstellungen und die Anmeldung an der 7evenCloud werden auf diesem Computer gelöscht. Deine Audiodateien, gespeicherte Mixe auf der Festplatte und die Daten im Sync-Ordner bzw. in der 7evenCloud bleiben erhalten.	Resets 7evenMIX to the state of a fresh installation: library with all analyses, playlists, mixes, presets, keys, settings and 7evenCloud sign-in are deleted on this computer. Your audio files, mixes saved on disk and the data in the sync folder or on 7evenCloud are kept.
 Anwendung zurücksetzen …	Reset application …
 Entwickelt von	Developed by
 · Open Source unter der MIT-Lizenz	· Open source under the MIT license
@@ -453,7 +453,7 @@ Bitte Benutzername und Passwort eingeben.	Please enter username and password.
 Melde an …	Signing in …
 Anmeldung fehlgeschlagen:	Sign-in failed:
 Angemeldet	Signed in
-Mit dem Cloud-Server verbunden	Connected to the cloud server
+Mit der 7evenCloud verbunden	Connected to 7evenCloud
 Wirklich abmelden?	Really sign out?
 Abgemeldet	Signed out
 [name="syWhen"]	[name="syWhen"]
@@ -1262,13 +1262,60 @@ Punkt kopieren ({0})	Copy point ({0})
 Punkt kopiert ({0})	Point copied ({0})
 Punkt einfügen ({0})	Paste point ({0})
 Punkt einfügen	Paste point
-Punkt hinzufügen ({0})	Add point ({0})
-Punkt hinzufügen	Add point
-Punkt hier einfügen ({0})	Paste point here ({0})
-Punkt hier einfügen	Paste point here
+Neuen Punkt einfügen ({0})	Add new point ({0})
+Neuen Punkt einfügen	Add new point
+Kopierten Punkt hier einfügen ({0})	Paste copied point here ({0})
+Kopierten Punkt hier einfügen	Paste copied point here
 Auf diesem Schlag liegt schon ein Punkt	There is already a point on this beat
 Zum vorherigen Übergang (läuft die Wiedergabe, geht sie dort weiter)	To the previous transition (if playing, playback continues there)
 Zum nächsten Übergang (läuft die Wiedergabe, geht sie dort weiter)	To the next transition (if playing, playback continues there)
 Übersicht	Overview
 .miniSw button	.miniSw button
 Energie	Energy
+So richtest du den Abgleich ein	How to set up syncing
+Installiere ein Cloud-Programm wie Dropbox, OneDrive, Google Drive oder Nextcloud und melde dich an. Es muss auf jedem Computer laufen, der abgleichen soll.	Install a cloud program such as Dropbox, OneDrive, Google Drive or Nextcloud and sign in. It has to run on every computer you want to keep in sync.
+Klicke auf „Ordner wählen …“ und wähle einen Ordner in deinem Cloud-Speicher, z. B. den Dropbox-Ordner. 7evenMIX legt darin „7evenMIX-Sync“ an.	Click “Choose folder …” and pick a folder in your cloud storage, e.g. your Dropbox folder. 7evenMIX creates “7evenMIX-Sync” inside it.
+Auf jedem weiteren Computer: 7evenMIX öffnen und hier denselben Ordner wählen. Bibliothek, Playlists, Mixe, Presets und Einstellungen werden dann übernommen.	On every other computer: open 7evenMIX and choose the same folder here. Your library, playlists, mixes, presets and settings are then taken over.
+Den Transport zwischen den Computern übernimmt dein Cloud-Programm, 7evenMIX braucht dafür kein eigenes Konto. Vor jeder Übernahme von einem anderen Computer sichert 7evenMIX deinen bisherigen Stand.	Your cloud program moves the data between computers, 7evenMIX needs no account of its own for this. Before taking over changes from another computer, 7evenMIX backs up your current state.
+Diesen Key brauchst du nicht mehr: Der Sync-Ordner ist jetzt für alle frei, du findest ihn unter „Cloud Backup“.	You no longer need this key: the sync folder is now free for everyone, you’ll find it under “Cloud Backup”.
+Wird nicht mehr gebraucht: Der Sync-Ordner ist jetzt für alle frei.	No longer needed: the sync folder is now free for everyone.
+Vocal-Drop:	Vocal-Drop:
+▶ Vorhören	▶ Preview
+Vocal-Drop · B Takt {0}	Vocal-Drop · B bar {0}
+Bass raus {0} %	Bass cut {0} %
+Takt {0} bis {1}	Bar {0} to {1}
+Vocal-Drop hier setzen	Add Vocal-Drop here
+Vocal-Drop einfügen	Paste Vocal-Drop
+B Takt {0}	B bar {0}
+¼ Schlag	¼ beat
+½ Schlag	½ beat
+¾ Schlag	¾ beat
+1 Schlag	1 beat
+{0} Schläge	{0} beats
+Linear	Linear
+Steil	Steep
+Vocal-Drop	Vocal-Drop
+in {0} ab Takt {1}	in {0} from bar {1}
+Ausschnitt aus {0} wählen	Choose a section of {0}
+1 Takt	1 bar
+2 Takte	2 bars
+Vocal-Filter	Vocal filter
+Bass und Kick raus, Stimme betont	Bass and kick removed, voice emphasized
+Echo am Ende	Echo at the end
+Track A während des Vocal-Drops	Track A during the Vocal-Drop
+weiß = Lautstärke · lila = Filter	white = volume · purple = filter
+Absenken	Lower by
+Kurve	Curve
+Bass raus	Bass cut
+Stärke	Amount
+Übernehmen	Apply
+Vocal-Drop setzen	Add Vocal-Drop
+Vorschlag	Suggestion
+Vocal-Drop bearbeiten …	Edit Vocal-Drop …
+Vocal-Drop kopiert	Vocal-Drop copied
+Duplizieren	Duplicate
+direkt dahinter	right after
+Dahinter ist in Track A kein Platz mehr	There is no more room in track A after it
+Vocal-Drop · Takt {0} · {1} Schläge	Vocal-Drop · bar {0} · {1} beats
+Takt {0}	Bar {0}
+{0} Takte	{0} bars
