@@ -1,11 +1,11 @@
 ## Neu in dieser Version
 
-- **Vocal-Drop: Ausschnitt frei wählen:** In der Übersicht von Track B setzt Klicken oder Ziehen die Auswahl an jede Stelle des Tracks. In der Detailansicht scrollst du mit dem Mausrad durch den ganzen Track, ohne dass sich die Auswahl verschiebt. Die automatischen Vorschläge sind entfallen.
-- **Vocal-Drop im Übergang:** Ein Rechtsklick irgendwo im Übergang, egal auf welcher Spur, nimmt den Ausschnitt jetzt immer aus dem Track, in den übergeleitet wird.
-- **Vocal-Drop-Presets:** Im Vocal-Drop-Fenster speicherst du deine Einstellungen als eigenes Preset und rufst sie mit einem Klick wieder ab: Lautstärke, Vocal-Filter, Echo und die Kurven für Track A. Der gewählte Ausschnitt wird nicht gespeichert. Presets lassen sich dort auch löschen.
+- **Nachlauf für Track A:** Track A muss am Ende eines Übergangs nicht mehr abrupt aufhören. Unter „Ende Track A“ lässt du ihn 2, 4, 8 oder 16 Takte oder bis zum Trackende weiterlaufen und wählst unter „Ausklingen“ die Kurve. Auf der Zeitleiste ziehst du die Länge direkt am Griff. Steht die Lautstärke am Übergangsende auf 0 %, hebt ein Klick sie für den Nachlauf an. Eigene Presets und kopierte Übergänge nehmen den Nachlauf mit.
+- **Vocal-Drop verständlicher:** Beim ersten Öffnen erklärt ein kurzer Hinweis, was ein Vocal-Drop ist und wofür er da ist. Mit „Nicht wieder anzeigen“ blendest du ihn dauerhaft aus.
+- **Klarere Beschriftungen:** Bei Lautstärke und Filter heißen die Regler jetzt „Leiser werden in“ und „Wieder laut in“ beziehungsweise „Bass raus in“ und „Bass zurück in“. Die Kurvengrafik zeigt, welche Seite vor und welche nach dem Drop liegt.
 
 ## New in this version
 
-- **Vocal-Drop: pick any section:** In the overview of track B, clicking or dragging moves the selection to any spot in the track. In the detail view, the mouse wheel scrolls through the whole track without moving the selection. The automatic suggestions have been removed.
-- **Vocal-Drop in a transition:** A right-click anywhere in a transition, on either lane, now always takes the section from the track the transition leads into.
-- **Vocal-Drop presets:** In the Vocal-Drop window you save your settings as your own preset and recall them with one click: volume, vocal filter, echo and the curves for track A. The chosen section is not saved. Presets can be deleted there as well.
+- **Tail for track A:** Track A no longer has to stop abruptly at the end of a transition. Under "End of track A" you let it play on for 2, 4, 8 or 16 bars or to the end of the track and pick the curve under "Fade-out". On the timeline you drag the length right at the handle. If the volume is at 0 % at the end of the transition, one click raises it for the tail. Own presets and copied transitions keep the tail.
+- **Vocal-Drop easier to understand:** When you first open it, a short note explains what a Vocal-Drop is and what it is for. With "Don't show again" you hide it for good.
+- **Clearer labels:** For volume and filter, the sliders are now called "Fade down in" and "Back up in", and "Bass out in" and "Bass back in". The curve graphic shows which side lies before and which after the drop.

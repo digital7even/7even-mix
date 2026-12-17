@@ -56,6 +56,7 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .tsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:6px;border-top:1px solid var(--line)}
 .tsL{padding:10px 20px 4px 0;border-right:1px solid var(--line)}.tsR{padding:10px 0 4px 20px}
 .tsh{margin:0 0 8px;font:600 12px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:baseline}.tsh small{text-transform:none;letter-spacing:0;font:500 12px var(--body,inherit);color:var(--mute)}
+.tailhint{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:rgba(255,181,71,.10);border:1px solid rgba(255,181,71,.45);font-size:13px;color:#eee}.tailhint span{flex:1}
 .tset{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px!important;align-items:end}.tset .ef select{width:100%}
 .tsL details.fold{margin-top:10px}.tsR .lanes6{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px}.tsR .hint{margin-top:4px}
 @media(max-width:1100px){.tsplit{grid-template-columns:minmax(0,1fr)}.tsL{border-right:0;padding-right:0}.tsR{padding-left:0;border-top:1px solid var(--line)}}
@@ -81,6 +82,9 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .ptm button.bad{color:#ff7b7b}.ptm .ptmr{float:right;margin-left:18px;color:var(--mute);font-size:12px;font-weight:400}.ptm .ptms{height:1px;background:var(--line);margin:5px 4px}.ptm .ptmi{width:15px;height:15px;fill:none;stroke:#ff4fb0;stroke-width:2.2;vertical-align:-3px;margin-right:8px}
 .vdp .vdpb{display:inline-flex;align-items:center;gap:6px;max-width:260px}.vdp .vdpb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vdp .vdpb .ic{width:14px;height:14px;flex:none}
 .vdpm{z-index:8100;width:360px}.vdpm .vdpmh{grid-template-columns:1fr}.vdpm .vdps{display:flex;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.vdpm .vdps input{flex:1;min-width:0}
+.vdp .vdhint{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;padding:12px 14px;border-radius:10px;background:linear-gradient(135deg,rgba(255,45,149,.12),rgba(155,44,255,.12));border:1px solid rgba(255,79,176,.35);line-height:1.5}.vdp .vdhint .vdmic{margin-top:1px}.vdp .vdhint span{color:#ddd}
+.vdp .vdhb{display:flex;gap:8px;margin-top:10px}.vdp .vdhn{background:none;border-color:transparent;color:var(--mute)}.vdp .vdhn:hover{color:#fff}
+.vdp .vdcw{position:relative}.vdp .vdtag{position:absolute;bottom:4px;font-size:10.5px;color:#bbb;background:rgba(20,20,20,.85);padding:1px 5px;border-radius:4px;pointer-events:none}
 .vdp{position:fixed;z-index:8000;width:min(720px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;background:#1b1b1b;border:1px solid #3a3a3a;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.7);padding:14px 18px 16px;font-size:13px;color:var(--ink)}
 .vdp .vdh{display:flex;align-items:center;gap:10px;font-size:15px}.vdp .vdmic{width:18px;height:18px;fill:none;stroke:#ff4fb0;stroke-width:2.2;flex:none}
 .vdp .vdx{margin-left:auto;background:none;border:0;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:0 4px}.vdp .vdx:hover{color:#fff}
@@ -90,7 +94,7 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .vdp .vdl{width:96px;flex:none;color:var(--mute)}.vdp .vdv{min-width:70px;text-align:right;white-space:nowrap}.vdp .vdw{margin-left:auto;color:var(--mute)}.vdp .vdr input[type=range]{flex:1;margin:0}
 .vdp .vdt{display:flex;align-items:baseline;gap:10px;margin:16px 0 6px}
 .vdp .vdcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.vdp .vdcard{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px}
-.vdp .vdcard .vdl{width:84px}.vdp .vdch{display:flex;align-items:center;gap:8px}.vdp .vdch i{width:10px;height:3px;border-radius:2px;display:inline-block}
+.vdp .vdcard .vdl{width:112px}.vdp .vdch{display:flex;align-items:center;gap:8px}.vdp .vdch i{width:10px;height:3px;border-radius:2px;display:inline-block}
 .vdp .vdf{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 @media (max-width:760px){.vdp .vdcards{grid-template-columns:1fr}}
 .ptm{position:fixed;z-index:9000;min-width:210px;padding:5px;background:#1c1c1c;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.55)}.ptm button{display:block;width:100%;text-align:left;padding:8px 12px;background:none;border:0;border-radius:8px;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.ptm button:hover:not(:disabled){background:rgba(255,255,255,.08)}.ptm button:disabled{color:var(--mute);cursor:default}.ptmh{padding:6px 12px 4px;font-size:12px;color:var(--mute)}
@@ -2008,6 +2012,8 @@ const BUILTIN = [
   { id: 'b-cut', name: 'Quick Cut', modes: { vol: MD('swap', .98) } }
 ];
 const FX0 = () => ({ echo: { on: false, at: .75, len: .75, fb: .45 } });
+// Nachlauf von Track A nach dem Übergang: len in Schlägen (0 = endet mit dem Übergang, −1 = bis zum Trackende), cv = Kurve fürs Ausklingen. Steckt in fx, damit Presets und Kopieren ihn mitnehmen.
+const tailOf = tr => (tr && tr.fx && tr.fx.tail) || { len: 0, cv: 'soft' };
 for (const p of BUILTIN) { for (const l of LANES) p.modes[l.k] = p.modes[l.k] || MD('none'); p.lanes = lanesFromModes(p.modes); }
 // Vorgefertigt: Hardstyle (Kurven von Hand gezeichnet, deshalb mit festen Spuren statt aus Modi berechnet)
 const BUILTIN_HS = [
@@ -2127,6 +2133,9 @@ function layout(m) {
       X.push({ bTs, bTe, out, len, warn, inB: tr.in });
     }
   }
+  // Nachlauf: Track A läuft nach dem Übergang weiter (höchstens bis sein Track endet bzw. bis der nächste Übergang von Track B beginnt)
+  for (let i = 0; i < n - 1; i++) { const tl = tailOf(m.trans[i]); if (!tl.len) continue; const x = X[i], endA = off[i] + G[i].bAt(its[i].t.dur), lim = X[i + 1] ? X[i + 1].bTs : Infinity;
+    bE[i] = Math.max(x.bTe, Math.min(endA, lim, tl.len < 0 ? Infinity : x.bTe + tl.len)); x.tail = bE[i] - x.bTe; }
   const nat = (i, b) => G[i].bpmAt(b - off[i]);
   const fixed = m.tempo && m.tempo.mode === 'fixed', Bf = (m.tempo && m.tempo.bpm) || G[0].bpm;
   // Tempo-Bereiche: {a, b, f(β)} in Master-Schlägen
@@ -2179,7 +2188,7 @@ function layout(m) {
     const rs = []; for (let b = bS[i]; b <= bE[i]; b += 4) rs.push(tempoAt(b) / nat(i, b)); e.rMin = Math.min(...rs); e.rMax = Math.max(...rs);
     return e;
   });
-  for (const x of X) { x.Ts = tOfB(x.bTs); x.Te = tOfB(x.bTe); if (x.r0 != null) { x.Tr0 = tOfB(x.r0); x.Tr1 = tOfB(x.r1); } }
+  for (const x of X) { x.Ts = tOfB(x.bTs); x.Te = tOfB(x.bTe); x.Tt = tOfB(x.bTe + (x.tail || 0)); if (x.r0 != null) { x.Tr0 = tOfB(x.r0); x.Tr1 = tOfB(x.r1); } }
   const Bm = tempoAt(bS[0]);
   return { ok: true, T, X, total: tOfB(bEnd), Bm, Pm: 60 / Bm, fixed, tempoAt, tOfB, bOfT, b0 };
 }
@@ -2348,12 +2357,13 @@ function laneValD(m, L, i, lane, T, DG) {
     return v;
   }
   let v = laneVal(m, L, i, lane, T);
+  if (lane === 'vol') { const x = L.X[i]; if (x && x.tail > 0 && T > x.Te) v *= 1 - dShape(tailOf(m.trans[i]).cv, (T - x.Te) / Math.max(1e-3, x.Tt - x.Te)); }
   if (lane === 'vol') for (const g of DG) { const vo = g.d.vol; if (!vo || !vo.on || g.i !== i) continue; const w = duckW(T, g.T0, g.T1, (vo.fi || 0) / 1000, (vo.fo || 0) / 1000, vo.cv); if (w > 0) v *= 1 - w * (1 - duckGain(vo.db)); }
   return v;
 }
 // Abschnitte, in denen Kurven abgetastet werden: Übergänge (120/s) und Vocal-Drops (fein, für kurze Blenden); ohne Überlappung
 function trackSegs(L, i, DG) {
-  const raw = []; if (i > 0) raw.push([L.X[i - 1].Ts, L.X[i - 1].Te, 120]); if (L.X[i]) raw.push([L.X[i].Ts, L.X[i].Te, 120]);
+  const raw = []; if (i > 0) raw.push([L.X[i - 1].Ts, L.X[i - 1].Te, 120]); if (L.X[i]) raw.push([L.X[i].Ts, L.X[i].Te, 120]); if (L.X[i] && L.X[i].tail > 0) raw.push([L.X[i].Te, L.X[i].Tt + 0.01, 120]);
   for (const g of DG) if (g.i === i) raw.push([g.T0 - g.pre - 0.01, g.T1 + g.post + 0.01, 1000]);
   const pts = [...new Set(raw.flatMap(r => [r[0], r[1]]))].sort((a, b) => a - b), out = [];
   for (let k = 0; k < pts.length - 1; k++) {
@@ -2930,6 +2940,13 @@ function renderTrans(m, L) {
     ${L.fixed ? '' : `<label class="ef"><span>Tempo-Wechsel</span><select data-sel="rpos">${[['before', 'Vor dem Übergang'], ['in', 'Im Übergang'], ['after', 'Nach dem Übergang'], ['custom', 'Eigener Bereich']].map(([k, n]) => `<option value="${k}" ${tr.ramp.pos === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
     <label class="ef"><span>Verlauf</span><select data-sel="rshape">${[['lin', 'Gleichmäßig'], ['smooth', 'Weich'], ['steps', 'In Stufen (alle 4 Takte)']].map(([k, n]) => `<option value="${k}" ${(tr.ramp.shape || 'lin') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`}
     <div class="ef"><span>Echo-Out</span><label class="sw" style="min-height:34px"><input type="checkbox" id="eEcho" ${ec.on ? 'checked' : ''}>${ec.on ? 'an' : 'aus'}</label></div>
+    ${(() => { const tl = tailOf(tr), opts = [[0, 'Mit dem Übergang'], [8, '+2 Takte'], [16, '+4 Takte'], [32, '+8 Takte'], [64, '+16 Takte'], [-1, 'Bis zum Trackende']];
+      if (!opts.some(o => o[0] === tl.len)) opts.splice(opts.findIndex(o => o[0] > tl.len || o[0] < 0), 0, [tl.len, '+' + qTxt(tl.len) + ' ' + (tl.len === 4 ? 'Takt' : 'Takte')]);
+      const v0 = curveVal(tr.lanes.vol.A, 1);
+      return `<label class="ef"><span>Ende Track A</span><select data-sel="tail">${opts.map(([v, n]) => `<option value="${v}" ${tl.len === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <div class="ef"><span>Ausklingen</span>${tl.len ? `<div class="seg" style="margin:0">${[['lin', 'Linear'], ['soft', 'Weich'], ['steep', 'Steil']].map(([k, n]) => `<label><input type="radio" name="tcv" data-sel="tcv" value="${k}" ${tl.cv === k ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div>` : '<span class="sm mute" style="min-height:34px;display:flex;align-items:center">Track A endet mit dem Übergang</span>'}</div>
+      <div class="ef"></div>
+      ${tl.len && v0 < 0.03 ? `<div class="tailhint"><span>Track A ist am Ende des Übergangs schon bei 0 % Lautstärke. Der Nachlauf wäre deshalb nicht zu hören.</span><button type="button" class="btn sm" data-tailfix>Lautstärke-Ende anheben</button></div>` : ''}`; })()}
     ${!L.fixed && tr.ramp.pos === 'custom' && x.r0 != null ? ['a', 'b'].map(k => `<div class="ef"><span>${k === 'a' ? 'Tempo-Wechsel Beginn' : 'Tempo-Wechsel Ende'}</span><div class="stp"><button class="btn sm" data-ramp="${k}:-4" title="1 Takt früher (mit Umschalt: 1 Beat)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><b>${rampTxt((k === 'a' ? x.r0 : x.r1) - x.bTs, x.bTe - x.bTs)}</b><button class="btn sm" data-ramp="${k}:4" title="1 Takt später (mit Umschalt: 1 Beat)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button></div></div>`).join('') : ''}
   </div>
   <details class="fold" data-fold="fine" ${op('fine')}><summary>Feinabstimmung <small>Beat-genau, Phase, Tempo-Range, Echo</small></summary>
@@ -3085,6 +3102,16 @@ function drawTL() {
       }
     }
   });
+  // Nachlauf von Track A: zum Ende hin abgedunkelt, Lautstärke weiß, Griff am Ende zum Ziehen
+  L.X.forEach((x, i) => { if (!(x.tail > 0)) return; const d = i % 2, y = G.LY[d], a = X(x.Te), b = X(x.Tt); if (b < -10 || a > W + 10) return;
+    const on = tdrag && tdrag.k === 'tail' && tdrag.i === i, gr = g.createLinearGradient(a, 0, b, 0); gr.addColorStop(0, 'rgba(11,11,11,0)'); gr.addColorStop(1, 'rgba(11,11,11,.6)');
+    g.fillStyle = gr; g.fillRect(a, y + G.CH, b - a, G.LH - G.CH);
+    const cy = v => G.cy0[d] + (1 - v) * (G.cy1[d] - G.cy0[d]); g.strokeStyle = '#fff'; g.globalAlpha = .9; g.lineWidth = 2; g.beginPath();
+    for (let px = Math.max(a, 0); px <= Math.min(b, W); px++) { const T = VW.x0 + px / VW.pps, v = laneValD(m, L, i, 'vol', T, []); px === Math.max(a, 0) ? g.moveTo(px, cy(v)) : g.lineTo(px, cy(v)); } g.stroke(); g.globalAlpha = 1;
+    const hy = y + G.CH + (G.LH - G.CH) / 2; g.fillStyle = on ? '#fff' : 'rgba(255,255,255,.85)'; g.fillRect(b - 1, y + G.CH, 2, G.LH - G.CH);
+    g.beginPath(); g.roundRect ? g.roundRect(b - 6, hy - 13, 12, 26, 4) : g.rect(b - 6, hy - 13, 12, 26); g.fill(); g.fillStyle = '#0b0b0b'; g.fillRect(b - 2.5, hy - 6, 1.5, 12); g.fillRect(b + 1, hy - 6, 1.5, 12);
+    if (b - a > 90) { const tl = tailOf(m.trans[i]), lb = fmtS('Nachlauf +{0} Takte', qTxt(x.tail)); g.font = '600 11px Segoe UI, system-ui, sans-serif'; const tw = g.measureText(lb).width; g.fillStyle = 'rgba(14,14,14,.85)'; g.fillRect(a + 6, y + G.CH + 6, tw + 10, 17); g.fillStyle = '#fff'; g.fillText(lb, a + 11, y + G.CH + 18); }
+  });
   // Vocal-Drops über Track A: Block mit Ausschnitt, darunter die gedrosselte Lautstärke (weiß) und der Hochpass (lila)
   TG.DG = dropGeo(m, L);
   for (const dg of TG.DG) {
@@ -3198,6 +3225,9 @@ function vdRender() {
   const segC = (k, cur) => `<div class="seg">${[['lin', 'Linear'], ['soft', 'Weich'], ['steep', 'Steil']].map(([vv, n]) => `<label><input type="radio" name="${k}" value="${vv}" ${cur === vv ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div>`;
   const row = (lab, inp, val) => `<div class="vdr"><span class="vdl">${lab}</span>${inp}<span class="vdv">${val}</span></div>`;
   el.innerHTML = `<div class="vdh"><svg class="vdmic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><b>Vocal-Drop</b><span class="vdm">${esc(fmtS('in {0} ab Takt {1}', v.eA.t.title, barTxt(blA)))}</span><button type="button" class="vdx" id="vdX" aria-label="Schließen">×</button></div>
+    ${!S.set.vdHintOff && !v.hintSeen ? `<div class="vdhint"><svg class="vdmic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><div><b>Was ist ein Vocal-Drop?</b><br><span>Du spielst ein kurzes Stück des nächsten Tracks schon im laufenden Track an, zum Beispiel eine Vocal-Zeile mitten im Übergang. So machen es viele DJs, um den nächsten Track anzukündigen.</span>
+      <div class="vdm" style="margin-top:6px">Wähle unten den Ausschnitt aus dem nächsten Track. Er läuft im Takt und ohne Bass. Track A wird für diese Zeit automatisch leiser und verliert seinen Bass, damit die Stimme durchkommt.</div>
+      <div class="vdhb"><button type="button" class="btn sm" id="vdHok">Verstanden</button><button type="button" class="btn sm vdhn" id="vdHoff">Nicht wieder anzeigen</button></div></div></div>` : ''}
     <div class="vdm vdsub">${fmtS('Ausschnitt aus {0} wählen', `<b class="vdb">${esc(v.eB.t.title)}</b>`)}</div>
     <canvas id="vdOv" class="vdcv" style="height:48px"></canvas>
     <canvas id="vdDt" class="vdcv" style="height:84px;margin-top:8px;cursor:pointer"></canvas>
@@ -3205,17 +3235,17 @@ function vdRender() {
     <div class="vdr"><span class="vdl">Vocal-Filter</span><label class="sw"><input type="checkbox" id="vdVf" ${d.vf !== false ? 'checked' : ''}><span class="vdm">Bass und Kick raus, Stimme betont</span></label><span style="margin-left:auto" class="vdm">Echo am Ende</span><label class="sw"><input type="checkbox" id="vdEc" ${d.echo ? 'checked' : ''}></label></div>
     ${row('Lautstärke', `<input type="range" id="vdGain" min="0" max="150" step="1" value="${Math.round((d.gain ?? 1) * 100)}">`, Math.round((d.gain ?? 1) * 100) + ' %')}
     <div class="vdt"><b>Track A während des Vocal-Drops</b><span class="vdm">weiß = Lautstärke · lila = Filter</span></div>
-    <canvas id="vdCu" class="vdcv" style="height:58px"></canvas>
+    <div class="vdcw"><canvas id="vdCu" class="vdcv" style="height:58px"></canvas><span class="vdtag" style="left:6px">← vor dem Drop</span><span class="vdtag" style="right:6px">nach dem Drop →</span></div>
     <div class="vdcards">
       <div class="vdcard"><div class="vdch"><i style="background:#fff"></i><b>Lautstärke</b><label class="sw" style="margin-left:auto"><input type="checkbox" id="vdVo" ${vo.on ? 'checked' : ''}></label></div>
         ${row('Absenken', `<input type="range" id="vdDb" min="-60" max="0" step="1" value="${vo.db}">`, vo.db <= -60 ? 'stumm' : vo.db + ' dB')}
-        ${row('Einblenden', `<input type="range" id="vdVfi" min="0" max="500" step="1" value="${vo.fi}">`, vo.fi + ' ms')}
-        ${row('Ausblenden', `<input type="range" id="vdVfo" min="0" max="500" step="1" value="${vo.fo}">`, vo.fo + ' ms')}
+        ${row('Leiser werden in', `<input type="range" id="vdVfi" min="0" max="500" step="1" value="${vo.fi}">`, vo.fi + ' ms')}
+        ${row('Wieder laut in', `<input type="range" id="vdVfo" min="0" max="500" step="1" value="${vo.fo}">`, vo.fo + ' ms')}
         <div class="vdr"><span class="vdl">Kurve</span>${segC('vdVcv', vo.cv)}</div></div>
       <div class="vdcard"><div class="vdch"><i style="background:#b05cff"></i><b>Filter</b><span class="vdm">Bass raus</span><label class="sw" style="margin-left:auto"><input type="checkbox" id="vdFo" ${fl.on ? 'checked' : ''}></label></div>
         ${row('Stärke', `<input type="range" id="vdAmt" min="0" max="100" step="1" value="${Math.round(fl.amt * 100)}">`, Math.round(fl.amt * 100) + ' %')}
-        ${row('Einblenden', `<input type="range" id="vdFfi" min="0" max="16" step="1" value="${Math.round(fl.fi * 4)}">`, esc(beatsTxt(fl.fi)))}
-        ${row('Ausblenden', `<input type="range" id="vdFfo" min="0" max="16" step="1" value="${Math.round(fl.fo * 4)}">`, esc(beatsTxt(fl.fo)))}
+        ${row('Bass raus in', `<input type="range" id="vdFfi" min="0" max="16" step="1" value="${Math.round(fl.fi * 4)}">`, esc(beatsTxt(fl.fi)))}
+        ${row('Bass zurück in', `<input type="range" id="vdFfo" min="0" max="16" step="1" value="${Math.round(fl.fo * 4)}">`, esc(beatsTxt(fl.fo)))}
         <div class="vdr"><span class="vdl">Kurve</span>${segC('vdFcv', fl.cv)}</div></div>
     </div>
     <div class="vdf"><button type="button" class="btn vdpb" id="vdPre" aria-haspopup="true"><span>${esc(vdPreName())}</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><span style="flex:1"></span><button type="button" class="btn" id="vdPlay">${PB.on && v.preview ? 'Stopp' : '▶ Vorhören'}</button><button type="button" class="btn pri" id="vdGo">${v.j != null ? 'Übernehmen' : 'Vocal-Drop setzen'}</button></div>`;
@@ -3223,6 +3253,9 @@ function vdRender() {
   const upd = fn => e => { fn(e.target); vdChanged(); };
   const on = (id, ev, fn) => { const n = el.querySelector(id); if (n) n[ev] = upd(fn); };
   el.querySelector('#vdX').onclick = () => vdClose(false);
+  { const ok = el.querySelector('#vdHok'), off = el.querySelector('#vdHoff');
+    if (ok) ok.onclick = () => { v.hintSeen = true; vdRender(); };
+    if (off) off.onclick = () => { S.set.vdHintOff = true; saveMixes(); vdRender(); }; }
   el.querySelector('#vdGo').onclick = () => vdClose(true);
   el.querySelector('#vdPlay').onclick = () => vdPreview();
   el.querySelector('#vdPre').onclick = e => { e.stopPropagation(); vdPresetMenu(); };
@@ -3484,6 +3517,7 @@ function tlHit(ev) {
   const DG = TG.DG || [], dHit = body => { for (const dg of DG) { const y = G.LY[dg.i % 2], a = X(dg.T0), b = X(dg.T1);
       if (!body && py >= y + G.CH && py <= y + G.CH + 18 && px >= a - 4 && px <= b + 4) return { k: 'drop', g: dg, part: px < a + 7 ? 'l' : px > b - 7 ? 'r' : 'move', px, py, T };
       if (body && py > y + G.CH + 18 && py <= y + G.LH && px >= a && px <= b) return { k: 'drop', g: dg, part: 'move', px, py, T }; } return null; };
+  for (let j = 0; j < L.X.length; j++) { const xx = L.X[j]; if (!(xx.tail > 0)) continue; const y = G.LY[j % 2]; if (Math.abs(px - X(xx.Tt)) <= 7 && py >= y + G.CH && py <= y + G.LH) return { k: 'tail', i: j, px, py, T }; }
   { const hd = dHit(false); if (hd) return hd; }
   if (x && m.trans[i]) {
     const a = X(x.Ts), b = X(x.Te), tr = m.trans[i];
@@ -3540,6 +3574,7 @@ function tlDown(ev) {
     if (h.i !== S.selT) S.selT = h.i;
     tdrag = { k: 'ramp', i: h.i, end: h.end, L, bTs: x.bTs, len: x.bTe - x.bTs, px: h.px, py: h.py }; drawTL(); return;
   }
+  if (h.k === 'tail') { if (PB.on) stop(); snap(); const L = layout(m), x = L.X[h.i], eA = L.T[h.i], endA = eA.off + eA.g.bAt(eA.t.dur), lim = L.X[h.i + 1] ? L.X[h.i + 1].bTs : Infinity; tdrag = { k: 'tail', i: h.i, L, bTe: x.bTe, max: Math.min(endA, lim) - x.bTe, px: h.px, py: h.py }; return; }
   if (h.k === 'drop') { const L = layout(m), d = m.trans[h.g.i].drops[h.g.j]; snap(); tdrag = { k: 'drop', g: h.g, part: h.part, b0: L.bOfT(h.T), at0: d.at, len0: d.len, src0: d.src || 0, L, moved: false, x0: h.px, px: h.px, py: h.py }; return; }
   if (h.k === 'sel') { S.selT = h.i; renderMix(); return; }
   if (h.k === 'empty') { tdrag = { k: 'pan', x: ev.clientX, x0: VW.x0, moved: false, T: h.T }; return; }
@@ -3560,7 +3595,7 @@ function tlMove(ev) {
     else if (inT && TG.L && TG.L.ok && !TG.L.fixed && !tdrag) { if (!TEX.ht) TEX.ht = setTimeout(() => { TEX.ht = 0; texSet(true); }, 2000); }
     else { clearTimeout(TEX.ht); TEX.ht = 0; } }
   if (!tdrag) { const hh = tlHit(ev), np = newPt(hh, ev); if ((np ? np.x + ',' + np.y : '') !== (PVP ? PVP.x + ',' + PVP.y : '')) { PVP = np; drawHead(); } if (hh && hh.k === 'ramp') { $('#tlCv').style.cursor = 'ew-resize'; return; } }
-  if (!tdrag) { const h = tlHit(ev), c = $('#tlCv'); if (c && ev.clientY - c.getBoundingClientRect().top < 22) { const px = ev.clientX - c.getBoundingClientRect().left, X = T2 => (T2 - VW.x0) * VW.pps, rg = TG && TG.rng; c.style.cursor = Math.abs(px - X(pbPos())) <= 6 || (rg && (Math.abs(px - X(rg.a)) <= 6 || Math.abs(px - X(rg.b)) <= 6)) ? 'col-resize' : rg && X(rg.b) - X(rg.a) > 60 && px >= X(rg.b) - 19 && px <= X(rg.b) - 2 ? 'pointer' : 'crosshair'; return; } if (c && h && h.k === 'drop') { c.style.cursor = h.part === 'move' ? 'grab' : 'ew-resize'; return; } if (c && bGrab(ev, h)) { c.style.cursor = 'grab'; return; } if (c) c.style.cursor = !h ? 'default' : h.k === 'pt' || h.k === 'bend' ? 'grab' : h.k === 'len' ? 'ew-resize' : h.k === 'move' ? 'grab' : h.k === 'add' ? 'crosshair' : h.k === 'sel' ? 'pointer' : 'default'; return; }
+  if (!tdrag) { const h = tlHit(ev), c = $('#tlCv'); if (c && ev.clientY - c.getBoundingClientRect().top < 22) { const px = ev.clientX - c.getBoundingClientRect().left, X = T2 => (T2 - VW.x0) * VW.pps, rg = TG && TG.rng; c.style.cursor = Math.abs(px - X(pbPos())) <= 6 || (rg && (Math.abs(px - X(rg.a)) <= 6 || Math.abs(px - X(rg.b)) <= 6)) ? 'col-resize' : rg && X(rg.b) - X(rg.a) > 60 && px >= X(rg.b) - 19 && px <= X(rg.b) - 2 ? 'pointer' : 'crosshair'; return; } if (c && h && h.k === 'tail') { c.style.cursor = 'ew-resize'; return; } if (c && h && h.k === 'drop') { c.style.cursor = h.part === 'move' ? 'grab' : 'ew-resize'; return; } if (c && bGrab(ev, h)) { c.style.cursor = 'grab'; return; } if (c) c.style.cursor = !h ? 'default' : h.k === 'pt' || h.k === 'bend' ? 'grab' : h.k === 'len' ? 'ew-resize' : h.k === 'move' ? 'grab' : h.k === 'add' ? 'crosshair' : h.k === 'sel' ? 'pointer' : 'default'; return; }
   const m = curMix(), r = $('#tlCv').getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top, T = VW.x0 + px / VW.pps;
   if (tdrag.k === 'none') return;
   if (tdrag.k === 'rsel' || tdrag.k === 'redge') {
@@ -3570,6 +3605,9 @@ function tlMove(ev) {
   if (tdrag.k === 'scrub') { const L2 = layout(m), a0 = podT0(m, L2); PB.cursor = clamp(T, a0, podEnd(m, L2)); PB.moved = true; $('#pos').textContent = fmtT(PB.cursor - a0); drawAll(); return; }
   if (tdrag.k === 'pan') { if (Math.abs(ev.clientX - tdrag.x) > 3) tdrag.moved = true; VW.x0 = tdrag.x0 - (ev.clientX - tdrag.x) / VW.pps; drawAll(); return; }
   if (tdrag.k === 'bin') { if (!tdrag.moved && Math.abs(px - tdrag.x0) > 3) { tdrag.moved = true; if (PB.on) stop(); $('#tlCv').style.cursor = 'grabbing'; } if (!tdrag.moved) return; const step = ev.shiftKey ? 1 : 4, db = Math.round((tdrag.L.bOfT(T) - tdrag.b0) / step) * step, v = tdrag.in0 - db; m.trans[tdrag.i].in = v; tdrag.lbl = `Einstieg Track B: ${bTxt(v)}`; tdrag.px = px; tdrag.py = py; drawAll(); return; }
+  if (tdrag.k === 'tail') { const st = ev.shiftKey ? 1 : 4, len = clamp(Math.round((tdrag.L.bOfT(T) - tdrag.bTe) / st) * st, 0, Math.floor(tdrag.max + 1e-6)), fx = m.trans[tdrag.i].fx;
+    if (len) fx.tail = { len, cv: (fx.tail && fx.tail.cv) || 'soft' }; else delete fx.tail; m.trans[tdrag.i].preset = 'custom';
+    tdrag.lbl = len ? fmtS('Nachlauf +{0} Takte', qTxt(len)) : 'Track A endet mit dem Übergang'; tdrag.px = px; tdrag.py = py; drawAll(); return; }
   if (tdrag.k === 'drop') {
     if (!tdrag.moved) { if (Math.abs(px - tdrag.x0) <= 3) return; tdrag.moved = true; if (PB.on) stop(); }
     const dg = tdrag.g, d = m.trans[dg.i].drops[dg.j], L2 = tdrag.L, x = L2.X[dg.i], eA = L2.T[dg.i], st = ev.shiftKey ? 1 : 4, db = Math.round((L2.bOfT(T) - tdrag.b0) / st) * st;
@@ -4560,8 +4598,13 @@ $('#pTrans').addEventListener('change', e => {
   if (k === 'bars') return edit(m => m.trans[i].bars = +v);
   if (k === 'rpos') { stop(); const L0 = layout(curMix()), x0 = L0.X[i]; return edit(m => { const r = m.trans[i].ramp; if (v === 'custom' && x0 && x0.r0 != null) { r.a = x0.r0 - x0.bTs; r.b = x0.r1 - x0.bTs; } r.pos = v; }); }
   if (k === 'rshape') { stop(); return edit(m => m.trans[i].ramp.shape = v); }
+  if (k === 'tail') { stop(); return edit(m => { const fx = m.trans[i].fx; fx.tail = { len: +v, cv: (fx.tail && fx.tail.cv) || 'soft' }; if (!fx.tail.len) delete fx.tail; m.trans[i].preset = 'custom'; }); }
+  if (k === 'tcv') { stop(); return edit(m => { const fx = m.trans[i].fx; if (fx.tail) fx.tail.cv = v; m.trans[i].preset = 'custom'; }); }
   if (k.startsWith('mode:')) { const ln = k.slice(5); S.lane = ln; return edit(m => { const tr = m.trans[i], old = tr.modes[ln] || {}, M = modeOf(v); tr.modes[ln] = { m: v, v: old.m === v ? old.v : M.v }; if (v !== 'man') tr.lanes[ln] = genLane(ln, tr.modes[ln]); tr.preset = 'custom'; }); }
 });
+// Nachlauf hörbar machen: die Punkte am Ende der Lautstärke von Track A, die auf 0 stehen, auf 70 % anheben
+$('#pTrans').addEventListener('click', e => { if (!e.target.closest('[data-tailfix]')) return; const i = S.selT; stop(); S.lane = 'vol';
+  edit(m => { const tr = m.trans[i], pts = tr.lanes.vol.A; for (let k = pts.length - 1; k >= 0 && pts[k][1] < 0.03; k--) pts[k][1] = 0.7; markManual(tr); }); });
 $('#pTrans').addEventListener('toggle', e => { const f = e.target.dataset && e.target.dataset.fold; if (f) { S.open = S.open || {}; S.open[f] = e.target.open; } }, true);
 $('#pTrans').addEventListener('pointerdown', e => { if (e.target.dataset.rng || e.target.id === 'eEchoAt' || e.target.id === 'eEchoFb') snap(); });
 $('#pTrans').addEventListener('input', e => {

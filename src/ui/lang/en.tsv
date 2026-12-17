@@ -1325,3 +1325,26 @@ Name für neues Preset	Name for new preset
 Als Preset speichern	Save as preset
 Gespeichert werden Lautstärke, Vocal-Filter, Echo und die Kurven für Track A, nicht der Ausschnitt und nicht die Länge.	Saved are volume, vocal filter, echo and the curves for track A, not the section and not the length.
 Preset „{0}“ gespeichert	Preset “{0}” saved
+Leiser werden in	Fade down in
+Wieder laut in	Back up in
+Bass raus in	Bass out in
+Bass zurück in	Bass back in
+← vor dem Drop	← before the drop
+nach dem Drop →	after the drop →
+Was ist ein Vocal-Drop?	What is a Vocal-Drop?
+Du spielst ein kurzes Stück des nächsten Tracks schon im laufenden Track an, zum Beispiel eine Vocal-Zeile mitten im Übergang. So machen es viele DJs, um den nächsten Track anzukündigen.	You tease a short part of the next track while the current one is still playing, for example a vocal line in the middle of a transition. Many DJs do this to announce the next track.
+Wähle unten den Ausschnitt aus dem nächsten Track. Er läuft im Takt und ohne Bass. Track A wird für diese Zeit automatisch leiser und verliert seinen Bass, damit die Stimme durchkommt.	Pick the section of the next track below. It plays on the beat and without bass. For that time, track A automatically gets quieter and loses its bass so the voice comes through.
+Verstanden	Got it
+Nicht wieder anzeigen	Don’t show again
+Mit dem Übergang	With the transition
++2 Takte	+2 bars
++4 Takte	+4 bars
++8 Takte	+8 bars
++16 Takte	+16 bars
+Bis zum Trackende	To the end of the track
+Ende Track A	End of track A
+Ausklingen	Fade-out
+Track A endet mit dem Übergang	Track A ends with the transition
+Track A ist am Ende des Übergangs schon bei 0 % Lautstärke. Der Nachlauf wäre deshalb nicht zu hören.	Track A is already at 0 % volume at the end of the transition, so the tail would not be audible.
+Lautstärke-Ende anheben	Raise end volume
+Nachlauf +{0} Takte	Tail +{0} bars
