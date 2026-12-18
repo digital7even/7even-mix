@@ -1323,7 +1323,7 @@ Eigene Vocal-Drop-Presets	Own Vocal-Drop presets
 Noch keine eigenen Presets. Stell den Vocal-Drop ein und speichere die Einstellungen unten als Preset.	No own presets yet. Set up the Vocal-Drop and save the settings below as a preset.
 Name für neues Preset	Name for new preset
 Als Preset speichern	Save as preset
-Gespeichert werden Lautstärke, Vocal-Filter, Echo und die Kurven für Track A, nicht der Ausschnitt und nicht die Länge.	Saved are volume, vocal filter, echo and the curves for track A, not the section and not the length.
+Gespeichert wird alles in diesem Fenster außer dem Ausschnitt aus dem Track: Länge, Lautstärke, Vocal-Filter, Echo und die Kurven für Track A.	Everything in this window is saved except the section of the track: length, volume, vocal filter, echo and the curves for track A.
 Preset „{0}“ gespeichert	Preset “{0}” saved
 Leiser werden in	Fade down in
 Wieder laut in	Back up in

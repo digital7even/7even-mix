@@ -3294,22 +3294,23 @@ function vdRender() {
 }
 /* Vocal-Drop-Presets: nur eigene. Gespeichert werden die Einstellungen (Lautstärke, Vocal-Filter, Echo, Kurven für Track A),
    nicht der gewählte Ausschnitt und nicht die Länge. Liegen in den Einstellungen und wandern so beim Abgleich mit. */
-const vdCfg = d => clone({ gain: d.gain ?? 1, vf: d.vf !== false, echo: !!d.echo, vol: d.vol, flt: d.flt });
+const vdCfg = d => clone({ len: d.len, gain: d.gain ?? 1, vf: d.vf !== false, echo: !!d.echo, vol: d.vol, flt: d.flt });
 const vdPresets = () => S.set.vdPre || (S.set.vdPre = []);
-function vdPreName() { const c = JSON.stringify(vdCfg(VD.d)), p = vdPresets().find(q => JSON.stringify(q.cfg) === c); return p ? p.name : 'Presets'; }
+const vdSame = (pc, d) => { const c = vdCfg(d); if (pc.len == null) delete c.len; return JSON.stringify(Object.assign({}, c, { len: c.len })) === JSON.stringify(Object.assign({}, pc, { len: pc.len })); };
+function vdPreName() { const p = vdPresets().find(q => vdSame(q.cfg, VD.d)); return p ? p.name : 'Presets'; }
 function vdPmClose() { const m = $('#vdPm'); if (m) m.remove(); removeEventListener('pointerdown', vdPmOut, true); }
 const vdPmOut = e => { if (!e.target.closest('#vdPm') && !e.target.closest('#vdPre')) vdPmClose(); };
 function vdPresetMenu() {
   if ($('#vdPm')) { vdPmClose(); return; }
   const btn = $('#vdPre'), el = document.createElement('div'); el.id = 'vdPm'; el.classList.add('pmenu', 'vdpm'); document.body.appendChild(el); let ask = null;
   const draw = () => {
-    const list = vdPresets(), cfgNow = JSON.stringify(vdCfg(VD.d)), curP = list.find(q => JSON.stringify(q.cfg) === cfgNow), chk = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+    const list = vdPresets(), curP = list.find(q => vdSame(q.cfg, VD.d)), chk = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
     const item = p => ask === p.id ? `<div class="pi ask"><span>${esc(fmtS('„{0}“ löschen?', p.name))}</span><span style="display:flex;gap:6px"><button type="button" class="btn sm" data-vno>Abbrechen</button><button type="button" class="btn sm pdel" data-vyes="${p.id}">Löschen</button></span></div>`
       : `<div class="pi own${curP === p ? ' on' : ''}" data-vpid="${p.id}"><span>${esc(p.name)}</span><span class="pr">${curP === p ? chk : ''}<button type="button" class="ptrash" data-vdel="${p.id}" title="Preset löschen" aria-label="Preset löschen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M7 7v4M9 7v4"/></svg></button></span></div>`;
     el.innerHTML = `<div class="pmtabs vdpmh"><button type="button" class="on">${esc('Eigene Vocal-Drop-Presets')}${list.length ? ` <small>${list.length}</small>` : ''}</button></div>
       <div class="pmlist">${list.length ? list.map(item).join('') : `<p class="hint" style="margin:8px 10px">Noch keine eigenen Presets. Stell den Vocal-Drop ein und speichere die Einstellungen unten als Preset.</p>`}</div>
       <div class="vdps"><input type="text" id="vdPn" maxlength="40" placeholder="${esc('Name für neues Preset')}" spellcheck="false"><button type="button" class="btn sm pri" id="vdPs">Als Preset speichern</button></div>
-      <p class="hint" style="margin:6px 10px 2px">Gespeichert werden Lautstärke, Vocal-Filter, Echo und die Kurven für Track A, nicht der Ausschnitt und nicht die Länge.</p>`;
+      <p class="hint" style="margin:6px 10px 2px">Gespeichert wird alles in diesem Fenster außer dem Ausschnitt aus dem Track: Länge, Lautstärke, Vocal-Filter, Echo und die Kurven für Track A.</p>`;
     const r = btn.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
     el.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px'; el.style.top = Math.max(8, r.top - h - 6) + 'px';
     const inp = el.querySelector('#vdPn'), save = () => { const n = inp.value.trim(); if (!n) { inp.focus(); return; }
@@ -3323,7 +3324,7 @@ function vdPresetMenu() {
     if (dl) { ask = dl.dataset.vdel; draw(); return; }
     if (e.target.closest('[data-vno]')) { ask = null; draw(); return; }
     if (yes) { S.set.vdPre = vdPresets().filter(p => p.id !== yes.dataset.vyes); ask = null; saveMixes(); draw(); const pb = $('#vdPre span'); if (pb) pb.textContent = vdPreName(); return; }
-    if (it) { const p = vdPresets().find(q => q.id === it.dataset.vpid); if (!p) return; Object.assign(VD.d, clone(p.cfg)); vdPmClose(); vdChanged(true); }
+    if (it) { const p = vdPresets().find(q => q.id === it.dataset.vpid); if (!p) return; Object.assign(VD.d, clone(p.cfg)); VD.d.src = clamp(VD.d.src || 0, 0, Math.max(0, VD.nB - VD.d.len)); vdFit(); VD.follow = true; vdPmClose(); vdChanged(true); }
   });
   draw(); setTimeout(() => addEventListener('pointerdown', vdPmOut, true), 0);
 }
