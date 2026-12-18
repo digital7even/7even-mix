@@ -1,11 +1,11 @@
 ## Neu in dieser Version
 
-- **Nachlauf mit eigener Kurve:** Schaltest du den Nachlauf ein, rückt der letzte Lautstärkepunkt von Track A automatisch ans Ende des Nachlaufs bzw. ans Trackende, beim Zurückstellen wieder ans Übergangsende. Die Form des Ausklingens biegst du jetzt direkt an der Kurve, die eigene Auswahl dafür entfällt.
-- **Stopp springt zurück zum Startpunkt:** Stopp setzt den Abspielmarker auf die Stelle, an der du zuletzt gestartet hast, auch nach einer Pause. Ein zweiter Klick auf Stopp springt wie bisher ganz an den Anfang.
-- **Richtiger Name im Task-Manager:** Unter Windows heißen alle Prozesse von 7evenMIX jetzt auch im Task-Manager „7evenMIX“ statt eines langen Beschreibungstexts.
+- **Start-Assistent:** Beim allerersten Start führt ein kurzer Assistent durch die Einrichtung: Sprache, Willkommen, Audiogerät mit Testton und die Frage, ob neue Tracks automatisch analysiert werden. Wer 7evenMIX schon nutzt, sieht ihn nicht.
+- **Aufgeräumte Track-Details:** Auf den Seiten Tracks und Beatgrid stehen „Vorhören“ und „Ab Taktmarker“ immer rechts. Lange Titel und Interpreten laufen sanft aus, statt Knöpfe zu verdecken. Die übrigen Aktionen sitzen unter der Wellenform in der Zoom-Zeile.
+- **Taktanfang sicherer erkannt:** Ist die Analyse beim ersten Takt unentschieden, gilt jetzt die erste Kick des Tracks als Takt 1. Bei Tracks, die direkt mit der Kick beginnen, landet der erste rote Marker so nicht mehr auf der dritten Kick. Betroffene Tracks einfach über „Neu analysieren“ aktualisieren.
 
 ## New in this version
 
-- **Tail with its own curve:** When you turn on the tail, the last volume point of track A moves to the end of the tail or the end of the track automatically, and back to the end of the transition when you reset it. You now shape the fade-out directly on the curve, the separate setting for it is gone.
-- **Stop jumps back to the start point:** Stop puts the playhead back where you last started, also after a pause. A second click on Stop jumps to the very beginning as before.
-- **Correct name in Task Manager:** On Windows, all 7evenMIX processes are now called "7evenMIX" in Task Manager instead of a long description text.
+- **Setup assistant:** On the very first start, a short assistant guides you through the setup: language, welcome, audio device with a test tone and whether new tracks are analyzed automatically. Existing users won't see it.
+- **Tidier track details:** On the Tracks and Beatgrid pages, "Preview" and "From bar marker" always sit on the right. Long titles and artists fade out instead of covering buttons. The other actions are below the waveform in the zoom row.
+- **More reliable first downbeat:** If the analysis is undecided about the first bar, the first kick of the track now counts as bar 1. For tracks that start right on the kick, the first red marker no longer lands on the third kick. Update affected tracks with "Re-analyze".

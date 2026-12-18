@@ -613,6 +613,13 @@ function analyze(chs, sr, opt, progress) {
     ds[b % 4] += d * d + acc;
   }
   let dp = 0; for (let p = 1; p < 4; p++) if (ds[p] > ds[dp]) dp = p;
+  // Fast gleichauf? Dann entscheidet die erste Kick des Tracks: DJ-Versionen beginnen fast immer mit Takt 1
+  {
+    const lowAt0 = tt => { const i0 = Math.max(0, Math.floor(tt * fr) - SH), i1 = Math.min(nf, i0 + Math.max(2, Math.round(0.12 * fr))); let v = 0; for (let i = i0; i < i1; i++) v += eL[i]; return v / Math.max(1, i1 - i0); };
+    const ref = []; for (let b = 0; b < nb; b++) ref.push(lowAt0(tb + b * P)); ref.sort((a, b) => a - b); const thr = 0.25 * (ref[Math.floor(ref.length * 0.75)] || 0);
+    let fk = -1; for (let b = 0; b < Math.min(nb, 64); b++) if (lowAt0(tb + b * P) > thr) { fk = b; break; }
+    if (fk >= 0) { const cp = fk % 4; if (cp !== dp && ds[cp] >= ds[dp] * 0.97) dp = cp; }
+  }
   let t0 = tb + dp * P; while (t0 - 4 * P >= -0.03) t0 -= 4 * P; // erster Kick direkt am Dateianfang zählt als Takt 1
   // Takt 1 liegt auf dem ersten Kick nach dem Anfang bzw. nach anfänglicher Stille (nicht irgendwo in der Stille)
   {

@@ -98,6 +98,20 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .vdp .vdf{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 @media (max-width:760px){.vdp .vdcards{grid-template-columns:1fr}}
 .ptm{position:fixed;z-index:9000;min-width:210px;padding:5px;background:#1c1c1c;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.55)}.ptm button{display:block;width:100%;text-align:left;padding:8px 12px;background:none;border:0;border-radius:8px;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.ptm button:hover:not(:disabled){background:rgba(255,255,255,.08)}.ptm button:disabled{color:var(--mute);cursor:default}.ptmh{padding:6px 12px 4px;font-size:12px;color:var(--mute)}
+.dlg.wzbg{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
+.dlg>div.wzc{width:min(560px,100%);border:1px solid var(--acc);border-radius:18px;padding:26px 28px 22px;box-shadow:0 30px 90px -20px rgba(155,44,255,.65),0 0 0 1px rgba(155,44,255,.15);overflow:auto;display:block}.dlg>div.wzc.wzw{width:min(600px,100%)}
+.wzc h3{font:600 22px var(--head);margin:0}.wzc .hint{line-height:1.5}
+.wzd{display:flex;gap:6px;justify-content:center;margin-bottom:18px}.wzd i{width:26px;height:4px;border-radius:2px;background:#333}.wzd i.on{background:var(--grad)}.wzd i.done{background:#6d3aa8}
+.wzf{display:flex;justify-content:space-between;align-items:center;margin-top:22px}.wzf:has(>:only-child){justify-content:flex-end}
+.wzopt{display:flex;flex-direction:column;gap:8px;margin-top:16px;max-height:280px;overflow:auto}
+.wzo{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#1d1d1d;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;text-align:left}
+.wzo:hover{border-color:#555}.wzo.on{border-color:var(--acc);background:rgba(155,44,255,.10)}.wzo .rd{width:16px;height:16px;border-radius:50%;border:2px solid #666;flex:none}.wzo.on .rd{border-color:var(--acc);box-shadow:inset 0 0 0 3px var(--p1);background:var(--acc)}.wzo small{color:var(--mute);margin-left:auto}
+.wzrow{margin-top:12px;display:flex;align-items:center;gap:10px}
+.wzbig{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 0 4px}.wzbig img{width:84px;height:84px}
+.wzbig .wm{font:400 40px var(--head);margin-top:10px}.wzbig .wm b{font-weight:400;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wzbig h3{margin-top:18px;font-size:24px}.wzbig p{max-width:440px;margin:10px auto 0}
+.wzrec{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--grad);color:#fff;letter-spacing:.4px;text-transform:uppercase}
+.wzcard{display:flex;gap:14px;align-items:flex-start;margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--acc);background:rgba(155,44,255,.08)}
 .langpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lp{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border-radius:var(--r);border:1px solid var(--line);background:var(--p2);color:var(--ink);cursor:pointer;font:inherit;text-align:left}.lp b{font-size:17px;font-weight:600}.lp span{font-size:12.5px;color:var(--mute)}.lp:hover{border-color:#555}.lp.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:rgba(155,44,255,.10)}
 .xrst{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.xrst[hidden]{display:none}.xrst span{flex:1;font-size:13px}
 .frow{margin:8px 0}.frow .hint{margin:2px 0 0 52px}.seg{display:inline-flex;background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;margin:2px 0 10px}.seg label{cursor:pointer}.seg input{position:absolute;opacity:0;pointer-events:none}.seg span{display:block;padding:6px 14px;border-radius:7px;font-weight:600;font-size:13.5px;color:var(--mute)}.seg input:checked+span{background:var(--p3);color:#fff}.seg input:focus-visible+span{outline:2px solid var(--acc)}
@@ -293,6 +307,8 @@ body.sheetOpen .art.lg{width:156px;height:156px}
 .istats{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:6px!important;margin:8px 0 4px!important}.istats div{padding:6px 8px!important}.istats b{font-size:15px!important}.istats span{font-size:11px!important;line-height:1.25;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1100px){.istats{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 .ibody .ctl{margin:5px 0;flex-wrap:nowrap}.ibody .icol:last-child .ctl{flex-wrap:wrap}.ibody .ctl label{min-width:86px}.ibody .ctl .hint{white-space:nowrap}.ibody input[type=number]{width:90px}.ibody #iCom{flex:1 1 auto;min-width:0}
+.ctl.izrow{flex-wrap:nowrap}.ihintrow{margin:2px 0 4px;font-size:12px;line-height:1.4}.ihintrow .hint{font-size:12px}
+.iacts.izr{margin:0 0 0 auto!important;padding:0!important;border:0!important;flex:0 0 auto;flex-wrap:nowrap;gap:6px;justify-content:flex-end}.iacts.izr .btn{padding:0 10px;font-size:13px;flex:0 0 auto}
 .iacts{margin:8px 0 0!important;padding-top:10px;border-top:1px solid var(--line)}
 .ihint{font-size:12px}.iclose{margin-left:auto}
 #insp.sheet .insp{margin-top:0;border-top-left-radius:0;border-top-right-radius:0;overflow:auto;animation:sheetIn .26s ease-out}
@@ -301,7 +317,9 @@ body.sheetOpen .art.lg{width:156px;height:156px}
 body.sheetOpen #wizLib,body.sheetOpen #v-lib .libhead,body.sheetOpen #drop{display:none}
 body.sheetOpen #v-lib .wiz{padding-top:10px;padding-bottom:10px;flex-wrap:nowrap}body.sheetOpen #v-lib .wiz h2{width:auto;margin:0;font-size:22px}
 body.sheetOpen #v-lib .lib{padding-bottom:0}body.sheetOpen #iOvW{height:46px!important}body.sheetOpen #iZm{}body.sheetOpen #insp .fig:has(#iZm){height:104px!important}
-body.sheetOpen #insp .insp{padding:10px 14px}body.sheetOpen #insp .ihead{margin-bottom:6px}body.sheetOpen #insp .ihead h3{font-size:17px}
+body.sheetOpen #insp .insp{padding:10px 14px}body.sheetOpen #insp .ihead.ihd{flex-wrap:nowrap}.ihead.ihd h3.ittl{flex:1 1 0;min-width:0;display:flex;gap:12px;overflow:hidden}
+.ittl .itt{flex:0 1 auto;max-width:50%;min-width:0;overflow:hidden;white-space:nowrap}.ittl .itt.fade{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.ihead{margin-bottom:6px}body.sheetOpen #insp .ihead h3{font-size:17px}
 body.sheetOpen #insp .ctl{margin:3px 0}body.sheetOpen #insp .istats{margin:6px 0 2px!important}body.sheetOpen #insp .istats div{padding:4px 8px!important}
 body.sheetOpen #insp .iacts{margin-top:4px!important;padding-top:6px}.iacts.itop{margin:0 0 0 auto!important;padding:0!important;border:0!important;flex-wrap:nowrap;justify-content:flex-end}.iacts.itop .btn{padding:0 10px;font-size:13px}body.sheetOpen #insp .ihead{flex-wrap:wrap;row-gap:6px}body.sheetOpen #insp .ihead h3{flex:1 1 180px}.iacts.itop{flex-wrap:wrap;gap:6px}.iacts.itop .btn{flex:0 0 auto}#iClose{flex:0 0 auto}#insp .ihead.two #iClose{order:1}#insp .ihead.two .iacts.itop{order:2;flex:1 1 100%;justify-content:flex-start;margin-left:0!important}body.sheetOpen #insp .ihead h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.iacts.itop+.iclose{margin-left:6px}body.sheetOpen .tscroll tbody td{padding-top:5px;padding-bottom:5px}body.sheetOpen .tscroll{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .insp h3{font-weight:500;font-size:18px}
@@ -1644,12 +1662,12 @@ function renderInsp() {
   const P = t.bpm ? 60 / t.bpm : 0, ed = curView !== 'lib'; // in „Tracks“ nur ansehen, Beatgrid bearbeiten im Schritt Beatgrid
   el.innerHTML = `<div class="insp" ${curView === 'parts' ? 'style="margin-top:0"' : ''}>
   ${curView === 'parts' ? `<div class="ihead" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px"><span class="sm ${gridUnsure(t) ? 'gwarn' : 'mute'}">${gridUnsure(t) ? (gridConf(t).few ? 'Wenige klare Kicks gefunden – bitte genau ansehen: ' : 'Die Analyse ist sich bei diesem Track nicht sicher – bitte genau ansehen: ') : ''}Liegen die roten Linien (Taktanfang) und die weißen Linien genau am Anfang der Kicks?</span><button class="btn pri" id="iGridOk">${t.gridOk ? 'Geprüft' : 'Grid stimmt'} <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg> – nächster Track</button></div>` : ''}
-  <div class="ihead"><h3>${esc(t.title)} <span class="mute" style="font-weight:500">${esc(t.artist)}</span></h3>
+  <div class="ihead ihd"><h3 class="ittl"><span class="itt" title="${esc(t.title)}">${esc(t.title)}</span><span class="itt mute" style="font-weight:500" title="${esc(t.artist)}">${esc(t.artist)}</span></h3>
     <button class="btn sm pri" id="iPlay">${(() => { const a = $('#aud'); return a && a.dataset.t === t.id && !a.paused ? 'Stopp' : 'Vorhören'; })()}</button><button class="btn sm" id="iCue">Ab Taktmarker</button><span class="sm mute" id="iPos"></span>${curView === 'lib' ? '<button class="btn sm iclose" id="iClose" title="Schließen (Esc)" aria-label="Schließen"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>' : ''}</div>
   ${t.wave ? `<div class="iwrow">${artImg(t, 'art lg')}<div class="iwcol"><div class="fig" style="height:56px;background:#0b0b0b;border-radius:8px;cursor:pointer" id="iOvW"><canvas id="iOv"></canvas></div>
   <div class="fig" style="height:120px;background:#0b0b0b;border-radius:8px;margin-top:6px;touch-action:none" ><canvas id="iZm"></canvas></div></div></div>
-  <div class="ctl" style="margin:6px 0 0"><label>Zoom</label><button class="btn sm" data-zm="2">−</button><span class="sm" style="min-width:70px;text-align:center">${S.zSpan % 4 ? S.zSpan + ' Beats' : S.zSpan / 4 + (S.zSpan === 4 ? ' Takt' : ' Takte')}</span><button class="btn sm" data-zm="0.5">+</button><button class="btn sm" data-zs="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><button class="btn sm" data-zs="1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" data-zs="first">Takt 1</button>
-    <span class="hint ihint" title="Mausrad zoomt, Umschalt + Mausrad blättert. Mit gedrückter Umschalttaste entsteht beim Ziehen ein Grid-Marker (Flex-Grid), Doppelklick entfernt ihn. Tempowechsel und Versatz nach einem Break am besten mit Flex In / Flex Out überbrücken.">${ed ? 'Klick: Vorhör-Punkt · Linie ziehen: Raster verschieben · Mausrad: Zoom' : 'Klick: Vorhör-Punkt · Mausrad: Zoom · Beatgrid bearbeiten im Schritt „Beatgrid“'}</span></div>` : `<p class="mute">${t.status === 'Fehler' ? 'Analyse fehlgeschlagen: ' + esc(t.err || '') : 'Noch nicht analysiert.'}</p>`}
+  <div class="ctl" style="margin:6px 0 0"><label>Zoom</label><button class="btn sm" data-zm="2">−</button><span class="sm" style="min-width:70px;text-align:center">${S.zSpan % 4 ? S.zSpan + ' Beats' : S.zSpan / 4 + (S.zSpan === 4 ? ' Takt' : ' Takte')}</span><button class="btn sm" data-zm="0.5">+</button><button class="btn sm" data-zs="-1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><button class="btn sm" data-zs="1"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><button class="btn sm" data-zs="first">Takt 1</button></div>
+    <div class="ihintrow"><span class="hint ihint" title="Mausrad zoomt, Umschalt + Mausrad blättert. Mit gedrückter Umschalttaste entsteht beim Ziehen ein Grid-Marker (Flex-Grid), Doppelklick entfernt ihn. Tempowechsel und Versatz nach einem Break am besten mit Flex In / Flex Out überbrücken.">${ed ? 'Klick: Vorhör-Punkt · Linie ziehen: Raster verschieben · Mausrad: Zoom' : 'Klick: Vorhör-Punkt · Mausrad: Zoom · Beatgrid bearbeiten im Schritt „Beatgrid“'}</span></div>` : `<p class="mute">${t.status === 'Fehler' ? 'Analyse fehlgeschlagen: ' + esc(t.err || '') : 'Noch nicht analysiert.'}</p>`}
   <div class="stats istats">
     <div><b>${t.bpm ? t.bpm.toFixed(2) : '–'}</b><span>BPM${t.bpmA && Math.abs(t.bpmA - t.bpm) > 0.001 ? ' (Analyse ' + t.bpmA.toFixed(2) + ')' : ''}</span></div>
     <div><b>${camS(t)}</b><span>${esc(keyName(t))} · ${openKey(t)}</span></div>
@@ -1676,7 +1694,7 @@ function renderInsp() {
   </div>
   <div class="ctl iacts"><button class="btn sm" id="iRe">Neu analysieren</button>${t.t0A != null ? (ed ? '<button class="btn sm" id="iRestore">Grid aus Analyse</button>' : '') + '<button class="btn sm" id="iReset" title="Setzt den Track zurück, als wäre er frisch importiert, und analysiert ihn neu: Raster und Flex-Bereiche, „Grid geprüft“-Häkchen, Abschnitte, Gain, Bewertung und Kommentar. Playlists bleiben.">Zurücksetzen</button>' : ''}${NATIVE && t.path ? `<button class="btn sm" id="iShow" title="${esc(t.path)}">${NATIVE.platform === 'linux' ? 'Datei im Dateimanager anzeigen' : 'Datei im Explorer anzeigen'}</button>` : ''}${curView === 'lib' && isPl(S.folder) ? '' : `<button class="btn sm" id="iMix" ${t.bpm ? '' : 'disabled'}>Zum Mix hinzufügen</button>`}<button class="btn sm" id="iDel">${isPl(S.folder) && curView === 'lib' ? 'Aus Playlist entfernen' : 'Track löschen'}</button></div>
   </div>`;
-  if (curView === 'lib') { const a = el.querySelector('.iacts'), c = el.querySelector('#iClose'); if (a && c) { a.classList.add('itop'); c.before(a); const sh = { iMix: '+ Mix', iShow: NATIVE && NATIVE.platform === 'linux' ? 'Im Ordner' : 'Im Explorer', iDel: isPl(S.folder) ? 'Entfernen' : 'Löschen' }; for (const [id, tx] of Object.entries(sh)) { const b = a.querySelector('#' + id); if (b) { b.title = b.title || b.textContent; b.textContent = tx; } } } } // Aktionen in die Kopfzeile – spart eine Zeile
+  if (curView === 'lib') { const a = el.querySelector('.iacts'), z = el.querySelector('[data-zm]'), zr = z && z.closest('.ctl'); if (a && zr) { a.classList.add('izr'); zr.classList.add('izrow'); zr.appendChild(a); const sh = { iMix: '+ Mix', iShow: NATIVE && NATIVE.platform === 'linux' ? 'Im Ordner' : 'Im Explorer', iDel: isPl(S.folder) ? 'Entfernen' : 'Löschen' }; for (const [id, tx] of Object.entries(sh)) { const b = a.querySelector('#' + id); if (b) { b.title = b.title || b.textContent; b.textContent = tx; } } } } // Aktionen rechts in die Zoom-Zeile unter der Wellenform – spart eine Zeile, die Kopfzeile bleibt für Titel und Vorhören
   drawInsp(); sheetState(true);
 }
 // In „Tracks“ erscheinen die Track-Details als Panel, das vom unteren Rand hochfährt und dort angeheftet bleibt
@@ -1760,7 +1778,11 @@ function setCue(t, T) { S.cue = { id: t.id, T: clamp(T, 0, t.dur) }; const a = $
 // Grid-Ansicht beginnt etwas vor Takt 1, damit man sieht, ob davor noch Audio liegt (auch vor dem Dateianfang darf leerer Raum stehen)
 const zDef = (t, gr) => gr.bt(0) - S.zSpan * 60 / t.bpm * 0.08;
 const zMin = t => -S.zSpan * 60 / t.bpm * 0.15;
+// Titel und Interpret im Kopf: nur auslaufen lassen (Farbverlauf), wenn der Text nicht ganz hineinpasst
+function ittlFit() { document.querySelectorAll('.itt').forEach(x => x.classList.toggle('fade', x.scrollWidth > x.clientWidth + 1)); }
+addEventListener('resize', () => ittlFit());
 function drawInsp() {
+  ittlFit();
   const t = trk(S.sel); if (!t || !t.wave) return;
   if (t.fx && !t.gm) fxBuild(t); // Flex-Bereiche ohne fertiges Raster (z. B. frisch synchronisiert)
   const ov = $('#iOv'), zm = $('#iZm'); if (!ov) return;
@@ -4659,10 +4681,50 @@ async function langRestart(v) {
   stop(); clearTimeout(saveT); try { await DB.put('kv', { id: 'mixes', v: S.mixes }); await DB.put('kv', { id: 'settings', v: S.set }); } catch { }
   if (NATIVE && NATIVE.relaunch) NATIVE.relaunch(); else location.replace(langFileOf(v) + location.hash);
 }
+/* ---------- Start-Assistent (nur beim allerersten Start): Sprache → Willkommen → Audiogerät → Analyse ---------- */
+const wzDots = n => `<div class="wzd">${[0, 1, 2, 3].map(k => `<i class="${k < n ? 'done' : k === n ? 'on' : ''}"></i>`).join('')}</div>`;
+async function wzTone(dev) { // kurzer Testton auf dem gewählten Gerät
+  try { const c = new AudioContext(); if (dev && c.setSinkId) await c.setSinkId(dev === 'default' ? '' : dev);
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime; o.frequency.value = 880; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.25, t + 0.02); g.gain.linearRampToValueAtTime(0, t + 0.45);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + 0.5); setTimeout(() => c.close(), 900); } catch { }
+}
+async function wizard(step) {
+  const host = dlgHost(); S.set.wizStep = step; saveMixes();
+  const done = () => { delete S.set.wizStep; saveMixes(); host.innerHTML = ''; slog('Einstellung', 'Start-Assistent abgeschlossen'); };
+  if (step === 2) {
+    host.innerHTML = `<div class="dlg wzbg"><div class="wzc wzw">${wzDots(1)}<div class="wzbig"><img src="${($('.logo').querySelector('img') || {}).src || ''}" alt=""><div class="wm"><b>7even</b>MIX</div>
+      <h3>Herzlich willkommen bei 7evenMIX!</h3>
+      <p class="hint">Mit 7evenMIX planst du komplette DJ-Mixe am Computer: Tracks analysieren, die Reihenfolge festlegen, Übergänge gestalten und das ganze Set als MP3 oder WAV rendern.</p>
+      <p class="hint">In zwei kurzen Schritten richten wir alles für dich ein.</p></div>
+      <div class="wzf"><button type="button" class="btn" id="wzB">Zurück</button><button type="button" class="btn pri" id="wzN">Los geht's</button></div></div></div>`;
+    host.querySelector('#wzB').onclick = () => { delete S.set.wizStep; askLang(); };
+    host.querySelector('#wzN').onclick = () => wizard(3);
+  } else if (step === 3) {
+    const devs = await outDevices(); let cur = setv('outDev') || 'default';
+    const list = [{ deviceId: 'default', label: 'Systemstandard' }].concat(devs.filter(d => d.deviceId !== 'default'));
+    host.innerHTML = `<div class="dlg wzbg"><div class="wzc">${wzDots(2)}<h3>Wo soll 7evenMIX abspielen?</h3><p class="hint" style="margin-top:6px">Wähle das Audiogerät für Vorhören und Wiedergabe. Rendern ist davon unabhängig.</p>
+      <div class="wzopt">${list.map((d, k) => `<button type="button" class="wzo${d.deviceId === cur ? ' on' : ''}" data-dev="${esc(d.deviceId)}"><span class="rd"></span><span>${esc(d.deviceId === 'default' ? 'Systemstandard' : d.label || fmtS('Audiogerät {0}', k))}</span>${d.deviceId === 'default' ? '<small>empfohlen</small>' : ''}</button>`).join('')}</div>
+      <div class="wzrow"><button type="button" class="btn sm" id="wzT">▶ Testton</button><span class="hint">Später änderbar unter Einstellungen → Sound &amp; Wiedergabe.</span></div>
+      <div class="wzf"><button type="button" class="btn" id="wzB">Zurück</button><button type="button" class="btn pri" id="wzN">Weiter</button></div></div></div>`;
+    host.querySelectorAll('[data-dev]').forEach(b => b.onclick = () => { cur = b.dataset.dev; host.querySelectorAll('[data-dev]').forEach(x => x.classList.toggle('on', x === b)); });
+    host.querySelector('#wzT').onclick = () => wzTone(cur);
+    host.querySelector('#wzB').onclick = () => wizard(2);
+    host.querySelector('#wzN').onclick = () => { S.set.outDev = cur === 'default' ? '' : cur; applyAudioOut(); wizard(4); };
+  } else {
+    host.innerHTML = `<div class="dlg wzbg"><div class="wzc">${wzDots(3)}<h3>Neue Tracks automatisch analysieren?</h3>
+      <div class="wzcard"><div style="flex:1"><div style="display:flex;align-items:center;gap:10px"><b>Automatisch analysieren</b><span class="wzrec">Empfohlen</span></div>
+      <p class="hint" style="margin-top:6px">Tempo, Tonart, Beatgrid, Lautheit und Abschnitte werden direkt nach dem Import erkannt. Das dauert je Track nur einige Sekunden und läuft im Hintergrund.</p></div>
+      <label class="sw"><input type="checkbox" id="wzA" ${setv('autoAna') ? 'checked' : ''}></label></div>
+      <p class="hint" style="margin-top:12px">Ausgeschaltet startest du die Analyse selbst, zum Beispiel mit „Playlist analysieren“. Später änderbar in den Einstellungen.</p>
+      <div class="wzf"><button type="button" class="btn" id="wzB">Zurück</button><button type="button" class="btn pri" id="wzN">Fertig, los geht's</button></div></div></div>`;
+    host.querySelector('#wzB').onclick = () => wizard(3);
+    host.querySelector('#wzN').onclick = () => { S.set.autoAna = host.querySelector('#wzA').checked; done(); };
+  }
+}
 // Erster Start: Sprache wählen (vorausgewählt ist die Systemsprache)
 function askLang() {
   const host = dlgHost(); let pick = /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
-  host.innerHTML = `<div class="dlg"><div style="width:min(460px,100%)"><h3 style="font-weight:500;font-size:20px">Sprache · Language</h3>
+  host.innerHTML = `<div class="dlg wzbg"><div class="wzc">${wzDots(0)}<h3>Sprache · Language</h3>
     <p class="hint" style="margin:6px 0 16px">Wähle die Sprache für 7evenMIX.<br>Choose the language for 7evenMIX.</p>
     <div class="langpick"><button type="button" class="lp" data-lang="de"><b>Deutsch</b><span>Deutsche Oberfläche</span></button><button type="button" class="lp" data-lang="en"><b>English</b><span>English interface</span></button></div>
     <p class="hint" style="margin:14px 0 16px">Später änderbar unter Einstellungen → Allgemeines.<br>You can change it later under Settings → General.</p>
@@ -4672,9 +4734,9 @@ function askLang() {
   mark();
   host.querySelector('#lpGo').onclick = async () => {
     await langSet(pick); slog('Einstellung', 'Sprache: ' + pick);
-    if (pick === UI_LANG) { host.innerHTML = ''; return; }
+    if (pick === UI_LANG) { wizard(2); return; }
     const m0 = S.mixes[0]; if (S.mixes.length === 1 && m0 && !m0.items.length && m0.name === 'Mein Mix') m0.name = 'My mix';
-    langRestart(pick);
+    S.set.wizStep = 2; langRestart(pick); // nach dem Neustart geht der Assistent bei Schritt 2 weiter
   };
 }
 
@@ -4706,6 +4768,7 @@ function askLang() {
   const untouched = t => Math.abs(t.bpm - t.bpmA) < 1e-6 && Math.abs(t.t0 - t.t0A) < 1e-6 && !t.partsOk;
   // Sprache: frische Installation fragt, bestehende Nutzer behalten Deutsch
   if (!(await langGet())) { if (fresh) { askLang(); return; } await langSet('de'); }
+  if (S.set.wizStep) { wizard(S.set.wizStep); return; } // Assistent nach dem Sprach-Neustart fortsetzen
   // Nach einem Update mit verbesserter Analyse nicht automatisch neu analysieren, sondern erst fragen
   if (old.length) askReanalyse(old.filter(untouched), old.filter(t => !untouched(t)));
 })();

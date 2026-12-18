@@ -1349,3 +1349,21 @@ Track A ist am Ende des Übergangs schon bei 0 % Lautstärke. Der Nachlauf wäre
 Lautstärke-Ende anheben	Raise end volume
 Nachlauf +{0} Takte	Tail +{0} bars
 Der letzte Lautstärkepunkt von Track A liegt am Ende des Nachlaufs. Die Kurve davor biegst du an der Raute.	The last volume point of track A sits at the end of the tail. Bend the curve before it at the diamond.
+Start-Assistent abgeschlossen	Setup assistant finished
+Herzlich willkommen bei 7evenMIX!	Welcome to 7evenMIX!
+Mit 7evenMIX planst du komplette DJ-Mixe am Computer: Tracks analysieren, die Reihenfolge festlegen, Übergänge gestalten und das ganze Set als MP3 oder WAV rendern.	With 7evenMIX you plan complete DJ mixes on your computer: analyze tracks, set the order, shape the transitions and render the whole set as MP3 or WAV.
+In zwei kurzen Schritten richten wir alles für dich ein.	Two quick steps and everything is set up for you.
+Zurück	Back
+Los geht's	Let’s go
+Wo soll 7evenMIX abspielen?	Where should 7evenMIX play?
+Wähle das Audiogerät für Vorhören und Wiedergabe. Rendern ist davon unabhängig.	Choose the audio device for previewing and playback. Rendering does not depend on it.
+Audiogerät {0}	Audio device {0}
+▶ Testton	▶ Test tone
+Später änderbar unter Einstellungen → Sound &amp; Wiedergabe.	You can change it later under Settings → Sound &amp; Playback.
+Weiter	Next
+Neue Tracks automatisch analysieren?	Analyze new tracks automatically?
+Automatisch analysieren	Analyze automatically
+Empfohlen	Recommended
+Tempo, Tonart, Beatgrid, Lautheit und Abschnitte werden direkt nach dem Import erkannt. Das dauert je Track nur einige Sekunden und läuft im Hintergrund.	Tempo, key, beatgrid, loudness and sections are detected right after import. It only takes a few seconds per track and runs in the background.
+Ausgeschaltet startest du die Analyse selbst, zum Beispiel mit „Playlist analysieren“. Später änderbar in den Einstellungen.	When it is off, you start the analysis yourself, for example with “Analyze playlist”. You can change it later in the settings.
+Fertig, los geht's	Done, let’s go
