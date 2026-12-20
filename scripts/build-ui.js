@@ -12,7 +12,7 @@ const vendor = fs.readFileSync(path.join(UI, 'vendor', 'signalsmith-stretch.js')
 const ana = fs.readFileSync(path.join(UI, 'analysis.js'), 'utf8');
 const worklet = fs.readFileSync(path.join(UI, 'worklet.js'), 'utf8');
 // Gemeinsamer Kern (src/core): reine Logik, die Desktop und Mobil teilen. Wird an /*CORE*/ in den Oberflächen-Code eingefügt.
-const CORE_FILES = ['util.js', 'model.js'];
+const CORE_FILES = ['util.js', 'model.js', 'layout.js'];
 const core = CORE_FILES.map(f => { const t = fs.readFileSync(path.join(R, 'src', 'core', f), 'utf8'); if (t.includes('</script')) throw new Error('src/core/' + f + ' darf kein </script enthalten'); return '// ===== src/core/' + f + ' =====\n' + t; }).join('\n');
 const src0 = fs.readFileSync(path.join(UI, 'index.src.html'), 'utf8');
 if (src0.split('/*CORE*/').length !== 2) throw new Error('index.src.html braucht genau eine Stelle /*CORE*/');

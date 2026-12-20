@@ -11,10 +11,18 @@ const CORE = path.join(__dirname, '..', 'src', 'core');
 const load = files => { const ctx = vm.createContext({}); vm.runInContext(files.map(f => fs.readFileSync(path.join(CORE, f), 'utf8')).join('\n'), ctx); return ctx; };
 
 test('Datenmodell liefert dieselben Ergebnisse wie vor dem Umbau', () => {
-  const ctx = load(['util.js', 'model.js']);
+  const ctx = load(['util.js', 'model.js', 'layout.js']);
   vm.runInContext(fs.readFileSync(path.join(__dirname, 'fixtures', 'model-probe.js'), 'utf8').replace(/if \(typeof module[^\n]*/, ''), ctx);
   const got = JSON.parse(vm.runInContext('JSON.stringify(probe())', ctx)); // als JSON übergeben: Objekte aus dem vm-Kontext haben einen anderen Prototyp
   const want = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'model.json'), 'utf8'));
+  for (const k of Object.keys(want)) assert.deepStrictEqual(got[k], want[k], k);
+});
+
+test('Zeitlinie, Tempo, Kurven und Vocal-Drops bleiben gleich', () => {
+  const ctx = load(['util.js', 'model.js', 'layout.js']);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, 'fixtures', 'layout-probe.js'), 'utf8'), ctx);
+  const got = JSON.parse(vm.runInContext('JSON.stringify(probeLayout((m, byId) => mixLayout(m, id => byId[id])))', ctx));
+  const want = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'layout.json'), 'utf8'));
   for (const k of Object.keys(want)) assert.deepStrictEqual(got[k], want[k], k);
 });
 
