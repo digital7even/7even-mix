@@ -1367,3 +1367,23 @@ Empfohlen	Recommended
 Tempo, Tonart, Beatgrid, Lautheit und Abschnitte werden direkt nach dem Import erkannt. Das dauert je Track nur einige Sekunden und läuft im Hintergrund.	Tempo, key, beatgrid, loudness and sections are detected right after import. It only takes a few seconds per track and runs in the background.
 Ausgeschaltet startest du die Analyse selbst, zum Beispiel mit „Playlist analysieren“. Später änderbar in den Einstellungen.	When it is off, you start the analysis yourself, for example with “Analyze playlist”. You can change it later in the settings.
 Fertig, los geht's	Done, let’s go
+Prüfe Änderungen …	Checking for changes …
+Übernehme Änderungen …	Applying changes …
+gelöscht	deleted
+Lade Änderungen hoch …	Uploading changes …
+7evenMIX schließt von selbst, sobald alles übertragen ist.	7evenMIX will close by itself once everything has been transferred.
+Audio beim nächsten Start übertragen	Transfer audio on next start
+Beenden: Audio-Übertragung auf den nächsten Start verschoben	Quit: audio transfer postponed to next start
+Synchronisiert … noch	Syncing … remaining
+Synchronisiert …	Syncing …
+Sync-Fehler	Sync error
+· Abgleich	· Sync
+Lädt hoch	Uploading
+Lädt herunter	Downloading
+Noch ca.	About
+übertragen	transferred
+Änderungen abgleichen …	Syncing changes …
+Änderungen abgeglichen	Changes synced
+{0} Einträge	{0} entries
+Danach noch 1 Track hochladen	Then 1 more track to upload
+Danach noch {0} Tracks hochladen	Then {0} more tracks to upload

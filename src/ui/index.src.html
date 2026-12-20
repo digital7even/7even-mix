@@ -145,7 +145,13 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .gear{margin-left:8px;background:var(--p2);border:1px solid var(--line);border-radius:10px;width:40px;height:40px;display:grid;place-items:center;color:#ddd;cursor:pointer;flex:none}
 .gear:hover{border-color:var(--acc);color:#fff}
 .sybtn{position:relative}.sybtn[hidden]{display:none}.sybtn i{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:transparent}.sybtn.dirty i{background:#ffb547}.sybtn.bad i{background:var(--bad)}.sybtn.busy svg{animation:sypulse 1s ease-in-out infinite}@keyframes sypulse{50%{opacity:.35}}
-.quitov{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.82);display:grid;place-items:center}.quitov div{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:20px 26px;display:flex;flex-direction:column;gap:4px;text-align:center}.quitov span{color:var(--mute);font-size:13px}
+.quitov{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.82);display:grid;place-items:center}
+.quitov>div{width:min(520px,92vw);background:var(--p1);border:1px solid var(--acc);border-radius:14px;padding:20px 22px;box-shadow:0 0 50px rgba(155,44,255,.35)}
+.quitov h3{margin:0;font:700 18px var(--head);display:flex;align-items:center;gap:10px}.quitov .qsub{color:var(--mute);font-size:13px;margin:4px 0 14px}
+.quitov .qrow{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13.5px;border-top:1px solid var(--p3)}.quitov .qrow .qic{width:20px;text-align:center;flex:none}.quitov .qrow .qr{margin-left:auto;color:var(--mute);font-size:12.5px;flex:none}
+.quitov .qrow .qbar{height:4px;border-radius:2px;background:var(--p3);margin-top:6px;overflow:hidden}.quitov .qrow .qbar i{display:block;height:100%;background:linear-gradient(90deg,#ff2e93,#8b5cff,#2ea8ff)}
+.quitov .qbtns{display:flex;justify-content:flex-end;margin-top:14px}.qspin{display:inline-block;width:14px;height:14px;border:2px solid var(--p3);border-top-color:#8b5cff;border-radius:50%;animation:qsp .8s linear infinite;flex:none}@keyframes qsp{to{transform:rotate(360deg)}}
+.sywrap{margin-left:16px}.qstat.bad{color:var(--bad)}.qpop .qi .qar{display:inline-block;width:16px;overflow:visible;line-height:1;font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#8b5cff;font-weight:700}.qpop .qi .qar.qok{color:var(--ok)}#syPop .qi{align-items:center;line-height:20px}.qpop .qft{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
 .sset{width:min(900px,100%)!important;height:min(780px,calc(100vh - 40px));max-height:none!important;display:flex;flex-direction:column}.sgrid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;min-height:0;flex:1 1 0}.sgrid .spane{max-height:none!important;min-height:0}.snav{display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line);padding-right:12px}.snav button{text-align:left;background:none;border:0;border-radius:8px;padding:9px 12px;color:var(--mute);font:600 14px var(--body,inherit);cursor:pointer}.snav button:hover{background:var(--p2);color:#ddd}.snav button.on{background:var(--p2);color:#fff;box-shadow:inset 3px 0 0 var(--acc)}.spane{overflow:auto;padding-right:6px}.sset section[hidden]{display:none!important}.sset section.pfirst{border-top:0;padding-top:0}.dg-i b{color:#fff}.dg-i.warn,.dg-i.fail{color:inherit}
 .dg-prog{display:flex;flex-direction:column;gap:6px;margin-top:10px}.dg-prog .bar{height:6px;border-radius:3px;background:var(--p2);overflow:hidden}.dg-prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff3ea5,#7b5cff,#3aa8ff);transition:width .3s}.dg-prog span{font-size:13px;color:var(--mute)}
 .dg-sum{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;font-weight:600}.dg-sum span{font-weight:400;font-size:12.5px;color:var(--mute)}.dg-sum.ok{background:rgba(61,220,132,.12);color:#7ff0b0}.dg-sum.warn{background:rgba(255,181,71,.12);color:#ffd08a}.dg-sum.fail{background:rgba(255,90,95,.12);color:#ff9a9d}
@@ -170,6 +176,7 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
   <a class="logo" href="#start" aria-label="7evenMIX Start"><img src="/*ICON*/" alt=""><span class="wm"><b>7even</b>MIX</span></a>
   <nav class="nav"><a href="#start" data-v="start">Start</a><a href="#bibliothek" data-v="lib"><i>1</i>Tracks</a><a href="#beatgrid" data-v="parts"><i>2</i>Beatgrid</a><a href="#reihenfolge" data-v="order"><i>3</i>Reihenfolge</a><a href="#mix" data-v="mix"><i>4</i>Mix</a></nav>
   <span class="qwrap"><span class="qstat" id="qstat"></span><div class="qpop" id="qpop" role="tooltip"></div></span>
+  <span class="qwrap sywrap"><span class="qstat" id="syQ"></span><div class="qpop" id="syPop" role="tooltip"></div></span>
   <button class="gear sybtn" id="syBtn" hidden title="Jetzt synchronisieren" aria-label="Jetzt synchronisieren"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19.5 11 3.6 3.6 0 0 1 18 18z"/><path d="M12 11v5m0-5-2 2m2-2 2 2"/></svg><i></i></button>
   <button class="gear" id="setBtn" title="Einstellungen" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
@@ -659,7 +666,17 @@ async function applyAudioOut() { // Wiedergabegerät für Mix (Web Audio) und Vo
    Audiodateien werden nicht kopiert; Tracks werden auf jedem Computer über ihren Pfad bzw. die Musikordner gefunden. */
 const SYNC_FMT = 1;
 const SYNC_SET = ['lufs', 'bpmLo', 'bpmHi', 'aPre', 'aBars', 'autoAna', 'podcast', 'pastePos'];
-const SY = { busy: false, again: false, timer: 0, poll: 0, stat: null, host: '', at: 0, err: '', applying: false, edit: 0, n: 0 };
+const SY = { busy: false, again: false, timer: 0, poll: 0, stat: null, host: '', at: 0, err: '', applying: false, edit: 0, n: 0, act: { done: [], todo: 0, phase: '' } };
+// Lesbarer Name eines Sync-Eintrags für die Anzeige, was gerade abgeglichen wird
+function syLbl(k, rec) {
+  const qq = n => UI_LANG === 'en' ? `“${n}”` : `„${n}“`;
+  const kind = k[0], id = k.slice(2);
+  if (kind === 's') return 'Einstellungen';
+  if (kind === 't') { const t = rec || trk(id); return t ? 'Track ' + qq(tName(t)) : 'Track'; }
+  if (kind === 'f') { const f = rec || S.folders.find(x => x.id === id); return f ? 'Playlist ' + qq(fLabel(f)) : 'Playlist'; }
+  if (kind === 'm') { const m = rec || S.mixes.find(x => x.id === id); return m ? (m.ep ? 'Podcast ' : 'Mix ') + qq(m.name) : 'Mix'; }
+  const p = rec || S.presets.find(x => x.id === id); return p ? 'Preset ' + qq(p.name) : 'Preset';
+}
 const syncMode = () => featOn('cloud7') && S.set.syncMode === 'cloud7' ? 'cloud7' : 'folder';
 const syncOn = () => !!(NATIVE && (syncMode() === 'cloud7' ? (NATIVE.d7 && S.set.d7On) : (S.set.syncDir && NATIVE.sync)));
 const syncKey = () => syncMode() === 'cloud7' ? 'd7:' + (S.set.d7User || '') : S.set.syncDir;
@@ -739,7 +756,7 @@ async function syncNow(manual) {
   if (!syncOn()) return;
   if (SY.busy) { SY.again = true; return; }
   if (PB.on && !manual) { scheduleSync(15000); return; } // während der Wiedergabe nichts unter den Füßen wegziehen
-  SY.busy = true; const wasDirty = SY.dirty; SY.dirty = false; syncUi();
+  SY.busy = true; SY.act = { done: [], todo: 0, phase: 'Prüfe Änderungen …' }; const wasDirty = SY.dirty; SY.dirty = false; syncUi();
   try {
     if (syncMode() === 'cloud7') { if (!(await NATIVE.d7('resume'))) throw new Error('Nicht bei der 7evenCloud angemeldet – bitte in den Einstellungen unter „Cloud Backup“ anmelden.'); }
     else if (!(await NATIVE.sync('ok', S.set.syncDir))) throw new Error('Sync-Ordner nicht erreichbar – ist das Laufwerk verbunden?');
@@ -773,27 +790,28 @@ async function syncNow(manual) {
       const lTime = l && k[0] === 't' ? l.mt : (SY.edit || 0);
       ((r && r.mt || 0) > lTime ? pull : push).push(k);
     }
-    let changed = 0;
-    if (pull.length) {
+    let changed = 0; SY.act.todo = push.length + pull.length;
+    if (pull.length) { SY.act.phase = 'Übernehme Änderungen …'; syncUi();
       if (!first || S.tracks.length || S.folders.length) await syncSnapshot(first ? 'vor-erstem-abgleich' : 'vor-abgleich'); // auch beim ersten Abgleich sichern, wenn hier schon eine Bibliothek existiert
       const got = [];
       for (const k of pull) { const r = idx.recs[k]; let d = null; if (!r.del) { const t = await sio('read', sFile(k)); if (t == null) continue; try { d = JSON.parse(t); } catch { continue; } } got.push([k, d, r]); }
       SY.applying = true;
       try {
-        for (const [k, d, r] of got) { await syncApply(k, d); base.recs[k] = { l: localTok(k), r: r.del ? 'del:' + r.t : r.t }; changed++; }
+        for (const [k, d, r] of got) { const lbl = syLbl(k, d); await syncApply(k, d); base.recs[k] = { l: localTok(k), r: r.del ? 'del:' + r.t : r.t }; changed++; SY.act.done.push({ l: lbl, h: d === null ? 'gelöscht' : 'übernommen' }); syncUi(); }
         if (drop.size) S.mixes = S.mixes.filter(m => !drop.has('m:' + m.id));
         if (!S.mixes.length) newMix('Mein Mix'); if (!S.mixes.some(m => m.id === S.set.mix)) S.set.mix = S.mixes[0].id;
         await DB.put('kv', { id: 'mixes', v: S.mixes }); await DB.put('kv', { id: 'presets', v: S.presets }); await DB.put('kv', { id: 'settings', v: S.set });
       } finally { SY.applying = false; }
       if (SY.needWave && SY.needWave.length) { const ids = SY.needWave.filter(id => trk(id)); SY.needWave = []; if (ids.length) enqueue(ids, 'wave'); }
     }
+    if (push.length) { SY.act.phase = 'Lade Änderungen hoch …'; syncUi(); }
     for (const k of push) {
       const l = L.get(k);
-      if (!l) { const old = idx.recs[k]; if (!old || old.del) { delete base.recs[k]; continue; } idx.recs[k] = { del: 1, t: old.t, mt: now, dev: SY.host }; await sio('del', sFile(k)); if (k[0] === 't') { try { await sio('del', 'audio/' + k.slice(2)); } catch { } } base.recs[k] = { l: null, r: 'del:' + old.t }; continue; }
+      if (!l) { const old = idx.recs[k]; if (!old || old.del) { delete base.recs[k]; SY.act.todo--; continue; } idx.recs[k] = { del: 1, t: old.t, mt: now, dev: SY.host }; await sio('del', sFile(k)); if (k[0] === 't') { try { await sio('del', 'audio/' + k.slice(2)); } catch { } } base.recs[k] = { l: null, r: 'del:' + old.t }; SY.act.done.push({ l: syLbl(k, null), h: 'gelöscht' }); syncUi(); continue; }
       const data = l.kind === 't' ? (() => { const c = Object.assign({}, l.rec); c.opath = c.path || ''; delete c.path; delete c.wave; return c; })() : l.rec; // Wellenform bleibt lokal (groß, wird je Computer berechnet)
       await sio('write', sFile(k), JSON.stringify(data));
       idx.recs[k] = Object.assign({ t: l.tok, mt: l.kind === 't' ? l.mt : (SY.edit || now), dev: SY.host }, l.kind === 't' ? { fp: fpOf(l.rec), a: l.rec.bpm ? 1 : 0 } : {});
-      base.recs[k] = { l: l.tok, r: l.tok };
+      base.recs[k] = { l: l.tok, r: l.tok }; SY.act.done.push({ l: syLbl(k, l.rec), h: 'hochgeladen' }); syncUi();
     }
     if (push.length) { Object.assign(idx, { format: SYNC_FMT, app: S.ver || '', at: now, dev: SY.host }); await sio('write', 'index.json', JSON.stringify(idx)); }
     await DB.put('kv', { id: 'syncBase', v: base });
@@ -801,7 +819,7 @@ async function syncNow(manual) {
     if (push.length || pull.length) slog('Sync', `Abgleich: ${push.length} hochgeschrieben, ${changed} übernommen`);
     if (changed) { toast(`${changed === 1 ? '1 Änderung' : changed + ' Änderungen'} von einem anderen Computer übernommen`); renderFolders(); if (curView === 'mix') renderMix(); else if (curView === 'lib') { renderTable(); if (S.sel) renderInsp(); } }
   } catch (e) { SY.err = e.message || String(e); SY.dirty = SY.dirty || wasDirty; slog('Sync', 'Fehler: ' + SY.err); if (manual) toast(SY.err); }
-  SY.busy = false; syncUi();
+  SY.busy = false; SY.act.phase = ''; syncUi();
   if (!SY.err && !SY.quitting) setTimeout(audioSync, 500);
   if (SY.again) { SY.again = false; if (syncWhen() === 'live') scheduleSync(1500); else SY.dirty = true; }
 }
@@ -814,44 +832,50 @@ async function relinkTracks() {
 }
 /* Audiodateien abgleichen: eigene Tracks hochladen, fehlende vom anderen Computer herunterladen.
    Der Track-Eintrag merkt sich in t.cloud, wo die Datei in der Cloud liegt (wird mit abgeglichen). */
-const AU = { busy: false, cur: null, pct: 0, err: '', up: 0, down: 0, stop: false };
+const AU = { busy: false, cur: null, pct: 0, bytes: 0, err: '', up: 0, down: 0, stop: false, plan: [], pos: 0, done: 0 };
+const tName = t => `${t.artist ? t.artist + ' – ' : ''}${t.title || t.file || 'Track'}`;
 const audioOn = () => syncOn() && setv('syncAudio') && NATIVE && NATIVE.audio;
 const aExt = t => { const m = /\.[a-z0-9]{2,5}$/i.exec(t.file || t.path || ''); return m ? m[0].toLowerCase() : '.mp3'; };
 const aRemote = t => `audio/${t.id}/${(t.file || ((t.artist ? t.artist + ' - ' : '') + (t.title || 'Track') + aExt(t))).replace(/[\\/:*?"<>|\x00-\x1f]+/g, '_')}`;
 async function audioDir() { if (S.set.audioDir) return S.set.audioDir; const d = await NATIVE.audio('musicdir'); return d; }
 async function audioSync() {
-  if (!audioOn() || AU.busy) return; AU.busy = true; AU.err = ''; syncUi();
+  if (!audioOn() || AU.busy || AU.stop) return; AU.busy = true; AU.err = ''; AU.plan = []; AU.pos = 0; AU.done = 0; syncUi();
   const mode = syncMode(), dir = S.set.syncDir;
   try {
     const ts = S.tracks.filter(t => t.status !== 'läuft' && t.status !== 'wartet');
     const here = await NATIVE.sync('resolve', null, ts.map(t => t.path || ''), setv('musicRoots') || []);
+    // Erst planen, damit die Anzeige zeigen kann, was noch kommt
     // 1) Hochladen: Datei liegt hier, ist aber noch nicht (oder in anderer Fassung) in der Cloud
-    for (let i = 0; i < ts.length && audioOn(); i++) {
-      const t = ts[i], p = here[i]; if (!p || (t.cloud && t.cloud.fp === fpOf(t))) continue;
-      const rel = aRemote(t); AU.cur = { t: t.title, dir: 'up', rel }; AU.pct = 0; syncUi();
-      const r = await NATIVE.audio('up', mode, dir, rel, p);
-      if (r && r.error) { AU.err = r.error; slog('Sync', `Hochladen fehlgeschlagen (${t.title}): ${r.error}`); if (r.code === 415 || r.code === 416 || r.code === -1 || r.code === 119) break; continue; }
-      t.cloud = { rel, fp: fpOf(t), size: t.size || 0 }; await DB.put('tracks', t); AU.up++;
-    }
     // 2) Herunterladen: Track kommt vom anderen Computer, Datei fehlt hier
-    const dest = await audioDir();
-    for (let i = 0; i < ts.length && audioOn(); i++) {
-      const t = ts[i]; if (here[i] || !t.cloud || !t.cloud.rel) continue;
-      AU.cur = { t: t.title, dir: 'down', rel: t.cloud.rel }; AU.pct = 0; syncUi();
-      const r = await NATIVE.audio('down', mode, dir, t.cloud.rel, dest, t.cloud.size || 0);
-      if (r && r.error) { AU.err = r.error; slog('Sync', `Herunterladen fehlgeschlagen (${t.title}): ${r.error}`); if (r.code === -1 || r.code === 119) break; continue; }
-      t.path = r; await DB.put('tracks', t, true); bufCache.delete(t.id); AU.down++;
-      if (S.sel === t.id && curView === 'lib') renderInsp();
+    for (let i = 0; i < ts.length; i++) { const t = ts[i], p = here[i]; if (p && !(t.cloud && t.cloud.fp === fpOf(t))) AU.plan.push({ t, dir: 'up', p, size: t.size || 0 }); }
+    for (let i = 0; i < ts.length; i++) { const t = ts[i]; if (!here[i] && t.cloud && t.cloud.rel) AU.plan.push({ t, dir: 'down', size: t.cloud.size || 0 }); }
+    const dest = AU.plan.some(x => x.dir === 'down') ? await audioDir() : '', skip = {};
+    for (AU.pos = 0; AU.pos < AU.plan.length; AU.pos++) {
+      if (!audioOn() || AU.stop) break;
+      const it = AU.plan[AU.pos], t = it.t;
+      if (skip[it.dir] || (it.dir === 'down' && SY.quitting)) continue; // beim Beenden nichts mehr herunterladen
+      if (it.dir === 'up') {
+        const rel = aRemote(t); AU.cur = { t: tName(t), dir: 'up', rel, size: it.size }; AU.pct = 0; AU.bytes = 0; syncUi();
+        const r = await NATIVE.audio('up', mode, dir, rel, it.p);
+        if (r && r.error) { AU.err = r.error; slog('Sync', `Hochladen fehlgeschlagen (${t.title}): ${r.error}`); if (r.code === 415 || r.code === 416 || r.code === -1 || r.code === 119) skip.up = true; continue; }
+        t.cloud = { rel, fp: fpOf(t), size: t.size || 0 }; await DB.put('tracks', t); AU.up++; AU.done++;
+      } else {
+        AU.cur = { t: tName(t), dir: 'down', rel: t.cloud.rel, size: it.size }; AU.pct = 0; AU.bytes = 0; syncUi();
+        const r = await NATIVE.audio('down', mode, dir, t.cloud.rel, dest, t.cloud.size || 0);
+        if (r && r.error) { AU.err = r.error; slog('Sync', `Herunterladen fehlgeschlagen (${t.title}): ${r.error}`); if (r.code === -1 || r.code === 119) skip.down = true; continue; }
+        t.path = r; await DB.put('tracks', t, true); bufCache.delete(t.id); AU.down++; AU.done++;
+        if (S.sel === t.id && curView === 'lib') renderInsp();
+      }
     }
   } catch (e) { AU.err = e.message || String(e); }
-  AU.busy = false; AU.cur = null; syncUi();
+  AU.busy = false; AU.cur = null; AU.plan = []; syncUi();
   if (AU.up || AU.down) { slog('Sync', `Audio: ${AU.up} hochgeladen, ${AU.down} heruntergeladen`); if (AU.down) toast(`${AU.down === 1 ? '1 Track' : AU.down + ' Tracks'} aus der Cloud geladen`); AU.up = AU.down = 0; if (curView === 'lib') renderTable(); }
 }
-if (NATIVE && NATIVE.onAudioProg) NATIVE.onAudioProg(p => { if (AU.cur && p.rel === AU.cur.rel) { AU.pct = p.total ? Math.round(p.done / p.total * 100) : 0; syncUi(); } });
+if (NATIVE && NATIVE.onAudioProg) NATIVE.onAudioProg(p => { if (AU.cur && p.rel === AU.cur.rel) { AU.pct = p.total ? Math.round(p.done / p.total * 100) : 0; AU.bytes = p.done || 0; if (p.total) AU.cur.size = p.total; syncUi(); } });
 function syncStart() {
   if (syncOn()) relinkTracks();
   clearInterval(SY.poll); clearTimeout(SY.timer);
-  if (NATIVE && NATIVE.closeSync) NATIVE.closeSync(syncOn() && syncWhen() !== 'manual');
+  if (NATIVE && NATIVE.closeSync) NATIVE.closeSync(syncOn()); // auch bei „Nur von Hand“: laufende Übertragungen noch zu Ende bringen
   if (!syncOn()) { syncUi(); return; }
   const w = syncWhen();
   if (w !== 'manual') syncNow(); // beim Start: Stand der anderen Computer holen
@@ -862,19 +886,63 @@ function syncStart() {
   syncUi();
 }
 addEventListener('focus', () => { if (syncOn() && !SY.busy && syncWhen() === 'live') syncNow(); });
-// Beim Beenden: offene Änderungen noch hochladen (nicht bei „Nur von Hand“), danach schließt das Fenster
+// Beim Beenden: offene Änderungen noch hochladen (nicht bei „Nur von Hand“) und laufende Audio-Uploads abschließen, danach schließt das Fenster
 if (NATIVE && NATIVE.onClosing) NATIVE.onClosing(async () => {
+  const wait = async (fn, max) => { for (let i = 0; fn() && (!max || i < max); i++) { if (i % 25 === 0 && NATIVE.closeKeep) NATIVE.closeKeep(); await new Promise(r => setTimeout(r, 200)); } };
   try {
-    if (syncOn() && syncWhen() !== 'manual' && (SY.dirty || SY.timer)) {
-      SY.quitting = true; clearTimeout(SY.timer); AU.stop = true;
-      const ov = document.createElement('div'); ov.className = 'quitov'; ov.innerHTML = '<div><b>Wird synchronisiert …</b><span>7evenMIX schließt gleich von selbst.</span></div>'; document.body.appendChild(ov);
-      for (let i = 0; i < 100 && SY.busy; i++) await new Promise(r => setTimeout(r, 200));
-      await syncNow(true);
+    const todo = syncOn() && syncWhen() !== 'manual' && (SY.dirty || SY.timer);
+    if (syncOn() && (todo || SY.busy || AU.busy)) {
+      SY.quitting = true; clearTimeout(SY.timer);
+      const ov = document.createElement('div'); ov.className = 'quitov'; ov.id = 'quitOv'; ov.setAttribute('role', 'dialog');
+      ov.innerHTML = '<div><h3><span class="qspin"></span>Wird synchronisiert …</h3><p class="qsub">7evenMIX schließt von selbst, sobald alles übertragen ist.</p><div id="quitRows"></div><div class="qbtns" id="quitBtns" hidden><button class="btn" id="quitNow">Audio beim nächsten Start übertragen</button></div></div>';
+      document.body.appendChild(ov);
+      ov.querySelector('#quitNow').onclick = () => { AU.stop = true; slog('Sync', 'Beenden: Audio-Übertragung auf den nächsten Start verschoben'); NATIVE.closeNow(); };
+      syncUi();
+      await wait(() => SY.busy, 300);
+      if (todo) { if (NATIVE.closeKeep) NATIVE.closeKeep(); await syncNow(true); }
+      await wait(() => AU.busy); // Knopf „Audio beim nächsten Start übertragen“ beendet sofort
     }
   } catch { }
   NATIVE.closeNow();
 });
+const mbS = b => (b / 1048576).toFixed(1).replace('.', UI_LANG === 'en' ? '.' : ',');
+// Was gerade abgeglichen wird: Anzeige in der Kopfzeile (mit Details beim Darüberfahren) und Fenster beim Beenden
+function syncAct() {
+  const q = document.getElementById('syQ'), pop = document.getElementById('syPop'); if (!q || !pop) return;
+  const on = syncOn(), busy = on && (SY.busy || AU.busy), where = syncMode() === 'cloud7' ? '7evenCloud' : 'Sync-Ordner';
+  const rest = AU.busy ? AU.plan.slice(AU.pos + (AU.cur ? 1 : 0)).filter(x => !(SY.quitting && x.dir === 'down')) : [];
+  const open = (SY.busy ? Math.max(0, SY.act.todo - SY.act.done.length) : 0) + rest.length + (AU.cur ? 1 : 0);
+  q.classList.toggle('bad', on && !busy && !!SY.err);
+  q.textContent = busy ? (open ? `Synchronisiert … noch ${open}` : 'Synchronisiert …') : on && SY.err ? 'Sync-Fehler' : '';
+  if (!busy) { pop.innerHTML = on && SY.err ? `<h5>${esc(where)}</h5><div class="qi"><span style="white-space:normal">${esc(SY.err)}</span></div>` : ''; }
+  else {
+    let h = `<h5>${esc(where)} · Abgleich</h5>`;
+    if (SY.busy) h += `<div class="qi"><span>${esc(SY.act.phase)}</span>${SY.act.todo ? `<span class="qn">${SY.act.done.length} / ${SY.act.todo}</span>` : ''}</div>`;
+    const dn = SY.act.done, sh = dn.slice(-8);
+    if (dn.length > sh.length) h += `<div class="qi"><span class="qn">… und ${dn.length - sh.length} weitere</span></div>`;
+    h += sh.map(d => `<div class="qi"><span><span class="qar qok">✓</span>${esc(d.l)}</span><span class="qn">${esc(d.h)}</span></div>`).join('');
+    if (AU.cur) {
+      h += `<h5 style="margin-top:8px;display:flex;justify-content:space-between"><span>${AU.cur.dir === 'up' ? 'Lädt hoch' : 'Lädt herunter'}</span><span>${AU.pct} %</span></h5>`
+        + `<div class="qi"><span><span class="qar">${AU.cur.dir === 'up' ? '↑' : '↓'}</span>${esc(AU.cur.t)}</span>${AU.cur.size ? `<span class="qn">${mbS(AU.bytes)} / ${mbS(AU.cur.size)} MB</span>` : ''}</div><div class="qbar"><i style="width:${AU.pct}%"></i></div>`;
+    }
+    if (rest.length) {
+      h += `<h5>Wartet noch (${rest.length})</h5>` + rest.slice(0, 12).map(x => `<div class="qi"><span><span class="qar">${x.dir === 'up' ? '↑' : '↓'}</span>${esc(tName(x.t))}</span>${x.size ? `<span class="qn">${mbS(x.size)} MB</span>` : ''}</div>`).join('')
+        + (rest.length > 12 ? `<div class="qi"><span class="qn">… und ${rest.length - 12} weitere</span></div>` : '');
+    }
+    if (AU.busy) { const left = rest.reduce((a, x) => a + (x.size || 0), 0) + (AU.cur && AU.cur.size ? Math.max(0, AU.cur.size - AU.bytes) : 0);
+      h += `<div class="qft"><span>${left ? `Noch ca. ${mbS(left)} MB` : ''}</span><span>${AU.done ? `${AU.done} übertragen` : ''}</span></div>`; }
+    pop.innerHTML = h;
+  }
+  const rows = document.getElementById('quitRows'); if (!rows) return;
+  const ups = rest.filter(x => x.dir === 'up'), upMB = ups.reduce((a, x) => a + (x.size || 0), 0);
+  rows.innerHTML = `<div class="qrow">${SY.busy ? `<span class="qspin"></span>Änderungen abgleichen …<span class="qr">${SY.act.todo ? `${SY.act.done.length} / ${SY.act.todo}` : ''}</span>` : SY.err ? `<span class="qic" style="color:var(--bad)">✕</span><span>${esc(SY.err)}</span>` : `<span class="qic" style="color:var(--ok)">✓</span>Änderungen abgeglichen${SY.act.done.length ? `<span class="qr">${fmtS('{0} Einträge', SY.act.done.length)}</span>` : ''}`}</div>`
+    + (AU.cur ? `<div class="qrow"><span class="qic" style="color:#8b5cff">${AU.cur.dir === 'up' ? '↑' : '↓'}</span><div style="flex:1;min-width:0"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(AU.cur.t)}</div><div class="qbar"><i style="width:${AU.pct}%"></i></div></div><span class="qr">${AU.pct} %</span></div>` : '')
+    + (ups.length ? `<div class="qrow"><span class="qic" style="color:var(--mute)">•</span><span style="color:var(--mute)">${ups.length === 1 ? 'Danach noch 1 Track hochladen' : fmtS('Danach noch {0} Tracks hochladen', ups.length)}</span><span class="qr">${upMB ? mbS(upMB) + ' MB' : ''}</span></div>` : '')
+;
+  document.getElementById('quitBtns').hidden = !AU.busy;
+}
 function syncUi() {
+  syncAct();
   { const b = document.getElementById('syBtn'); if (b) { const show = syncOn() && syncWhen() !== 'live'; b.hidden = !show;
     if (show) { b.classList.toggle('dirty', !!SY.dirty); b.classList.toggle('busy', !!SY.busy); b.classList.toggle('bad', !!SY.err);
       const tm = SY.at ? new Date(SY.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : ''; b.title = SY.busy ? 'Gleiche ab …' : SY.err ? 'Sync-Fehler: ' + SY.err : (SY.dirty ? 'Ungesicherte Änderungen – jetzt synchronisieren' : 'Jetzt synchronisieren') + (tm ? ` (zuletzt ${tm})` : ''); } } }

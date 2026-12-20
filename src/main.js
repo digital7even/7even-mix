@@ -54,7 +54,7 @@ function createWindow() {
     if (closeOk || !closeSync) return;
     e.preventDefault(); if (closing) return; closing = true;
     win.webContents.send('closing');
-    setTimeout(() => { closeOk = true; if (win && !win.isDestroyed()) win.close(); }, 45000); // spätestens dann trotzdem schließen
+    armClose();
   });
   // Links nach außen im Standardbrowser öffnen, nie im App-Fenster
   win.webContents.setWindowOpenHandler(({ url }) => {
@@ -124,6 +124,10 @@ app.on('window-all-closed', () => app.quit());
 ipcMain.handle('close-sync', (_e, on) => { closeSync = !!on; return true; });
 // Neustart (z. B. nach Wechsel der Audio-Engine) – läuft über das normale Schließen, damit „Beim Beenden“-Sync greift
 ipcMain.handle('relaunch', () => { app.relaunch(process.env.APPIMAGE ? { execPath: process.env.APPIMAGE } : undefined); if (win && !win.isDestroyed()) win.close(); else app.quit(); return true; });
+// Spätestens 45 s nach dem letzten Lebenszeichen der Oberfläche trotzdem schließen (z. B. wenn sie hängt); laufende Uploads melden sich regelmäßig
+let closeTimer = null;
+function armClose() { clearTimeout(closeTimer); closeTimer = setTimeout(() => { closeOk = true; if (win && !win.isDestroyed()) win.close(); }, 45000); }
+ipcMain.handle('close-keep', () => { if (closing && !closeOk) armClose(); return true; });
 ipcMain.handle('close-now', () => { closeOk = true; if (win && !win.isDestroyed()) win.close(); return true; });
 
 /* ---------- Dateizugriff für die Oberfläche ---------- */

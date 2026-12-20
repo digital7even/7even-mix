@@ -39,5 +39,6 @@ contextBridge.exposeInMainWorld('native', {
   diag: () => ipcRenderer.invoke('diag'),
   closeSync: on => ipcRenderer.invoke('close-sync', on),
   closeNow: () => ipcRenderer.invoke('close-now'),
+  closeKeep: () => ipcRenderer.invoke('close-keep'),
   onClosing: fn => ipcRenderer.on('closing', () => fn())
 });
