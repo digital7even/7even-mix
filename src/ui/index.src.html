@@ -603,24 +603,9 @@ let toastT = 0;
 function toast(m) { slog('Meldung', m); let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2800); }
 
 /* ---------- Speicher (IndexedDB, mit Fallback im Arbeitsspeicher) ---------- */
-const MEM = { folders: new Map(), tracks: new Map(), blobs: new Map(), kv: new Map() };
-let idb = null;
-function openDB() {
-  return new Promise(res => {
-    try {
-      const r = indexedDB.open('7evenmix', 1);
-      r.onupgradeneeded = () => { const d = r.result; for (const s of ['folders', 'tracks', 'blobs', 'kv']) if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, { keyPath: 'id' }); };
-      r.onsuccess = () => { idb = r.result; res(); }; r.onerror = () => res();
-    } catch { res(); }
-  });
-}
-const tx = (st, mode, fn) => new Promise((res, rej) => { const t = idb.transaction(st, mode), q = fn(t.objectStore(st)); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); });
-const DB = {
-  async put(st, v, raw) { if (!raw && (st === 'tracks' || st === 'folders')) { v.mt = Date.now(); scheduleSync(); } if (st === 'kv' && (v.id === 'presets' || v.id === 'mixes')) scheduleSync(); MEM[st].set(v.id, v); if (idb) try { await tx(st, 'readwrite', s => s.put(v)); } catch (e) { console.warn(e); } },
-  async del(st, id) { if (st === 'tracks' || st === 'folders') scheduleSync(); MEM[st].delete(id); if (idb) try { await tx(st, 'readwrite', s => s.delete(id)); } catch { } },
-  async get(st, id) { if (MEM[st].has(id)) return MEM[st].get(id); if (idb) try { return await tx(st, 'readonly', s => s.get(id)); } catch { } },
-  async all(st) { if (idb) try { return await tx(st, 'readonly', s => s.getAll()); } catch { } return [...MEM[st].values()]; }
-};
+// Datenbank (IndexedDB mit Rückfall im Arbeitsspeicher) steht in src/core/store.js
+const DB = makeStore(() => scheduleSync()), MEM = DB.MEM;
+const openDB = () => DB.open();
 
 /* ---------- Zustand ---------- */
 const S = { folders: [], tracks: [], mixes: [], presets: [], set: { bpmLo: 140, bpmHi: 220, lufs: -11, mix: null, aPre: 'b-swap', aBars: 16 }, folder: 'all', sel: null, picks: new Set(), q: '', sort: { k: 'pos', d: 1 }, zSpan: 16, prog: {}, selT: 0, lane: 'vol', clip: null, zoomT: null };
@@ -1315,7 +1300,7 @@ async function showSettings() {
       b.disabled = true; b.textContent = 'Wird zurückgesetzt …'; slog('Einstellungen', 'Anwendung zurücksetzen'); try { stop(); } catch { } try { $('#aud').pause(); } catch { }
       clearInterval(SY.poll); clearTimeout(SY.timer); SY.applying = true; clearTimeout(saveT);
       if (NATIVE && NATIVE.resetApp) { await NATIVE.resetApp(); return; }
-      try { idb && idb.close(); } catch { } try { localStorage.clear(); } catch { }
+      DB.close(); try { localStorage.clear(); } catch { }
       await new Promise(r => { const q = indexedDB.deleteDatabase('7evenmix'); q.onsuccess = q.onerror = q.onblocked = () => r(); }); location.reload();
     };
   }
@@ -1462,7 +1447,6 @@ async function readAudio(id) {
   const rec = await DB.get('blobs', id); if (!rec) throw new Error('Audiodatei fehlt');
   return rec.data.arrayBuffer();
 }
-const ANA_V = 9; // Stand der Analyse; bei älteren Ergebnissen wird beim Start gefragt, ob neu analysiert werden soll
 const queue = []; let qRun = false; const partsOnly = new Set(), waveOnly = new Set(), qDone = []; // waveOnly: nur die Wellenform neu berechnen (z. B. nach Sync)
 // Leiste beim Überfahren der Analyse-Anzeige: welcher Track gerade läuft und welche noch warten
 // Gemeinsamer Platz für alle Fenster: beim Öffnen eines Fensters die Handler des vorigen entfernen,
@@ -1502,11 +1486,11 @@ async function runQueue() {
       const buf = await decode(id); bufCache.delete(id);
       const chs = []; for (let c = 0; c < Math.min(2, buf.numberOfChannels); c++) chs.push(buf.getChannelData(c).slice());
       const jid = uid();
-      const r = await new Promise((res, rej) => { wjobs.set(jid, { res, rej, p: p => { S.prog[id] = p; const c = document.querySelector(`[data-st="${id}"]`); if (c) c.textContent = Math.round(p * 100) + ' %'; const q1 = $('#qpct'), q2 = $('#qbar'); if (q1) q1.textContent = Math.round(p * 100) + ' %'; if (q2) q2.style.width = Math.round(p * 100) + '%'; } }); getWorker().postMessage({ id: jid, chs, sr: buf.sampleRate, opt: { bpmLo: S.set.bpmLo, bpmHi: S.set.bpmHi || S.set.bpmLo * 2, grid: only ? { bpm: t.bpm, t0: t.t0, gm: t.gm } : null } }, chs.map(c => c.buffer)); });
+      const r = await new Promise((res, rej) => { wjobs.set(jid, { res, rej, p: p => { S.prog[id] = p; const c = document.querySelector(`[data-st="${id}"]`); if (c) c.textContent = Math.round(p * 100) + ' %'; const q1 = $('#qpct'), q2 = $('#qbar'); if (q1) q1.textContent = Math.round(p * 100) + ' %'; if (q2) q2.style.width = Math.round(p * 100) + '%'; } }); getWorker().postMessage({ id: jid, chs, sr: buf.sampleRate, opt: analysisOpts(S.set, t, only) }, chs.map(c => c.buffer)); });
       const alive = S.tracks.includes(t); // in der Zwischenzeit gelöscht? Dann nichts mehr speichern
-      if (only && waveOnly.has(id)) { t.wave = r.wave; if (alive) await DB.put('tracks', t, true); } // nur lokal, ändert nichts zum Synchronisieren
-      else if (only) { Object.assign(t, { av: ANA_V, parts: r.parts, partsCheck: r.partsCheck, wave: r.wave }); if (alive) await DB.put('tracks', t); }
-      else Object.assign(t, { av: ANA_V, parts: r.parts, partsCheck: r.partsCheck, partsOk: false, dur: r.dur, bpm: r.bpm, bpmA: r.bpm, t0: r.t0, t0A: r.t0, gm: r.gm || null, gmA: r.gm || null, sec: r.sec || null, key: r.key, minor: r.minor, keyConf: r.keyConf, lufs: r.lufs, peak: r.peak, energy: r.energy, wave: r.wave, sr: buf.sampleRate, ch: buf.numberOfChannels, status: 'fertig' });
+      const mode = only && waveOnly.has(id) ? 'wave' : only ? 'parts' : 'full'; applyAnalysis(t, r, mode, buf.sampleRate, buf.numberOfChannels);
+      if (mode === 'wave') { if (alive) await DB.put('tracks', t, true); } // nur lokal, ändert nichts zum Synchronisieren
+      else if (mode === 'parts') { if (alive) await DB.put('tracks', t); }
       if (!only && alive) { await DB.put('tracks', t); qDone.push(id); }
     } catch (e) { if (waveOnly.has(id)) console.warn('Wellenform nicht berechnet:', t.name || t.id, e); else { console.error('Analyse fehlgeschlagen:', t.name || t.id, e); t.status = 'Fehler'; t.err = String(e.message || e); if (S.tracks.includes(t)) await DB.put('tracks', t); } }
     queue.shift(); partsOnly.delete(id); waveOnly.delete(id); delete S.prog[id]; renderTable(); if (S.sel === id) renderInsp(); if (curView === 'mix') renderMix(); if (curView === 'parts') renderGrid(); if (curView === 'order') renderOrder();

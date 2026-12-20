@@ -8,8 +8,8 @@ const path = require('path');
 const vm = require('vm');
 
 const CORE = path.join(__dirname, '..', 'src', 'core');
-const ALL = ['util.js', 'model.js', 'layout.js', 'order.js', 'podcast.js', 'tags.js', 'dsp.js', 'engine.js'];
-const load = files => { const ctx = vm.createContext({ Blob, TextDecoder, TextEncoder, setTimeout }); vm.runInContext(files.map(f => fs.readFileSync(path.join(CORE, f), 'utf8')).join('\n'), ctx); return ctx; };
+const ALL = ['util.js', 'model.js', 'layout.js', 'order.js', 'podcast.js', 'tags.js', 'dsp.js', 'engine.js', 'store.js', 'library.js'];
+const load = files => { const ctx = vm.createContext({ Blob, TextDecoder, TextEncoder, setTimeout, console }); vm.runInContext(files.map(f => fs.readFileSync(path.join(CORE, f), 'utf8')).join('\n'), ctx); return ctx; };
 
 test('Datenmodell liefert dieselben Ergebnisse wie vor dem Umbau', () => {
   const ctx = load(ALL);
@@ -68,6 +68,35 @@ test('Sanft-Begrenzer: bis −1 dB unverändert, darüber weich bis höchstens 1
   const v = JSON.parse(vm.runInContext('JSON.stringify([0, 0.5, -0.891, 0.95, 1.5, -4, 100].map(softClip))', ctx));
   assert.deepStrictEqual(v.slice(0, 3), [0, 0.5, -0.891]);
   for (const x of v.slice(3)) assert.ok(Math.abs(x) > 0.891 && Math.abs(x) <= 1);
+});
+
+test('Datenbank: läuft ohne IndexedDB im Arbeitsspeicher und meldet Änderungen', async () => {
+  const ctx = load(ALL);
+  const r = JSON.parse(await vm.runInContext(`(async () => {
+    let n = 0; const db = makeStore(() => n++); await db.open();
+    const t = { id: 't1', title: 'A' }; await db.put('tracks', t); const c1 = n;
+    await db.put('tracks', { id: 't2' }, true); const c2 = n;
+    await db.put('kv', { id: 'mixes', v: [] }); await db.put('kv', { id: 'ui', v: 1 }); const c3 = n;
+    const all = (await db.all('tracks')).map(x => x.id), got = await db.get('tracks', 't1');
+    await db.del('tracks', 't1'); const c4 = n; db.close();
+    return JSON.stringify({ c: [c1, c2, c3, c4], all, title: got.title, mt: typeof t.mt, left: (await db.all('tracks')).map(x => x.id), miss: await db.get('blobs', 'x') === undefined });
+  })()`, ctx));
+  assert.deepStrictEqual(r, { c: [1, 1, 2, 3], all: ['t1', 't2'], title: 'A', mt: 'number', left: ['t2'], miss: true });
+});
+
+test('Analyse-Ergebnis wird je nach Art vollständig, nur Abschnitte oder nur Wellenform übernommen', () => {
+  const ctx = load(ALL);
+  const r = JSON.parse(vm.runInContext(`(() => {
+    const res = { parts: [1], partsCheck: true, dur: 200, bpm: 150, t0: .1, gm: null, sec: [2], key: 9, minor: true, keyConf: .8, lufs: -9, peak: -.3, energy: 7, wave: { w: 1 } };
+    const full = applyAnalysis({ id: 'a', gridOk: true }, res, 'full', 44100, 2);
+    const parts = applyAnalysis({ id: 'b', bpm: 140 }, res, 'parts');
+    const wave = applyAnalysis({ id: 'c', bpm: 140 }, res, 'wave');
+    return JSON.stringify({ full, parts, wave, opt: [analysisOpts({ bpmLo: 140, bpmHi: 0 }, { bpm: 150, t0: .2, gm: null }, true), analysisOpts({ bpmLo: 100, bpmHi: 180 }, {}, false)] });
+  })()`, ctx));
+  assert.deepStrictEqual(r.full, { id: 'a', gridOk: true, av: 9, parts: [1], partsCheck: true, partsOk: false, dur: 200, bpm: 150, bpmA: 150, t0: .1, t0A: .1, gm: null, gmA: null, sec: [2], key: 9, minor: true, keyConf: .8, lufs: -9, peak: -.3, energy: 7, wave: { w: 1 }, sr: 44100, ch: 2, status: 'fertig' });
+  assert.deepStrictEqual(r.parts, { id: 'b', bpm: 140, av: 9, parts: [1], partsCheck: true, wave: { w: 1 } });
+  assert.deepStrictEqual(r.wave, { id: 'c', bpm: 140, wave: { w: 1 } });
+  assert.deepStrictEqual(r.opt, [{ bpmLo: 140, bpmHi: 280, grid: { bpm: 150, t0: .2, gm: null } }, { bpmLo: 100, bpmHi: 180, grid: null }]);
 });
 
 test('Kern-Dateien greifen nicht auf Oberfläche oder Zustand zu', () => {
