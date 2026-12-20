@@ -8,8 +8,8 @@ const path = require('path');
 const vm = require('vm');
 
 const CORE = path.join(__dirname, '..', 'src', 'core');
-const ALL = ['util.js', 'model.js', 'layout.js', 'order.js', 'podcast.js'];
-const load = files => { const ctx = vm.createContext({}); vm.runInContext(files.map(f => fs.readFileSync(path.join(CORE, f), 'utf8')).join('\n'), ctx); return ctx; };
+const ALL = ['util.js', 'model.js', 'layout.js', 'order.js', 'podcast.js', 'tags.js'];
+const load = files => { const ctx = vm.createContext({ Blob, TextDecoder, TextEncoder }); vm.runInContext(files.map(f => fs.readFileSync(path.join(CORE, f), 'utf8')).join('\n'), ctx); return ctx; };
 
 test('Datenmodell liefert dieselben Ergebnisse wie vor dem Umbau', () => {
   const ctx = load(ALL);
@@ -35,6 +35,14 @@ test('Reihenfolge und Podcast-Ablauf bleiben gleich', () => {
     arrange: (it, md, b) => makeOrder(id => b[id]).arrange(it, md), layout: (m, b) => mixLayout(m, id => b[id]),
     pod: planPodcast, envAt, dbLin }))`, ctx));
   const want = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'order.json'), 'utf8'));
+  for (const k of Object.keys(want)) assert.deepStrictEqual(got[k], want[k], k);
+});
+
+test('Tags lesen bleibt gleich', async () => {
+  const ctx = load(ALL);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, 'fixtures', 'tags-probe.js'), 'utf8'), ctx);
+  const got = JSON.parse(await vm.runInContext('probeTags().then(r => JSON.stringify(r))', ctx));
+  const want = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'tags.json'), 'utf8'));
   for (const k of Object.keys(want)) assert.deepStrictEqual(got[k], want[k], k);
 });
 
