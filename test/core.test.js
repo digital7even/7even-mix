@@ -8,8 +8,8 @@ const path = require('path');
 const vm = require('vm');
 
 const CORE = path.join(__dirname, '..', 'src', 'core');
-const ALL = ['util.js', 'model.js', 'layout.js', 'order.js', 'podcast.js', 'tags.js', 'dsp.js'];
-const load = files => { const ctx = vm.createContext({ Blob, TextDecoder, TextEncoder }); vm.runInContext(files.map(f => fs.readFileSync(path.join(CORE, f), 'utf8')).join('\n'), ctx); return ctx; };
+const ALL = ['util.js', 'model.js', 'layout.js', 'order.js', 'podcast.js', 'tags.js', 'dsp.js', 'engine.js'];
+const load = files => { const ctx = vm.createContext({ Blob, TextDecoder, TextEncoder, setTimeout }); vm.runInContext(files.map(f => fs.readFileSync(path.join(CORE, f), 'utf8')).join('\n'), ctx); return ctx; };
 
 test('Datenmodell liefert dieselben Ergebnisse wie vor dem Umbau', () => {
   const ctx = load(ALL);
@@ -52,6 +52,22 @@ test('Klang-Rechnungen bleiben gleich', () => {
   const got = JSON.parse(vm.runInContext('JSON.stringify(probeDsp())', ctx));
   const want = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'dsp.json'), 'utf8'));
   for (const k of Object.keys(want)) assert.deepStrictEqual(got[k], want[k], k);
+});
+
+test('Audio-Engine: Kurven für den Audio-Thread und CRC bleiben gleich', () => {
+  const ctx = load(ALL);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, 'fixtures', 'engine-probe.js'), 'utf8'), ctx);
+  const got = JSON.parse(vm.runInContext('JSON.stringify(probeEngine())', ctx));
+  const want = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'engine.json'), 'utf8'));
+  for (const k of Object.keys(want)) assert.deepStrictEqual(got[k], want[k], k);
+  assert.strictEqual(want.crc[0], 'cbf43926'); // Prüfwert der CRC-32 für „123456789“
+});
+
+test('Sanft-Begrenzer: bis −1 dB unverändert, darüber weich bis höchstens 1', () => {
+  const ctx = load(ALL);
+  const v = JSON.parse(vm.runInContext('JSON.stringify([0, 0.5, -0.891, 0.95, 1.5, -4, 100].map(softClip))', ctx));
+  assert.deepStrictEqual(v.slice(0, 3), [0, 0.5, -0.891]);
+  for (const x of v.slice(3)) assert.ok(Math.abs(x) > 0.891 && Math.abs(x) <= 1);
 });
 
 test('Kern-Dateien greifen nicht auf Oberfläche oder Zustand zu', () => {
