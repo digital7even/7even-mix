@@ -8,7 +8,7 @@ const path = require('path');
 const vm = require('vm');
 
 const CORE = path.join(__dirname, '..', 'src', 'core');
-const ALL = ['util.js', 'model.js', 'layout.js', 'order.js', 'podcast.js', 'tags.js'];
+const ALL = ['util.js', 'model.js', 'layout.js', 'order.js', 'podcast.js', 'tags.js', 'dsp.js'];
 const load = files => { const ctx = vm.createContext({ Blob, TextDecoder, TextEncoder }); vm.runInContext(files.map(f => fs.readFileSync(path.join(CORE, f), 'utf8')).join('\n'), ctx); return ctx; };
 
 test('Datenmodell liefert dieselben Ergebnisse wie vor dem Umbau', () => {
@@ -46,8 +46,16 @@ test('Tags lesen bleibt gleich', async () => {
   for (const k of Object.keys(want)) assert.deepStrictEqual(got[k], want[k], k);
 });
 
+test('Klang-Rechnungen bleiben gleich', () => {
+  const ctx = load(ALL);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, 'fixtures', 'dsp-probe.js'), 'utf8'), ctx);
+  const got = JSON.parse(vm.runInContext('JSON.stringify(probeDsp())', ctx));
+  const want = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'dsp.json'), 'utf8'));
+  for (const k of Object.keys(want)) assert.deepStrictEqual(got[k], want[k], k);
+});
+
 test('Kern-Dateien greifen nicht auf Oberfläche oder Zustand zu', () => {
-  for (const f of fs.readdirSync(CORE)) {
+  for (const f of ALL) { // Analyse-Worker und Worklet laufen in eigenen Threads und prüfen ihre Umgebung selbst
     const t = fs.readFileSync(path.join(CORE, f), 'utf8').replace(/\/\/[^\n]*/g, '');
     assert.ok(!/\b(document|window|localStorage|NATIVE)\b|\bS\.(set|mixes|tracks|presets|folders)\b/.test(t), f + ' nutzt DOM oder App-Zustand');
   }

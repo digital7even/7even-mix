@@ -2,7 +2,7 @@
 // Prüft die Analyse mit synthetischen Tracks: Tempo, Beatgrid, Downbeat und Tonart.
 const test = require('node:test');
 const assert = require('node:assert');
-const { analyze, stretch, sections } = require('../src/ui/analysis.js');
+const { analyze, stretch, sections } = require('../src/core/analysis.js');
 
 function synth(bpm, t0, bars, root, minor, sr = 44100) {
   const P = 60 / bpm, dur = t0 + bars * 4 * P + 2, n = Math.floor(dur * sr);

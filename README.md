@@ -325,7 +325,7 @@ Every push to `main` that changes program code automatically builds a new versio
 | `src/main.js` | Main process: window, file access, saving, updater |
 | `src/preload.js` | Narrow, secured bridge between the UI and the system |
 | `src/ui/index.src.html` | UI, mix engine, playback and export |
-| `src/ui/analysis.js` | Analysis and time-stretching (separate worker thread) |
+| `src/core/analysis.js` | Analysis and time-stretching (separate worker thread) |
 | `scripts/build-ui.js` | Assembles the UI into `src/app/` |
 | `test/` | Automated analysis tests |
 | `build/` | App icon, installer graphics and license text |
