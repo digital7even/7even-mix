@@ -8,10 +8,11 @@ const path = require('path');
 const vm = require('vm');
 
 const CORE = path.join(__dirname, '..', 'src', 'core');
+const ALL = ['util.js', 'model.js', 'layout.js', 'order.js', 'podcast.js'];
 const load = files => { const ctx = vm.createContext({}); vm.runInContext(files.map(f => fs.readFileSync(path.join(CORE, f), 'utf8')).join('\n'), ctx); return ctx; };
 
 test('Datenmodell liefert dieselben Ergebnisse wie vor dem Umbau', () => {
-  const ctx = load(['util.js', 'model.js', 'layout.js']);
+  const ctx = load(ALL);
   vm.runInContext(fs.readFileSync(path.join(__dirname, 'fixtures', 'model-probe.js'), 'utf8').replace(/if \(typeof module[^\n]*/, ''), ctx);
   const got = JSON.parse(vm.runInContext('JSON.stringify(probe())', ctx)); // als JSON übergeben: Objekte aus dem vm-Kontext haben einen anderen Prototyp
   const want = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'model.json'), 'utf8'));
@@ -19,10 +20,21 @@ test('Datenmodell liefert dieselben Ergebnisse wie vor dem Umbau', () => {
 });
 
 test('Zeitlinie, Tempo, Kurven und Vocal-Drops bleiben gleich', () => {
-  const ctx = load(['util.js', 'model.js', 'layout.js']);
+  const ctx = load(ALL);
   vm.runInContext(fs.readFileSync(path.join(__dirname, 'fixtures', 'layout-probe.js'), 'utf8'), ctx);
   const got = JSON.parse(vm.runInContext('JSON.stringify(probeLayout((m, byId) => mixLayout(m, id => byId[id])))', ctx));
   const want = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'layout.json'), 'utf8'));
+  for (const k of Object.keys(want)) assert.deepStrictEqual(got[k], want[k], k);
+});
+
+test('Reihenfolge und Podcast-Ablauf bleiben gleich', () => {
+  const ctx = load(ALL);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, 'fixtures', 'order-probe.js'), 'utf8'), ctx);
+  const got = JSON.parse(vm.runInContext(`JSON.stringify(probeOrder({
+    bpm: (it, b) => makeOrder(id => b[id]).itBpm(it), cost: (a, c, b) => makeOrder(id => b[id]).orderCost(a, c),
+    arrange: (it, md, b) => makeOrder(id => b[id]).arrange(it, md), layout: (m, b) => mixLayout(m, id => b[id]),
+    pod: planPodcast, envAt, dbLin }))`, ctx));
+  const want = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'order.json'), 'utf8'));
   for (const k of Object.keys(want)) assert.deepStrictEqual(got[k], want[k], k);
 });
 

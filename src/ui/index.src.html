@@ -2468,38 +2468,8 @@ async function addVoice(file) {
   const id = 'v-' + uid(); await DB.put('blobs', { id, data: new Blob([ab]) }); VOX.set(id, buf);
   return { id, name: file.name.replace(/\.[^.]+$/, ''), dur: buf.duration, se: Math.min(se, buf.duration) };
 }
-const dbLin = d => Math.pow(10, d / 20);
-function podPlan(m, L) {
-  const P = m.pod; if (!(setv('podcast') || m.ep) || !P || !L || !L.ok) return null;
-  const bed = dbLin(P.bed ?? -16), duck = dbLin(P.duck ?? -14);
-  const G = [], F = [], D = [], V = []; let Tmin = 0, Tend = L.total, Mend = L.total, intro = null, outro = null;
-  if (P.intro && P.intro.on !== false) {
-    const I = P.intro, lead = I.lead ?? 8, build = I.build ?? 6, TI = lead - I.se;
-    intro = { TI, lead, build }; Tmin = Math.min(0, TI);
-    V.push({ id: I.id, at: TI, dur: I.dur, vol: I.vol ?? 1, kind: 'intro', name: I.name });
-    // Musik kommt leise und dumpf hervor, nach der Sprache baut sie sich vollständig auf
-    G.push([0, 0.0001], [Math.min(2, lead), bed], [lead, bed], [lead + build, 1]);
-    F.push([0, 300], [lead, 450], [lead + build, 20000]);
-  }
-  if (P.outro && P.outro.on !== false && L.T.length) {
-    const O = P.outro, n = L.T.length, e = L.T[n - 1], fade = O.fade ?? 6;
-    const ps = partsOf(e.t, e.mult), lc = ps.filter(x => x.type === 'climax').pop(), nB = Math.floor(gridOf(e.t, e.mult).bAt(e.t.dur));
-    let Os = lc && lc.e < nB - 8 ? L.tOfB(lc.e + e.off) : e.E - 40;
-    if (O.shift) Os = L.tOfB(L.bOfT(Os) + 4 * O.shift);
-    const lo = (n > 1 ? L.X[n - 2].Te : e.S) + fade + 1; Os = clamp(Os, Math.min(lo, e.E - 2), e.E - 1);
-    Mend = Math.min(e.E, Os + O.se + 4); Tend = Math.max(Mend, Os + O.dur);
-    outro = { Os, fade, Mend };
-    V.push({ id: O.id, at: Os, dur: O.dur, vol: O.vol ?? 1, kind: 'outro', name: O.name });
-    G.push([Os - fade, 1], [Os, bed], [Os + O.se, bed], [Mend, 0.0001]);
-    F.push([Os - fade, 20000], [Os, 600]);
-  }
-  for (const c of P.clips || []) {
-    V.push({ id: c.id, at: c.at, dur: c.dur, vol: c.vol ?? 1, kind: 'clip', name: c.name });
-    D.push([c.at - 0.35, 1], [c.at, duck], [c.at + c.se, duck], [c.at + c.se + 0.9, 1]);
-  }
-  const srt = a => a.sort((x, y) => x[0] - y[0]);
-  return { G: srt(G), F: srt(F), D: srt(D), V, Tmin, Tend, Mend, intro, outro };
-}
+// Ablauf (Hüllkurven, Sprache, Intro/Outro) steht in src/core/podcast.js
+function podPlan(m, L) { return planPodcast(m, L, setv('podcast')); }
 const podT0 = (m, L) => { const p = podPlan(m, L); return p ? p.Tmin : 0; };
 const podEnd = (m, L) => { const p = podPlan(m, L); return p ? p.Tend : L.total; };
 // Render-Bereich (im Zeitlineal gezogen, je Mix gespeichert): ist einer gesetzt, wird nur dieser Teil gerendert
@@ -2510,11 +2480,6 @@ function updRng(m, L) {
   const tx = r ? `Bereich ${fmtT(r.a - a0)} – ${fmtT(r.b - a0)} · ${fmtT(r.b - r.a)}` : '';
   if (el.hidden !== !r) el.hidden = !r; if ($('#rRngT').textContent !== tx) $('#rRngT').textContent = tx;
   const bt = $('#rGo'), lb = r ? 'Bereich rendern' : 'Rendern'; if (bt.textContent !== lb) bt.textContent = lb;
-}
-function envAt(pts, T, def, geo) {
-  if (!pts.length) return def; if (T <= pts[0][0]) return pts[0][1]; if (T >= pts[pts.length - 1][0]) return pts[pts.length - 1][1];
-  let i = 0; while (pts[i + 1][0] < T) i++; const [a, va] = pts[i], [b, vb] = pts[i + 1], f = (T - a) / Math.max(1e-6, b - a);
-  return geo ? va * Math.pow(vb / va, f) : va + (vb - va) * f;
 }
 function schedEnv(param, pts, def, toC, Ta, Tb, geo) {
   param.setValueAtTime(envAt(pts, Ta, def, geo), Math.max(0, toC(Ta)));
@@ -3666,30 +3631,8 @@ function gridNext() {
 }
 
 /* ---------- Schritt 3: Reihenfolge ---------- */
-const itBpm = it => { const t = trk(it.tid); return t && t.bpm ? t.bpm * (it.mult || 1) : 0; };
-function orderCost(a, b) { // Übergang a → b: Tempo soll stetig steigen, Tonarten harmonisch, Energie nicht einbrechen
-  const ta = trk(a.tid), tb = trk(b.tid), d = itBpm(b) - itBpm(a), c = compat(ta, tb);
-  return (d < -0.05 ? 5 + 6 * -d : Math.max(0, d - 5) * 0.7 + d * 0.05) + (c < 0 ? 2 : (2 - c) * 2.2) + Math.max(0, ((ta && ta.energy) || 5) - ((tb && tb.energy) || 5)) * 0.6;
-}
-const pathCost = a => { let s = 0; for (let i = 1; i < a.length; i++) s += orderCost(a[i - 1], a[i]); return s; };
-function arrange(items, mode) {
-  const a = items.slice(), byT = (x, y) => itBpm(x) - itBpm(y) || ((trk(x.tid).energy || 0) - (trk(y.tid).energy || 0));
-  if (mode === 'tempo') return a.sort(byT);
-  // Start beim langsamsten Track, dann jeweils den passendsten Nachfolger
-  const rest = a.sort(byT), out = [rest.shift()];
-  while (rest.length) {
-    const cur = out[out.length - 1]; let bi = 0, bv = 1e9;
-    rest.forEach((x, i) => { const c = compat(trk(cur.tid), trk(x.tid)), d = itBpm(x) - itBpm(cur);
-      const v = mode === 'key' ? (2 - Math.max(0, c)) * 10 + (d < 0 ? -d * 0.5 : d * 0.05) : orderCost(cur, x); if (v < bv) { bv = v; bi = i; } });
-    out.push(rest.splice(bi, 1)[0]);
-  }
-  if (mode === 'auto') { // Verbessern: einzelne Tracks an jede andere Stelle probieren
-    let best = pathCost(out), better = true, guard = 0;
-    while (better && guard++ < 40) { better = false;
-      for (let i = 0; i < out.length; i++) for (let j = 0; j < out.length; j++) { if (i === j) continue; const b = out.slice(), [x] = b.splice(i, 1); b.splice(j, 0, x); const c = pathCost(b); if (c < best - 1e-6) { best = c; out.splice(0, out.length, ...b); better = true; } } }
-  }
-  return out;
-}
+// Bewertung und automatisches Anordnen stehen in src/core/order.js
+const { itBpm, orderCost, pathCost, arrange } = makeOrder(trk);
 /* Ziehen und Ablegen in Listen (Reihenfolge, Mix-Playlist): an der Stelle, an der der Track landen würde,
    öffnet sich eine Lücke. Wird der Track losgelassen, kommt er genau dorthin. */
 let TB_DRAG = [];
