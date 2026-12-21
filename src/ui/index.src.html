@@ -2159,7 +2159,9 @@ async function play(T0, T1) {
   if (W) { const sg = wlSig(m, L); if (sg !== PB.wl.sig) { PB.wl.sig = sg; PB.wl.have.clear(); W.port.postMessage({ type: 'clear' }); } }
   const plan = podPlan(m, L); try { await podLoad(plan); } catch (err) { toast(err.message); }
   const t0 = plan ? plan.Tmin : 0, tEnd = plan ? plan.Tend : L.total;
-  T0 = clamp(T0, t0, tEnd); const end = Math.min(T1 ?? tEnd, tEnd); PB.startAt = T0; PB.pauseAt = null;
+  // Render-Bereich = Abspielbereich: ohne festes Ende läuft die Wiedergabe nur dort und als Schleife
+  const loopR = T1 == null ? rngOf(m, L) : null; if (loopR && (T0 < loopR.a || T0 >= loopR.b - 0.5)) T0 = loopR.a;
+  T0 = clamp(T0, t0, tEnd); const end = Math.min(loopR ? loopR.b : T1 ?? tEnd, tEnd); PB.startAt = T0; PB.pauseAt = null; PB.loop = loopR;
   // Alles, was in den nächsten 30 s einsetzt, vor dem Start fertig rechnen – sonst setzt der nächste Track zu spät ein
   const kl = m.keylock !== false, first = L.T.filter(e => e.S <= Math.min(end, T0 + 30) && e.E > T0 && !(W && wlHas(e, T0, end)));
   // Erste Puffer vorbereiten, damit alles synchron startet
@@ -2217,7 +2219,7 @@ function watchAudio() {
 // Jeder Track wird einmal ab Startposition bis zu seinem Ende vorbereitet (keine Nahtstellen)
 async function tick() {
   if (!PB.on) return; const now = pbPos();
-  if (now >= PB.T1) { PB.cursor = PB.T1; stop(); PB.pauseAt = PB.cursor; return; }
+  if (now >= PB.T1) { if (PB.loop) { play(PB.loop.a); return; } PB.cursor = PB.T1; stop(); PB.pauseAt = PB.cursor; return; }
   // Audio-Thread: längst gespielte Tracks freigeben (Speicher)
   if (wlActive()) for (const [i, h] of PB.wl.have) if (h.b + 15 < now) { PB.wl.have.delete(i); PB.wl.node.port.postMessage({ type: 'drop', i }); }
   const kl = PB.m.keylock !== false;

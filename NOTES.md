@@ -1,7 +1,5 @@
 ## Neu in dieser Version
-
-- Umfangreiche Überarbeitung des Backends für mehr Stabilität für zukünftige Updates.
+- Der Render-Bereich ist jetzt auch der Abspielbereich: Ist ein Bereich gewählt, läuft die Wiedergabe nur darin und als Schleife.
 
 ## New in this version
-
-- Extensive backend overhaul for more stability in future updates.
+- The render range is now also the playback range: when a range is set, playback stays inside it and loops.
