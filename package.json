@@ -34,6 +34,8 @@
       "src/main.js",
       "src/lang-main.js",
       "src/preload.js",
+      "src/smartsync-main.js",
+      "src/qr.js",
       "src/app/**/*",
       "package.json"
     ],

@@ -395,6 +395,12 @@ body.sheetOpen #insp .iacts{margin-top:4px!important;padding-top:6px}.iacts.itop
 .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:5px 8px}
 .grp>span{color:var(--mute);font-size:13px}
 #mBpm{width:92px}
+.sspair{display:flex;gap:22px;align-items:center}.ssqr{background:#fff;padding:10px;border-radius:12px;flex:none}.ssqr svg{width:190px;height:190px;display:block}
+.sscode{font:700 38px ui-monospace,Consolas,monospace;letter-spacing:6px;background:linear-gradient(90deg,#ff3d9a,#8b5cff,#3db4ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin:2px 0 4px}.ssok{color:#6ff0a6;font-size:14px;margin-top:10px}
+.ssdev{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--p2)}.ssdi{width:40px;height:40px;border-radius:12px;background:rgba(155,44,255,.2);display:grid;place-items:center;font-size:20px;flex:none}.ssdev b{display:block}.ssdev small{color:var(--mute)}.ssdev small.ok{color:#6ff0a6}
+.ssg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ssd{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--p2);cursor:pointer}.ssd.on{border-color:var(--acc);background:rgba(155,44,255,.10)}.ssd.dis{opacity:.5;cursor:default}
+.ssd .ssc{width:40px;height:40px;border-radius:10px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#ff3d9a,#6b2cff);font-size:18px}.ssd div{flex:1;min-width:0}.ssd b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ssd small{color:var(--mute);font-size:12.5px}
+.ssbar{display:flex;align-items:center;gap:14px;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--p2)}.ssbar>span:first-child{white-space:nowrap}.ssal{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute)}
 .sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;user-select:none}
 .sw input{appearance:none;width:38px;height:22px;border-radius:11px;background:var(--p3);position:relative;cursor:pointer;margin:0;transition:background .15s}
 .sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#bbb;transition:left .15s}
@@ -1105,12 +1111,108 @@ async function licLoad(fresh) {
   updChannel();
   if (lost.length) toast(`Nicht mehr freigeschaltet: ${lost.map(f => FEATS[f].n).join(', ')} – ein Key ist abgelaufen oder wurde gesperrt.`);
 }
+/* ---------- SmartSync: direkter Abgleich mit dem Handy im selben WLAN ----------
+   Das Handy führt den Abgleich: es holt die Datensätze der gewählten Playlists, entscheidet mit dem gemeinsamen Kern (smartsync.js),
+   was wohin geht, und schickt seine Änderungen hierher. Der Hauptprozess entschlüsselt und reicht die Anfragen an ssHandle weiter. */
+const SSD = { cfg: { sel: [], selMt: 0, auto: null, audio: 'mix', base: null, last: 0, want: false }, st: null, tick: 0 };
+const ssView = () => ({ folders: S.folders, tracks: S.tracks, mixes: S.mixes, presets: S.presets, set: S.set });
+const ssSave = () => DB.put('kv', { id: 'smartsync', v: SSD.cfg });
+const ssBusy = () => PB.on || rendering;
+// Playlists für die Auswahl: Name, Tracks, ob ein Mix existiert, ungefähre Audio-Größe; Podcasts sind gesperrt
+function ssLists() {
+  return S.folders.filter(f => f.kind === 'dj' || f.kind === 'episode').map(f => {
+    const tr = S.tracks.filter(t => inF(t, f.id)), m = S.mixes.find(x => x.pl === f.id && !x.ep), mt = m ? new Set(m.items.map(i => i.tid)) : new Set();
+    const mb = l => Math.round(l.reduce((a, t) => a + (t.size || 0), 0) / 1048576);
+    return { id: f.id, name: fLabel(f), n: tr.length, mix: !!(m && m.items.length), items: m ? m.items.length : 0, mbAll: mb(tr), mbMix: mb(tr.filter(t => mt.has(t.id))), pod: f.kind === 'episode' };
+  });
+}
+// Gibt es hier Änderungen seit dem letzten Abgleich?
+const ssPending = () => { const c = SSD.cfg; if (!c.sel.length) return false; if (!c.base) return true; const b = ssBase(ssRecords(ssView(), c.sel)), k = Object.keys(b);
+  return k.length !== Object.keys(c.base).length || k.some(x => b[x] !== c.base[x]); };
+async function ssHandle(op, d) {
+  const c = SSD.cfg;
+  if (op === 'info') return { pls: ssLists(), sel: c.sel, selMt: c.selMt, auto: c.auto, audio: c.audio, want: !!c.want, pend: ssPending(), busy: ssBusy(), last: c.last };
+  if (op === 'sel') { if ((d.selMt || 0) >= (c.selMt || 0)) { c.sel = d.sel.filter(id => S.folders.some(f => f.id === id && f.kind !== 'episode')); c.selMt = d.selMt; } if (d.auto != null) c.auto = !!d.auto; if (d.audio) c.audio = d.audio; await ssSave(); ssUi(); return { sel: c.sel, selMt: c.selMt }; }
+  if (op === 'pull') return { list: [...ssRecords(ssView(), d.sel)].map(([k, r]) => [k, r.rec, r.mt]) };
+  if (op === 'push') {
+    if (ssBusy()) return { error: 'busy' };
+    const V = ssView(), sel = d.sel, tr = new Set(), fo = new Set(), fdel = []; let n = 0, mx = false;
+    for (const [k, rec] of d.put || []) { const r = ssApply(V, k, rec, sel); if (!r) continue; n++;
+      if (r.kind === 't') tr.add(r.id); else if (r.kind === 'f') fo.add(r.id); else if (r.kind === 'm') { mx = true; const m = S.mixes.find(x => x.id === r.id); if (m) { fixMix(m); syncTrans(m); } } }
+    for (const k of d.del || []) { const r = ssRemove(V, k, sel); if (!r) continue; n++;
+      if (r.kind === 't') tr.add(r.id); else if (r.kind === 'f') { fdel.push(r.id); S.tracks.forEach(t => tr.add(t.id)); } else mx = true; }
+    for (const id of tr) { const t = trk(id); if (t) await DB.put('tracks', t); }
+    for (const id of fo) { const f = S.folders.find(x => x.id === id); if (f) await DB.put('folders', f); }
+    for (const id of fdel) { await DB.del('folders', id); if (S.folder === id) S.folder = 'all'; }
+    if (!S.mixes.length) newMix('Mein Mix'); if (!S.mixes.some(m => m.id === S.set.mix)) S.set.mix = S.mixes[0].id;
+    await DB.put('kv', { id: 'mixes', v: S.mixes }); await DB.put('kv', { id: 'presets', v: S.presets }); await DB.put('kv', { id: 'settings', v: S.set });
+    if (n) { slog('SmartSync', `${n} Änderungen vom Handy übernommen`); toast(n === 1 ? 'SmartSync: 1 Änderung vom Handy übernommen' : fmtS('SmartSync: {0} Änderungen vom Handy übernommen', n));
+      renderFolders(); if (curView === 'mix') renderMix(); else if (curView === 'lib') { renderTable(); if (S.sel) renderInsp(); } }
+    return { ok: true, n, mx };
+  }
+  if (op === 'done') { c.base = d.base; c.last = Date.now(); c.want = false; if (d.sel) c.sel = d.sel; await ssSave(); slog('SmartSync', 'Abgleich mit dem Handy abgeschlossen'); ssUi(); return { ok: true }; }
+  return { error: 'op' };
+}
+async function ssInit() {
+  if (!NATIVE || !NATIVE.ss) return;
+  const r = await DB.get('kv', 'smartsync'); if (r && r.v) Object.assign(SSD.cfg, r.v);
+  NATIVE.ss.onReq(ssHandle);
+  NATIVE.ss.onEvt(async e => {
+    if (e.type === 'paired') { SSD.cfg = Object.assign(SSD.cfg, { base: null, last: 0, want: false, auto: null }); await ssSave(); toast(fmtS('SmartSync: „{0}“ ist gekoppelt', e.phone.name)); slog('SmartSync', 'Gekoppelt'); }
+    if (e.type === 'unpaired') { SSD.cfg.base = null; await ssSave(); toast('SmartSync: Das Handy wurde entkoppelt'); }
+    if (e.type === 'pairing' && e.why === 'tries') toast('SmartSync: Zu viele falsche Codes – bitte neu koppeln');
+    SSD.st = await NATIVE.ss.state(); ssUi();
+  });
+  SSD.st = await NATIVE.ss.state();
+}
+// Kleines QR-Bild aus der Matrix des Hauptprozesses
+const ssQr = rows => { const n = rows.length, q = 2; let d = ''; rows.forEach((r, y) => r.forEach((v, x) => { if (v) d += `M${x + q} ${y + q}h1v1h-1z`; }));
+  return `<svg viewBox="0 0 ${n + q * 2} ${n + q * 2}" shape-rendering="crispEdges" role="img" aria-label="QR-Code"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`; };
+// Bereich „SmartSync“ in den Einstellungen
+async function ssUi() {
+  const el = $('#ssPane'); if (!el) return; if (!NATIVE || !NATIVE.ss) { el.innerHTML = '<h4>SmartSync</h4><p class="hint">SmartSync gibt es nur in der installierten App.</p>'; return; }
+  const s = SSD.st = await NATIVE.ss.state(), c = SSD.cfg; clearTimeout(SSD.tick);
+  if (s.pairing) {
+    const left = Math.max(0, Math.round((s.pairing.exp - Date.now()) / 1000));
+    el.innerHTML = `<h4>Handy koppeln</h4><p class="hint" style="margin:0 0 12px">Öffne 7evenMIX auf dem Handy, tippe auf der Startseite auf „SmartSync“ und scanne den Code. Beide Geräte müssen im selben WLAN sein.</p>
+      <div class="sspair"><div class="ssqr">${ssQr(s.pairing.qr)}</div><div><div class="hint" style="margin:0">oder Code eingeben</div><div class="sscode">${s.pairing.code.slice(0, 3)} ${s.pairing.code.slice(3)}</div>
+        <div class="hint" style="margin:0">${fmtS('gültig noch {0}', `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`)} · ${esc(s.name)}${s.ips.length ? ' · ' + esc(s.ips[0]) : ''}</div>
+        <div class="ssok">● Wartet auf das Handy …</div><div class="hint" style="margin:6px 0 0">Die Verbindung ist verschlüsselt. Nach dem Koppeln ist kein Code mehr nötig.</div>
+        <div class="row" style="margin-top:10px"><button class="btn sm" data-ss="stop">Abbrechen</button></div></div></div>`;
+    if (!s.ips.length) el.insertAdjacentHTML('beforeend', '<p class="hint" style="color:#ffb86b">Kein WLAN oder Netzwerk gefunden – ist der Computer verbunden?</p>');
+    SSD.tick = setTimeout(() => { if ($('#ssPane') && !$('#ssPane').hidden) ssUi(); }, left ? 1000 : 0);
+  } else if (!s.phone) {
+    el.innerHTML = `<h4>SmartSync</h4><p class="hint" style="margin:0 0 10px">Gleiche ausgewählte Playlists mit ihren Mixen direkt mit deinem Handy ab – ohne Cloud, sobald beide im selben WLAN sind. Neue Tracks in diesen Playlists kommen auf beiden Seiten mit. Podcasts bleiben am PC.</p>
+      <div class="row"><button class="btn pri" data-ss="pair">Handy koppeln</button></div>`;
+  } else {
+    const L = ssLists(), on = new Set(c.sel), selL = L.filter(p => on.has(p.id)), mb = selL.reduce((a, p) => a + (c.audio === 'all' ? p.mbAll : c.audio === 'none' ? 0 : p.mbMix), 0), nt = selL.reduce((a, p) => a + (c.audio === 'mix' ? p.items : p.n), 0);
+    const live = Date.now() - s.lastSeen < 90000;
+    el.innerHTML = `<h4>Verbundenes Handy</h4>
+      <div class="ssdev"><span class="ssdi">📱</span><span><b>${esc(s.phone.name)}</b><small class="${live ? 'ok' : ''}">${live ? '● Im WLAN' : 'Nicht verbunden'}${c.last ? ' · ' + fmtS('zuletzt abgeglichen {0}', agoTxt(c.last)) : ' · noch nicht abgeglichen'}</small></span><span style="flex:1"></span><button class="btn sm" data-ss="unpair">Entkoppeln</button></div>
+      <h4 style="margin-top:16px">Playlists für SmartSync</h4><p class="hint" style="margin:0 0 8px">Nur ausgewählte Playlists werden mit ihrem Mix abgeglichen. Neue Tracks darin kommen auf beiden Seiten automatisch mit.</p>
+      ${L.length ? `<div class="ssg">${L.map(p => `<label class="ssd${on.has(p.id) ? ' on' : ''}${p.pod ? ' dis' : ''}"><span class="ssc">♫</span><div><b>${esc(p.name)}</b><small>${p.pod ? 'Podcast – bleibt am PC' : `${p.n === 1 ? '1 Track' : fmtS('{0} Tracks', p.n)}${p.mix ? ' · Mix' : ''} · ${fmtS('ca. {0} MB', c.audio === 'all' ? p.mbAll : p.mbMix || p.mbAll)}`}</small></div>${p.pod ? '<span aria-hidden="true">🔒</span>' : `<span class="sw"><input type="checkbox" data-ssp="${p.id}" ${on.has(p.id) ? 'checked' : ''} aria-label="${esc(p.name)}"></span>`}</label>`).join('')}</div>` : '<p class="hint">Noch keine Playlists.</p>'}
+      <div class="ssbar"><span>${selL.length === 1 ? '1 Playlist' : fmtS('{0} Playlists', selL.length)} · ${nt === 1 ? '1 Track' : fmtS('{0} Tracks', nt)}<br><b>${c.audio === 'none' ? 'ohne Audio' : fmtS('ca. {0} MB Audio', mb)}</b></span><span style="flex:1"></span>
+        <label class="ssal">Audio ans Handy<select id="ssAud">${[['mix', 'Nur Tracks der Mixe'], ['all', 'Alle Tracks der Playlists'], ['none', 'Kein Audio']].map(([k, n]) => `<option value="${k}" ${c.audio === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+        <button class="btn pri sm" data-ss="now" ${selL.length ? '' : 'disabled'}>Jetzt abgleichen</button></div>
+      <div class="row" style="margin-top:10px"><label class="sw"><input type="checkbox" id="ssAuto" ${c.auto !== false ? 'checked' : ''}>Automatisch abgleichen, wenn das Handy im WLAN ist</label></div>
+      <p class="hint" style="margin:0">Nie während der Wiedergabe oder eines Exports. Audio-Dateien werden in einer späteren Version übertragen.</p>`;
+  }
+  el.onclick = async e => { const b = e.target.closest('[data-ss]'); if (!b) return; const a = b.dataset.ss;
+    if (a === 'pair') { await NATIVE.ss.pair(); return ssUi(); }
+    if (a === 'stop') { await NATIVE.ss.pairStop(); return ssUi(); }
+    if (a === 'unpair') { if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Wirklich entkoppeln?'; return; } await NATIVE.ss.unpair(); c.base = null; c.last = 0; await ssSave(); toast('SmartSync: Handy entkoppelt'); return ssUi(); }
+    if (a === 'now') { c.want = true; await ssSave(); toast(Date.now() - (SSD.st.lastSeen || 0) < 90000 ? 'SmartSync: Das Handy gleicht gleich ab' : 'SmartSync: Das Handy gleicht ab, sobald 7evenMIX dort geöffnet ist'); } };
+  el.onchange = async e => { const t = e.target;
+    if (t.dataset.ssp) { const s2 = new Set(c.sel); t.checked ? s2.add(t.dataset.ssp) : s2.delete(t.dataset.ssp); c.sel = [...s2]; c.selMt = Date.now(); await ssSave(); return ssUi(); }
+    if (t.id === 'ssAud') { c.audio = t.value; c.selMt = Date.now(); await ssSave(); return ssUi(); }
+    if (t.id === 'ssAuto') { c.auto = t.checked; c.selMt = Date.now(); await ssSave(); } };
+}
 let SPG = 'gen'; const SPANE_Y = {};
 async function showSettings() {
   const host = dlgHost(), devs = await outDevices(), cur = setv('outDev');
   let d7s = null; if (featOn('cloud7') && NATIVE && NATIVE.d7) { try { d7s = await NATIVE.d7('status'); } catch { } }
   let ver = S.ver || ''; if (!ver && NATIVE) { try { ver = await NATIVE.version(); } catch { } }
-  const pages = [['gen', 'Allgemeines'], ['snd', 'Sound & Wiedergabe'], ['pre', 'Eigene Presets'], ['sync', 'Cloud Backup'], ['sys', 'System & Diagnose']];
+  const pages = [['gen', 'Allgemeines'], ['snd', 'Sound & Wiedergabe'], ['pre', 'Eigene Presets'], ['ss', 'SmartSync'], ['sync', 'Cloud Backup'], ['sys', 'System & Diagnose']];
   if (!pages.some(p => p[0] === SPG)) SPG = 'gen';
   host.innerHTML = `<div class="dlg"><div class="sset"><h3 style="font-weight:500;font-size:20px;margin-bottom:10px">Einstellungen</h3><div class="sgrid"><nav class="snav" role="tablist" aria-label="Bereiche">${pages.map(([k, n]) => `<button type="button" role="tab" data-spg="${k}" class="${k === SPG ? 'on' : ''}" aria-selected="${k === SPG}">${esc(n)}</button>`).join('')}</nav><div class="list spane" style="margin:0">
     <section data-pg="gen"><h4>Sprache · Language</h4>
@@ -1151,6 +1253,7 @@ async function showSettings() {
       <div class="lic"><label for="sLicKey">Key hinzufügen</label><textarea id="sLicKey" rows="2" spellcheck="false" placeholder="7MIX-…"></textarea><div class="lic-row"><span class="lic-err" id="sLicErr"></span><button class="btn pri" id="sLicGo">Freischalten</button></div></div>
       ${Object.keys(FEATS).filter(featHas).length ? `<h5 class="sy-h">Freigeschaltete Funktionen</h5>${Object.keys(FEATS).filter(featHas).map(f => { const nd = FEATS[f].needs; return `<div class="frow"><label class="sw"><input type="checkbox" data-feat="${f}" ${(S.set.featOff || {})[f] ? '' : 'checked'}>${esc(FEATS[f].n)}</label><div class="hint">${esc(FEATS[f].d)}${nd && !featHas(nd) ? ` Braucht zusätzlich „${esc(FEATS[nd].n)}“.` : nd && !featOn(nd) ? ` Wirkt nur, wenn „${esc(FEATS[nd].n)}“ eingeschaltet ist.` : ''}</div></div>`; }).join('')}` : ''}
     </section>
+    <section data-pg="ss" id="ssPane"></section>
     <section class="sync" data-pg="sync"><h4>Cloud Backup</h4>
       <p class="hint" style="margin:0 0 8px">Hält Tracks samt Analyse und Korrekturen, Playlists, Mixe, Presets und Einstellungen auf allen deinen Computern gleich${setv('syncAudio') ? ' – auf Wunsch auch die Audiodateien selbst' : '. Audiodateien werden nicht kopiert'}.</p>
       ${featOn('cloud7') ? `<div class="seg" role="radiogroup"><label><input type="radio" name="syMode" value="folder" ${syncMode() === 'folder' ? 'checked' : ''}><span>Cloud-Ordner</span></label><label><input type="radio" name="syMode" value="cloud7" ${syncMode() === 'cloud7' ? 'checked' : ''}><span>7evenCloud</span></label></div>` : ''}
@@ -1206,7 +1309,7 @@ async function showSettings() {
     <section data-pg="sys" class="sm mute" style="text-align:center">7evenMIX ${esc(ver)}${NATIVE ? ' für ' + (NATIVE.platform === 'linux' ? 'Linux' : 'Windows') : ''}<br>Entwickelt von <b style="color:#ddd">Digital7even</b> · Open Source unter der MIT-Lizenz<br><a href="#" data-ext-url="https://github.com/digital7even/7even-mix" style="color:#c9a7ff">github.com/digital7even/7even-mix</a></section>
   </div></div><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn pri" id="sClose">Fertig</button></div></div></div>`;
   { const show = () => { let first = true; host.querySelectorAll('.spane > section').forEach(x => { x.hidden = x.dataset.pg !== SPG; x.classList.toggle('pfirst', !x.hidden && first); if (!x.hidden) first = false; }); host.querySelectorAll('[data-spg]').forEach(b => { b.classList.toggle('on', b.dataset.spg === SPG); b.setAttribute('aria-selected', b.dataset.spg === SPG); }); const pn = host.querySelector('.spane'); if (pn) pn.scrollTop = 0; };
-    host.querySelectorAll('[data-spg]').forEach(b => b.onclick = () => { SPG = b.dataset.spg; show(); }); show();
+    host.querySelectorAll('[data-spg]').forEach(b => b.onclick = () => { SPG = b.dataset.spg; show(); if (SPG === 'ss') ssUi(); }); show(); ssUi();
     const pn = host.querySelector('.spane'); if (pn && SPANE_Y[SPG]) pn.scrollTop = SPANE_Y[SPG]; if (pn) pn.onscroll = () => { SPANE_Y[SPG] = pn.scrollTop; }; }
   if (WC) {
     const info = host.querySelector('#wcInfo'), show = async () => { try { const st = await WC.stat(); info.textContent = fmtS('{0} Tracks · {1} MB von {2} GB belegt', st.files, Math.round(st.bytes / 1048576), Math.round(st.max / 1073741824)); } catch { info.textContent = ''; } };
@@ -4313,7 +4416,8 @@ function askLang() {
   if (NATIVE) { document.documentElement.classList.add('native'); try { S.ver = await NATIVE.version(); $('#ver').innerHTML = `7evenMIX ${esc(S.ver)} für ${NATIVE.platform === 'linux' ? 'Linux' : 'Windows'} · <a href="#" id="relNotes" style="color:#c9a7ff">Versionshinweise</a> · <a href="#" id="updChk" style="color:#c9a7ff">Nach Updates suchen</a>`; } catch { } initUpdates(); }
   else { const w = $('#rFmt option[value="wav"]'); if (w) w.textContent = 'WAV 16 Bit (ZIP)'; }
   await licLoad(false); setTimeout(() => licLoad(true).then(() => syncStart()), 5000); // Sperrliste nach dem Start frisch prüfen
-  syncStart();
+  syncStart(); ssInit().catch(e => slog('SmartSync', e.message));
+  window.__app = { S, ssHandle, showSettings, saveMixes, spg: v => { SPG = v; } }; // für automatische Tests
   renderFolders(); route();
   const pend = S.tracks.filter(t => t.status === 'neu').map(t => t.id); if (pend.length && setv('autoAna')) enqueue(pend);
   S.tracks.forEach((t, i) => { if (t.pos == null) t.pos = t.added || i; });

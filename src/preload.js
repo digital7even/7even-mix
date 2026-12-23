@@ -37,6 +37,11 @@ contextBridge.exposeInMainWorld('native', {
   lic: { check: (key, fresh) => ipcRenderer.invoke('lic-check', key, !!fresh) },
   openUrl: url => ipcRenderer.invoke('open-url', url),
   diag: () => ipcRenderer.invoke('diag'),
+  ss: {
+    state: () => ipcRenderer.invoke('ss', 'state'), pair: () => ipcRenderer.invoke('ss', 'pair'), pairStop: () => ipcRenderer.invoke('ss', 'pairStop'), unpair: () => ipcRenderer.invoke('ss', 'unpair'),
+    onReq: fn => ipcRenderer.on('ss-req', async (_e, r) => { let res; try { res = await fn(r.op, r.data); } catch (e) { res = { error: String(e && e.message || e) }; } ipcRenderer.invoke('ss-res', r.id, res); }),
+    onEvt: fn => ipcRenderer.on('ss-evt', (_e, d) => fn(d))
+  },
   closeSync: on => ipcRenderer.invoke('close-sync', on),
   closeNow: () => ipcRenderer.invoke('close-now'),
   closeKeep: () => ipcRenderer.invoke('close-keep'),

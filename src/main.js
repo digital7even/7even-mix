@@ -101,6 +101,7 @@ function licCheck(key) {
 }
 ipcMain.handle('lic-check', async (_e, key, fresh) => { if (fresh) await revRefresh(); return licCheck(key); });
 
+let SSM = null;
 app.whenReady().then(() => {
   revRefresh(); // Sperrliste still im Hintergrund aktualisieren
   Menu.setApplicationMenu(null);
@@ -117,6 +118,8 @@ app.whenReady().then(() => {
     return net.fetch(pathToFileURL(file).toString());
   });
   createWindow();
+  // SmartSync: direkter Abgleich mit dem Handy im selben WLAN
+  try { SSM = require('./smartsync-main')({ ipcMain, safeStorage: require('electron').safeStorage, dataDir: app.getPath('userData'), getWin: () => win, log: (k, m) => mlog(k, m), version: app.getVersion() }); } catch (e) { mlog('SmartSync', e.message); }
   setTimeout(() => checkUpdate(false), 4000);
   setInterval(() => checkUpdate(false), 4 * 3600 * 1000);
 });
@@ -478,7 +481,8 @@ ipcMain.handle('audio', async (_e, op, mode, dir, rel, local, size) => {
 /* ---------- Anwendung zurücksetzen: alle Daten und Einstellungen löschen und neu starten ---------- */
 ipcMain.handle('reset-app', async () => {
   try { await session.defaultSession.clearStorageData(); await session.defaultSession.clearCache(); } catch (e) { mlog('Zurücksetzen', e.message); }
-  for (const f of ['revoked.json', 'd7.json', 'lang.json']) { try { fs.rmSync(path.join(app.getPath('userData'), f), { force: true }); } catch { } }
+  try { SSM && SSM.stop(); } catch { }
+  for (const f of ['revoked.json', 'd7.json', 'lang.json', 'smartsync.json']) { try { fs.rmSync(path.join(app.getPath('userData'), f), { force: true }); } catch { } }
   try { fs.rmSync(wcDir(), { recursive: true, force: true }); } catch { }
   D7.sid = null; closeOk = true; app.relaunch(); app.exit(0); return true;
 });

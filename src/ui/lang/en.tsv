@@ -1412,3 +1412,49 @@ Kapitel – viele Player springen damit direkt zu jedem Track	chapters – many 
 Tracklist als Kommentar	Tracklist as comment
 Neue Mixe	New mixes
 Keylock in neuen Mixen	Keylock in new mixes
+SmartSync	SmartSync
+Änderungen vom Handy übernommen	changes taken from the phone
+SmartSync: 1 Änderung vom Handy übernommen	SmartSync: 1 change from the phone
+SmartSync: {0} Änderungen vom Handy übernommen	SmartSync: {0} changes from the phone
+Abgleich mit dem Handy abgeschlossen	Sync with the phone finished
+SmartSync: „{0}“ ist gekoppelt	SmartSync: “{0}” is paired
+Gekoppelt	Paired
+SmartSync: Das Handy wurde entkoppelt	SmartSync: The phone was unpaired
+SmartSync: Zu viele falsche Codes – bitte neu koppeln	SmartSync: Too many wrong codes – please pair again
+QR-Code	QR code
+SmartSync gibt es nur in der installierten App.	SmartSync is only available in the installed app.
+Handy koppeln	Pair phone
+Öffne 7evenMIX auf dem Handy, tippe auf der Startseite auf „SmartSync“ und scanne den Code. Beide Geräte müssen im selben WLAN sein.	Open 7evenMIX on your phone, tap “SmartSync” on the start page and scan the code. Both devices must be on the same Wi-Fi.
+oder Code eingeben	or enter the code
+gültig noch {0}	valid for {0}
+● Wartet auf das Handy …	● Waiting for the phone …
+Die Verbindung ist verschlüsselt. Nach dem Koppeln ist kein Code mehr nötig.	The connection is encrypted. After pairing, no code is needed.
+Kein WLAN oder Netzwerk gefunden – ist der Computer verbunden?	No Wi-Fi or network found – is the computer connected?
+Gleiche ausgewählte Playlists mit ihren Mixen direkt mit deinem Handy ab – ohne Cloud, sobald beide im selben WLAN sind. Neue Tracks in diesen Playlists kommen auf beiden Seiten mit. Podcasts bleiben am PC.	Sync chosen playlists and their mixes directly with your phone – no cloud, whenever both are on the same Wi-Fi. New tracks in these playlists come along on both sides. Podcasts stay on the PC.
+Verbundenes Handy	Connected phone
+● Im WLAN	● On Wi-Fi
+Nicht verbunden	Not connected
+zuletzt abgeglichen {0}	last synced {0}
+· noch nicht abgeglichen	· not synced yet
+Entkoppeln	Unpair
+Playlists für SmartSync	Playlists for SmartSync
+Nur ausgewählte Playlists werden mit ihrem Mix abgeglichen. Neue Tracks darin kommen auf beiden Seiten automatisch mit.	Only chosen playlists are synced with their mix. New tracks in them come along automatically on both sides.
+Podcast – bleibt am PC	Podcast – stays on the PC
+{0} Tracks	{0} tracks
+· Mix	· mix
+ca. {0} MB	approx. {0} MB
+Noch keine Playlists.	No playlists yet.
+1 Playlist	1 playlist
+{0} Playlists	{0} playlists
+ohne Audio	no audio
+ca. {0} MB Audio	approx. {0} MB audio
+Audio ans Handy	Audio to phone
+Nur Tracks der Mixe	Mix tracks only
+Alle Tracks der Playlists	All playlist tracks
+Kein Audio	No audio
+Automatisch abgleichen, wenn das Handy im WLAN ist	Sync automatically when the phone is on Wi-Fi
+Nie während der Wiedergabe oder eines Exports. Audio-Dateien werden in einer späteren Version übertragen.	Never during playback or export. Audio files will be transferred in a later version.
+Wirklich entkoppeln?	Really unpair?
+SmartSync: Handy entkoppelt	SmartSync: Phone unpaired
+SmartSync: Das Handy gleicht gleich ab	SmartSync: The phone will sync in a moment
+SmartSync: Das Handy gleicht ab, sobald 7evenMIX dort geöffnet ist	SmartSync: The phone will sync as soon as 7evenMIX is open there
