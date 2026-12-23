@@ -3383,7 +3383,7 @@ function exportDlg() {
   const tagSave = d => { const cur = curMix(); cur.id3 = Object.assign({}, cur.id3, d); if (d.artist != null) S.set.dj = d.artist; saveMixes(); };
   const prevCover = async () => { const my = ++ctok, cv = await mixCover(m, L, tagDefaults(curMix())).catch(() => null); const t = document.getElementById('exCv'); if (my !== ctok || !t) return;
     const x = t.getContext('2d'); x.clearRect(0, 0, 440, 440); document.getElementById('exCvN').hidden = !!cv; if (cv) x.drawImage(cv, 0, 0, 440, 440); };
-  host.oninput = ev => { const k = ev.target.dataset && ev.target.dataset.tg; if (!k || !open) return; tagSave({ [k]: ev.target.value }); clearTimeout(deb); if (k === 'title' || k === 'artist') deb = setTimeout(prevCover, 300); };
+  host.oninput = ev => { const k = ev.target.dataset && ev.target.dataset.tg; if (!k || !open) return; tagSave({ [k]: ev.target.value }); if (k === 'title' || k === 'artist') { clearTimeout(deb); deb = setTimeout(prevCover, 300); } };
   const save = () => { S.set.exp = { mix: E.mix, tl: E.tl, plats: E.plats.slice() }; saveMixes(); };
   host.onclick = async ev => {
     const t = ev.target;
