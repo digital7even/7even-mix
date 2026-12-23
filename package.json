@@ -13,7 +13,7 @@
     "build:ui": "node scripts/build-ui.js",
     "i18n:check": "node scripts/build-ui.js --missing",
     "start": "npm run build:ui && electron .",
-    "test": "node --test test/analysis.test.js test/core.test.js",
+    "test": "node --test test/analysis.test.js test/core.test.js test/smartsync.test.js",
     "dist": "npm run build:ui && electron-builder --win nsis portable --x64 --publish never",
     "dist:linux": "npm run build:ui && electron-builder --linux AppImage deb --x64 --publish never"
   },

@@ -627,7 +627,7 @@ const compatTxt = c => ['Tonart-Clash', 'mit Spannung', 'harmonisch'][c] || 'Key
 const needsCheck = () => false; // Abschnitte sind vorerst nur intern (Standard-Übergang am Ende des letzten Climax)
 const partsState = t => !t || !t.bpm ? 'none' : !t.parts ? 'missing' : needsCheck(t) ? 'check' : 'ok';
 /* ---------- Einstellungen ---------- */
-const SETD = { shortHints: true, dj: '', miniMode: 'energy', syncWhen: 'live', syncAudio: true, audioDir: '', musicRoots: [], syncDir: '', syncMode: 'folder', d7On: false, d7User: '', featOff: {}, autoAna: true, outDev: '', latHint: 'balanced', latMs: 0, saveMode: 'ask', saveDir: '', beta: false, podcast: false, engine: 'nodes' };
+const SETD = { shortHints: true, dj: '', newKl: true, miniMode: 'energy', syncWhen: 'live', syncAudio: true, audioDir: '', musicRoots: [], syncDir: '', syncMode: 'folder', d7On: false, d7User: '', featOff: {}, autoAna: true, outDev: '', latHint: 'balanced', latMs: 0, saveMode: 'ask', saveDir: '', beta: false, podcast: false, engine: 'nodes' };
 const setv = k => S.set[k] ?? SETD[k];
 async function outDevices() {
   try { const l = await navigator.mediaDevices.enumerateDevices(); return l.filter(d => d.kind === 'audiooutput' && d.deviceId !== 'communications'); } catch { return []; }
@@ -643,7 +643,7 @@ async function applyAudioOut() { // Wiedergabegerät für Mix (Web Audio) und Vo
    nur hier geändert → hochschreiben, nur dort geändert → übernehmen, beide geändert → die neuere Änderung gewinnt.
    Audiodateien werden nicht kopiert; Tracks werden auf jedem Computer über ihren Pfad bzw. die Musikordner gefunden. */
 const SYNC_FMT = 1;
-const SYNC_SET = ['lufs', 'bpmLo', 'bpmHi', 'aPre', 'aBars', 'autoAna', 'podcast', 'pastePos'];
+const SYNC_SET = ['lufs', 'bpmLo', 'bpmHi', 'aPre', 'aBars', 'autoAna', 'podcast', 'pastePos', 'dj', 'vdPre', 'newKl'];
 const SY = { busy: false, again: false, timer: 0, poll: 0, stat: null, host: '', at: 0, err: '', applying: false, edit: 0, n: 0, act: { done: [], todo: 0, phase: '' } };
 // Lesbarer Name eines Sync-Eintrags für die Anzeige, was gerade abgeglichen wird
 function syLbl(k, rec) {
@@ -1119,6 +1119,8 @@ async function showSettings() {
       <h4>Analyse</h4>
       <div class="row"><label class="sw"><input type="checkbox" id="sAuto" ${setv('autoAna') ? 'checked' : ''}>Neue Tracks automatisch analysieren</label></div>
       <p class="hint" style="margin:0 0 4px">Ausgeschaltet werden neue Tracks nur hinzugefügt. Die Analyse startest du dann selbst über „Playlist analysieren“ oder in den Track-Details.</p>
+      <h4>Neue Mixe</h4>
+      <div class="row"><label class="sw"><input type="checkbox" id="sNewKl" ${setv('newKl') !== false ? 'checked' : ''}>Keylock in neuen Mixen</label></div>
       <h4>Anzeige</h4>
       <div class="row"><label class="sw"><input type="checkbox" id="sShort" ${setv('shortHints') ? 'checked' : ''}>Kurze Hinweise</label></div>
       <p class="hint" style="margin:0 0 4px">Lange Erklärungen werden auf eine Zeile gekürzt. Ein Klick auf das i daneben zeigt den ganzen Text.</p>
@@ -1229,6 +1231,7 @@ async function showSettings() {
   // Nur schließen, wenn Drücken UND Loslassen auf dem dunklen Hintergrund passieren – sonst schließt z. B. Text markieren im Fehlerbericht das Fenster
   { const d = host.querySelector('.dlg'); let downBg = false; d.onpointerdown = e => { downBg = e.target === d; }; d.onclick = e => { if (e.target === d && downBg) close(); downBg = false; }; }
   { const ta = host.querySelector('#sRepTxt'); ta.value = S.repDraft || ''; ta.oninput = () => { S.repDraft = ta.value; }; }
+  host.querySelector('#sNewKl').onchange = e => { S.set.newKl = e.target.checked; saveMixes(); };
   host.querySelector('#sShort').onchange = e => { S.set.shortHints = e.target.checked; saveMixes(); applyHints(true); };
   host.querySelector('#sDev').onchange = e => { S.set.outDev = e.target.value; applyAudioOut(); saveMixes(); toast('Ausgabegerät gespeichert'); };
   host.querySelector('#sHint').onchange = e => { S.set.latHint = e.target.value; stop(); if (PB.ctx) { try { PB.ctx.close(); } catch { } PB.ctx = null; } if (PB.wl && !PB.wl.err) PB.wl = null; saveMixes(); };
@@ -1969,7 +1972,7 @@ async function saveTrack(t) {
 const allPresets = () => BUILTIN.concat(BUILTIN_HS, S.presets);
 const presetById = id => allPresets().find(p => p.id === id);
 function curMix() { return S.mixes.find(m => m.id === S.set.mix) || S.mixes[0]; }
-function newMix(name) { const m = { id: uid(), name: name || 'Mein Mix', tempo: { mode: 'track', bpm: 155 }, keylock: true, items: [], trans: [] }; S.mixes.push(m); S.set.mix = m.id; return m; }
+function newMix(name) { const m = { id: uid(), name: name || 'Mein Mix', tempo: { mode: 'track', bpm: 155 }, keylock: setv('newKl') !== false, items: [], trans: [] }; S.mixes.push(m); S.set.mix = m.id; return m; }
 function defTrans(p, bars) { const t = { bars: bars || +S.set.aBars || 16, out: null, in: 0, nudge: 0, ramp: { pos: 'in', bars: 16 } }; applyPreset(t, p || presetById(S.set.aPre) || BUILTIN[0]); if (bars) t.bars = bars; return t; }
 /* Übergänge an Paare von Einträgen binden. Nicht mehr benachbarte Paare wandern ins Archiv (m.tarch) und kommen
    zurück, sobald die Tracks wieder aufeinander folgen. Ein neues Paar übernimmt den Ausstieg von Track A. */
