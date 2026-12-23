@@ -8,7 +8,7 @@ const path = require('path');
 const vm = require('vm');
 
 const CORE = path.join(__dirname, '..', 'src', 'core');
-const ALL = ['util.js', 'model.js', 'layout.js', 'order.js', 'podcast.js', 'tags.js', 'dsp.js', 'engine.js', 'store.js', 'library.js'];
+const ALL = ['util.js', 'model.js', 'layout.js', 'order.js', 'podcast.js', 'tags.js', 'dsp.js', 'engine.js', 'store.js', 'library.js', 'id3.js'];
 const load = files => { const ctx = vm.createContext({ Blob, TextDecoder, TextEncoder, setTimeout, console }); vm.runInContext(files.map(f => fs.readFileSync(path.join(CORE, f), 'utf8')).join('\n'), ctx); return ctx; };
 
 test('Datenmodell liefert dieselben Ergebnisse wie vor dem Umbau', () => {
@@ -105,3 +105,13 @@ test('Kern-Dateien greifen nicht auf Oberfläche oder Zustand zu', () => {
     assert.ok(!/\b(document|window|localStorage|NATIVE)\b|\bS\.(set|mixes|tracks|presets|folders)\b/.test(t), f + ' nutzt DOM oder App-Zustand');
   }
 });
+
+test('ID3-Tag mit Kapiteln wird von der eigenen Tag-Erkennung gelesen', async () => {
+  const ctx = load(ALL);
+  const out = await vm.runInContext(`(async () => { const tag = id3Tag({ title: 'Mix Ä', artist: 'DJ Ü', album: 'A', genre: 'Hardstyle', year: '2026', comment: 'Liste',
+    chapters: tagChaptersOf({ list: [{ at: 0, artist: 'X', title: 'Eins' }, { at: 30, artist: '', title: 'Zwei' }], dur: 60 }) });
+    const r = await readTags(new Blob([tag, new Uint8Array(4096)])); const txt = new TextDecoder('latin1').decode(tag);
+    return JSON.stringify({ title: r.title, artist: r.artist, chap: (txt.match(/CHAP/g) || []).length, toc: txt.includes('CTOC') }); })()`, ctx);
+  assert.deepStrictEqual(JSON.parse(out), { title: 'Mix Ä', artist: 'DJ Ü', chap: 2, toc: true });
+});
+

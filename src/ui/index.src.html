@@ -498,6 +498,13 @@ table.pl{width:100%;border-collapse:collapse;font-size:14px}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
 .dlg>div{background:var(--p1);border:1px solid var(--line);border-radius:12px;width:min(720px,100%);max-height:86vh;display:flex;flex-direction:column;padding:14px}
 .dlg .list{overflow:auto;flex:1;margin:10px 0}
+.exbox.wide{width:min(1040px,100%)!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-auto-flow:dense;column-gap:22px;align-content:start}.exbox.wide>*:not(.extg){grid-column:1}.exbox.wide>.extg{grid-column:2;grid-row:1/span 20;border-left:1px solid #232323;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+.extg h4{margin:0;font-size:13px;color:var(--mute);font-weight:600}.extc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;align-items:start}.excv{position:relative;width:200px;height:200px}.excv canvas{width:200px;height:200px;border-radius:12px;background:var(--p2);display:block;box-shadow:0 10px 30px -12px rgba(0,0,0,.8)}.excv span{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:13px}.excv span[hidden]{display:none}
+.exst{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}.exst .expl{padding:8px 10px}.exst .excb{grid-column:1/-1;margin-top:4px;align-items:center}
+.exfs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 10px}.exf{display:flex;flex-direction:column;gap:3px;grid-column:span 2;min-width:0}.exf.w2{grid-column:span 3}.exf span{font-size:12px;color:var(--mute)}.exf input{min-height:36px;padding:5px 10px;font-size:14px;width:100%;box-sizing:border-box}
+@media(max-width:900px){.exbox.wide{grid-template-columns:minmax(0,1fr)}.exbox.wide>.extg{grid-column:1;grid-row:auto;border-left:0;padding-left:0;border-top:1px solid #232323;padding-top:12px}}
+body.shorth .hclip{display:flex;align-items:center;gap:6px}body.shorth .hclip>.ht{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.shorth .hclip.open>.ht{white-space:normal}.hib{display:none}
+body.shorth .hib{display:inline-grid;place-items:center;width:18px;height:18px;min-height:0;flex:none;padding:0;border-radius:50%;border:1px solid #6b5a8a;background:rgba(155,44,255,.12);color:#d9c2ff;font:italic 700 11px Georgia,serif;cursor:pointer}body.shorth .hclip.open>.hib{background:var(--acc);color:#fff;border-color:var(--acc)}
 .exbox{width:min(560px,100%)!important;gap:4px}.exbox h3{font-weight:500;font-size:19px;margin:0}.exhd{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .exsec{padding:12px 0;border-bottom:1px solid #232323}.exsec h4{margin:0 0 8px;font-size:13px;color:var(--mute);font-weight:600}
 .exdir{display:flex;gap:8px;align-items:center}.exdir span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
@@ -620,7 +627,7 @@ const compatTxt = c => ['Tonart-Clash', 'mit Spannung', 'harmonisch'][c] || 'Key
 const needsCheck = () => false; // Abschnitte sind vorerst nur intern (Standard-Übergang am Ende des letzten Climax)
 const partsState = t => !t || !t.bpm ? 'none' : !t.parts ? 'missing' : needsCheck(t) ? 'check' : 'ok';
 /* ---------- Einstellungen ---------- */
-const SETD = { miniMode: 'energy', syncWhen: 'live', syncAudio: true, audioDir: '', musicRoots: [], syncDir: '', syncMode: 'folder', d7On: false, d7User: '', featOff: {}, autoAna: true, outDev: '', latHint: 'balanced', latMs: 0, saveMode: 'ask', saveDir: '', beta: false, podcast: false, engine: 'nodes' };
+const SETD = { shortHints: true, dj: '', miniMode: 'energy', syncWhen: 'live', syncAudio: true, audioDir: '', musicRoots: [], syncDir: '', syncMode: 'folder', d7On: false, d7User: '', featOff: {}, autoAna: true, outDev: '', latHint: 'balanced', latMs: 0, saveMode: 'ask', saveDir: '', beta: false, podcast: false, engine: 'nodes' };
 const setv = k => S.set[k] ?? SETD[k];
 async function outDevices() {
   try { const l = await navigator.mediaDevices.enumerateDevices(); return l.filter(d => d.kind === 'audiooutput' && d.deviceId !== 'communications'); } catch { return []; }
@@ -1112,6 +1119,9 @@ async function showSettings() {
       <h4>Analyse</h4>
       <div class="row"><label class="sw"><input type="checkbox" id="sAuto" ${setv('autoAna') ? 'checked' : ''}>Neue Tracks automatisch analysieren</label></div>
       <p class="hint" style="margin:0 0 4px">Ausgeschaltet werden neue Tracks nur hinzugefügt. Die Analyse startest du dann selbst über „Playlist analysieren“ oder in den Track-Details.</p>
+      <h4>Anzeige</h4>
+      <div class="row"><label class="sw"><input type="checkbox" id="sShort" ${setv('shortHints') ? 'checked' : ''}>Kurze Hinweise</label></div>
+      <p class="hint" style="margin:0 0 4px">Lange Erklärungen werden auf eine Zeile gekürzt. Ein Klick auf das i daneben zeigt den ganzen Text.</p>
     </section>
     <section data-pg="snd"><h4>Wiedergabe</h4>
       <div class="row"><label for="sDev">Ausgabegerät</label><select id="sDev" style="flex:1"><option value="">Systemstandard</option>${devs.filter(d => d.deviceId && d.deviceId !== 'default').map((d, i) => `<option value="${esc(d.deviceId)}" ${d.deviceId === cur ? 'selected' : ''}>${esc(d.label || 'Ausgabegerät ' + (i + 1))}</option>`).join('')}</select></div>
@@ -1219,6 +1229,7 @@ async function showSettings() {
   // Nur schließen, wenn Drücken UND Loslassen auf dem dunklen Hintergrund passieren – sonst schließt z. B. Text markieren im Fehlerbericht das Fenster
   { const d = host.querySelector('.dlg'); let downBg = false; d.onpointerdown = e => { downBg = e.target === d; }; d.onclick = e => { if (e.target === d && downBg) close(); downBg = false; }; }
   { const ta = host.querySelector('#sRepTxt'); ta.value = S.repDraft || ''; ta.oninput = () => { S.repDraft = ta.value; }; }
+  host.querySelector('#sShort').onchange = e => { S.set.shortHints = e.target.checked; saveMixes(); applyHints(true); };
   host.querySelector('#sDev').onchange = e => { S.set.outDev = e.target.value; applyAudioOut(); saveMixes(); toast('Ausgabegerät gespeichert'); };
   host.querySelector('#sHint').onchange = e => { S.set.latHint = e.target.value; stop(); if (PB.ctx) { try { PB.ctx.close(); } catch { } PB.ctx = null; } if (PB.wl && !PB.wl.err) PB.wl = null; saveMixes(); };
   { const sel = host.querySelector('#sLang'), ask = host.querySelector('#sLangAsk');
@@ -3233,10 +3244,13 @@ async function renderMixFile() {
   let parts = [];
   const emit = async u8 => { if (out) await NATIVE.saveWrite(out.id, u8); else parts.push(u8); };
   try {
-    let enc = null, crc = 0xFFFFFFFF, dataLen = 0;
+    let enc = null, crc = 0xFFFFFFFF, dataLen = 0, tag = null;
+    stat('Erstelle Tags und Cover …'); try { tag = await exportTags(m, L); } catch (e3) { console.warn('Tags:', e3); }
+    const wavTag = tag && fmt === 'wav' ? tag : null, wavExtra = wavTag ? 8 + wavTag.length + (wavTag.length & 1) : 0;
+    if (tag && fmt !== 'wav') await emit(tag);
     if (fmt.startsWith('mp3')) { stat('Lade MP3-Encoder …'); await loadLame(); enc = new lamejs.Mp3Encoder(2, sr, +fmt.split('-')[1]); }
     else { const h = new DataView(new ArrayBuffer(44)), w = (o, s) => { for (let i = 0; i < 4; i++) h.setUint8(o + i, s.charCodeAt(i)); };
-      w(0, 'RIFF'); h.setUint32(4, 36 + N * 4, true); w(8, 'WAVE'); w(12, 'fmt '); h.setUint32(16, 16, true); h.setUint16(20, 1, true); h.setUint16(22, 2, true); h.setUint32(24, sr, true); h.setUint32(28, sr * 4, true); h.setUint16(32, 4, true); h.setUint16(34, 16, true); w(36, 'data'); h.setUint32(40, N * 4, true);
+      w(0, 'RIFF'); h.setUint32(4, 36 + N * 4 + wavExtra, true); w(8, 'WAVE'); w(12, 'fmt '); h.setUint32(16, 16, true); h.setUint16(20, 1, true); h.setUint16(22, 2, true); h.setUint32(24, sr, true); h.setUint32(28, sr * 4, true); h.setUint16(32, 4, true); h.setUint16(34, 16, true); w(36, 'data'); h.setUint32(40, N * 4, true);
       const b = new Uint8Array(h.buffer); if (!out) crc = crcUp(crc, b); await emit(b); dataLen += 44; }
     const sc = softClip;
     await renderRange({ m, L, plan, tA, tB, sr, gain, CH, PRE, N, H: ENG,
@@ -3256,6 +3270,8 @@ async function renderMixFile() {
         }
       } });
     if (enc) { const f = enc.flush(); if (f.length) await emit(new Uint8Array(f)); }
+    if (wavTag) { const hd = new DataView(new ArrayBuffer(8)); 'id3 '.split('').forEach((c3, i) => hd.setUint8(i, c3.charCodeAt(0))); hd.setUint32(4, wavTag.length, true);
+      for (const u of [new Uint8Array(hd.buffer), wavTag, ...(wavTag.length & 1 ? [new Uint8Array(1)] : [])]) { if (!out) crc = crcUp(crc, u); await emit(u); dataLen += u.length; } }
     if (out) { await NATIVE.saveClose(out.id); lastFile = { path: out.path }; stat(`Gespeichert: ${out.path.split(/[\\/]/).pop()} · ${fmtT(total)}`); prog(1); $('#rShow').hidden = false; }
     else if (enc) { lastFile = { name: base + '.mp3', blob: new Blob(parts, { type: 'audio/mpeg' }) }; }
     else {
@@ -3310,6 +3326,35 @@ const TL_PLAT = {
 };
 function tracklist(plat, file, warn) { const m = curMix(), L = layout(m); if (!L.ok) return ''; const T = tlEntries(m, L); if (!T.list.length) return ''; return TL_PLAT[plat || 'text'].make(T, warn || (() => { }), file); }
 
+/* ---------- Kurze Hinweise: lange Erklärtexte auf eine Zeile, das i zeigt den ganzen Text ---------- */
+function applyHints(force) {
+  const on = !!setv('shortHints'); document.body.classList.toggle('shorth', on); if (!on && !force) return;
+  for (const el of document.querySelectorAll('p.hint, div.hint')) {
+    if (el.dataset.hc || el.classList.contains('ihint') || el.id || el.closest('.toast') || el.querySelector('button, input, select, a, textarea, .ptag')) continue;
+    if ((el.textContent || '').trim().length < 70) continue;
+    el.dataset.hc = '1'; el.classList.add('hclip'); const sp = document.createElement('span'); sp.className = 'ht'; while (el.firstChild) sp.appendChild(el.firstChild); el.appendChild(sp);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'hib'; b.textContent = 'i'; b.title = 'Ganzen Hinweis zeigen'; b.setAttribute('aria-label', 'Ganzen Hinweis zeigen'); el.appendChild(b);
+  }
+}
+document.addEventListener('click', e => { const b = e.target.closest('.hclip > .hib'); if (!b) return; e.preventDefault(); e.stopPropagation(); const h = b.parentElement; h.classList.toggle('open'); b.title = h.classList.contains('open') ? 'Hinweis kürzen' : 'Ganzen Hinweis zeigen'; }, true);
+{ let raf = 0; new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (setv('shortHints')) applyHints(); }); }).observe(document.body, { childList: true, subtree: true }); }
+
+/* ---------- Tags & Cover für den Export (Kern: src/core/id3.js) ---------- */
+const tagDefaults = m => { const t = m.id3 || {}; return { title: t.title ?? m.name, artist: t.artist ?? (setv('dj') || ''), album: t.album ?? '', genre: t.genre ?? '', year: t.year ?? String(new Date().getFullYear()),
+  chapters: t.chapters !== false, tl: t.tl !== false, cover: t.cover || 'band', ctext: t.ctext !== false }; };
+const FULLCOV = new Map();
+async function trackCover(t) { // volles Cover aus der Audiodatei, sonst das Vorschaubild
+  if (FULLCOV.has(t.id)) return FULLCOV.get(t.id); let bm = null;
+  try { let blob = null; if (t.path && NATIVE) blob = new Blob([await NATIVE.readFile(t.path)]); else { const r = await DB.get('blobs', t.id); if (r) blob = r.data; }
+    const tg = blob && await readTags(blob); if (tg && tg.pic && tg.pic.data && tg.pic.data.length > 100) bm = await createImageBitmap(new Blob([tg.pic.data], { type: tg.pic.mime })); } catch { }
+  if (!bm && t.art) try { const im = new Image(); im.src = t.art; await im.decode(); bm = im; } catch { }
+  FULLCOV.set(t.id, bm); return bm;
+}
+async function mixCover(m, L, d) { if (d.cover === 'none') return null; const list = []; for (const e of L.T) { const c = await trackCover(e.t); if (c) list.push(c); } return coverCanvas(list, d.cover, 1400, { text: d.ctext, title: d.title, artist: d.artist, font: 'P7', canvas: CVMK, loadFont: f => document.fonts.load(f) }); }
+const CVMK = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+async function exportTags(m, L) { const d = tagDefaults(m), T = tlEntries(m, L), cv = await mixCover(m, L, d).catch(() => null);
+  return id3Tag({ title: d.title, artist: d.artist, album: d.album, genre: d.genre, year: d.year, comment: d.tl ? TL_PLAT.soundcloud.make(T, () => { }).trim() : '', cover: cv ? await canvasJpeg(cv) : null, chapters: d.chapters ? tagChaptersOf(T) : [] }); }
+
 /* ---------- Export-Menü: Ordner, Mix rendern, Tracklist je Plattform ---------- */
 function exportDlg() {
   if (rendering) return; const m = curMix(), L = layout(m); if (!L.ok) { toast('Mix ist leer oder noch nicht analysiert'); return; }
@@ -3318,24 +3363,40 @@ function exportDlg() {
   const draw = () => {
     if (!open) return; // geschlossen: nie wieder zeichnen
     const dir = saveDir(), any = E.mix || E.tl, lbl = E.mix && E.tl ? 'Mix und Tracklist exportieren' : E.mix ? (rg ? 'Bereich rendern' : 'Mix rendern') : E.tl ? 'Nur Tracklist exportieren' : 'Nichts ausgewählt';
-    host.innerHTML = `<div class="dlg" id="exDlg"><div class="exbox"><div class="exhd"><h3>Exportieren</h3><button class="btn sm iclose" id="exX" title="Schließen (Esc)" aria-label="Schließen"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    const TG = tagDefaults(m), nCh = tlEntries(m, L).list.length, ST = [['band', 'Farbverlauf'], ['mosaic', 'Mosaik'], ['blend', 'Überlagert'], ['none', 'Kein Cover']];
+    const fld = (k, lab, ph, cls = '') => `<label class="exf ${cls}"><span>${lab}</span><input type="text" data-tg="${k}" value="${esc(TG[k])}" placeholder="${esc(ph)}" autocomplete="off"></label>`;
+    const tagsCol = E.mix ? `<div class="extg"><h4>Tags &amp; Cover</h4><div class="extc"><div class="excv"><canvas id="exCv" width="440" height="440"></canvas><span id="exCvN" hidden>Kein Cover</span></div>
+        <div class="exst">${ST.map(([k, n]) => `<button type="button" class="expl${TG.cover === k ? ' on' : ''}" data-cs="${k}"><b>${n}</b></button>`).join('')}<label class="excb sm"><input type="checkbox" id="exCt" ${TG.ctext ? 'checked' : ''}><span>Titel aufs Cover</span></label></div></div>
+      <div class="exfs">${fld('title', 'Titel', m.name, 'w2')}${fld('artist', 'Artist / DJ', 'dein DJ-Name', 'w2')}${fld('album', 'Album', '')}${fld('genre', 'Genre', 'z. B. Hardstyle')}${fld('year', 'Jahr', '')}</div>
+      <label class="excb"><input type="checkbox" id="exCh" ${TG.chapters ? 'checked' : ''}><span><b>Kapitelmarken aus den Tracktiteln</b><small>${nCh} Kapitel – viele Player springen damit direkt zu jedem Track</small></span></label>
+      <label class="excb"><input type="checkbox" id="exCm" ${TG.tl ? 'checked' : ''}><span><b>Tracklist als Kommentar</b></span></label></div>` : '';
+    host.innerHTML = `<div class="dlg" id="exDlg"><div class="exbox${E.mix ? ' wide' : ''}"><div class="exhd"><h3>Exportieren</h3><button class="btn sm iclose" id="exX" title="Schließen (Esc)" aria-label="Schließen"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
       ${rg ? '<p class="hint" style="margin:4px 0 0">Es ist ein Bereich gewählt: Mix und Zeitmarken beziehen sich nur auf diesen Ausschnitt.</p>' : ''}
       ${NATIVE ? `<div class="exsec"><h4>Speicherort</h4><div class="exdir"><span title="${esc(dir)}">${dir ? esc(dir) : 'Jedes Mal fragen'}</span><button class="btn sm" id="exDir">Ordner wählen</button>${dir ? '<button class="btn sm" id="exAsk">Jedes Mal fragen</button>' : ''}</div></div>` : ''}
       <div class="exsec"><label class="excb"><input type="checkbox" id="exMix" ${E.mix ? 'checked' : ''}><span><b>Mix rendern</b><small>${esc($('#rFmt').selectedOptions[0].text)} · Master ${esc($('#rGain').selectedOptions[0].text)}</small></span></label></div>
       <div class="exsec"><label class="excb"><input type="checkbox" id="exTl" ${E.tl ? 'checked' : ''}><span><b>Tracklist exportieren</b><small>Zeitmarken passend für die Plattform, auf die du den Mix hochlädst</small></span></label>
         <div class="explat">${Object.entries(TL_PLAT).map(([k, p]) => `<button type="button" class="expl${E.plats.includes(k) ? ' on' : ''}" data-xp="${k}" aria-pressed="${E.plats.includes(k)}"><b>${p.n}</b><small>${p.d}</small></button>`).join('')}</div></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px"><button class="btn" id="exNo">Abbrechen</button><button class="btn pri" id="exGo" ${any ? '' : 'disabled'}>${lbl}</button></div></div></div>`;
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px"><button class="btn" id="exNo">Abbrechen</button><button class="btn pri" id="exGo" ${any ? '' : 'disabled'}>${lbl}</button></div>${tagsCol}</div></div>`;
+    if (E.mix) prevCover();
   };
+  let ctok = 0, deb = 0;
+  const tagSave = d => { const cur = curMix(); cur.id3 = Object.assign({}, cur.id3, d); if (d.artist != null) S.set.dj = d.artist; saveMixes(); };
+  const prevCover = async () => { const my = ++ctok, cv = await mixCover(m, L, tagDefaults(curMix())).catch(() => null); const t = document.getElementById('exCv'); if (my !== ctok || !t) return;
+    const x = t.getContext('2d'); x.clearRect(0, 0, 440, 440); document.getElementById('exCvN').hidden = !!cv; if (cv) x.drawImage(cv, 0, 0, 440, 440); };
+  host.oninput = ev => { const k = ev.target.dataset && ev.target.dataset.tg; if (!k || !open) return; tagSave({ [k]: ev.target.value }); clearTimeout(deb); if (k === 'title' || k === 'artist') deb = setTimeout(prevCover, 300); };
   const save = () => { S.set.exp = { mix: E.mix, tl: E.tl, plats: E.plats.slice() }; saveMixes(); };
   host.onclick = async ev => {
     const t = ev.target;
     if (t.id === 'exDlg' || t.closest('#exNo') || t.closest('#exX')) { close(); return; }
     if (t.closest('#exDir')) { const d = await NATIVE.pickFolder(setv('saveDir')); if (d) { S.set.saveDir = d; S.set.saveMode = 'dir'; saveMixes(); } draw(); return; }
     if (t.closest('#exAsk')) { S.set.saveMode = 'ask'; saveMixes(); draw(); return; }
+    const cs = t.closest('[data-cs]'); if (cs) { tagSave({ cover: cs.dataset.cs }); host.querySelectorAll('[data-cs]').forEach(b => b.classList.toggle('on', b === cs)); prevCover(); return; }
     const pb = t.closest('[data-xp]'); if (pb) { const k = pb.dataset.xp, i = E.plats.indexOf(k); if (i < 0) { E.plats.push(k); E.tl = true; } else E.plats.splice(i, 1); save(); draw(); return; }
     if (t.closest('#exGo')) { close(); await runExport(E); }
   };
-  host.onchange = ev => { if (!open) return; if (ev.target.id === 'exMix') E.mix = ev.target.checked; if (ev.target.id === 'exTl') { E.tl = ev.target.checked; if (!E.tl) E.plats = []; } save(); draw(); };
+  host.onchange = ev => { if (!open) return; const id = ev.target.id;
+    if (id === 'exCt' || id === 'exCh' || id === 'exCm') { tagSave({ [{ exCt: 'ctext', exCh: 'chapters', exCm: 'tl' }[id]]: ev.target.checked }); if (id === 'exCt') prevCover(); return; }
+    if (ev.target.dataset && ev.target.dataset.tg) return; if (ev.target.id === 'exMix') E.mix = ev.target.checked; if (ev.target.id === 'exTl') { E.tl = ev.target.checked; if (!E.tl) E.plats = []; } save(); draw(); };
   draw();
 }
 async function runExport(E) {
