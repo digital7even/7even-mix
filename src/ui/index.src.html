@@ -1577,6 +1577,7 @@ async function decode(id) {
 }
 async function readAudio(id) {
   const t = trk(id);
+  if (t && t.ssLocal && t.ssLocal.needAudio && !t.path) throw new Error('Audio kommt gerade vom Handy (SmartSync) – gleich nochmal versuchen');
   if (t && t.path && NATIVE) { try { return await NATIVE.readFile(t.path); } catch { throw new Error('Datei nicht gefunden: ' + t.path); } }
   const rec = await DB.get('blobs', id); if (!rec) throw new Error('Audiodatei fehlt');
   return rec.data.arrayBuffer();
@@ -1759,7 +1760,7 @@ function renderTable() {
     <td class="r">${t.peak != null ? t.peak.toFixed(1) + ' dB' : '–'}</td>
     <td class="r">${t.lufs != null ? (autoGain(t) >= 0 ? '+' : '') + autoGain(t).toFixed(1) + ' dB' : '–'}</td>
     <td>${'★'.repeat(t.rating || 0)}<span class="mute">${'★'.repeat(5 - (t.rating || 0))}</span></td>
-    <td data-st="${t.id}" class="${t.status === 'Fehler' ? 'warn' : 'mute'}">${t.status === 'fertig' ? '<svg class="okchk" viewBox="0 0 16 16" role="img" aria-label="fertig"><title>Analyse fertig</title><path d="M3 8.5l3.2 3L13 4.5"/></svg>' : esc(st)}${t.status === 'fertig' && needsCheck(t) ? ' <span class="chk">Abschnitte</span>' : ''}</td>
+    <td data-st="${t.id}" class="${t.status === 'Fehler' ? 'warn' : 'mute'}">${t.ssLocal && t.ssLocal.needAudio && !t.path ? '<span class="chk" title="Die Audio-Datei wird beim nächsten SmartSync vom Handy übertragen">Audio kommt vom Handy</span>' : t.status === 'fertig' ? '<svg class="okchk" viewBox="0 0 16 16" role="img" aria-label="fertig"><title>Analyse fertig</title><path d="M3 8.5l3.2 3L13 4.5"/></svg>' : esc(st)}${t.status === 'fertig' && needsCheck(t) ? ' <span class="chk">Abschnitte</span>' : ''}</td>
     <td>${isPl(S.folder) ? (inM.has(t.id) ? '<span class="inmix" title="Liegt bereits im Mix dieser Playlist"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h7M3 7.5h7M3 10.5h4.5"/><path d="M12.5 3.5v6.2"/><circle cx="11.2" cy="10.6" r="1.4"/></svg></span>' : '') : `<button class="btn sm" data-tomix="${t.id}" ${t.bpm ? '' : 'disabled'}>+ Mix</button>`}</td></tr>`;
   }).join('');
 }
