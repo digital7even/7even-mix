@@ -2,10 +2,12 @@
 - SmartSync: Ausgewählte Playlists mit ihrem Mix direkt mit 7evenMIX Mobile auf dem Handy abgleichen, ohne Cloud, sobald beide im selben WLAN sind. Koppeln per QR-Code oder Code unter Einstellungen → SmartSync, die Verbindung ist verschlüsselt.
 - Audio inklusive: Fehlende Tracks gehen ans Handy (nur die Mix-Tracks, alle oder keine), neue Tracks vom Handy landen in Musik/7evenMIX SmartSync. Abgebrochene Übertragungen setzen beim nächsten Mal fort.
 - Automatisch oder von Hand, nie während der Wiedergabe oder eines Exports. Wurde derselbe Mix auf beiden Seiten geändert, wird nachgefragt. Podcasts bleiben am PC.
+- Fortschritt immer im Blick: Das SmartSync-Symbol oben neben dem Zahnrad klappt beim Abgleich auf und zeigt Schritt und Balken, ein Klick öffnet die Details mit Track, Geschwindigkeit und Restzeit. Tracks, deren Audio noch vom Handy kommt, sind in der Trackliste markiert.
 - Neue Mixe: Keylock lässt sich unter Einstellungen → Allgemeines für neue Mixe voreinstellen. DJ-Name, Vocal-Drop-Vorlagen und Mix-Standards sind jetzt auf PC und Handy gleich.
 
 ## New in this version
 - SmartSync: sync chosen playlists and their mix directly with 7evenMIX Mobile on your phone, without any cloud, whenever both are on the same Wi-Fi. Pair by QR code or code under Settings → SmartSync; the connection is encrypted.
 - Audio included: missing tracks go to the phone (only the mix tracks, all or none), new tracks from the phone are saved in Music/7evenMIX SmartSync. Interrupted transfers continue next time.
 - Automatic or manual, never during playback or export. If the same mix was changed on both sides, you are asked which to keep. Podcasts stay on the PC.
+- Progress at a glance: the SmartSync icon next to the gear expands while syncing and shows the step and a progress bar; click it for details with the current track, speed and time left. Tracks whose audio is still coming from the phone are marked in the track list.
 - New mixes: keylock can be preset for new mixes under Settings → General. DJ name, vocal drop presets and mix defaults are now the same on PC and phone.
