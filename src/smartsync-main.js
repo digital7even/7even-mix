@@ -98,7 +98,7 @@ module.exports = function smartSync({ ipcMain, safeStorage, dataDir, musicDir, g
       // Schutz gegen wiederholte (mitgeschnittene) Nachrichten: jeder Einmalwert nur einmal, und nichts, was deutlich älter ist als die neueste Nachricht
       const now = Date.now(), ts = +msg.ts || 0; for (const [n, t] of seen) if (now - t > 30 * 6e4) seen.delete(n);
       if (!msg.n || seen.has(msg.n) || Math.abs(now - ts) > 864e5 || ts < (p.maxTs || 0) - 10 * 6e4) throw Object.assign(new Error('Veraltet'), { code: 401 });
-      seen.set(msg.n, now); lastSeen = now; evt('seen', { at: now });
+      seen.set(msg.n, now); lastSeen = now; evt('seen', { at: now, op: msg.op, pg: msg.pg && typeof msg.pg === 'object' ? msg.pg : null }); // Fortschritt des Handys für die Anzeige
       if (ts > (p.maxTs || 0)) { const was = p.maxTs || 0; p.maxTs = ts; if (ts - was > 6e4) save(); }
       let res;
       if (msg.op === 'unpair') { st.phone = null; save(); evt('unpaired', { by: 'phone' }); res = { ok: true }; }

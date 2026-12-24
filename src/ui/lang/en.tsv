@@ -1480,3 +1480,36 @@ Adressen	addresses
 Audio kommt gerade vom Handy (SmartSync) – gleich nochmal versuchen	Audio is coming from the phone (SmartSync) – try again in a moment
 Die Audio-Datei wird beim nächsten SmartSync vom Handy übertragen	The audio file will be transferred from the phone with the next SmartSync
 Audio kommt vom Handy	Audio coming from phone
+Audio zum Handy {0}/{1}	Audio to phone {0}/{1}
+Audio vom Handy {0}/{1}	Audio from phone {0}/{1}
+Verbinde …	Connecting …
+Gleiche den Stand ab …	Comparing …
+Rückfrage am Handy …	Waiting for a choice on the phone …
+Handy übernimmt Änderungen …	Phone is applying changes …
+Übernehme Änderungen vom Handy …	Applying changes from the phone …
+Gleiche ab …	Syncing …
+Verbindung zum Handy unterbrochen	Connection to the phone lost
+SmartSync – Details anzeigen	SmartSync – show details
+SmartSync · fertig	SmartSync · done
+{0} · gerade eben abgeglichen	{0} · synced just now
+SmartSync · abgebrochen	SmartSync · stopped
+Wird beim nächsten Mal fortgesetzt	Will continue next time
+Audio zum Handy · Track {0} von {1}	Audio to phone · track {0} of {1}
+Audio vom Handy · Track {0} von {1}	Audio from phone · track {0} of {1}
+SmartSync mit {0}	SmartSync with {0}
+● Im WLAN verbunden	● Connected via Wi-Fi
+Wellenformen am Handy berechnen	Calculating waveforms on the phone
+Fertig	Done
+Abgebrochen	Stopped
+Gerade übertragen	Transferring now
+{0} MB/s	{0} MB/s
+{0} von {1} MB	{0} of {1} MB
+Gesamt: {0} von {1} MB	Total: {0} of {1} MB
+noch ca. {0} Sek.	approx. {0} sec left
+noch ca. {0} Min.	approx. {0} min left
+Du kannst am PC normal weiterarbeiten.	You can keep working on the PC as usual.
+Stand abgeglichen	Library compared
+1 Änderung vom Handy übernommen	1 change from the phone applied
+{0} Änderungen vom Handy übernommen	{0} changes from the phone applied
+Neuer Track vom Handy: „{0}“	New track from the phone: “{0}”
+SmartSync ·	SmartSync ·

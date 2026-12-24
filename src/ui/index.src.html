@@ -178,6 +178,7 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
   <span class="qwrap"><span class="qstat" id="qstat"></span><div class="qpop" id="qpop" role="tooltip"></div></span>
   <span class="qwrap sywrap"><span class="qstat" id="syQ"></span><div class="qpop" id="syPop" role="tooltip"></div></span>
   <button class="gear sybtn" id="syBtn" hidden title="Jetzt synchronisieren" aria-label="Jetzt synchronisieren"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19.5 11 3.6 3.6 0 0 1 18 18z"/><path d="M12 11v5m0-5-2 2m2-2 2 2"/></svg><i></i></button>
+  <button class="gear ssbtn" id="ssBtn" hidden title="SmartSync" aria-label="SmartSync"><span class="ssico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="ssgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d9a"/><stop offset=".5" stop-color="#b35cff"/><stop offset="1" stop-color="#3db4ff"/></linearGradient></defs><path d="M20 11a8 8 0 0 0-14.5-4.5"/><path d="M5 3v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5"/><path d="M19 21v-4h-4"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg></span><span class="sstx"><b id="ssT"></b><span class="ssprog"><i id="ssBar"></i></span></span></button>
   <button class="gear" id="setBtn" title="Einstellungen" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
@@ -395,6 +396,16 @@ body.sheetOpen #insp .iacts{margin-top:4px!important;padding-top:6px}.iacts.itop
 .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:5px 8px}
 .grp>span{color:var(--mute);font-size:13px}
 #mBpm{width:92px}
+.ssbtn{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:0 9px;overflow:hidden;white-space:nowrap;width:40px;transition:width .55s cubic-bezier(.22,.8,.24,1),background .4s,border-color .4s}
+.ssbtn .ssico{flex:none;width:20px;height:20px;display:grid;place-items:center}.ssbtn .ssico svg{transition:transform .6s}.ssbtn .sstx{display:flex;flex-direction:column;gap:3px;line-height:1.25;min-width:205px;text-align:left;opacity:0;transition:opacity .25s}
+.ssbtn .sstx b{font:600 13px var(--body,inherit);color:#eee;overflow:hidden;text-overflow:ellipsis}.ssbtn .ssprog{height:4px;border-radius:2px;background:#2a2a30;overflow:hidden;position:relative}.ssbtn .ssprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff3d9a,#8b5cff,#3db4ff);transition:width .3s}
+.ssbtn .ssprog.ind i{width:35%!important;position:absolute;animation:ssind 1.2s ease-in-out infinite}@keyframes ssind{0%{left:-35%}100%{left:100%}}.ssbtn .sshok{font-size:12px;color:#6ff0a6;font-weight:500}.ssbtn .ssherr{font-size:12px;color:#ffb86b;font-weight:500}
+.ssbtn.on{width:290px;border-color:rgba(179,92,255,.45);background:linear-gradient(90deg,rgba(255,61,154,.12),rgba(139,92,255,.16)),var(--p2)}.ssbtn.on .sstx{opacity:1;transition-delay:.25s}.ssbtn.on svg{stroke:url(#ssgr)}.ssbtn.on svg circle{fill:url(#ssgr)}.ssbtn.run svg{animation:ssspin 2.4s linear infinite}@keyframes ssspin{to{transform:rotate(360deg)}}
+.sspop{position:fixed;width:380px;background:#17171b;border:1px solid rgba(179,92,255,.5);border-radius:16px;padding:16px 18px;box-shadow:0 24px 70px -20px rgba(155,44,255,.55);z-index:61;font-size:14px}.sspop[hidden]{display:none}
+.sspop h4{margin:0 0 2px;font-weight:600;font-size:15px}.sspop .sub{color:#6ff0a6;font-size:12.5px;margin-bottom:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sspop .st{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}.sspop .st div{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#cfcfd8}
+.sspop .st i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-style:normal;flex:none}.sspop .ok i{background:rgba(111,240,166,.18);color:#6ff0a6}.sspop .cur{color:#fff!important;font-weight:600}.sspop .cur i{background:rgba(155,44,255,.35);color:#fff}.sspop .wait{color:#777!important}.sspop .wait i{background:#26262c;color:#777}
+.sspop .tr{background:#1f1f25;border-radius:12px;padding:10px 12px}.sspop .tr .r{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#a8a8b4;margin-bottom:6px}.sspop .tr b{color:#fff;font-weight:600;font-size:13.5px;display:block;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sspop .bar{height:6px;border-radius:3px;background:#2a2a30;overflow:hidden;margin-top:8px}.sspop .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff3d9a,#8b5cff,#3db4ff)}.sspop .ft{margin-top:12px;font-size:12.5px;color:#a8a8b4}
 .sspair{display:flex;gap:22px;align-items:center}.ssqr{background:#fff;padding:10px;border-radius:12px;flex:none}.ssqr svg{width:190px;height:190px;display:block}
 .sscode{font:700 38px ui-monospace,Consolas,monospace;letter-spacing:6px;background:linear-gradient(90deg,#ff3d9a,#8b5cff,#3db4ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin:2px 0 4px}.ssok{color:#6ff0a6;font-size:14px;margin-top:10px}
 .ssdev{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--p2)}.ssdi{width:40px;height:40px;border-radius:12px;background:rgba(155,44,255,.2);display:grid;place-items:center;font-size:20px;flex:none}.ssdev b{display:block}.ssdev small{color:var(--mute)}.ssdev small.ok{color:#6ff0a6}
@@ -1144,7 +1155,7 @@ async function ssHandle(op, d) {
     return { total: u8.length, data: btoa(b) };
   }
   if (op === 'upDir') return c.dir || null;
-  if (op === 'gotAudio') { const t = trk(d.id); if (t) { t.path = d.path; delete t.ssLocal; await DB.put('tracks', t, true); if (t.bpm && !waveOk(t.wave)) enqueue([t.id], 'wave'); if (curView === 'lib') renderTable(); } return { ok: true }; }
+  if (op === 'gotAudio') { const t = trk(d.id); if (t) { ssLog(fmtS('Neuer Track vom Handy: „{0}“', tName(t))); t.path = d.path; delete t.ssLocal; await DB.put('tracks', t, true); if (t.bpm && !waveOk(t.wave)) enqueue([t.id], 'wave'); if (curView === 'lib') renderTable(); } return { ok: true }; }
   if (op === 'sel') { if ((d.selMt || 0) >= (c.selMt || 0)) { c.sel = d.sel.filter(id => !S.folders.some(f => f.id === id && f.kind === 'episode')); /* Playlists, die es nur am Handy gibt, bleiben ausgewählt */ c.selMt = d.selMt; } if (d.auto != null) c.auto = !!d.auto; if (d.audio) c.audio = d.audio; await ssSave(); ssUi(); return { sel: c.sel, selMt: c.selMt }; }
   if (op === 'pull') return { list: [...ssRecords(ssView(), d.sel)].map(([k, r]) => [k, r.rec, r.mt]) };
   if (op === 'push') {
@@ -1159,18 +1170,63 @@ async function ssHandle(op, d) {
     for (const id of fdel) { await DB.del('folders', id); if (S.folder === id) S.folder = 'all'; }
     if (!S.mixes.length) newMix('Mein Mix'); if (!S.mixes.some(m => m.id === S.set.mix)) S.set.mix = S.mixes[0].id;
     await DB.put('kv', { id: 'mixes', v: S.mixes }); await DB.put('kv', { id: 'presets', v: S.presets }); await DB.put('kv', { id: 'settings', v: S.set });
+    if (n) ssLog(n === 1 ? '1 Änderung vom Handy übernommen' : fmtS('{0} Änderungen vom Handy übernommen', n));
     if (n) { slog('SmartSync', `${n} Änderungen vom Handy übernommen`); toast(n === 1 ? 'SmartSync: 1 Änderung vom Handy übernommen' : fmtS('SmartSync: {0} Änderungen vom Handy übernommen', n));
       renderFolders(); if (curView === 'mix') renderMix(); else if (curView === 'lib') { renderTable(); if (S.sel) renderInsp(); } }
     return { ok: true, n, mx };
   }
-  if (op === 'done') { c.base = d.base; c.last = Date.now(); c.want = false; if (d.sel) c.sel = d.sel; await ssSave(); slog('SmartSync', 'Abgleich mit dem Handy abgeschlossen'); ssUi(); return { ok: true }; }
+  if (op === 'fin') { ssFin(d || {}); return { ok: true }; }
+  if (op === 'done') { ssLog('Stand abgeglichen'); c.base = d.base; c.last = Date.now(); c.want = false; if (d.sel) c.sel = d.sel; await ssSave(); slog('SmartSync', 'Abgleich mit dem Handy abgeschlossen'); ssUi(); return { ok: true }; }
   return { error: 'op' };
+}
+// Fortschritt in der Kopfleiste: klein und grau, beim Abgleich aufgeklappt mit Schritt und Balken
+const SSL = { on: false, fin: null, pg: null, log: [], spd: 0, last: null, t: 0, hide: 0, pop: false };
+const ssMB = b => (b / 1048576).toFixed(1).replace('.', UI_LANG === 'en' ? '.' : ',');
+function ssStep(pg) {
+  if (!pg) return 'Verbinde …';
+  if (pg.ph === 'down') return fmtS('Audio zum Handy {0}/{1}', Math.min(pg.n + 1, pg.all), pg.all); if (pg.ph === 'up') return fmtS('Audio vom Handy {0}/{1}', Math.min(pg.n + 1, pg.all), pg.all);
+  return { start: 'Verbinde …', pull: 'Gleiche den Stand ab …', ask: 'Rückfrage am Handy …', apply: 'Handy übernimmt Änderungen …', push: 'Übernehme Änderungen vom Handy …' }[pg.ph] || 'Gleiche ab …';
+}
+function ssLog(txt) { if (SSL.on && !SSL.log.includes(txt)) { SSL.log.push(txt); ssBar(); } }
+function ssLive(e) {
+  if (e.op === 'fin') return; // Abschluss kommt über ssHandle
+  if (!e.pg) return; const pg = e.pg, now = Date.now();
+  if (!SSL.on) { SSL.on = true; SSL.fin = null; SSL.log = []; SSL.spd = 0; SSL.last = null; clearTimeout(SSL.hide); }
+  if ((pg.ph === 'down' || pg.ph === 'up') && SSL.last && SSL.last.ph === pg.ph && now > SSL.last.at) { const v = (pg.mb - SSL.last.mb) / ((now - SSL.last.at) / 1000); if (v >= 0) SSL.spd = SSL.spd ? SSL.spd * .7 + v * .3 : v; }
+  SSL.last = { ph: pg.ph, mb: pg.mb, at: now }; SSL.pg = pg; SSL.t = now;
+  clearTimeout(SSL.stale); SSL.stale = setTimeout(() => { if (SSL.on && Date.now() - SSL.t > 25000) ssFin({ ok: false, err: 'Verbindung zum Handy unterbrochen' }); }, 26000);
+  ssBar();
+}
+function ssFin(d) { SSL.on = false; SSL.fin = { ok: !!d.ok, err: d.err || '' }; ssBar(); clearTimeout(SSL.hide); SSL.hide = setTimeout(() => { SSL.fin = null; SSL.pop = false; ssBar(); }, d.ok ? 4000 : 8000); }
+function ssBar() {
+  const b = $('#ssBtn'); if (!b) return; const st = SSD.st, ph = st && st.phone ? st.phone.name : 'Handy';
+  b.classList.toggle('on', SSL.on || !!SSL.fin); b.classList.toggle('run', SSL.on);
+  const tx = b.querySelector('.sstx');
+  if (SSL.on) { const pg = SSL.pg || {}, au = pg.ph === 'down' || pg.ph === 'up';
+    tx.innerHTML = `<b>${esc('SmartSync · ' + ssStep(SSL.pg))}</b><span class="ssprog${au ? '' : ' ind'}"><i style="width:${au && pg.mbAll ? Math.min(100, pg.mb / pg.mbAll * 100).toFixed(1) : 0}%"></i></span>`; }
+  else if (SSL.fin) tx.innerHTML = SSL.fin.ok ? `<b>SmartSync · fertig</b><span class="sshok">● ${esc(fmtS('{0} · gerade eben abgeglichen', ph))}</span>` : `<b>SmartSync · abgebrochen</b><span class="ssherr">${esc(SSL.fin.err || 'Wird beim nächsten Mal fortgesetzt')}</span>`;
+  b.title = SSL.on ? 'SmartSync – Details anzeigen' : 'SmartSync';
+  const pop = $('#ssPop'); if (!pop) return; if (!SSL.pop || (!SSL.on && !SSL.fin)) { pop.hidden = true; return; }
+  const r = b.getBoundingClientRect(); pop.style.top = (r.bottom + 10) + 'px'; pop.style.right = (innerWidth - r.right) + 'px'; pop.hidden = false;
+  const pg = SSL.pg || {}, au = SSL.on && (pg.ph === 'down' || pg.ph === 'up'), names = S.folders.filter(f => SSD.cfg.sel.includes(f.id)).map(f => fLabel(f)).join(', ');
+  const cur = SSL.on ? `<div class="cur"><i>${au ? Math.min(pg.n + 1, pg.all) : '●'}</i>${esc(au ? (pg.ph === 'down' ? fmtS('Audio zum Handy · Track {0} von {1}', Math.min(pg.n + 1, pg.all), pg.all) : fmtS('Audio vom Handy · Track {0} von {1}', Math.min(pg.n + 1, pg.all), pg.all)) : ssStep(SSL.pg))}</div>` : '';
+  const left = SSL.spd > 0.05 && pg.mbAll ? Math.max(0, (pg.mbAll - pg.mb) / SSL.spd) : null, c = pg.cur;
+  pop.innerHTML = `<h4>${esc(fmtS('SmartSync mit {0}', ph))}</h4><div class="sub">● Im WLAN verbunden${names ? ' · ' + esc(names) : ''}</div>
+    <div class="st">${SSL.log.map(l => `<div class="ok"><i>✓</i>${esc(l)}</div>`).join('')}${cur}${SSL.on && pg.ph === 'down' ? '<div class="wait"><i>·</i>Wellenformen am Handy berechnen</div>' : ''}${SSL.fin ? (SSL.fin.ok ? '<div class="ok"><i>✓</i>Fertig</div>' : `<div class="wait"><i>!</i>${esc(SSL.fin.err || 'Abgebrochen')}</div>`) : ''}</div>
+    ${au && c ? `<div class="tr"><div class="r"><span>Gerade übertragen</span><span>${SSL.spd > 0.05 ? esc(fmtS('{0} MB/s', SSL.spd.toFixed(1).replace('.', UI_LANG === 'en' ? '.' : ','))) : ''}</span></div><b>${esc(c.name)}</b><span style="font-size:12.5px;color:#a8a8b4">${esc(fmtS('{0} von {1} MB', ssMB(c.off), ssMB(c.total)))}</span><div class="bar"><i style="width:${c.total ? Math.min(100, c.off / c.total * 100).toFixed(1) : 0}%"></i></div>
+      <div class="r" style="margin:10px 0 0"><span>${esc(fmtS('Gesamt: {0} von {1} MB', Math.round(pg.mb), pg.mbAll))}</span><span>${left != null ? esc(left < 60 ? fmtS('noch ca. {0} Sek.', Math.max(1, Math.round(left))) : fmtS('noch ca. {0} Min.', Math.round(left / 60))) : ''}</span></div><div class="bar"><i style="width:${pg.mbAll ? Math.min(100, pg.mb / pg.mbAll * 100).toFixed(1) : 0}%"></i></div></div>` : ''}
+    <div class="ft">Du kannst am PC normal weiterarbeiten.</div>`;
 }
 async function ssInit() {
   if (!NATIVE || !NATIVE.ss) return;
   const r = await DB.get('kv', 'smartsync'); if (r && r.v) Object.assign(SSD.cfg, r.v);
   NATIVE.ss.onReq(ssHandle);
+  const btn = $('#ssBtn'); btn.hidden = false; document.body.insertAdjacentHTML('beforeend', '<div class="sspop" id="ssPop" hidden></div>');
+  btn.onclick = e => { e.stopPropagation(); if (SSL.on || SSL.fin) { SSL.pop = !SSL.pop; ssBar(); } else { SPG = 'ss'; showSettings(); } };
+  document.addEventListener('click', e => { if (SSL.pop && !e.target.closest('#ssPop')) { SSL.pop = false; ssBar(); } });
+  addEventListener('resize', () => { if (SSL.pop) ssBar(); });
   NATIVE.ss.onEvt(async e => {
+    if (e.type === 'seen') { if (SSD.st) SSD.st.lastSeen = e.at; ssLive(e); return; } // häufig: nur die Anzeige, keine neue Abfrage
     if (e.type === 'paired') { SSD.cfg = Object.assign(SSD.cfg, { base: null, last: 0, want: false, auto: null }); await ssSave(); toast(fmtS('SmartSync: „{0}“ ist gekoppelt', e.phone.name)); slog('SmartSync', 'Gekoppelt'); }
     if (e.type === 'unpaired') { SSD.cfg.base = null; await ssSave(); toast('SmartSync: Das Handy wurde entkoppelt'); }
     if (e.type === 'pairing' && e.why === 'tries') toast('SmartSync: Zu viele falsche Codes – bitte neu koppeln');
