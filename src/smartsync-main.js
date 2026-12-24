@@ -75,7 +75,7 @@ module.exports = function smartSync({ ipcMain, safeStorage, dataDir, musicDir, g
       if (!pairing || pairing.exp < Date.now()) throw Object.assign(new Error('Koppeln ist am PC nicht geöffnet'), { code: 403 });
       const pub = unb64(body.pub); if (pub.length !== 65 || !body.dev || !body.dev.id) throw Object.assign(new Error('Ungültige Anfrage'), { code: 400 });
       const shared = pairing.ecdh.computeSecret(pub), secret = body.qr ? pairing.pt : pairing.code;
-      const sid = crypto.randomBytes(8).toString('hex');
+      const sid = crypto.randomBytes(8).toString('hex'); if (pairing.sess.size >= 20) pairing.sess.delete(pairing.sess.keys().next().value); // nicht beliebig viele offene Versuche
       pairing.sess.set(sid, { key: pairKey(shared, secret, pub, pairing.pub), dev: { id: String(body.dev.id).slice(0, 40), name: String(body.dev.name || 'Handy').slice(0, 60) } });
       return { sid, pub: b64(pairing.pub) };
     }
@@ -95,14 +95,16 @@ module.exports = function smartSync({ ipcMain, safeStorage, dataDir, musicDir, g
       const p = st.phone, key = keyOf();
       if (!p || !key || body.id !== p.id) throw Object.assign(new Error('Nicht gekoppelt'), { code: 410 });
       let msg; try { msg = open(key, p.id, body); } catch { throw Object.assign(new Error('Nicht lesbar'), { code: 401 }); }
-      const now = Date.now(); for (const [n, t] of seen) if (now - t > 36e5) seen.delete(n);
-      if (!msg.n || seen.has(msg.n) || Math.abs(now - (msg.ts || 0)) > 864e5) throw Object.assign(new Error('Veraltet'), { code: 401 });
+      // Schutz gegen wiederholte (mitgeschnittene) Nachrichten: jeder Einmalwert nur einmal, und nichts, was deutlich älter ist als die neueste Nachricht
+      const now = Date.now(), ts = +msg.ts || 0; for (const [n, t] of seen) if (now - t > 30 * 6e4) seen.delete(n);
+      if (!msg.n || seen.has(msg.n) || Math.abs(now - ts) > 864e5 || ts < (p.maxTs || 0) - 10 * 6e4) throw Object.assign(new Error('Veraltet'), { code: 401 });
       seen.set(msg.n, now); lastSeen = now; evt('seen', { at: now });
+      if (ts > (p.maxTs || 0)) { const was = p.maxTs || 0; p.maxTs = ts; if (ts - was > 6e4) save(); }
       let res;
       if (msg.op === 'unpair') { st.phone = null; save(); evt('unpaired', { by: 'phone' }); res = { ok: true }; }
       else if (msg.op === 'upState' || msg.op === 'up') res = await upload(msg.op, msg.d || {});
       else res = await ask(msg.op, msg.d);
-      return seal(key, p.id, { ok: true, d: res });
+      return seal(key, p.id, { ok: true, n: msg.n, d: res }); // Einmalwert zurück: das Handy nimmt nur die Antwort auf genau diese Anfrage an
     }
     throw Object.assign(new Error('Unbekannt'), { code: 404 });
   }

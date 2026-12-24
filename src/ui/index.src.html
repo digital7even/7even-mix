@@ -1145,7 +1145,7 @@ async function ssHandle(op, d) {
   }
   if (op === 'upDir') return c.dir || null;
   if (op === 'gotAudio') { const t = trk(d.id); if (t) { t.path = d.path; delete t.ssLocal; await DB.put('tracks', t, true); if (t.bpm && !waveOk(t.wave)) enqueue([t.id], 'wave'); if (curView === 'lib') renderTable(); } return { ok: true }; }
-  if (op === 'sel') { if ((d.selMt || 0) >= (c.selMt || 0)) { c.sel = d.sel.filter(id => S.folders.some(f => f.id === id && f.kind !== 'episode')); c.selMt = d.selMt; } if (d.auto != null) c.auto = !!d.auto; if (d.audio) c.audio = d.audio; await ssSave(); ssUi(); return { sel: c.sel, selMt: c.selMt }; }
+  if (op === 'sel') { if ((d.selMt || 0) >= (c.selMt || 0)) { c.sel = d.sel.filter(id => !S.folders.some(f => f.id === id && f.kind === 'episode')); /* Playlists, die es nur am Handy gibt, bleiben ausgewählt */ c.selMt = d.selMt; } if (d.auto != null) c.auto = !!d.auto; if (d.audio) c.audio = d.audio; await ssSave(); ssUi(); return { sel: c.sel, selMt: c.selMt }; }
   if (op === 'pull') return { list: [...ssRecords(ssView(), d.sel)].map(([k, r]) => [k, r.rec, r.mt]) };
   if (op === 'push') {
     if (ssBusy()) return { error: 'busy' };
