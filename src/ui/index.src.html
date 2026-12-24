@@ -400,6 +400,7 @@ body.sheetOpen #insp .iacts{margin-top:4px!important;padding-top:6px}.iacts.itop
 .ssdev{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--p2)}.ssdi{width:40px;height:40px;border-radius:12px;background:rgba(155,44,255,.2);display:grid;place-items:center;font-size:20px;flex:none}.ssdev b{display:block}.ssdev small{color:var(--mute)}.ssdev small.ok{color:#6ff0a6}
 .ssg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ssd{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--p2);cursor:pointer}.ssd.on{border-color:var(--acc);background:rgba(155,44,255,.10)}.ssd.dis{opacity:.5;cursor:default}
 .ssd .ssc{width:40px;height:40px;border-radius:10px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#ff3d9a,#6b2cff);font-size:18px}.ssd div{flex:1;min-width:0}.ssd b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ssd small{color:var(--mute);font-size:12.5px}
+.ssdir{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font-size:13px}
 .ssbar{display:flex;align-items:center;gap:14px;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--p2)}.ssbar>span:first-child{white-space:nowrap}.ssal{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute)}
 .sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;user-select:none}
 .sw input{appearance:none;width:38px;height:22px;border-radius:11px;background:var(--p3);position:relative;cursor:pointer;margin:0;transition:background .15s}
@@ -1126,12 +1127,24 @@ function ssLists() {
     return { id: f.id, name: fLabel(f), n: tr.length, mix: !!(m && m.items.length), items: m ? m.items.length : 0, mbAll: mb(tr), mbMix: mb(tr.filter(t => mt.has(t.id))), pod: f.kind === 'episode' };
   });
 }
+// Tracks der gewählten Playlists, deren Audio noch auf dem Handy liegt
+const ssNeed = () => { const sc = ssScope(ssView(), SSD.cfg.sel); return S.tracks.filter(t => sc.tids.has(t.id) && t.ssLocal && t.ssLocal.needAudio && !t.path).map(t => t.id); };
 // Gibt es hier Änderungen seit dem letzten Abgleich?
 const ssPending = () => { const c = SSD.cfg; if (!c.sel.length) return false; if (!c.base) return true; const b = ssBase(ssRecords(ssView(), c.sel)), k = Object.keys(b);
   return k.length !== Object.keys(c.base).length || k.some(x => b[x] !== c.base[x]); };
 async function ssHandle(op, d) {
   const c = SSD.cfg;
-  if (op === 'info') return { pls: ssLists(), sel: c.sel, selMt: c.selMt, auto: c.auto, audio: c.audio, want: !!c.want, pend: ssPending(), busy: ssBusy(), last: c.last };
+  if (op === 'info') return { pls: ssLists(), sel: c.sel, selMt: c.selMt, auto: c.auto, audio: c.audio, want: !!c.want, pend: ssPending(), busy: ssBusy(), last: c.last, need: ssNeed() };
+  if (op === 'audio') { // Audio stückweise ans Handy (die zuletzt gelesene Datei bleibt kurz im Speicher)
+    const t = trk(d.id); if (!t) return { error: 'Track fehlt' };
+    if (!SSD.buf || SSD.buf.id !== t.id) { let ab = null; try { if (t.path && NATIVE) ab = await NATIVE.readFile(t.path); else { const r = await DB.get('blobs', t.id); if (r) ab = await r.data.arrayBuffer(); } } catch { } if (!ab) return { error: 'Audiodatei fehlt am PC' }; SSD.buf = { id: t.id, u8: new Uint8Array(ab) }; }
+    const u8 = SSD.buf.u8, a = Math.max(0, d.off | 0), part = u8.subarray(a, Math.min(u8.length, a + (d.len || 1048576)));
+    let b = ''; for (let i = 0; i < part.length; i += 0x8000) b += String.fromCharCode.apply(null, part.subarray(i, i + 0x8000));
+    if (a + part.length >= u8.length) setTimeout(() => { if (SSD.buf && SSD.buf.id === t.id) SSD.buf = null; }, 30000);
+    return { total: u8.length, data: btoa(b) };
+  }
+  if (op === 'upDir') return c.dir || null;
+  if (op === 'gotAudio') { const t = trk(d.id); if (t) { t.path = d.path; delete t.ssLocal; await DB.put('tracks', t, true); if (t.bpm && !waveOk(t.wave)) enqueue([t.id], 'wave'); if (curView === 'lib') renderTable(); } return { ok: true }; }
   if (op === 'sel') { if ((d.selMt || 0) >= (c.selMt || 0)) { c.sel = d.sel.filter(id => S.folders.some(f => f.id === id && f.kind !== 'episode')); c.selMt = d.selMt; } if (d.auto != null) c.auto = !!d.auto; if (d.audio) c.audio = d.audio; await ssSave(); ssUi(); return { sel: c.sel, selMt: c.selMt }; }
   if (op === 'pull') return { list: [...ssRecords(ssView(), d.sel)].map(([k, r]) => [k, r.rec, r.mt]) };
   if (op === 'push') {
@@ -1195,12 +1208,15 @@ async function ssUi() {
         <label class="ssal">Audio ans Handy<select id="ssAud">${[['mix', 'Nur Tracks der Mixe'], ['all', 'Alle Tracks der Playlists'], ['none', 'Kein Audio']].map(([k, n]) => `<option value="${k}" ${c.audio === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         <button class="btn pri sm" data-ss="now" ${selL.length ? '' : 'disabled'}>Jetzt abgleichen</button></div>
       <div class="row" style="margin-top:10px"><label class="sw"><input type="checkbox" id="ssAuto" ${c.auto !== false ? 'checked' : ''}>Automatisch abgleichen, wenn das Handy im WLAN ist</label></div>
-      <p class="hint" style="margin:0">Nie während der Wiedergabe oder eines Exports. Audio-Dateien werden in einer späteren Version übertragen.</p>`;
+      <p class="hint" style="margin:0 0 6px">Nie während der Wiedergabe oder eines Exports.</p>
+      <div class="row"><label>Tracks vom Handy</label><span class="ssdir" title="${esc(c.dir || '')}">📁 ${esc(c.dir || 'Musik/7evenMIX SmartSync')}</span><button class="btn sm" data-ss="dir">Ändern …</button>${c.dir ? '<button class="btn sm" data-ss="dirx">Standard</button>' : ''}</div>`;
   }
   el.onclick = async e => { const b = e.target.closest('[data-ss]'); if (!b) return; const a = b.dataset.ss;
     if (a === 'pair') { await NATIVE.ss.pair(); return ssUi(); }
     if (a === 'stop') { await NATIVE.ss.pairStop(); return ssUi(); }
     if (a === 'unpair') { if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Wirklich entkoppeln?'; return; } await NATIVE.ss.unpair(); c.base = null; c.last = 0; await ssSave(); toast('SmartSync: Handy entkoppelt'); return ssUi(); }
+    if (a === 'dir') { const d = await NATIVE.pickFolder(c.dir || '', 'Ordner für Tracks vom Handy'); if (d) { c.dir = d; await ssSave(); } return ssUi(); }
+    if (a === 'dirx') { delete c.dir; await ssSave(); return ssUi(); }
     if (a === 'now') { c.want = true; await ssSave(); toast(Date.now() - (SSD.st.lastSeen || 0) < 90000 ? 'SmartSync: Das Handy gleicht gleich ab' : 'SmartSync: Das Handy gleicht ab, sobald 7evenMIX dort geöffnet ist'); } };
   el.onchange = async e => { const t = e.target;
     if (t.dataset.ssp) { const s2 = new Set(c.sel); t.checked ? s2.add(t.dataset.ssp) : s2.delete(t.dataset.ssp); c.sel = [...s2]; c.selMt = Date.now(); await ssSave(); return ssUi(); }
@@ -1451,6 +1467,7 @@ async function buildReport(note) {
   h('Bibliothek'); const an = S.tracks.filter(t => t.bpm), er = S.tracks.filter(t => t.status === 'Fehler');
   kv('Tracks', `${S.tracks.length} (analysiert ${an.length}, Fehler ${er.length}, verknüpft ${S.tracks.filter(t => t.path).length})`);
   kv('Ordner', ['dj', 'series', 'episode'].map(k => `${{ dj: 'Playlists', series: 'Serien', episode: 'Folgen' }[k]} ${S.folders.filter(f => (f.kind || 'dj') === k).length}`).join(', ')); kv('Mixe', S.mixes.length);
+  h('SmartSync'); try { const st = NATIVE && NATIVE.ss ? await NATIVE.ss.state() : null, c = SSD.cfg; kv('Handy', st && st.phone ? `gekoppelt · ${Date.now() - st.lastSeen < 90000 ? 'im WLAN' : 'nicht verbunden'}` : 'nicht gekoppelt'); if (st && st.phone) { kv('Playlists', c.sel.length); kv('Audio', c.audio); kv('Abgleich', c.auto === false ? 'von Hand' : 'automatisch'); kv('Zuletzt', c.last ? new Date(c.last).toISOString() : ''); kv('Audio fehlt noch', ssNeed().length); kv('Netzwerk', `Port ${st.port} · ${st.ips.length} Adressen`); } } catch { }
   try { const e = await navigator.storage.estimate(); kv('Speicher belegt', (e.usage / 1048576).toFixed(0) + ' MB von ' + (e.quota / 1073741824).toFixed(0) + ' GB'); } catch { }
   er.slice(0, 30).forEach(t => kv('Analysefehler', `${t.name || t.id} → ${t.err || ''}`));
   h('Aktueller Mix'); const m = curMix();

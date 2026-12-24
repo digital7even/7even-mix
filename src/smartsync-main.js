@@ -40,7 +40,7 @@ function lanIps() {
   return out.slice(0, 3);
 }
 
-module.exports = function smartSync({ ipcMain, safeStorage, dataDir, getWin, log, version }) {
+module.exports = function smartSync({ ipcMain, safeStorage, dataDir, musicDir, getWin, log, version }) {
   const FILE = path.join(dataDir, 'smartsync.json');
   let st = { pcId: '', phone: null };
   try { st = Object.assign(st, JSON.parse(fs.readFileSync(FILE, 'utf8'))); } catch { }
@@ -100,10 +100,31 @@ module.exports = function smartSync({ ipcMain, safeStorage, dataDir, getWin, log
       seen.set(msg.n, now); lastSeen = now; evt('seen', { at: now });
       let res;
       if (msg.op === 'unpair') { st.phone = null; save(); evt('unpaired', { by: 'phone' }); res = { ok: true }; }
+      else if (msg.op === 'upState' || msg.op === 'up') res = await upload(msg.op, msg.d || {});
       else res = await ask(msg.op, msg.d);
       return seal(key, p.id, { ok: true, d: res });
     }
     throw Object.assign(new Error('Unbekannt'), { code: 404 });
+  }
+
+  // Audio vom Handy: stückweise in eine Zwischendatei schreiben (fortsetzbar), am Ende umbenennen und der Oberfläche melden
+  const safeName = n => String(n || 'Track').replace(/[\\/:*?"<>|\x00-\x1f]+/g, '_').replace(/^\.+/, '').slice(0, 150) || 'Track';
+  async function upDir() { let d = null; try { d = await ask('upDir', {}); } catch { } d = typeof d === 'string' && path.isAbsolute(d) ? d : path.join(musicDir || dataDir, '7evenMIX SmartSync'); fs.mkdirSync(d, { recursive: true }); return d; }
+  async function upload(op, d) {
+    const id = String(d.id || '').replace(/[^\w-]/g, ''); if (!id) throw new Error('ID fehlt');
+    const dir = await upDir(), part = path.join(dir, '.' + id + '.part');
+    const have = fs.existsSync(part) ? fs.statSync(part).size : 0;
+    if (op === 'upState') return { off: have };
+    const off = +d.off || 0, total = +d.total || 0, buf = Buffer.from(String(d.data || ''), 'base64');
+    if (off !== have) return { off: have }; // Lücke oder Wiederholung: Handy setzt an der richtigen Stelle fort
+    fs.appendFileSync(part, buf);
+    const now = have + buf.length; if (now < total) return { off: now };
+    if (now > total) { fs.rmSync(part, { force: true }); throw new Error('Datei beschädigt'); }
+    const ext = path.extname(safeName(d.name)), stem = path.basename(safeName(d.name), ext); let dest = path.join(dir, stem + ext), k = 2;
+    while (fs.existsSync(dest)) { if (fs.statSync(dest).size === total) { fs.rmSync(part, { force: true }); break; } dest = path.join(dir, `${stem} (${k++})${ext}`); }
+    if (fs.existsSync(part)) fs.renameSync(part, dest);
+    log('SmartSync', 'Track vom Handy empfangen'); await ask('gotAudio', { id, path: dest });
+    return { off: now, done: true };
   }
 
   function start() {

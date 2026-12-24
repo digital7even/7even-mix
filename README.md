@@ -244,6 +244,16 @@ Speech appears as purple blocks in the timeline. The podcast features can also b
 
 ---
 
+## SmartSync with your phone
+
+With **SmartSync** you sync chosen playlists and their mix directly with 7evenMIX Mobile on your Android phone, without any cloud, whenever PC and phone are on the same Wi-Fi.
+
+- **Pairing:** Settings → SmartSync → *Pair phone*. On the phone, tap *SmartSync* on the start page and scan the QR code or enter the 6-digit code. The connection is encrypted, and after pairing no code is needed.
+- **Choice:** you decide which playlists are synced. The choice applies to both devices. New tracks in these playlists come along on both sides, including the audio files (only the mix tracks, all tracks or no audio). Tracks from the phone are saved on the PC in *Music/7evenMIX SmartSync* (changeable).
+- **Automatic or manual:** syncing happens whenever both devices are on Wi-Fi and 7evenMIX is open, never during playback or export. If the same mix was changed on both sides, the phone asks which version to keep.
+- **Podcasts** stay on the PC and are not synced.
+- On first pairing, Windows may ask whether 7evenMIX may use the network; please allow it.
+
 ## Settings
 
 <p align="center"><img src="docs/screens/en/settings.png" alt="Settings" width="560"></p>

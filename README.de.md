@@ -244,6 +244,16 @@ In der Zeitleiste erscheinen Sprachteile als lila Blöcke. Für DJ-Sets lassen s
 
 ---
 
+## SmartSync mit dem Handy
+
+Mit **SmartSync** gleichst du ausgewählte Playlists samt Mix direkt mit 7evenMIX Mobile auf deinem Android-Handy ab, ohne Cloud, sobald PC und Handy im selben WLAN sind.
+
+- **Koppeln:** Einstellungen → SmartSync → *Handy koppeln*. Am Handy auf der Startseite *SmartSync* antippen und den QR-Code scannen oder den 6-stelligen Code eingeben. Die Verbindung ist verschlüsselt, danach ist kein Code mehr nötig.
+- **Auswahl:** Du bestimmst, welche Playlists abgeglichen werden. Die Auswahl gilt auf beiden Geräten. Neue Tracks in diesen Playlists kommen auf beiden Seiten mit, auch die Audio-Dateien (wahlweise nur die Tracks der Mixe, alle Tracks oder kein Audio). Tracks vom Handy landen am PC in *Musik/7evenMIX SmartSync* (änderbar).
+- **Automatisch oder von Hand:** Abgeglichen wird, sobald beide Geräte im WLAN sind und 7evenMIX offen ist, nie während der Wiedergabe oder eines Exports. Wurde derselbe Mix auf beiden Seiten geändert, fragt das Handy, welche Fassung gilt.
+- **Podcasts** bleiben am PC und werden nicht abgeglichen.
+- Windows fragt beim ersten Koppeln eventuell, ob 7evenMIX im Netzwerk erreichbar sein darf, das bitte erlauben.
+
 ## Einstellungen
 
 <p align="center"><img src="docs/screens/settings.png" alt="Einstellungen" width="560"></p>

@@ -119,7 +119,7 @@ app.whenReady().then(() => {
   });
   createWindow();
   // SmartSync: direkter Abgleich mit dem Handy im selben WLAN
-  try { SSM = require('./smartsync-main')({ ipcMain, safeStorage: require('electron').safeStorage, dataDir: app.getPath('userData'), getWin: () => win, log: (k, m) => mlog(k, m), version: app.getVersion() }); } catch (e) { mlog('SmartSync', e.message); }
+  try { SSM = require('./smartsync-main')({ ipcMain, safeStorage: require('electron').safeStorage, dataDir: app.getPath('userData'), musicDir: app.getPath('music'), getWin: () => win, log: (k, m) => mlog(k, m), version: app.getVersion() }); } catch (e) { mlog('SmartSync', e.message); }
   setTimeout(() => checkUpdate(false), 4000);
   setInterval(() => checkUpdate(false), 4 * 3600 * 1000);
 });

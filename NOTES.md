@@ -1,7 +1,11 @@
 ## Neu in dieser Version
-- Tags & Cover beim Export: Titel, Artist, Album, Genre und Jahr eingeben, Kapitelmarken aus den Tracktiteln und ein Mix-Cover aus allen Track-Covern (Farbverlauf, Mosaik oder Überlagert). Alles landet direkt in der MP3- oder WAV-Datei.
-- Kurze Hinweise: Lange Erklärtexte stehen auf einer Zeile, ein Klick auf das i zeigt den ganzen Text. Abschaltbar unter Einstellungen → Allgemeines → Anzeige.
+- SmartSync: Ausgewählte Playlists mit ihrem Mix direkt mit 7evenMIX Mobile auf dem Handy abgleichen, ohne Cloud, sobald beide im selben WLAN sind. Koppeln per QR-Code oder Code unter Einstellungen → SmartSync, die Verbindung ist verschlüsselt.
+- Audio inklusive: Fehlende Tracks gehen ans Handy (nur die Mix-Tracks, alle oder keine), neue Tracks vom Handy landen in Musik/7evenMIX SmartSync. Abgebrochene Übertragungen setzen beim nächsten Mal fort.
+- Automatisch oder von Hand, nie während der Wiedergabe oder eines Exports. Wurde derselbe Mix auf beiden Seiten geändert, wird nachgefragt. Podcasts bleiben am PC.
+- Neue Mixe: Keylock lässt sich unter Einstellungen → Allgemeines für neue Mixe voreinstellen. DJ-Name, Vocal-Drop-Vorlagen und Mix-Standards sind jetzt auf PC und Handy gleich.
 
 ## New in this version
-- Tags & cover on export: enter title, artist, album, genre and year, add chapter markers from the track titles and a mix cover made from all track covers (gradient, mosaic or overlay). Everything is written straight into the MP3 or WAV file.
-- Short hints: long explanations fit on one line, click the i to see the full text. Can be turned off under Settings → General → Display.
+- SmartSync: sync chosen playlists and their mix directly with 7evenMIX Mobile on your phone, without any cloud, whenever both are on the same Wi-Fi. Pair by QR code or code under Settings → SmartSync; the connection is encrypted.
+- Audio included: missing tracks go to the phone (only the mix tracks, all or none), new tracks from the phone are saved in Music/7evenMIX SmartSync. Interrupted transfers continue next time.
+- Automatic or manual, never during playback or export. If the same mix was changed on both sides, you are asked which to keep. Podcasts stay on the PC.
+- New mixes: keylock can be preset for new mixes under Settings → General. DJ name, vocal drop presets and mix defaults are now the same on PC and phone.
