@@ -396,7 +396,7 @@ body.sheetOpen #insp .iacts{margin-top:4px!important;padding-top:6px}.iacts.itop
 .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:5px 8px}
 .grp>span{color:var(--mute);font-size:13px}
 #mBpm{width:92px}
-.ssbtn{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:0 9px;overflow:hidden;white-space:nowrap;width:40px;transition:width .55s cubic-bezier(.22,.8,.24,1),background .4s,border-color .4s}
+.ssbtn[hidden]{display:none!important}.ssbtn{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:0 9px;overflow:hidden;white-space:nowrap;width:40px;transition:width .55s cubic-bezier(.22,.8,.24,1),background .4s,border-color .4s}
 .ssbtn .ssico{flex:none;width:20px;height:20px;display:grid;place-items:center}.ssbtn .ssico svg{transition:transform .6s}.ssbtn .sstx{display:flex;flex-direction:column;gap:3px;line-height:1.25;min-width:205px;text-align:left;opacity:0;transition:opacity .25s}
 .ssbtn .sstx b{font:600 13px var(--body,inherit);color:#eee;overflow:hidden;text-overflow:ellipsis}.ssbtn .ssprog{height:4px;border-radius:2px;background:#2a2a30;overflow:hidden;position:relative}.ssbtn .ssprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff3d9a,#8b5cff,#3db4ff);transition:width .3s}
 .ssbtn .ssprog.ind i{width:35%!important;position:absolute;animation:ssind 1.2s ease-in-out infinite}@keyframes ssind{0%{left:-35%}100%{left:100%}}.ssbtn .sshok{font-size:12px;color:#6ff0a6;font-weight:500}.ssbtn .ssherr{font-size:12px;color:#ffb86b;font-weight:500}
