@@ -143,6 +143,16 @@ ipcMain.handle('read-file', async (_e, p) => {
   return fs.promises.readFile(p);
 });
 
+// Tags bearbeiten: neue Fassung einer vorhandenen Audiodatei schreiben. Erst eine Kopie daneben, dann ersetzen –
+// bricht das Schreiben ab, bleibt das Original unberührt.
+ipcMain.handle('write-audio', async (_e, p, data) => {
+  if (typeof p !== 'string' || !AUDIO_EXT.test(p) || !fs.existsSync(p)) throw new Error(T('Datei nicht gefunden.'));
+  const buf = Buffer.from(data.buffer, data.byteOffset, data.byteLength); if (buf.length < 1024) throw new Error(T('Datei nicht gefunden.'));
+  const tmp = path.join(path.dirname(p), '.' + path.basename(p) + '.7evenmix-' + process.pid + '.tmp');
+  try { await fs.promises.writeFile(tmp, buf); await fs.promises.rename(tmp, p); } catch (e) { try { await fs.promises.rm(tmp, { force: true }); } catch { } throw e; }
+  return true;
+});
+
 // Größe und Änderungszeit einer Audiodatei – Teil des Fingerabdrucks im Zwischenspeicher (ersetzte Datei → neu berechnen)
 ipcMain.handle('file-stat', async (_e, p) => {
   if (typeof p !== 'string' || !AUDIO_EXT.test(p)) return null;

@@ -1513,3 +1513,23 @@ Stand abgeglichen	Library compared
 {0} Änderungen vom Handy übernommen	{0} changes from the phone applied
 Neuer Track vom Handy: „{0}“	New track from the phone: “{0}”
 SmartSync ·	SmartSync ·
+Tags	Tags
+In die Datei geschrieben:	Written to the file:
+Track bearbeiten	Edit track
+Bild wählen …	Choose image …
+Oder ein Bild hierher ziehen. Es wird quadratisch zugeschnitten.	Or drag an image here. It is cropped to a square.
+Interpret	Artist
+Flex-Grid: Tempo im Beatgrid ändern	Flex grid: change the tempo in Beatgrid
+Label	Label
+Wird direkt in die Audiodatei geschrieben · {0}	Written straight into the audio file · {0}
+Dieses Format kann nicht beschrieben werden – die Angaben gelten nur in 7evenMIX.	This format can’t be written – the details only apply in 7evenMIX.
+Speichern	Save
+Bild konnte nicht gelesen werden	Couldn’t read the image
+Bitte einen Titel eingeben	Please enter a title
+Tags schreiben:	Writing tags:
+Gespeichert – auch in der Audiodatei	Saved – in the audio file too
+Gespeichert – dieses Format kann nicht in der Datei geändert werden	Saved – this format can’t be changed in the file
+Gespeichert, aber die Audiodatei konnte nicht geändert werden	Saved, but the audio file couldn’t be changed
+Gespeichert	Saved
+Tags per SmartSync nicht geschrieben:	Tags from SmartSync not written:
+Bearbeiten	Edit
