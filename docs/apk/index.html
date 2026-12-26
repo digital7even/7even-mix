@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>7evenMIX Mobile – Download</title>
+<link rel="icon" href="../icon-white.png">
+<style>
+html,body{margin:0;height:100%;background:#0e0e10;color:#eee;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;box-sizing:border-box}
+img{width:72px;height:72px}h1{font-size:22px;margin:0}p{margin:0;color:#aaa;max-width:340px}
+a.b{display:inline-block;margin-top:8px;padding:12px 22px;border-radius:999px;color:#fff;text-decoration:none;font-weight:600;background:linear-gradient(90deg,#ff2e93,#8b5cff,#2ea8ff)}
+.s{width:28px;height:28px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#b35cff;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<main>
+  <img src="../icon-white.png" alt="">
+  <h1>7evenMIX Mobile</h1>
+  <div class="s" id="spin"></div>
+  <p id="msg">Der Download der neuesten Version startet …</p>
+  <a class="b" id="go" href="https://github.com/digital7even/7even-mix-mobile/releases/latest">APK herunterladen</a>
+  <p style="font-size:13px">Android fragt beim ersten Mal, ob dein Browser Apps installieren darf. Erlaube es und tippe dann auf „Installieren“.</p>
+</main>
+<script>
+// QR-Code-Ziel: sucht die APK der neuesten freigegebenen Version und startet den Download.
+// Ohne Verbindung zu GitHub führt der Knopf zur Release-Seite.
+(function () {
+  var en = !/^de\b/i.test(navigator.language || '');
+  if (en) { document.documentElement.lang = 'en'; document.getElementById('msg').textContent = 'The download of the latest version is starting …'; document.getElementById('go').textContent = 'Download APK';
+    document.querySelectorAll('p')[1].textContent = 'The first time, Android asks whether your browser may install apps. Allow it, then tap “Install”.'; }
+  var done = function () { document.getElementById('spin').style.display = 'none'; };
+  fetch('https://api.github.com/repos/digital7even/7even-mix-mobile/releases/latest').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (rel) {
+    var a = (rel.assets || []).filter(function (x) { return /\.apk$/i.test(x.name); })[0]; if (!a) throw 0;
+    var v = (rel.tag_name || '').replace(/^v/, ''); document.getElementById('go').href = a.browser_download_url;
+    document.getElementById('msg').textContent = (en ? 'Version ' + v + ' – the download starts. If not, tap the button.' : 'Version ' + v + ' – der Download startet. Falls nicht, tippe auf den Knopf.');
+    done(); location.href = a.browser_download_url;
+  }).catch(function () { done(); document.getElementById('msg').textContent = en ? 'Tap the button to open the download page.' : 'Tippe auf den Knopf, um die Download-Seite zu öffnen.'; });
+})();
+</script>
+</body>
+</html>

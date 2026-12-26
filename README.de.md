@@ -12,9 +12,9 @@
 </p>
 
 <p align="center"><b>Komplette DJ-Mixe und Podcasts planen, beatgenau überblenden und als MP3 oder WAV rendern.</b><br>
-Für Windows und Linux · läuft komplett auf deinem Rechner · keine Anmeldung, kein Abo · Open Source</p>
+Für Windows und Linux, und als 7evenMIX Mobile für Android · läuft komplett auf deinem Gerät · keine Anmeldung, kein Abo · Open Source</p>
 
-<p align="center"><a href="https://7evenmix.digital7even.de/de/"><b>Webseite</b></a> · <a href="../../releases/latest"><b>Neueste Version herunterladen</b></a> · <b>Deutsch</b> · <a href="README.md">🇬🇧 English version</a></p>
+<p align="center"><a href="https://7evenmix.digital7even.de/de/"><b>Webseite</b></a> · <a href="../../releases/latest"><b>Neueste Version herunterladen</b></a> · <a href="#7evenmix-mobile-für-android"><b>Android-App</b></a> · <b>Deutsch</b> · <a href="README.md">🇬🇧 English version</a></p>
 
 ![Der Mix-Editor von 7evenMIX](docs/screens/mix.png)
 
@@ -243,6 +243,24 @@ Im Mix einer Folge gibt es den Reiter **Podcast**:
 In der Zeitleiste erscheinen Sprachteile als lila Blöcke. Für DJ-Sets lassen sich die Podcast-Funktionen in den Einstellungen ebenfalls einschalten.
 
 ---
+
+## 7evenMIX Mobile für Android
+
+![7evenMIX Mobile: Tracks, Beatgrid, Reihenfolge und Mix](docs/screens/mobile/de/hero.png)
+
+<img src="docs/screens/mobile/qr-apk.png" alt="QR-Code zum Herunterladen von 7evenMIX Mobile" width="150" align="right">
+
+Die gleichen vier Schritte auf dem Handy: Tracks hinzufügen, Beatgrids prüfen, ordnen und mixen, dann direkt auf dem Gerät rendern. Offline und ohne Konto.
+
+- **Analyse auf dem Handy:** Tempo, Beatgrid und Tonart, abgestimmt auf harte, schnelle Musik
+- **Mix-Editor im Querformat** mit Kurven, Tempo-Wechseln, Effekten und Vocal-Drops
+- **Rendern als MP3 oder WAV**, mit Tracklist und Zeitmarken
+- **Snippet, Story und Reel:** ein kurzer Teaser aller Übergänge, als Audio oder als 9:16-Video mit Cover und Tracklist
+- **SmartSync** mit 7evenMIX auf dem PC (siehe unten)
+
+**Download:** Scanne den QR-Code mit dem Handy oder lade die APK unter [7evenMIX Mobile Releases](https://github.com/digital7even/7even-mix-mobile/releases/latest). Android 6 oder neuer. Mehr im [Repository von 7evenMIX Mobile](https://github.com/digital7even/7even-mix-mobile).
+
+<br clear="right">
 
 ## SmartSync mit dem Handy
 

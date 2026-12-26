@@ -12,9 +12,9 @@
 </p>
 
 <p align="center"><b>Plan complete DJ mixes and podcasts, blend tracks beat-accurately and render them as MP3 or WAV.</b><br>
-For Windows and Linux · runs entirely on your computer · no account, no subscription · open source</p>
+For Windows and Linux, and as 7evenMIX Mobile for Android · runs entirely on your device · no account, no subscription · open source</p>
 
-<p align="center"><a href="https://7evenmix.digital7even.de/"><b>Website</b></a> · <a href="../../releases/latest"><b>Download the latest version</b></a> · <b>English</b> · <a href="README.de.md">🇩🇪 Deutsche Version</a></p>
+<p align="center"><a href="https://7evenmix.digital7even.de/"><b>Website</b></a> · <a href="../../releases/latest"><b>Download the latest version</b></a> · <a href="#7evenmix-mobile-for-android"><b>Android app</b></a> · <b>English</b> · <a href="README.de.md">🇩🇪 Deutsche Version</a></p>
 
 ![The 7evenMIX mix editor](docs/screens/en/mix.png)
 
@@ -243,6 +243,24 @@ An episode's mix has a **Podcast** tab:
 Speech appears as purple blocks in the timeline. The podcast features can also be enabled for DJ sets in the settings.
 
 ---
+
+## 7evenMIX Mobile for Android
+
+![7evenMIX Mobile: tracks, beatgrid, order and mix](docs/screens/mobile/en/hero.png)
+
+<img src="docs/screens/mobile/qr-apk.png" alt="QR code for downloading 7evenMIX Mobile" width="150" align="right">
+
+The same four steps on your phone: add tracks, check beatgrids, sort and mix, then render right on the device. Offline and without an account.
+
+- **Analysis on the phone:** tempo, beatgrid and key, tuned for hard, fast music
+- **Mix editor in landscape** with curves, tempo changes, effects and vocal drops
+- **Render as MP3 or WAV**, with a tracklist and timestamps
+- **Snippet, story and reel:** a short teaser of every transition, as audio or as a 9:16 video with cover and tracklist
+- **SmartSync** with 7evenMIX on your PC (see below)
+
+**Download:** scan the QR code with your phone or get the APK from the [7evenMIX Mobile releases](https://github.com/digital7even/7even-mix-mobile/releases/latest). Android 6 or newer. More in the [7evenMIX Mobile repository](https://github.com/digital7even/7even-mix-mobile).
+
+<br clear="right">
 
 ## SmartSync with your phone
 
