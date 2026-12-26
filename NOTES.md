@@ -1,4 +1,5 @@
 ## Neu in dieser Version
+- Kapitelmarken und Tracklisten: Jeder Track beginnt jetzt am Ende des Übergangs statt in seiner Mitte. Wer zu einem Kapitel springt, hört direkt den neuen Track.
 - SmartSync: Ausgewählte Playlists mit ihrem Mix direkt mit 7evenMIX Mobile auf dem Handy abgleichen, ohne Cloud, sobald beide im selben WLAN sind. Koppeln per QR-Code oder Code unter Einstellungen → SmartSync, die Verbindung ist verschlüsselt.
 - Audio inklusive: Fehlende Tracks gehen ans Handy (nur die Mix-Tracks, alle oder keine), neue Tracks vom Handy landen in Musik/7evenMIX SmartSync. Abgebrochene Übertragungen setzen beim nächsten Mal fort.
 - Automatisch oder von Hand, nie während der Wiedergabe oder eines Exports. Wurde derselbe Mix auf beiden Seiten geändert, wird nachgefragt. Podcasts bleiben am PC.
@@ -6,6 +7,7 @@
 - Neue Mixe: Keylock lässt sich unter Einstellungen → Allgemeines für neue Mixe voreinstellen. DJ-Name, Vocal-Drop-Vorlagen und Mix-Standards sind jetzt auf PC und Handy gleich.
 
 ## New in this version
+- Chapter markers and tracklists: each track now starts at the end of the transition instead of its middle. Jumping to a chapter plays the new track right away.
 - SmartSync: sync chosen playlists and their mix directly with 7evenMIX Mobile on your phone, without any cloud, whenever both are on the same Wi-Fi. Pair by QR code or code under Settings → SmartSync; the connection is encrypted.
 - Audio included: missing tracks go to the phone (only the mix tracks, all or none), new tracks from the phone are saved in Music/7evenMIX SmartSync. Interrupted transfers continue next time.
 - Automatic or manual, never during playback or export. If the same mix was changed on both sides, you are asked which to keep. Podcasts stay on the PC.
