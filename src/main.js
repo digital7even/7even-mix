@@ -143,13 +143,36 @@ ipcMain.handle('read-file', async (_e, p) => {
   return fs.promises.readFile(p);
 });
 
+// Tags direkt hier im Hintergrundprozess schreiben: die Datei wandert nicht mehr komplett zum Fenster und zurück
+let TAGW = null;
+function tagWriter() {
+  if (TAGW) return TAGW; const vm = require('vm'), ctx = vm.createContext({ TextEncoder, TextDecoder, Uint8Array });
+  vm.runInContext(fs.readFileSync(path.join(__dirname, 'core', 'tagedit.js'), 'utf8') + '\nthis.tagWrite = tagWrite;', ctx); return (TAGW = ctx.tagWrite);
+}
+// Ersetzen mit Wiederholung: Windows sperrt Dateien, die ein Player oder Virenscanner gerade offen hat
+async function replaceFile(tmp, p) {
+  for (let i = 0; ; i++) {
+    try { await fs.promises.rename(tmp, p); return; }
+    catch (e) { if (!['EBUSY', 'EPERM', 'EACCES'].includes(e.code) || i >= 7) throw e; await new Promise(r => setTimeout(r, 250 * (i + 1))); }
+  }
+}
+ipcMain.handle('tag-file', async (_e, p, fields, pic) => {
+  if (typeof p !== 'string' || !AUDIO_EXT.test(p) || !fs.existsSync(p)) return { res: 'none' };
+  const d = new Uint8Array(await fs.promises.readFile(p)), out = tagWriter()(d, fields || {}, pic === undefined ? undefined : pic && { mime: String(pic.mime || 'image/jpeg'), data: new Uint8Array(pic.data) });
+  if (!out) return { res: 'fmt' };
+  const tmp = path.join(path.dirname(p), '.' + path.basename(p) + '.7evenmix-' + process.pid + '.tmp');
+  try { await fs.promises.writeFile(tmp, out); await replaceFile(tmp, p); }
+  catch (e) { try { await fs.promises.rm(tmp, { force: true }); } catch { } return { res: ['EBUSY', 'EPERM', 'EACCES'].includes(e.code) ? 'locked' : e.code === 'ENOSPC' ? 'full' : 'err', msg: e.message }; }
+  return { res: 'ok' };
+});
+
 // Tags bearbeiten: neue Fassung einer vorhandenen Audiodatei schreiben. Erst eine Kopie daneben, dann ersetzen –
 // bricht das Schreiben ab, bleibt das Original unberührt.
 ipcMain.handle('write-audio', async (_e, p, data) => {
   if (typeof p !== 'string' || !AUDIO_EXT.test(p) || !fs.existsSync(p)) throw new Error(T('Datei nicht gefunden.'));
   const buf = Buffer.from(data.buffer, data.byteOffset, data.byteLength); if (buf.length < 1024) throw new Error(T('Datei nicht gefunden.'));
   const tmp = path.join(path.dirname(p), '.' + path.basename(p) + '.7evenmix-' + process.pid + '.tmp');
-  try { await fs.promises.writeFile(tmp, buf); await fs.promises.rename(tmp, p); } catch (e) { try { await fs.promises.rm(tmp, { force: true }); } catch { } throw e; }
+  try { await fs.promises.writeFile(tmp, buf); await replaceFile(tmp, p); } catch (e) { try { await fs.promises.rm(tmp, { force: true }); } catch { } throw e; }
   return true;
 });
 

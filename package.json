@@ -36,6 +36,7 @@
       "src/preload.js",
       "src/smartsync-main.js",
       "src/qr.js",
+      "src/core/tagedit.js",
       "src/app/**/*",
       "package.json"
     ],

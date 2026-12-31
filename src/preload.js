@@ -14,6 +14,7 @@ contextBridge.exposeInMainWorld('native', {
     return u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
   },
   writeAudio: (p, u8) => ipcRenderer.invoke('write-audio', p, u8),
+  tagFile: (p, fields, pic) => ipcRenderer.invoke('tag-file', p, fields, pic),
   saveOpen: (name, kind, dir) => ipcRenderer.invoke('save-open', name, kind, dir),
   pickFolder: (cur, title) => ipcRenderer.invoke('pick-folder', cur, title),
   saveWrite: (id, u8) => ipcRenderer.invoke('save-write', id, u8),
